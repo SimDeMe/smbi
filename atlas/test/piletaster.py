@@ -22,7 +22,7 @@ def afproev_piletaster(side):
     foer = billede(side)
     side.keyboard.press('ArrowRight')
     assert billede(side) != foer, 'Pil efter klik på topbaren drejer ikke globussen'
-    for maal, pil in [('.brand', 'ArrowLeft'), ('#fokus', 'ArrowUp'), ('[data-sted="alperne"]', 'ArrowDown')]:
+    for maal, pil in [('.brand', 'ArrowLeft'), ('#fokus', 'ArrowUp'), ('#lag-aabn', 'ArrowDown')]:
         side.locator(maal).focus()
         foer = billede(side)
         side.keyboard.press(pil)

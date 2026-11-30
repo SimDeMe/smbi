@@ -483,7 +483,7 @@ function visSteder() {
 
 function visProcesser() {
   aabn('Processer');
-  indhold.append(element('p', 'Vælg en proces. Global atmosfære handler om hele Jorden og har derfor ingen stedmarkør.'));
+  indhold.append(element('p', 'Vælg en proces. Global atmosfære handler om hele Jorden og hører derfor ikke til et bestemt sted.'));
   const pladeopgave = element('button', 'Undersøg pladegrænserne', 'tilbage');
   pladeopgave.onclick = visPladeopgave;
   const klimaopgave = element('button', 'Undersøg klimazonerne', 'tilbage');
@@ -660,7 +660,7 @@ document.querySelector('#hjaelp').onclick = () => {
   indhold.append(element('p', 'Jordskælv viser skælv med magnitude 5 eller mere siden 1976, farvet efter dybde; Vulkaner viser vulkaner med udbrud inden for de seneste ca. 11 700 år. Vis dem sammen med pladegrænserne, og brug aflæsningen i signaturen til at se det enkelte skælv eller den enkelte vulkan.'));
   indhold.append(element('p', 'Danmark har også et landekort: vælg Landekort i Danmarks menu eller under Steder. På landekortet flytter træk og piletaster kortet; zoom og Nulstil virker her også. Vælg ← Globus eller Escape for at vende tilbage til din tidligere globusvisning.'));
   indhold.append(element('p', 'Med tastatur: Piletaster drejer globussen, også efter klik andre steder på siden. I søgefelter, dialoger og komponenter med egen piletastbetjening beholder tasterne deres normale funktion. Med fokus på globussen kan du bruge +/− til zoom og Home til at nulstille. Du kan også bruge knapperne under globussen.'));
-  indhold.append(element('p', 'Alle modeller kan findes under Steder, Processer og Søg, også når en markør er på bagsiden af Jorden, eller kortet ikke kan vises. Escape lukker et kort og afslutter fokustilstand.'));
+  indhold.append(element('p', 'Alle modeller kan findes under Steder, Processer og Søg, også når kortet ikke kan vises. Escape lukker et kort og afslutter fokustilstand.'));
   indhold.append(lavInformation({
     navn: 'Globussen', overskrift: 'Om kortet',
     introduktion: 'Oversigtskort – ikke aktuelle vejr- eller klimadata. Pladegrænse- og klimalagene er modeller.',
@@ -2417,7 +2417,6 @@ try {
   document.querySelector('#globus').hidden = true;
   document.querySelector('.globusnote').hidden = true;
   document.querySelector('.kompas').hidden = true;
-  document.querySelector('#markoerer').replaceChildren();
   const status = document.querySelector('#kortstatus');
   status.textContent = 'Globussen kunne ikke vises. Alle simulationer er stadig tilgængelige via Steder, Processer og Søg ovenfor. Genindlæs siden for at prøve igen.';
 }

@@ -1,5 +1,6 @@
 """Forsøgsvejledninger i atlasset: under steder, undersøgelser, Processer og Søg."""
 from playwright.sync_api import expect
+from steder_hjaelp import aabn_sted
 
 
 def afproev_oevelser(side):
@@ -14,7 +15,7 @@ def afproev_oevelser(side):
     }''')
     assert all(status == 200 for _, status in register['status']), [s for s in register['status'] if s[1] != 200]
     # Stedet: sammenfoldet liste under modelkortene, som kan åbnes.
-    side.locator('[data-sted="island"]').click()
+    aabn_sted(side, 'island')
     boks = side.locator('#dialogindhold .oevelser')
     expect(boks.locator('summary')).to_have_text(f'Forsøgsvejledninger ({register["island"]})')
     expect(boks.locator('.oevelsesliste')).to_be_hidden()

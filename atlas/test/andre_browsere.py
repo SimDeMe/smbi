@@ -9,11 +9,13 @@ tegnes fladt. Layout og betjening prøves derfor også i WebKit, men tegningen a
 3D-blokken kun i Firefox (og Chromium); den er efterset i rigtig Safari 14.10.2026.
 """
 import base64
+import re
 import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 from island import blokmaal, inden_for
+from steder_hjaelp import aabn_sted
 
 ADRESSE = os.environ.get('ATLAS_URL', 'http://localhost:8777')
 UD = Path(os.environ.get('ATLAS_TEST_UD', '/tmp/smbi-atlas-test'))
@@ -34,7 +36,7 @@ def roeg(browser, motor, bredde, hoejde):
 
     side.goto(ADRESSE + '/atlas/')
     side.wait_for_function("document.querySelector('#kortstatus').hidden")
-    tryk(side.locator('[data-sted="island"]'))
+    aabn_sted(side, 'island', tryk)
     kort = side.locator('#dialogindhold .fordybelse')
     expect(kort).to_contain_text('Island i 3D · landskab og magmakamre')
     tryk(kort.get_by_role('link', name='Se under overfladen: Under Island'))
@@ -98,10 +100,10 @@ def roeg(browser, motor, bredde, hoejde):
     tryk(side.get_by_role('link', name='← Island på globussen'))
     side.wait_for_url('**/atlas/#island')
     side.wait_for_function("document.querySelector('#kortstatus').hidden")
-    expect(side.locator('[data-sted="island"]')).to_be_visible()
+    expect(side.locator('#globus')).to_have_attribute('data-centrum', re.compile(r'^-?1[89]\.\d+,6[45]\.\d+$'))
 
     # Kortet over Island (forløbets trin 2) fra atlassets Island-kort.
-    tryk(side.locator('[data-sted="island"]'))
+    aabn_sted(side, 'island', tryk)
     tryk(side.locator('#dialogindhold .fordybelse').get_by_role('link', name='Se kortet: Under Island'))
     side.wait_for_url('**/atlas/island/kort.html')
     expect(side.locator('.kortfigur.klar')).to_have_count(1)

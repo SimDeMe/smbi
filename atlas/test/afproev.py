@@ -13,6 +13,7 @@ from verdensdele_quiz import afproev_verdensdele_quiz
 from zoom import afproev_zoom
 from information import afproev_stedinformation, afproev_kortinformation
 from oevelser import afproev_oevelser
+from steder_hjaelp import aabn_sted
 from pladelag import afproev_pladelag, afproev_pladefejl, afproev_pladetilpasning
 from klimalag import afproev_klimalag, afproev_klimafejl, afproev_klimadata
 from seismik import afproev_seismik, afproev_seismikfejl, afproev_seismikdata
@@ -66,9 +67,9 @@ with sync_playwright() as p:
             assert maal['figur'][1] >= 350, maal
         luk_lag(side)
         side.screenshot(path=str(UD / f'{bredde}x{hoejde}.png'))
-        # Klik alle geografiske markører direkte, også på touch-skærmen.
+        # Åbn alle geografiske steder gennem Steder-menuen, også på touch-skærmen.
         for sted, navn in [('island', 'Island'), ('nordatlanten', 'Grønland / Nordatlanten'), ('alperne', 'Alperne')]:
-            side.locator(f'[data-sted="{sted}"]').click()
+            aabn_sted(side, sted)
             expect(side.locator('#udforsker')).to_be_visible()
             expect(side.locator('#dialogtitel')).to_have_text(navn)
             assert side.locator('.modelkort a').count() >= 1
@@ -162,8 +163,8 @@ with sync_playwright() as p:
     expect(side.locator('#pladepile')).to_be_enabled()
     side.keyboard.press('Escape')
     side.evaluate('scrollTo(0, 0)')
-    # Berøringspunkterne regnes fra globussens øverste kant, så de ikke rammer en
-    # stedmarkør, hvis lagrækken over globussen bliver højere eller lavere.
+    # Berøringspunkterne regnes fra globussens øverste kant, hvis lagrækken over
+    # globussen bliver højere eller lavere.
     top = canvas.bounding_box()['y'] + 200
     foer = canvas.screenshot()
     session.send('Input.dispatchTouchEvent', {'type':'touchStart','touchPoints':[{'x':150,'y':top,'id':1}]})

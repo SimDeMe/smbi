@@ -661,9 +661,11 @@ med vestlige/sydlige værdier negative. Lister, procesfiltre og markører dannes
 automatisk; globuskoden skal ikke ændres. Søgning bruger alle ord og normaliserer
 store/små bogstaver, diakritiske tegn samt æ/ae, ø/oe og å/aa.
 
-Stedmarkører er faglige adgangspunkter til generelle modeller. Island giver
+**Siden v484 har globussen ingen gule stedprikker** — de skjulte kortet i praksis. Steder åbnes under **Steder** (og «Vis på globussen» drejer globussen derhen); canvas'et har `data-centrum` (længde,bredde) til test.
+
+Stederne er faglige adgangspunkter til generelle modeller. Island giver
 adgang til pladegrænser og vulkanisme; Nordatlanten til havcirkulation; Alperne
-til stigningsregn. Nordatlanten-markøren angiver en region syd for Grønland og
+til stigningsregn. Nordatlanten angiver en region syd for Grønland og
 ikke et målt nedsynkningspunkt. Der vises ingen opdigtede plade-, terræn- eller
 klimadata. Drivhuseffekten ligger under **Processer → Global atmosfære** og i
 søgningen, uden en vilkårlig markør.

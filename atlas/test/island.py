@@ -3,6 +3,7 @@ med lag, 2D/3D-blok, drejning og illustrativ animation."""
 import re
 from pathlib import Path
 from playwright.sync_api import expect, TimeoutError as PlaywrightTimeoutError
+from steder_hjaelp import aabn_sted
 
 MODEL = Path(__file__).resolve().parents[1] / 'ISLAND-MODEL.md'
 
@@ -418,7 +419,7 @@ def afproev_islandbevaegelse(browser, adresse, ud, skaerme):
 
 
 def afproev_islandintegration(browser, adresse, ud, skaerme):
-    """Milepæl D: globus → Island-markør → tværsnit → tilbage til Island på globussen."""
+    """Milepæl D: globus → Island-sted → tværsnit → tilbage til Island på globussen."""
     fejl = []
     for bredde, hoejde in skaerme:
         side = browser.new_page(viewport={'width': bredde, 'height': hoejde},
@@ -427,7 +428,7 @@ def afproev_islandintegration(browser, adresse, ud, skaerme):
         side.on('console', lambda e: fejl.append(e.text) if e.type == 'error' else None)
         side.goto(adresse + '/atlas/')
         side.wait_for_function("document.querySelector('#kortstatus').hidden")
-        side.locator('[data-sted="island"]').click()
+        aabn_sted(side, 'island')
         kort = side.locator('#dialogindhold .fordybelse')
         expect(kort).to_have_count(1)
         expect(kort).to_contain_text('Island i 3D · landskab og magmakamre')
@@ -437,10 +438,10 @@ def afproev_islandintegration(browser, adresse, ud, skaerme):
             ['/geografi/pladegraenser.html', '/geografi/vulkanudbrud.html']
         # Andre steder får intet tværsnitskort.
         side.keyboard.press('Escape')
-        side.locator('[data-sted="alperne"]').click()
+        aabn_sted(side, 'alperne')
         expect(side.locator('#dialogindhold .fordybelse')).to_have_count(0)
         side.keyboard.press('Escape')
-        side.locator('[data-sted="island"]').click()
+        aabn_sted(side, 'island')
         if bredde == 640:
             # Tastatur: Tab til linket og Enter.
             link = kort.get_by_role('link', name='Se under overfladen: Under Island')
@@ -455,12 +456,8 @@ def afproev_islandintegration(browser, adresse, ud, skaerme):
         side.wait_for_url('**/atlas/#island')
         side.wait_for_function("document.querySelector('#kortstatus').hidden")
         side.wait_for_timeout(100)
-        afstand = side.evaluate('''() => {
-          const g = document.querySelector('#globus').getBoundingClientRect();
-          const m = document.querySelector('[data-sted="island"]').getBoundingClientRect();
-          return Math.hypot(m.left + m.width / 2 - g.left - g.width / 2, m.top + m.height / 2 - g.top - g.height / 2) / Math.min(g.width, g.height);
-        }''')
-        assert afstand < .1, (bredde, afstand)
+        laengde, bredde_ = map(float, side.locator('#globus').get_attribute('data-centrum').split(','))
+        assert abs(laengde + 19) < 2 and abs(bredde_ - 64.9) < 2, (bredde, laengde, bredde_)
         expect(side.locator('#udforsker')).to_be_hidden()
         side.screenshot(path=str(ud / f'island-retur-{bredde}x{hoejde}.png'))
         side.close()
@@ -684,7 +681,7 @@ def afproev_islandkort(browser, adresse, ud, skaerme):
     side.on('pageerror', lambda e: fejl.append(str(e)))
     side.goto(adresse + '/atlas/')
     side.wait_for_function("document.querySelector('#kortstatus').hidden")
-    side.locator('[data-sted="island"]').click()
+    aabn_sted(side, 'island')
     side.locator('#dialogindhold .fordybelse').get_by_role('link', name='Se kortet: Under Island').click()
     side.wait_for_url('**/atlas/island/kort.html')
     expect(side.locator('.kortfigur.klar')).to_have_count(1)

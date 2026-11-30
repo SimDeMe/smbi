@@ -107,23 +107,6 @@ export async function startGlobus(steder, vaelgSted, vaelgLand) {
       vis(document.querySelector(modul.AFLAESNING), `${foran}: ${modul.aflaes(pegepunkt || [bredde / 2, hoejde / 2])}`);
     }
   }
-  const markoerlag = document.querySelector('#markoerer');
-  const markoerer = steder.map(sted => {
-    const knap = document.createElement('button');
-    knap.className = 'markoer';
-    knap.dataset.sted = sted.id;
-    knap.setAttribute('aria-label', `${sted.navn}: se forklaring og simulationer`);
-    const prik = document.createElement('span');
-    prik.className = 'prik';
-    const etiket = document.createElement('span');
-    etiket.className = 'etiket';
-    etiket.textContent = sted.kortnavn || sted.navn;
-    knap.append(prik, etiket);
-    knap.onclick = () => vaelgSted(sted);
-    markoerlag.append(knap);
-    return { sted, knap, etiket };
-  });
-
   function tegn() {
     ramme = 0;
     ctx.clearRect(0, 0, bredde, hoejde);
@@ -133,16 +116,6 @@ export async function startGlobus(steder, vaelgSted, vaelgLand) {
       return;
     }
     opdaterProjektion();
-    for (const { sted, knap, etiket } of markoerer) {
-      const [x, y] = projektion(sted.koordinater);
-      const synlig = d3.geoDistance(centrum, sted.koordinater) < Math.PI / 2 - .035 && x > 22 && x < bredde - 22 && y > 22 && y < hoejde - 22;
-      knap.hidden = !synlig;
-      if (synlig) {
-        knap.style.left = `${x}px`; knap.style.top = `${y}px`;
-        // Skjul kun etiketten ved kanten; stedets knap bevarer sit navn.
-        etiket.hidden = x < 125 || x > bredde - 90;
-      }
-    }
     ctx.beginPath(); sti({ type: 'Sphere' });
     ctx.fillStyle = '#bcdfee'; ctx.fill();
     ctx.save(); ctx.clip();
@@ -213,7 +186,7 @@ export async function startGlobus(steder, vaelgSted, vaelgLand) {
     ctx.fillStyle = skygge; ctx.fillRect(0, 0, bredde, hoejde);
     if (!quiz && pladelag && (pladevisning.navne || pladevisning.bevaegelse)) {
       const c = canvas.getBoundingClientRect();
-      const undgaa = [...document.querySelectorAll('.markoer:not([hidden]) .prik, .markoer:not([hidden]) .etiket:not([hidden]), .signatur:not([hidden]), #pladevalg:popover-open, .betjeningslinje button')]
+      const undgaa = [...document.querySelectorAll('.signatur:not([hidden]), #pladevalg:popover-open, .betjeningslinje button')]
         .filter(el => el.getClientRects().length).map(el => {
           const r = el.getBoundingClientRect();
           return { x: r.left - c.left - 4, y: r.top - c.top - 4, w: r.width + 8, h: r.height + 8 };
@@ -233,6 +206,7 @@ export async function startGlobus(steder, vaelgSted, vaelgLand) {
     document.querySelector('#zoom-ind').disabled = niveau >= max;
   }
   function opdaterProjektion() {
+    canvas.dataset.centrum = centrum.map(x => x.toFixed(2)).join(',');   // længde,bredde – til test
     projektion.translate([bredde / 2, hoejde / 2]).scale(Math.min(bredde, hoejde) * .455 * zoom).rotate([-centrum[0], -centrum[1]])
       .clipExtent(quiz || zoom > 3 ? [[0, 0], [bredde, hoejde]] : null);
   }

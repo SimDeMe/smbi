@@ -19,10 +19,6 @@ h1{font:800 clamp(22px,2.7vw,36px)/1.1 var(--display);letter-spacing:-.035em;mar
 .vaerktoejer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--ink)}.indgange{display:flex;gap:8px}
 .globusrum{position:relative;height:calc(100svh - 258px);min-height:250px;background:radial-gradient(ellipse at center,#e4efe9 0, #f3f5eb 48%,#fffdf7 76%);overflow:hidden}
 #globus{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#globus:active{cursor:grabbing}#globus:focus-visible{outline-offset:-5px}
-#markoerer{position:absolute;inset:0;pointer-events:none}.markoer{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:44px;height:44px;padding:0;border:0;background:transparent;display:grid;place-items:center;border-radius:50%}
-.markoer:hover{background:#fff9ee99}.markoer .prik{width:20px;height:20px;background:#ffb300;border:3px solid var(--ink);border-radius:50%;box-shadow:0 0 0 4px #fff9eec9}
-.markoer .etiket{position:absolute;left:36px;top:10px;white-space:nowrap;font:700 13px var(--display);padding:3px 6px;border:1px solid var(--ink);border-radius:3px;background:var(--paper);box-shadow:2px 2px 0 var(--ink)}
-.markoer[data-sted="nordatlanten"] .etiket{left:auto;right:36px}
 .globusnote{position:absolute;left:26px;top:24px;pointer-events:none}.globusnote p{font:700 clamp(20px,2vw,28px)/1.2 var(--display);letter-spacing:-.03em;margin:10px 0 14px}.lille{font-size:14px;color:var(--slate)}
 .kompas{position:absolute;right:20px;top:18px;font:14px var(--mono)}
 .kortstatus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:16px;max-width:90%;width:400px;background:var(--paper);border:2px solid var(--ink);border-radius:6px;text-align:center}
@@ -51,7 +47,7 @@ body.pladelag .globusnote{display:none}
 .pladevalg-felt{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font:600 15px var(--display)}.pladevalg input{width:20px;height:20px;accent-color:var(--blue)}
 .pladevalg p{margin:8px 0 0;font-size:13px}.pladevalg-note{color:var(--slate)}#pladevalgstatus{padding:8px;border:1px solid var(--ink);background:#fff3dc}
 .pladetabel{width:100%;border-collapse:collapse;font-size:14px}.pladetabel th,.pladetabel td{border-bottom:1px solid var(--slate);padding:8px;text-align:left}.pladetabel caption{text-align:left;margin:10px 0}.pladetabel small{display:block;color:var(--slate)}
-@media(max-width:800px){.globusnote{display:none}.intro>p{display:none}.eftertekst{font-size:12px}.markoer .etiket{font-size:11px}.globusrum{height:calc(100svh - 255px)}}
+@media(max-width:800px){.globusnote{display:none}.intro>p{display:none}.eftertekst{font-size:12px}.globusrum{height:calc(100svh - 255px)}}
 @media(max-width:500px){.vaerktoejer .ikon{display:none}.lagvalg{gap:5px}main{padding:0 10px 14px}.site-linje{padding:8px 12px}.site-linje>a:last-child{max-width:190px;text-align:right;font-size:12px}.intro{padding:14px 0}.overlinje{font-size:10px}h1{font-size:25px;max-width:310px}.vaerktoejer{padding:7px;gap:5px}.indgange{gap:5px}.vaerktoejer button{padding:7px 10px}.globusrum{height:max(340px,calc(100svh - 340px))}.betjeningslinje{gap:6px;padding:7px 4px}.betjeningslinje button{font-size:12px}.rotation button{width:44px}.betjeningslinje>div{gap:3px}.betjeningslinje>button{min-height:44px}.betjeningslinje output{min-width:34px}.kompas{right:12px;top:12px}.markoer .etiket{left:31px}.markoer[data-sted="nordatlanten"] .etiket{right:31px}.dialogtop{padding:12px}.dialogtop h2{font-size:21px}#dialogindhold{padding:14px}body.fokus .globusrum{height:calc(100svh - 185px)}}
 /* På brede elevskærme kan betjeningen ligge i hjørnerne og give kloden
    hele figurhøjden. Smalle vinduer beholder betjeningen under figuren. */
@@ -70,7 +66,7 @@ body.pladelag .globusnote{display:none}
 .graensevaelger{display:block;margin:12px 0;font:600 14px var(--display)}.graensevaelger select{display:block;width:100%;min-width:0;min-height:44px;margin-top:6px;padding:6px;font:14px var(--display);color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:4px}.graensetabel th,.graensetabel td{padding:8px 4px}.graensetabel caption{font-size:14px}
 .landetop{position:absolute;top:10px;left:12px;display:flex;align-items:center;gap:12px;font:700 17px var(--display)}
 .landetop strong{background:var(--paper);padding:4px 7px;border-radius:4px}.landetop #landekilde{width:44px;padding:4px;font-size:23px;border-radius:50%}
-.atlas.landekort #markoerer,.atlas.landekort .globusnote,.atlas.landekort .signatur{display:none}
+.atlas.landekort .globusnote,.atlas.landekort .signatur{display:none}
 .atlas.landekort .globusrum{background:#d6eaf2}
 .kun-oplaesning{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:500px){.landetop{gap:8px;font-size:16px}}
@@ -81,7 +77,7 @@ body.pladelag .globusnote{display:none}
 .quizlinje{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .quiz-spoergsmaal{flex:1;min-width:190px;font:500 17px/1.25 var(--display)}#quiz-land{font-size:22px}#quiz-fremskridt{font:12px var(--mono);white-space:nowrap;margin-left:8px}
 #quiz-besked{display:block;margin-top:4px;font:14px/1.25 var(--body)}.quiz-handlinger{display:flex;gap:6px;flex-wrap:wrap}
-body.quiz .intro,body.quiz .eftertekst,body.quiz .indgange,body.quiz #lag-aabn,body.quiz .signatur,body.quiz #markoerer,body.quiz .globusnote{display:none}
+body.quiz .intro,body.quiz .eftertekst,body.quiz .indgange,body.quiz #lag-aabn,body.quiz .signatur,body.quiz .globusnote{display:none}
 body.quiz .globusrum{height:calc(100svh - 290px);min-height:340px}
 .quizsigte{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:32px/1 monospace;color:var(--ink);text-shadow:0 0 3px white,0 0 3px white;pointer-events:none}
 body.quiz #globus:focus-visible~.quizsigte{display:block}
