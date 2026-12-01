@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://smbi.dk/geografibogen/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://smbi.dk/geografibogen/tryk-og-vind.html</loc>
@@ -10,7 +10,11 @@
   </url>
   <url>
     <loc>https://smbi.dk/geografibogen/regnbaelte-og-monsun.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://smbi.dk/geografibogen/vandbalancen.html</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://smbi.dk/geografi/drivhuseffekt/</loc>

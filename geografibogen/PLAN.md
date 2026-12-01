@@ -67,6 +67,8 @@ geografibogen/
   bog.js             fælles kode: opgaver, fokus mv.
   lix.mjs            LIX-tjek af et kapitel
   tryk-og-vind.html  kapitel 1
+  regnbaelte-og-monsun.html  kapitel 2
+  vandbalancen.html  kapitel 3
   billeder/          fotos med åben licens (når vi får brug for dem)
 ```
 
@@ -85,31 +87,35 @@ Vejr og klima
 2. **Regnbæltet og monsunen** — ITK, regntid og tørtid, monsunen i Sydasien
    og Somalias to regntider. *Kort:* nedbør i juli og januar
    (`billeder/byg_monsunkort.py`). ✅ første udkast
-3. Jorden drejer — vinden drejer (corioliseffekten, vind omkring høj- og
+3. **Vandbalancen** — nedbør, potentiel og faktisk fordampning, rodzone
+   og markkapacitet, overskud og underskud, tørkeåret 2018 og vanding.
+   Skrevet til 1p NF modul 8 (3/12 2026). *Data:* DMI, samme tal som øvelsen
+   Vandbalancen (`billeder/byg_vandbalance.py`). ✅ første udkast
+4. Jorden drejer — vinden drejer (corioliseffekten, vind omkring høj- og
    lavtryk).
-4. Varme og fugt i luften (luftfugtighed, dugpunkt, skyer).
+5. Varme og fugt i luften (luftfugtighed, dugpunkt, skyer).
    *Simuleringer:* Dugpunkt, Luftmasser.
-5. Regn (stigningsregn, frontregn, konvektiv regn).
+6. Regn (stigningsregn, frontregn, konvektiv regn).
    *Simuleringer:* Stigningsregn.
-6. Fronter og lavtryk over Danmark.
-7. Den globale cirkulation og klimazoner.
-8. Årstider og solens indstråling. *Simuleringer:* Årstider.
-9. Drivhuseffekten. *Simuleringer:* Drivhuseffekten trin for trin.
-10. Havstrømme og El Niño. *Simuleringer:* ENSO, Grønlandspumpen.
+7. Fronter og lavtryk over Danmark.
+8. Den globale cirkulation og klimazoner.
+9. Årstider og solens indstråling. *Simuleringer:* Årstider.
+10. Drivhuseffekten. *Simuleringer:* Drivhuseffekten trin for trin.
+11. Havstrømme og El Niño. *Simuleringer:* ENSO, Grønlandspumpen.
 
 Jorden og landskabet
 
-11. Jordens indre. *Simuleringer:* Byg jordens indre.
-12. Pladetektonik. *Simuleringer:* Pladegrænser.
-13. Vulkaner og jordskælv. *Simuleringer:* Vulkanudbrud.
-14. Bjergarter og kredsløb. *Simuleringer:* Stensamling.
-15. Grundvand. *Simuleringer:* Porøsitet og permeabilitet.
-16. Bølger, kyster og tidevand. *Simuleringer:* Bølger, Tidevand.
+12. Jordens indre. *Simuleringer:* Byg jordens indre.
+13. Pladetektonik. *Simuleringer:* Pladegrænser.
+14. Vulkaner og jordskælv. *Simuleringer:* Vulkanudbrud.
+15. Bjergarter og kredsløb. *Simuleringer:* Stensamling.
+16. Grundvand. *Simuleringer:* Porøsitet og permeabilitet.
+17. Bølger, kyster og tidevand. *Simuleringer:* Bølger, Tidevand.
 
 Ressourcer og mennesker
 
-17. Råstoffer og energi. *Simuleringer:* Råstoffer.
-18. Kulstofkredsløbet. *Simuleringer:* Byg kulstofkredsløbet.
+18. Råstoffer og energi. *Simuleringer:* Råstoffer.
+19. Kulstofkredsløbet. *Simuleringer:* Byg kulstofkredsløbet.
 
 ## Arbejdsgang for et nyt kapitel
 
