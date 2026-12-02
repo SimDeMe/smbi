@@ -19,7 +19,7 @@ Der falder nedbør i Danmark hele året, men det er ikke hele året, at der dann
 
 Den nedbør $N$, der falder på et område, kan gå tre veje:
 
-- Den kan fordampe igen fra jordoverfladen og gennem planterne. Den samlede fordampning kaldes *evapotranspiration*, $E$.
+- Den kan fordampe igen, både fra overflader (fx jord og søer) og fra planterne. Vi kalder det samlet for *fordampning*, $E$.
 - Den kan blive i jorden som jordvand i planternes rodzone. Ændringen i rodzonens vandindhold kaldes $\Delta M$.
 - Resten er overskud — også kaldet *nettonedbør* — $O$. I Danmark siver det meste af overskuddet ned til grundvandet eller løber gennem dræn til vandløbene. Kun lidt løber af på overfladen.
 

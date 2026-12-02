@@ -35,7 +35,7 @@ export const ORD = {
   },
   transpiration: {
     ord: 'transpiration',
-    tekst: 'Planterne optager vand med rødderne og afgiver det som vanddamp gennem spalteåbningerne. Sammen med fordampningen kaldes det evapotranspiration.',
+    tekst: 'Planterne optager vand med rødderne og afgiver det som vanddamp gennem spalteåbningerne. Der sker altså fordampning både fra overflader og fra planter.',
   },
   kondensation: {
     ord: 'kondensation',
