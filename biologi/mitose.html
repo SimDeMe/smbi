@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mitose — celledeling trin for trin — smbi.dk</title>
-<meta name="description" content="Interaktiv figur af mitosen i en modelcelle med 2n = 4: basisversion med profase, metafase, anafase og telofase og en udvidet version fra interfase og S-fase til to ens datterceller — se, hvornår antallet af kromosomer og DNA-mængden ændrer sig.">
+<meta name="description" content="Interaktiv figur af mitosen i en modelcelle med 2n = 4: basisversion med profase, metafase, anafase, telofase og cytokinese og en udvidet version fra interfase og S-fase til to ens datterceller — se, hvornår antallet af kromosomer og DNA-mængden ændrer sig.">
 <link rel="canonical" href="https://smbi.dk/biologi/mitose.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="smbi.dk">
@@ -75,7 +75,7 @@
   <div class="wrap head">
     <span class="eyebrow mono">Biologi C · celledeling</span>
     <h1>Mitose: én celle bliver til to ens</h1>
-    <p class="lead" data-rolle="indledning">Følg de fire kromosomer i en modelcelle gennem profase, metafase, anafase og telofase. Hold øje med tællingen: Hvornår bliver der flere kromosomer?</p>
+    <p class="lead" data-rolle="indledning">Følg de fire kromosomer i en modelcelle gennem profase, metafase, anafase og telofase til cytokinesen. Hold øje med tællingen: Hvornår bliver der flere kromosomer?</p>
   </div>
 
   <div class="wrap">
@@ -85,7 +85,7 @@
         <span class="who">Modelcelle · dyrecelle · 2n = 4</span>
         <span class="spacer"></span>
         <nav class="version" aria-label="Vælg version">
-          <a class="btn-mini" href="mitose.html" data-version="basis" title="De fire faser: profase, metafase, anafase og telofase">Basis</a>
+          <a class="btn-mini" href="mitose.html" data-version="basis" title="Profase, metafase, anafase, telofase og cytokinese">Basis</a>
           <a class="btn-mini" href="mitose.html?version=udvidet" data-version="udvidet" title="Ti trin fra interfase til to datterceller">Udvidet</a>
         </nav>
         <button type="button" class="btn-mini" data-rolle="etiketter" aria-pressed="true"
@@ -181,7 +181,8 @@
     <li><b>Anafase:</b> søsterkromatiderne trækkes mod hver sin pol.</li>
     <li><b>Telofase:</b> der dannes to nye cellekerner.</li>
   </ul>
-  <p data-rolle="intro-opgaver">Undervejs får du små opgaver, og efter telofasen venter nogle slutopgaver.</p>
+  <p>Til sidst deles cytoplasmaet (<b>cytokinese</b>), så der bliver to celler.</p>
+  <p data-rolle="intro-opgaver">Undervejs får du små opgaver, og til sidst venter nogle slutopgaver.</p>
   <form method="dialog"><button class="knap hoved" autofocus>Start</button></form>
 </dialog>
 
@@ -213,7 +214,7 @@
 /* ═══════════════════════════════════════════════════════════════
    MITOSE — data til den fælles motor (faelles/celledeling.js)
    Model 1.0: modelcelle 2n = 4, dyrecelle.
-   Udvidet (?version=udvidet): 10 trin. Basis (standard): P, M, A, T.
+   Udvidet (?version=udvidet): 10 trin. Basis (standard): PMAT + cytokinese.
    Koordinater i SVG-enheder (440 × 300). Cellens midte: (220, 150).
    ═══════════════════════════════════════════════════════════════ */
 import {opretMotor} from './faelles/celledeling.js';
@@ -452,20 +453,23 @@ const FASER = [
   }
 ];
 
-/* ── Basisversionen: kun PMAT ──────────────────────────────── */
+/* ── Basisversionen: PMAT og cytokinese ────────────────────── */
 // Samme tegninger som i den udvidede. Profase- og telofaseteksten rummer det,
-// eleven ellers får fra de udeladte trin (S-fase, prometafase, cytokinese).
+// eleven ellers får fra de udeladte trin (S-fase og prometafase).
 const BASIS = {
   profase: 'Før mitosen, i interfasen, er DNA\'et kopieret, så hvert kromosom består af to ens <b>søsterkromatider</b>, der hænger sammen ved <b>centromeren</b>. Nu <b>kondenserer</b> kromosomerne og bliver korte og tykke. De to <b>centrosomer</b> vandrer mod hver sin pol, <b>kernemembranen</b> går i opløsning, og spindeltråde fra polerne hæfter sig på kromosomerne.',
   metafase: null,
   anafase: 'Forbindelsen ved centromeren brydes, og <b>søsterkromatiderne trækkes fra hinanden</b> mod hver sin pol, mens spindeltrådene forkortes. Fra nu af er hvert kromatid et selvstændigt kromosom.',
-  telofase: 'Kromosomerne er nået ud til polerne. Der dannes en ny <b>kernemembran</b> om hver gruppe, og kromosomerne <b>dekondenserer</b> igen. Cellen snøres ind, og når cytoplasmaet er delt (<b>cytokinese</b>), er der to genetisk identiske datterceller.'
+  telofase: 'Kromosomerne er nået ud til polerne. Der dannes en ny <b>kernemembran</b> om hver gruppe, og kromosomerne <b>dekondenserer</b> igen. Cellen har nu to kerner og begynder at snøres ind.',
+  cytokinese: '<b>Cytoplasmaet deles</b>. I en dyrecelle trækker en ring af proteintråde cellemembranen ind på midten, til cellen er snøret over i <b>to genetisk identiske datterceller</b>. Cytokinesen er ikke en del af selve mitosen, men afslutter celledelingen.'
 };
 
 const udvidet = new URLSearchParams(location.search).get('version') === 'udvidet';
 const faser = udvidet ? FASER : Object.entries(BASIS).map(([id, tekst]) => {
   const f = FASER.find(f => f.id === id);
-  return tekst ? {...f, tekst} : f;
+  // basis har ikke trinnet «to datterceller», så cytokinesen ender med den tegning
+  const tegning = id === 'cytokinese' ? FASER.find(f => f.id === 'datterceller') : f;
+  return {...f, tilstand: tegning.tilstand, etiketter: tegning.etiketter, tekst: tekst ?? f.tekst};
 });
 document.querySelector(`[data-version="${udvidet ? 'udvidet' : 'basis'}"]`).setAttribute('aria-current', 'page');
 if (udvidet) document.querySelector('[data-rolle="indledning"]').textContent =

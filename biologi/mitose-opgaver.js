@@ -41,6 +41,11 @@ export const UNDERVEJS = {
     {type: 'valg', spm: 'Hvor mange kromosomer er der i hver af de to nye kerner?', svar: ['2', '4', '8'], rigtigt: 1,
      hint: 'Se kun på den ene kerne.',
      forklaring: '4 kromosomer — det samme antal som i modercellen.'}
+  ],
+  cytokinese: [
+    {type: 'valg', spm: 'Hvor meget DNA har hver dattercelle sammenlignet med cellen i telofasen?', svar: ['Dobbelt så meget', 'Lige så meget', 'Halvt så meget'], rigtigt: 2,
+     hint: 'Cellens indhold er nu fordelt på to celler.',
+     forklaring: 'Halvt så meget: hver dattercelle har 2c, hvor cellen før delingen havde 4c.'}
   ]
 };
 
