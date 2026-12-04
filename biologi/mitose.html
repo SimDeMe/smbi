@@ -90,6 +90,8 @@
         </nav>
         <button type="button" class="btn-mini" data-rolle="etiketter" aria-pressed="true"
                 title="Skjul etiketterne og øv dig i at genkende strukturerne (tast E)"><span class="tekst">Etiketter til</span></button>
+        <button type="button" class="btn-mini" data-rolle="opgaver" aria-pressed="true" hidden
+                title="Slå opgaverne til eller fra"><span class="tekst">Opgaver til</span></button>
         <button type="button" class="btn-mini" data-rolle="fokus" aria-pressed="false"
                 title="Skjul sidens overskrift, menu og fod">Fokus</button>
       </div>
@@ -100,6 +102,7 @@
             <title id="fig-titel">Mitose i en modelcelle med to par homologe kromosomer</title>
             <desc id="fig-beskrivelse" data-rolle="beskrivelse"></desc>
             <g data-rolle="scene"></g>
+            <g data-rolle="markering"></g>
           </svg>
           <figcaption class="signatur">
             <span><svg viewBox="0 0 30 12" aria-hidden="true"><path d="M3 6H27" stroke="#17211F" stroke-width="8.4" stroke-linecap="round"/><path d="M3 6H27" stroke="#E8336D" stroke-width="6.2" stroke-linecap="round"/><path d="M3 6H27" stroke="#8C1238" stroke-width="6.2" stroke-dasharray="1.9 3.3"/></svg>fra mor (pink, tværbånd)</span>
@@ -119,6 +122,7 @@
             <div class="fase-top"><span class="fase-nr" data-rolle="fase-nr"></span></div>
             <h2 class="fase-navn" data-rolle="fase-navn">Mitose</h2>
           </div>
+          <div class="opgave" data-rolle="opgave" hidden></div>
           <p class="fase-tekst" data-rolle="fase-tekst"></p>
           <dl class="maal" aria-label="Tælling lige nu">
             <div><dt>Kromosomer</dt><dd><span data-rolle="v-krom">4</span><small data-rolle="h-krom">i cellen</small></dd></div>
@@ -177,7 +181,13 @@
     <li><b>Anafase:</b> søsterkromatiderne trækkes mod hver sin pol.</li>
     <li><b>Telofase:</b> der dannes to nye cellekerner.</li>
   </ul>
+  <p data-rolle="intro-opgaver">Undervejs får du små opgaver, og efter telofasen venter nogle slutopgaver.</p>
   <form method="dialog"><button class="knap hoved" autofocus>Start</button></form>
+</dialog>
+
+<dialog class="intro slut" id="slut" aria-label="Slutopgaver">
+  <button type="button" class="btn-mini luk">Luk</button>
+  <div class="slut-indhold"></div>
 </dialog>
 
 <footer class="foot">
@@ -208,6 +218,8 @@
    ═══════════════════════════════════════════════════════════════ */
 import {opretMotor} from './faelles/celledeling.js';
 import {startVisning} from './faelles/celledeling-visning.js';
+import {startOpgaver} from './faelles/celledeling-opgaver.js';
+import {UNDERVEJS, SLUT} from './mitose-opgaver.js';
 
 const CX = 220, CY = 150;
 const PINK = '#E8336D', PINK_MOERK = '#8C1238', BLAA = '#0E86C8';
@@ -446,7 +458,7 @@ const FASER = [
 const BASIS = {
   profase: 'Før mitosen, i interfasen, er DNA\'et kopieret, så hvert kromosom består af to ens <b>søsterkromatider</b>, der hænger sammen ved <b>centromeren</b>. Nu <b>kondenserer</b> kromosomerne og bliver korte og tykke. De to <b>centrosomer</b> vandrer mod hver sin pol, <b>kernemembranen</b> går i opløsning, og spindeltråde fra polerne hæfter sig på kromosomerne.',
   metafase: null,
-  anafase: null,
+  anafase: 'Forbindelsen ved centromeren brydes, og <b>søsterkromatiderne trækkes fra hinanden</b> mod hver sin pol, mens spindeltrådene forkortes. Fra nu af er hvert kromatid et selvstændigt kromosom.',
   telofase: 'Kromosomerne er nået ud til polerne. Der dannes en ny <b>kernemembran</b> om hver gruppe, og kromosomerne <b>dekondenserer</b> igen. Cellen snøres ind, og når cytoplasmaet er delt (<b>cytokinese</b>), er der to genetisk identiske datterceller.'
 };
 
@@ -469,7 +481,11 @@ const MODEL = {
 };
 
 const motor = opretMotor(MODEL);
-window.mitose = startVisning(motor, document.getElementById('mitose'), {filnavn: udvidet ? 'mitose' : 'mitose-basis'});
+const rod = document.getElementById('mitose');
+window.mitose = startVisning(motor, rod, {filnavn: udvidet ? 'mitose' : 'mitose-basis'});
+// opgaver kun i basisversionen
+if (udvidet) document.querySelector('[data-rolle="intro-opgaver"]').remove();
+else startOpgaver(window.mitose, rod, {undervejs: UNDERVEJS, slut: SLUT});
 
 // Introboksen vises, når siden åbnes — men ikke, når man blot skifter version.
 let skiftet = false;

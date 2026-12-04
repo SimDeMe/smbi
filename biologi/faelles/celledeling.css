@@ -121,6 +121,39 @@ table.forloeb{border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;
 .eksport{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-family:var(--display);font-size:0.82rem;color:var(--slate-2)}
 kbd{font-family:var(--mono);font-size:0.72rem;border:1.5px solid var(--slate);border-bottom-width:2.5px;border-radius:5px;padding:0 4px;background:#fff}
 
+/* ── Opgaver ───────────────────────────────────────────── */
+[hidden]{display:none!important}
+.opgave{border:2px solid var(--ink);border-radius:12px;background:var(--paper-2);padding:8px 11px 10px;box-shadow:3px 3px 0 var(--accent)}
+.opgave h3{font-family:var(--mono);font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate-2)}
+.opgave .spm{font-family:var(--display);font-weight:800;font-size:1rem;line-height:1.3;margin:2px 0 7px}
+.svarvalg{display:flex;flex-wrap:wrap;gap:6px}
+.svarknap{font-family:var(--display);font-weight:700;font-size:0.9rem;background:#fff;color:var(--ink);border:2px solid var(--ink);
+  border-radius:10px;min-height:38px;min-width:52px;padding:4px 12px;cursor:pointer;text-align:left}
+.svarknap:hover:not(:disabled){background:var(--accent-lys)}
+.svarknap:disabled{opacity:.4;cursor:default}
+.svarknap.valgt,.svarknap.valgt:disabled{opacity:1;background:var(--ink);color:#fff}
+.klik-hjaelp{font-family:var(--display);font-size:0.8rem;color:var(--slate-2)}
+.vis-svar{font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--ink);padding:4px 0;min-height:28px}
+.svar-melding{font-size:0.9rem;line-height:1.4;margin-top:6px}
+.svar-melding:empty{margin:0}
+.svar-melding.rigtigt{color:#245C0C;font-weight:600}
+.svar-melding.forkert{color:#9A1244;font-weight:600}
+.videre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--display);font-size:0.82rem;font-weight:700;margin-top:6px}
+.videre:empty{margin:0}
+svg.klikbar{cursor:crosshair;touch-action:manipulation}
+.tastpunkt{fill:transparent;stroke:none;pointer-events:none;outline:none}
+.tastpunkt:focus{stroke:var(--grape);stroke-width:2.5}
+.fundet{fill:none;stroke:var(--lime);stroke-width:3;pointer-events:none}
+
+.slut{width:min(520px,calc(100vw - 24px))}
+.slut .luk{float:right;margin:0 0 6px 10px}
+.slut-nr{color:var(--slate);margin-bottom:4px}
+.slut h3{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.3;margin-bottom:10px}
+.slut-billede{border:2px solid var(--ink);border-radius:12px;background:#fff;margin-bottom:10px}
+.slut-billede svg{display:block;width:100%;max-height:34svh}
+.slut .videre{margin-top:10px}
+.slut .videre .knap{width:auto}
+
 /* ── Introboks ─────────────────────────────────────────── */
 .intro{margin:auto;width:min(480px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;padding:18px 22px 20px;
   background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-top:9px solid var(--accent);border-radius:16px;box-shadow:var(--hard)}

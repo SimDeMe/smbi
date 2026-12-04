@@ -40,6 +40,8 @@ export function startVisning(motor, rod, {filnavn = 'celledeling'} = {}){
   const btnForrige = $('forrige'), btnNaeste = $('naeste'), btnEtiketter = $('etiketter');
   const live = $('live'), beskrivelse = $('beskrivelse');
   let visEtiketter = true;
+  // kroge, som opgaverne kobler sig på (se celledeling-opgaver.js)
+  let krog = {skjulTal: () => false, skjulEtiketter: () => false, vedFase: () => {}};
 
   /* Tabellen over hele forløbet: værdier beregnes fra fasernes tilstande */
   const tabel = $('forloeb');
@@ -69,14 +71,20 @@ export function startVisning(motor, rod, {filnavn = 'celledeling'} = {}){
   new ResizeObserver(() => { const f = etiketStr; maalStr(); if (f !== etiketStr) animator.tegnNu(); }).observe(svg);
 
   const vis = p => {
-    scene.innerHTML = motor.scene(p, visEtiketter, etiketStr);
-    const a = aflaes(motor.taelling(p));
-    $('v-krom').textContent = a.kromosomerTal;
-    $('h-krom').textContent = a.kromosomerHvor;
-    $('v-kromatid').textContent = tal(a.kromatiderPr);
-    $('v-dna').textContent = tal(a.dna) + 'c';
-    $('h-dna').textContent = a.dnaHvor;
+    const i = Math.round(p);
+    scene.innerHTML = motor.scene(p, visEtiketter && !krog.skjulEtiketter(i), etiketStr);
+    const a = aflaes(motor.taelling(p)), skjul = krog.skjulTal(i);
+    $('v-krom').textContent = skjul ? '?' : a.kromosomerTal;
+    $('h-krom').textContent = skjul ? 'løs opgaven' : a.kromosomerHvor;
+    $('v-kromatid').textContent = skjul ? '?' : tal(a.kromatiderPr);
+    $('v-dna').textContent = skjul ? '?' : tal(a.dna) + 'c';
+    $('h-dna').textContent = skjul ? 'løs opgaven' : a.dnaHvor;
   };
+
+  const udfyldTabel = () => tabel?.querySelectorAll('td[data-kol]').forEach(c => {
+    c.dataset.vaerdi ??= c.textContent;
+    c.textContent = krog.skjulTal(+c.dataset.kol) ? '?' : c.dataset.vaerdi;
+  });
 
   let visteFase = -1;
   const visFasetekst = i => {
@@ -96,12 +104,14 @@ export function startVisning(motor, rod, {filnavn = 'celledeling'} = {}){
       c.classList.toggle('nu', kol === i);
       if (c.dataset.fase != null) c.setAttribute('aria-current', kol === i ? 'step' : 'false');
     });
+    krog.vedFase(i);
   };
 
   const meld = i => {
     const a = aflaesninger[i];
-    live.textContent = `Fase ${i + 1} af ${N}: ${model.faser[i].navn}. `
-      + `Kromosomer: ${a.kromosomerTal} ${a.kromosomerHvor}. Kromatider pr. kromosom: ${tal(a.kromatiderPr)}. DNA: ${tal(a.dna)}c ${a.dnaHvor}.`;
+    live.textContent = `Fase ${i + 1} af ${N}: ${model.faser[i].navn}. `;
+    if (krog.skjulTal(i)) return;
+    live.textContent += `Kromosomer: ${a.kromosomerTal} ${a.kromosomerHvor}. Kromatider pr. kromosom: ${tal(a.kromatiderPr)}. DNA: ${tal(a.dna)}c ${a.dnaHvor}.`;
   };
 
   const animator = opretAnimator({
@@ -157,5 +167,7 @@ export function startVisning(motor, rod, {filnavn = 'celledeling'} = {}){
   // start: læs evt. fase fra adressen (#fase=6)
   const start = Math.max(0, Math.min(N - 1, (+(location.hash.match(/fase=(\d+)/)?.[1] ?? 1)) - 1));
   animator.saet(start); visFasetekst(start); meld(start);
-  return {animator, motor, gaa};
+  const opdater = () => { udfyldTabel(); animator.tegnNu(); };
+  const kobl = nye => { krog = {...krog, ...nye}; krog.vedFase(animator.maal); opdater(); };
+  return {animator, motor, gaa, opdater, kobl};
 }

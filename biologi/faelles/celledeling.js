@@ -311,11 +311,10 @@ function tegnKerne(k){
     + `</g>`;
 }
 
-function tegnSpindel(model, T, former){
-  let ud = '';
+export function spindelLinjer(model, T, former){
+  const ud = [];
   const s = klem(T.spindel);
-  const linje = (p, q, o, w = 0.9) =>
-    `<line x1="${r1(p[0])}" y1="${r1(p[1])}" x2="${r1(q[0])}" y2="${r1(q[1])}" stroke="${FARVER.spindel}" stroke-width="${w}" stroke-opacity="${r1(o)}" stroke-linecap="round"/>`;
+  const linje = (p, q, o, w = 0.9) => ud.push({p, q, o, w});
   // polære mikrotubuli og asterstråler
   if (s > 0.01){
     for (const [ia, ib] of model.spindelpar){
@@ -327,13 +326,13 @@ function tegnSpindel(model, T, former){
         for (const sp of [-26, -9, 9, 26]){
           const mx = P.x + ux * fortegn * L * 0.58 * s + px * sp * s;
           const my = P.y + uy * fortegn * L * 0.58 * s + py * sp * s;
-          ud += linje([P.x, P.y], [mx, my], 0.75 * s);
+          linje([P.x, P.y], [mx, my], 0.75 * s);
         }
         for (let k = 0; k < 9; k++){
           const v = 2 * Math.PI * k / 9 + 0.3;
           const rx = Math.cos(v), ry = Math.sin(v);
           if ((rx * ux + ry * uy) * fortegn > 0.55) continue;   // ikke ind i spindlen
-          ud += linje([P.x + rx * 8, P.y + ry * 8], [P.x + rx * (8 + 13 * s), P.y + ry * (8 + 13 * s)], 0.6 * s);
+          linje([P.x + rx * 8, P.y + ry * 8], [P.x + rx * (8 + 13 * s), P.y + ry * (8 + 13 * s)], 0.6 * s);
         }
       }
     }
@@ -352,11 +351,17 @@ function tegnSpindel(model, T, former){
       const fast = klem(C.fast);
       for (const sp of [-1.6, 1.6]){
         const ende = [P.x + dx * fast + nx * sp, P.y + dy * fast + ny * sp];
-        ud += linje([P.x, P.y], ende, 0.95 * Math.min(1, fast * 1.5), 1.05);
+        linje([P.x, P.y], ende, 0.95 * Math.min(1, fast * 1.5), 1.05);
       }
     }
   }
   return ud;
+}
+
+function tegnSpindel(model, T, former){
+  return spindelLinjer(model, T, former).map(({p, q, o, w}) =>
+    `<line x1="${r1(p[0])}" y1="${r1(p[1])}" x2="${r1(q[0])}" y2="${r1(q[1])}" stroke="${FARVER.spindel}" stroke-width="${w}" stroke-opacity="${r1(o)}" stroke-linecap="round"/>`
+  ).join('');
 }
 
 function tegnKromosomer(model, T, former){
