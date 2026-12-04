@@ -143,7 +143,7 @@ export function startVisning(motor, rod, {filnavn = 'celledeling'} = {}){
   /* Tastatur: pile og Home/End skifter trin, E slår etiketter til/fra.
      Ikke når fokus står i et felt, der selv bruger tasterne. */
   document.addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
     const m = e.target;
     const egenTast = m.matches?.('input, select, textarea, [contenteditable]');
     if (egenTast) return;

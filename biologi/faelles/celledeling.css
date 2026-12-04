@@ -61,7 +61,9 @@ a{color:inherit}
   min-height:34px;display:inline-flex;align-items:center;gap:5px}
 .btn-mini:hover{background:var(--paper-2)}
 .btn-mini:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
-.btn-mini[aria-pressed="true"]{background:var(--ink);color:#fff}
+.btn-mini[aria-pressed="true"],.btn-mini[aria-current="page"]{background:var(--ink);color:#fff}
+a.btn-mini{text-decoration:none}
+.version{display:flex;gap:4px;margin-right:8px}
 
 .rig-krop{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);
   grid-template-rows:auto 1fr;grid-template-areas:"fig ctrl" "fig panel"}
@@ -118,6 +120,16 @@ table.forloeb{border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;
 .tast{font-size:0.8rem;color:var(--slate);font-family:var(--display)}
 .eksport{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-family:var(--display);font-size:0.82rem;color:var(--slate-2)}
 kbd{font-family:var(--mono);font-size:0.72rem;border:1.5px solid var(--slate);border-bottom-width:2.5px;border-radius:5px;padding:0 4px;background:#fff}
+
+/* ── Introboks ─────────────────────────────────────────── */
+.intro{margin:auto;width:min(480px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;padding:18px 22px 20px;
+  background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-top:9px solid var(--accent);border-radius:16px;box-shadow:var(--hard)}
+.intro::backdrop{background:rgba(23,33,31,.55)}
+.intro h2{font-family:var(--display);font-variation-settings:'wdth' 112;font-weight:800;font-size:1.4rem;margin-bottom:8px}
+.intro p{margin-bottom:10px}
+.intro ul{padding-left:1.2em;margin-bottom:14px}
+.intro li{margin:3px 0}
+.intro .knap{width:100%}
 
 /* ── Fold-ud under simuleringen ────────────────────────── */
 .mere{margin-top:16px;border:2px solid var(--ink);border-radius:14px;background:#fff}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mitose — celledeling trin for trin — smbi.dk</title>
-<meta name="description" content="Interaktiv figur af mitosen i en modelcelle med 2n = 4: følg kromosomerne fra interfase og S-fase gennem profase, prometafase, metafase, anafase og telofase til cytokinese og to ens datterceller — og se, hvornår antallet af kromosomer og DNA-mængden ændrer sig.">
+<meta name="description" content="Interaktiv figur af mitosen i en modelcelle med 2n = 4: basisversion med profase, metafase, anafase og telofase og en udvidet version fra interfase og S-fase til to ens datterceller — se, hvornår antallet af kromosomer og DNA-mængden ændrer sig.">
 <link rel="canonical" href="https://smbi.dk/biologi/mitose.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="smbi.dk">
@@ -75,7 +75,7 @@
   <div class="wrap head">
     <span class="eyebrow mono">Biologi C · celledeling</span>
     <h1>Mitose: én celle bliver til to ens</h1>
-    <p class="lead">Følg de fire kromosomer i en modelcelle gennem mitosen. Hold øje med tællingen: Hvornår kopieres DNA'et — og hvornår bliver der flere kromosomer?</p>
+    <p class="lead" data-rolle="indledning">Følg de fire kromosomer i en modelcelle gennem profase, metafase, anafase og telofase. Hold øje med tællingen: Hvornår bliver der flere kromosomer?</p>
   </div>
 
   <div class="wrap">
@@ -84,6 +84,10 @@
       <div class="rig-head">
         <span class="who">Modelcelle · dyrecelle · 2n = 4</span>
         <span class="spacer"></span>
+        <nav class="version" aria-label="Vælg version">
+          <a class="btn-mini" href="mitose.html" data-version="basis" title="De fire faser: profase, metafase, anafase og telofase">Basis</a>
+          <a class="btn-mini" href="mitose.html?version=udvidet" data-version="udvidet" title="Ti trin fra interfase til to datterceller">Udvidet</a>
+        </nav>
         <button type="button" class="btn-mini" data-rolle="etiketter" aria-pressed="true"
                 title="Skjul etiketterne og øv dig i at genkende strukturerne (tast E)"><span class="tekst">Etiketter til</span></button>
         <button type="button" class="btn-mini" data-rolle="fokus" aria-pressed="false"
@@ -112,8 +116,8 @@
 
         <div class="panel">
           <div>
-            <div class="fase-top"><span class="fase-nr" data-rolle="fase-nr">1 / 10</span></div>
-            <h2 class="fase-navn" data-rolle="fase-navn">Interfase</h2>
+            <div class="fase-top"><span class="fase-nr" data-rolle="fase-nr"></span></div>
+            <h2 class="fase-navn" data-rolle="fase-navn">Mitose</h2>
           </div>
           <p class="fase-tekst" data-rolle="fase-tekst"></p>
           <dl class="maal" aria-label="Tælling lige nu">
@@ -163,6 +167,19 @@
   </div>
 </main>
 
+<dialog class="intro" id="intro" aria-labelledby="intro-titel">
+  <h2 id="intro-titel">Hvad er mitose?</h2>
+  <p><b>Mitose</b> er delingen af cellekernen. Sammen med delingen af cytoplasmaet giver den <b>to genetisk ens celler</b>. Sådan vokser du, og sådan erstattes slidte og beskadigede celler.</p>
+  <p>Inden mitosen kopieres DNA'et. Under mitosen fordeles kopierne ligeligt i fire faser:</p>
+  <ul>
+    <li><b>Profase:</b> kromosomerne pakkes tæt, og kernemembranen opløses.</li>
+    <li><b>Metafase:</b> kromosomerne ligger på række midt i cellen.</li>
+    <li><b>Anafase:</b> søsterkromatiderne trækkes mod hver sin pol.</li>
+    <li><b>Telofase:</b> der dannes to nye cellekerner.</li>
+  </ul>
+  <form method="dialog"><button class="knap hoved" autofocus>Start</button></form>
+</dialog>
+
 <footer class="foot">
   <div class="foot-in">
     <div>
@@ -185,7 +202,8 @@
 <script type="module">
 /* ═══════════════════════════════════════════════════════════════
    MITOSE — data til den fælles motor (faelles/celledeling.js)
-   Model 1.0: modelcelle 2n = 4, dyrecelle, 10 trin.
+   Model 1.0: modelcelle 2n = 4, dyrecelle.
+   Udvidet (?version=udvidet): 10 trin. Basis (standard): P, M, A, T.
    Koordinater i SVG-enheder (440 × 300). Cellens midte: (220, 150).
    ═══════════════════════════════════════════════════════════════ */
 import {opretMotor} from './faelles/celledeling.js';
@@ -422,17 +440,47 @@ const FASER = [
   }
 ];
 
+/* ── Basisversionen: kun PMAT ──────────────────────────────── */
+// Samme tegninger som i den udvidede. Profase- og telofaseteksten rummer det,
+// eleven ellers får fra de udeladte trin (S-fase, prometafase, cytokinese).
+const BASIS = {
+  profase: 'Før mitosen, i interfasen, er DNA\'et kopieret, så hvert kromosom består af to ens <b>søsterkromatider</b>, der hænger sammen ved <b>centromeren</b>. Nu <b>kondenserer</b> kromosomerne og bliver korte og tykke. De to <b>centrosomer</b> vandrer mod hver sin pol, <b>kernemembranen</b> går i opløsning, og spindeltråde fra polerne hæfter sig på kromosomerne.',
+  metafase: null,
+  anafase: null,
+  telofase: 'Kromosomerne er nået ud til polerne. Der dannes en ny <b>kernemembran</b> om hver gruppe, og kromosomerne <b>dekondenserer</b> igen. Cellen snøres ind, og når cytoplasmaet er delt (<b>cytokinese</b>), er der to genetisk identiske datterceller.'
+};
+
+const udvidet = new URLSearchParams(location.search).get('version') === 'udvidet';
+const faser = udvidet ? FASER : Object.entries(BASIS).map(([id, tekst]) => {
+  const f = FASER.find(f => f.id === id);
+  return tekst ? {...f, tekst} : f;
+});
+document.querySelector(`[data-version="${udvidet ? 'udvidet' : 'basis'}"]`).setAttribute('aria-current', 'page');
+if (udvidet) document.querySelector('[data-rolle="indledning"]').textContent =
+  'Følg de fire kromosomer i en modelcelle fra interfase til to datterceller. Hold øje med tællingen: Hvornår kopieres DNA\'et — og hvornår bliver der flere kromosomer?';
+
 const MODEL = {
   titel: 'Mitose i en modelcelle (2n = 4)',
   version: '1.0',
   bredde: 440, hoejde: 300, skala: SKALA, ekvatorLaengde: 102,
   kromosomer: KROMOSOMER,
   spindelpar: [['cA', 'cB']],
-  faser: FASER
+  faser
 };
 
 const motor = opretMotor(MODEL);
-window.mitose = startVisning(motor, document.getElementById('mitose'), {filnavn: 'mitose'});
+window.mitose = startVisning(motor, document.getElementById('mitose'), {filnavn: udvidet ? 'mitose' : 'mitose-basis'});
+
+// Introboksen vises, når siden åbnes — men ikke, når man blot skifter version.
+let skiftet = false;
+try {
+  skiftet = sessionStorage.getItem('mitose-skift') === '1';
+  sessionStorage.removeItem('mitose-skift');
+} catch {}
+document.querySelectorAll('[data-version]').forEach(a => a.addEventListener('click', () => {
+  try { sessionStorage.setItem('mitose-skift', '1'); } catch {}
+}));
+if (!skiftet) document.getElementById('intro').showModal();
 </script>
 <script src="/feedback.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f49c99760bf64175af7710d1eb47b1ea"}'></script><!-- End Cloudflare Web Analytics -->
