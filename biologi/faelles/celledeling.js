@@ -571,43 +571,30 @@ export function opretMotor(model){
   return {model, N, tilstande, tilstand, scene, taelling: p => taelling(model, tilstand(p)), eksporterFase, eksporterAlle};
 }
 
-/* ── Afspiller ───────────────────────────────────────────────── */
-/* Flytter en position p mod et mål. Spring over flere faser animeres
-   fase for fase. Ved «afspil» venter den ved hver fase og går videre. */
-export function opretAfspiller({antal, tegn, faerdig, varighed = 1500, ophold = 2600}){
-  let p = 0, maal = 0, hastighed = 1, spiller = false, sidst = null, venter = 0, rafId = null;
+/* ── Animator ────────────────────────────────────────────────── */
+/* Flytter en position p mod et mål, når brugeren vælger et trin. Spring
+   over flere faser animeres fase for fase. Intet kører af sig selv. */
+export function opretAnimator({antal, tegn, faerdig, varighed = 1500}){
+  let p = 0, maal = 0, sidst = null, rafId = null;
   const reduceret = matchMedia('(prefers-reduced-motion: reduce)');
   const trin = nu => {
     const dt = sidst == null ? 0 : Math.min(100, nu - sidst);
     sidst = nu;
     if (p !== maal){
       if (reduceret.matches) p = maal;
-      else {
-        const v = hastighed / varighed;
-        p = maal > p ? Math.min(maal, p + v * dt) : Math.max(maal, p - v * dt);
-      }
+      else p = maal > p ? Math.min(maal, p + dt / varighed) : Math.max(maal, p - dt / varighed);
       tegn(p);
-      if (p === maal){ venter = 0; faerdig?.(Math.round(p)); }
-    } else if (spiller){
-      venter += dt * hastighed;
-      if (venter >= ophold){
-        if (maal < antal - 1){ maal++; venter = 0; }
-        else { spiller = false; faerdig?.(Math.round(p), true); }
-      }
+      if (p === maal) faerdig?.(p);
     }
-    rafId = (p !== maal || spiller) ? requestAnimationFrame(trin) : null;
+    rafId = p !== maal ? requestAnimationFrame(trin) : null;
     if (!rafId) sidst = null;
   };
   const koer = () => { if (!rafId){ sidst = null; rafId = requestAnimationFrame(trin); } };
   return {
     get position(){ return p; },
     get maal(){ return maal; },
-    get spiller(){ return spiller; },
-    gaaTil(i){ maal = klem(Math.round(i), 0, antal - 1); venter = 0; koer(); },
-    afspil(){ if (maal >= antal - 1 && p >= antal - 1){ p = 0; maal = 0; tegn(0); } spiller = true; venter = ophold * 0.6; koer(); },
-    pause(){ spiller = false; },
-    saet(i){ p = maal = klem(Math.round(i), 0, antal - 1); venter = 0; tegn(p); },
-    saetHastighed(h){ hastighed = h; },
+    gaaTil(i){ maal = klem(Math.round(i), 0, antal - 1); koer(); },
+    saet(i){ p = maal = klem(Math.round(i), 0, antal - 1); tegn(p); },
     tegnNu(){ tegn(p); }
   };
 }

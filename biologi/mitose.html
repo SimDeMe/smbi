@@ -104,21 +104,10 @@
           </figcaption>
         </figure>
 
-        <div class="betjening" role="group" aria-label="Styring af faserne">
-          <button type="button" class="knap" data-rolle="forrige" aria-label="Forrige fase">◀</button>
-          <button type="button" class="knap hoved" data-rolle="afspil" aria-pressed="false" aria-label="Afspil faserne"><span class="ikon" aria-hidden="true">▶</span><span class="tekst">Afspil</span></button>
-          <button type="button" class="knap" data-rolle="naeste" aria-label="Næste fase">▶</button>
-          <div class="slider-felt">
-            <label for="fase-slider">Fase <span data-rolle="fase-kort-navn" aria-hidden="true"></span></label>
-            <input type="range" id="fase-slider" data-rolle="slider" value="0">
-          </div>
-          <label class="hast">Fart
-            <select data-rolle="hastighed" aria-label="Afspilningshastighed">
-              <option value="0.5">langsom</option>
-              <option value="1" selected>normal</option>
-              <option value="2">hurtig</option>
-            </select>
-          </label>
+        <div class="betjening" role="group" aria-label="Styring af trinene">
+          <p class="trin-navn" aria-hidden="true" data-rolle="fase-kort-navn"></p>
+          <button type="button" class="knap" data-rolle="forrige" data-pladstjek="kontrol"><span aria-hidden="true">◀</span> Forrige trin</button>
+          <button type="button" class="knap hoved" data-rolle="naeste" data-pladstjek="kontrol">Næste trin <span aria-hidden="true">▶</span></button>
         </div>
 
         <div class="panel">
@@ -141,7 +130,7 @@
             <button type="button" class="btn-mini" data-rolle="eksport-fase">Denne fase</button>
             <button type="button" class="btn-mini" data-rolle="eksport-alle">Alle faser på ét ark</button>
           </div>
-          <p class="tast">Tastatur: <kbd>←</kbd> <kbd>→</kbd> skifter fase, <kbd>mellemrum</kbd> afspiller, <kbd>E</kbd> etiketter.</p>
+          <p class="tast">Tastatur: <kbd>←</kbd> <kbd>→</kbd> skifter trin, <kbd>E</kbd> etiketter.</p>
         </div>
       </div>
       <p class="sr" aria-live="polite" data-rolle="live"></p>
