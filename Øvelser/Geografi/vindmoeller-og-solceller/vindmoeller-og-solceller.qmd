@@ -150,13 +150,3 @@ Brug kortet [Sol og vind info](https://www.sologvindinfo.dk/) fra Klimadatastyre
 5. Vind og sol svinger med vejret og døgnet. Hvordan sørger elsystemet for, at der altid er strøm nok? Inddrag udvekslingen med nabolandene, biomasse og lagring.
 6. Hvad vil det sige, at energiproduktion er bæredygtig? Diskutér fordele og ulemper ved vindmøller og solcelleparker på land — fx for naboer, landskab, natur og landbrugsjord.
 7. Vurdér fejlkilderne i Del 1: hvor præcist kan man måle med lysdioder og en lille vindmåler, og hvad betyder det, at vinden skifter fra sekund til sekund?
-
-## Om denne udgave
-
-Bygger på to ældre opgaver: et NF-modelforsøg med vindmølle og solcelle med diskussionsspørgsmål om energiforsyning (2017), og opgaven «Planlægning af vindmølleparker» fra naturgeografi (Geolink, 2022/23) med fire mulige placeringer på Fyn. Teksten til modelforsøget er skrevet helt ny. Ændret i forhold til originalerne:
-
-- Vejrudsigten fra en bestemt dag i 2017 er erstattet af dagens udsigt fra DMI. Faktaarket om kulstop hos et energiselskab fra 2017 og et vindkort uden kildeangivelse er taget ud.
-- Energinets gamle flashside over elsystemet er død og erstattet af [energikort.energinet.dk](https://energikort.energinet.dk/), som nu også viser forbindelserne til Holland og England.
-- Plandatas kortprofil til vedvarende energi og vindinfo.dk findes ikke længere. Begge er erstattet af [sologvindinfo.dk](https://www.sologvindinfo.dk/). Google Earth-projektet med de fire områder er erstattet af en kml-fil.
-- Afstandsreglen «minimum 400 m til beboelse» er opdateret til den gældende regel om 4 gange møllens totalhøjde.
-- Nyt: målinger af vindhastighed og evt. spænding, beregning af $P \propto v^3$, solcellepanelets hældning og andelen af hver energikilde i elsystemet.

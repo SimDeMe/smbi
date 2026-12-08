@@ -59,7 +59,7 @@ Fordi `_quarto.yml` ligger i toppen af `Øvelser/`, gælder opsætningen automat
 
    **Kør ikke bare `quarto render` inde i `Øvelser/`.** Den ville også tage
    `LÆS-MIG.md`, `Mappestruktur.md`, `Forsogsvejledninger.md`,
-   `Bio-C-forsog-oversigt.md` og `forsøgsliste2109.md` med og lave `.pdf`- og
+   `Bio-C-forsog-oversigt.md`, `omØvelserne.md` og `forsøgsliste2109.md` med og lave `.pdf`- og
    `.docx`-udgaver af arbejdsdokumenter, der kun skal findes som websider.
 
 ## De to faste afsnit
@@ -78,6 +78,13 @@ fejlkilder, sammenlign med en anden situation, diskutér hvor repræsentativt
 resultatet er. Det er forslag, du kan skære i eller bytte ud, ikke en facitliste.
 
 `Biologi/biodiversitet-i-graesplaenen/` viser begge afsnit, som de skal se ud.
+
+## Noter om, hvad en vejledning bygger på
+
+Hvad en vejledning bygger på, og hvad der er ændret i forhold til originalen,
+skrives i `omØvelserne.md` i toppen af `Øvelser/` — ikke i selve vejledningen,
+som eleverne læser. Kildeangivelser til data og figurer bliver stående i
+vejledningen ved tabellen eller figuren.
 
 ## Genbrugelige byggeklodser i en `.qmd`
 

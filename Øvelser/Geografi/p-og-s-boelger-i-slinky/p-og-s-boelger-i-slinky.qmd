@@ -115,11 +115,3 @@ Slinkyens længde under forsøget: \_\_\_\_\_\_\_\_ m &nbsp;&nbsp;&nbsp;&nbsp; S
 5. Sammenlign jeres metode med de andre gruppers. Hvilken metode gav de mindste spredninger, og hvorfor?
 6. S-bølger kan ikke bevæge sig gennem væsker. Forklar ud fra den måde, delene svinger på i en tværbølge, hvorfor det er sådan — og hvordan det har afsløret, at Jordens ydre kerne er flydende.
 7. Hvordan bruger seismologer tidsforskellen mellem P- og S-bølgen til at finde ud af, hvor langt væk et jordskælv er? (Se øvelsen *Lokalisering af jordskælv*.)
-
-## Om denne udgave
-
-Bygger på den korte beskrivelse af forsøget på Geolink (naturgeografi C, *Pladetektonik og naturkatastrofer*, modulet *Jordskælv*, 2025/26): mål P- og S-bølgernes fart i en slinky-fjeder flere gange, bestem middelfarten, optag en film og fremlæg i Google Slides. Der fandtes ingen egentlig vejledning. Forsøget er bevaret som en åben undersøgelse, hvor eleverne selv tilrettelægger metoden. Nyt:
-
-- Baggrund om P- og S-bølger, krav til forsøget (begge bølgetyper, mindst fem målinger, fast strækning, video) og et registreringsskema.
-- Databehandling med gennemsnit, spredning og forholdet mellem farterne, sammenlignet med Jordens skorpe.
-- Journalspørgsmål om, hvor god slinkyen er som model. I en udstrakt slinky er forholdet $v_S/v_P \approx \sqrt{1 - L_0/L}$, hvor $L_0$ er slinkyens længde, når den er samlet, og $L$ er længden, når den er strakt. Når slinkyen er strakt meget, er de to farter derfor næsten ens. Det skal eleverne ikke opfatte som en målefejl.

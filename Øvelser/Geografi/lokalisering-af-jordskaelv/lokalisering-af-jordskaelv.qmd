@@ -101,12 +101,3 @@ Stationerne findes også som en færdig fil, [seismografstationer.kml](seismogra
 5. S-bølger kan ikke bevæge sig gennem væsker. Forklar, hvordan seismologer har brugt det til at vise, at Jordens ydre kerne er flydende.
 6. Jordskælvet skete midt på den nordamerikanske plade, langt fra nærmeste pladegrænse. Hvordan kan der overhovedet komme jordskælv her? Sammenlign med jordskælv ved pladegrænser.
 7. Moderne jordskælvsvarsling (fx i Japan og Mexico) udnytter, at P-bølgen kommer før den kraftige S-bølge. Hvor mange sekunders varsel ville byer 150 og 300 km væk få? Er det nok til at gøre en forskel?
-
-## Om denne udgave
-
-Bygger på øvelsen «Lokalisering af jordskælv» fra naturgeografi C (Geolink, *Pladetektonik og naturkatastrofer*, 2025/26), der igen bygger på en elevøvelse fra Natural Resources Canada (*Earthquake activity 7: Locate the Earthquake*, 2011) om det samme jordskælv, og på en ældre Google Earth-udgave af øvelsen. Ændret i forhold til originalerne:
-
-- Den ældre Google Earth-udgave placerede seismogrammerne fra de canadiske stationer på opdigtede stationer i Nordeuropa. Øvelsen bruger nu de rigtige stationer, og eleverne kan sammenligne deres epicenter med det rigtige.
-- Seismogrammerne er nye: de rigtige registreringer fra NRCan's åbne seismiske data (Canadian National Seismograph Network), hentet og tegnet til denne vejledning med fælles tidsakse og en streg pr. sekund. Den tidligere figur var en skitse, hvor tidsforskellene ikke passede med stationernes afstande.
-- Stationerne er valgt 80–200 km fra skælvet. Længere væk kommer den første P-bølge gennem den øverste kappe og er hurtigere end 6,2 km/s, så den simple model passer dårligere.
-- Formlen er udledt i teksten, og beregning af jordskælvets tidspunkt er nyt. P- og S-bølgernes hastigheder (6,2 og 3,65 km/s) er de samme som i originalen.

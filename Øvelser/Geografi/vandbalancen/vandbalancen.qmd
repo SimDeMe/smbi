@@ -119,14 +119,3 @@ Lav skemaet i Excel eller Google Sheets. Så kan I bagefter genbruge det til tø
 5. Landmænd vander især på sandjorde i Vest- og Midtjylland. Hvor kommer vandet fra, og hvorfor kan for meget vanding være et problem for vandløb og vådområder?
 6. DMI's normal for årsnedbøren i Danmark var 712 mm for 1961–1990 og 759 mm for 1991–2020, og gennemsnittet for 2011–2025 er endnu højere. Hvad kan det betyde for grundvandsdannelsen og for risikoen for oversvømmelser — og hvorfor kan tørkesomre alligevel blive et større problem i fremtiden?
 7. Vurdér metoden: hvad betyder det, at vi regner med landsgennemsnit og hele måneder, og at overskuddet både kan blive til grundvand og løbe til vandløbene gennem dræn?
-
-## Om denne udgave
-
-Tallene er DMI's landsværdier for Danmark fra DMI's frie klimadata ([dmi.dk/frie-data](https://www.dmi.dk/frie-data)): månedlig nedbør (`acc_precip`) og potentiel fordampning efter Makkinks formel (`pot_evaporation_makkink`), hentet 14. oktober 2026. Gennemsnitsåret er beregnet som gennemsnittet af de 15 hele år 2011–2025 — den længste periode, DMI har landsværdier for fordampningen. Det er altså ikke en officiel 30-årig klimanormal. Til sammenligning er DMI's (foreløbige) normal for nedbøren 1991–2020 759,1 mm om året ([DMI Rapport 24-01, *Danmarks klima 2023*](https://www.dmi.dk/fileadmin/Rapporter/2024/DMIRap24-01.pdf)), mens gennemsnittet for 2011–2025 er ca. 792 mm.
-
-Øvelsen er inspireret af en ældre regneøvelse om vandbalancen, men tekst, tal og opbygning er nye. Ændret i forhold til den:
-
-- Nedbøren er skiftet fra 2001–2010 til 2011–2025, og fordampningen er nu DMI's beregnede værdier i stedet for skøn ud fra gamle klimagrafer.
-- Kolonnen «ændring i grundvandsmagasinet» er erstattet af et *jordvandsunderskud* i rodzonen. Det var vandet i rodzonen, kolonnen i virkeligheden regnede på.
-- Overskuddet hed før «afstrømning på overfladen». I Danmark bliver det meste af det til grundvand eller drænvand, så det hedder nu overskud eller nettonedbør.
-- Nyt: rodzonens kapacitet, potentiel mod faktisk fordampning og en sammenligning med tørkeåret 2018.
