@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enzymkinetik — smbi.dk</title>
-<meta name="description" content="Interaktiv Michaelis-Menten-model: hold substrat- og enzymkoncentrationen fast, aflæs en stabil reaktionshastighed, og mål selv kurverne for substrat, enzym, temperatur og pH.">
+<meta name="description" content="Interaktiv Michaelis-Menten-model for nedbrydning og opbygning: hold substrat- og enzymkoncentrationen fast, aflæs en stabil reaktionshastighed, og mål selv kurverne for substrat, enzym, temperatur og pH.">
 <!-- Deling, ikoner og kanonisk adresse -->
 <link rel="canonical" href="https://smbi.dk/biologi/enzymkinetik.html">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="da_DK">
 <meta property="og:url" content="https://smbi.dk/biologi/enzymkinetik.html">
 <meta property="og:title" content="Enzymkinetik">
-<meta property="og:description" content="Interaktiv Michaelis-Menten-model: hold substrat- og enzymkoncentrationen fast, aflæs en stabil reaktionshastighed, og mål selv kurverne for substrat, enzym, temperatur og pH.">
+<meta property="og:description" content="Interaktiv Michaelis-Menten-model for nedbrydning og opbygning: hold substrat- og enzymkoncentrationen fast, aflæs en stabil reaktionshastighed, og mål selv kurverne for substrat, enzym, temperatur og pH.">
 <meta property="og:image" content="https://smbi.dk/img/og-biologi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -140,7 +140,7 @@ a{color:inherit}
 }
 .rig-head h1{
   font-family:var(--display);font-variation-settings:var(--wide);font-weight:800;
-  font-size:1.2rem;line-height:1.2;letter-spacing:-0.015em;margin-right:8px;
+  font-size:clamp(1rem, 1.55vw - 0.12rem, 1.2rem);line-height:1.2;letter-spacing:-0.015em;margin-right:4px;
 }
 .rig-head .spacer{margin-left:auto}
 .btn-mini{
@@ -359,6 +359,12 @@ body[data-projektor="1"] .knob-val{font-size:1.05rem}
 body[data-projektor="1"] .signatur,
 body[data-projektor="1"] .key{font-size:0.8rem}
 
+/* panelhovedet brydes i to linjer */
+@media (min-width:901px) and (max-width:1200px){
+  :root{--over:242px}
+  body[data-indlejret="1"],body[data-projektor="1"]{--over:186px}
+}
+
 /* ── Smalle vinduer: det hele under hinanden ───────────── */
 @media (max-width:900px){
   .bord{
@@ -397,7 +403,7 @@ body[data-projektor="1"] .key{font-size:0.8rem}
       "name": "Enzymkinetik",
       "url": "https://smbi.dk/biologi/enzymkinetik.html",
       "inLanguage": "da-DK",
-      "description": "Interaktiv Michaelis-Menten-model: hold substrat- og enzymkoncentrationen fast, aflæs en stabil reaktionshastighed, og mål selv kurverne for substrat, enzym, temperatur og pH.",
+      "description": "Interaktiv Michaelis-Menten-model for nedbrydning og opbygning: hold substrat- og enzymkoncentrationen fast, aflæs en stabil reaktionshastighed, og mål selv kurverne for substrat, enzym, temperatur og pH.",
       "learningResourceType": "interaktiv simulering",
       "educationalLevel": "Gymnasialt niveau (stx, hf)",
       "isAccessibleForFree": true,
@@ -467,6 +473,12 @@ body[data-projektor="1"] .key{font-size:0.8rem}
       <div class="rig-bar"></div>
       <div class="rig-head">
         <h1>Hvad bestemmer reaktionshastigheden?</h1>
+        <div class="seg" role="group" aria-label="Vælg reaktionstype">
+          <button type="button" class="btn-mini" id="btn-ned" aria-pressed="true"
+                  title="Enzymet spalter et substrat i to produkter">Nedbrydning</button>
+          <button type="button" class="btn-mini" id="btn-op" aria-pressed="false"
+                  title="Enzymet samler to byggesten til ét produkt">Opbygning</button>
+        </div>
         <span class="spacer"></span>
         <button type="button" class="btn-mini" id="btn-fast" aria-pressed="true"
                 title="Til: koncentrationerne holdes konstante. Fra: lukket beholder, hvor substratet bliver brugt op">Fast koncentration</button>
@@ -489,8 +501,8 @@ body[data-projektor="1"] .key{font-size:0.8rem}
           <ul class="signatur">
             <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#FF6A3D" stroke="#17211F" stroke-width="1.5"/></svg>Enzym</li>
             <li><svg width="14" height="14" aria-hidden="true"><ellipse cx="7" cy="8" rx="6" ry="4" fill="#C2CBC6" stroke="#17211F" stroke-width="1.5"/></svg>Udfoldet enzym</li>
-            <li><svg width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" rx="2" fill="#4FC3F7" stroke="#17211F" stroke-width="1.5"/></svg>Substrat</li>
-            <li><svg width="14" height="14" aria-hidden="true"><path d="M7 2 L12.5 12 H1.5 Z" fill="#A98BEC" stroke="#17211F" stroke-width="1.5"/></svg>Produkt</li>
+            <li id="sig-sub"></li>
+            <li id="sig-prod"></li>
             <li>1 substrat = 1 µM</li>
           </ul>
 
@@ -576,10 +588,11 @@ body[data-projektor="1"] .key{font-size:0.8rem}
       <details class="mere">
         <summary>Sådan virker forsøget · modellens tal og antagelser</summary>
         <div class="mere-in">
-          <p>Beholderen holder substrat- og enzymkoncentrationen fast: hver gang et substrat bliver omdannet, tilsættes et nyt, og produktet skylles ud. Derfor står hastigheden stille, så den kan aflæses og måles. Skru på de fire faktorer, mål punkter, og sammenlign dem med Michaelis-Menten-kurven og optima for temperatur og <span class="enhed">pH</span>.</p>
+          <p>Beholderen holder substrat- og enzymkoncentrationen fast: hver gang substrat bliver brugt, tilsættes nyt, og produktet skylles ud. Derfor står hastigheden stille, så den kan aflæses og måles. Skru på de fire faktorer, mål punkter, og sammenlign dem med Michaelis-Menten-kurven og optima for temperatur og <span class="enhed">pH</span>.</p>
           <ul>
             <li>Det er en idealiseret model af et tænkt enzym, ikke måledata for et bestemt enzym.</li>
-            <li>Et substrat i figuren svarer til 1 µM.</li>
+            <li>Et substrat i figuren svarer til 1 µM. «Hastighed <span class="enhed">v</span>» tæller reaktioner: én reaktion spalter ét substrat (nedbrydning) eller samler to byggesten til ét produkt (opbygning).</li>
+            <li>Nedbrydning og opbygning klares i virkeligheden typisk af hver sit enzym. Modellen giver dem de samme tal, så kurverne er ens: den antager, at den anden byggesten binder straks efter den første. Rigtige enzymer med to substrater har en mere sammensat kinetik.</li>
             <li>Figuren viser kun få molekyler, og de opfører sig tilfældigt. «Hastighed <span class="enhed">v</span>» og «Foldet enzym» er regnet ud for en rigtig opløsning med uhyre mange molekyler, så de står stille.</li>
             <li>Dine målepunkter spreder sig lidt omkring kurven, ligesom målinger i et rigtigt forsøg.</li>
             <li>Med «Fast koncentration» slået til kan et udfoldet enzym folde sig sammen igen.</li>
@@ -591,7 +604,7 @@ body[data-projektor="1"] .key{font-size:0.8rem}
             <span class="fact" style="--fc:var(--coral)"><span class="enhed">k<sub>cat</sub></span> <b id="f-kcat">0,87</b> <span class="enhed">s⁻¹</span></span>
             <span class="fact" style="--fc:var(--amber)">Temperaturoptimum <b>≈ 40 °C</b></span>
             <span class="fact" style="--fc:var(--blue)"><span><span class="enhed">pH</span>-optimum</span> <b>7,0</b></span>
-            <span class="fact" style="--fc:var(--grape)">Omsat i alt <b id="val-prod">0</b> <span class="enhed">µM</span></span>
+            <span class="fact" style="--fc:var(--grape)">Substrat brugt <b id="val-prod">0</b> <span class="enhed">µM</span></span>
           </div>
         </div>
       </details>
@@ -721,6 +734,8 @@ const elHint = el('hint'),
       elGProd = el('g-prod');
 
 let fastMode = true;                       // konstante koncentrationer
+let opbyg = false;                         // false: nedbrydning, true: opbygning
+const prReaktion = () => opbyg ? 2 : 1;    // substratmolekyler pr. reaktion
 let ENZ = parseInt(inpEnz.value, 10);
 let SUB = parseInt(inpSub.value, 10);
 let temp = parseFloat(inpTemp.value);
@@ -737,7 +752,7 @@ function nytEnzym(kant){
   return {
     x: p.x, y: p.y, vx: rand(-8, 8), vy: rand(-8, 8),
     mund: rand(0, TAU), mundOmega: rand(0.4, 0.8) * (Math.random() < 0.5 ? -1 : 1),
-    bundet: null,
+    bundet: null, makker: null,   // makker: den anden byggesten ved opbygning
     foldet: true, dead: false, udfoldetTid: 0,
     // eksponentielle "kvoter": hver proces bruger af sin egen kvote med sin
     // egen hastighed, og hændelsen sker præcis når kvoten er brugt op. Så
@@ -833,24 +848,38 @@ function naermesteFrie(e){
   }
   return bedst;
 }
-function bind(e, s){
-  s.fri = false; s.enzym = e; e.bundet = s;
+/* hvor i lommen et bundet substrat sidder: de to byggesten ligger ryg mod
+   ryg, den ene inderst og den anden yderst, så klemmerne griber om sømmen */
+function pladsPunkt(s){
+  const p = mundPunkt(s.enzym), a = s.enzym.mund;
+  return { x: p.x + Math.cos(a) * s.side * 6, y: p.y + Math.sin(a) * s.side * 6 };
+}
+function laas(e, s, side){
+  s.fri = false; s.enzym = e; s.side = side;
   glimt.push({ x: s.x, y: s.y, liv: 1, farve: '#0E86C8', r0: SUB_R + 3 });
+}
+function bind(e, s){
+  laas(e, s, opbyg ? -1 : 0);
+  e.bundet = s;
+  if (opbyg){ e.makker = naermesteFrie(e); laas(e, e.makker, 1); }
   if (fastMode) topOp();     // nyt substrat strømmer ind i stedet
 }
-/* omdannet = true: substratet spaltes til to produktstykker */
+/* omdannet = true: substratet spaltes til to produktstykker, eller de to
+   byggesten samles til ét produkt */
 function frigiv(s, omdannet){
   const e = s.enzym;
   const p = mundPunkt(e);
   const dx = p.x - e.x, dy = p.y - e.y;
   const d = Math.hypot(dx, dy) || 1;
-  e.bundet = null; s.enzym = null;
+  const dele = e.makker ? [s, e.makker] : [s];
+  e.bundet = null; e.makker = null;
+  for (const m of dele) m.enzym = null;
 
   if (omdannet){
     omsat++;
     glimt.push({ x: p.x, y: p.y, liv: 1, farve: '#7A4FD6', r0: POCKET_R });
-    for (let k = 0; k < 2; k++){
-      const vinkel = Math.atan2(dy, dx) + (k ? 0.7 : -0.7);
+    for (const drej of (opbyg ? [0] : [-0.7, 0.7])){
+      const vinkel = Math.atan2(dy, dx) + drej;
       stykker.push({
         x: p.x, y: p.y,
         vx: Math.cos(vinkel) * 70 + rand(-10, 10),
@@ -859,17 +888,20 @@ function frigiv(s, omdannet){
         liv: fastMode ? rand(2.2, 3.4) : Infinity, ud: 1
       });
     }
-    const i = substrater.indexOf(s);
-    if (i !== -1) substrater.splice(i, 1);
-    if (fastMode) topOp();
+    for (const m of dele){
+      const i = substrater.indexOf(m);
+      if (i !== -1) substrater.splice(i, 1);
+    }
   } else {
-    s.fri = true;
-    s.x = p.x; s.y = p.y;
-    s.vx = (dx / d) * 55 + rand(-12, 12);
-    s.vy = (dy / d) * 55 + rand(-12, 12);
+    for (const m of dele){
+      m.fri = true;
+      m.x = p.x; m.y = p.y;
+      m.vx = (dx / d) * 55 + rand(-18, 18);
+      m.vy = (dy / d) * 55 + rand(-18, 18);
+    }
     glimt.push({ x: p.x, y: p.y, liv: 1, farve: '#0E86C8', r0: POCKET_R });
-    if (fastMode) topOp();   // ét frit substrat for meget → trimmes væk igen
   }
+  if (fastMode) topOp();   // frie substrater for meget → trimmes væk igen
 }
 
 /* ── Fri bevægelse ──────────────────────────────────────── */
@@ -902,7 +934,7 @@ function enzymKemi(e, dt, kc, ku, kf){
     if (e.foldet){
       const tU = ku > 0 ? e.qU / ku : Infinity;
       if (tU < bedst){ bedst = tU; hvem = 'ud'; }
-      rX = e.bundet ? (K_OFF + kc) : K_ON * sidsteFri;
+      rX = e.bundet ? (K_OFF + kc) : (sidsteFri >= prReaktion() ? K_ON * sidsteFri : 0);
       const tX = rX > 0 ? (e.bundet ? e.qE : e.qB) / rX : Infinity;
       if (tX < bedst){ bedst = tX; hvem = e.bundet ? 'es' : 'bind'; }
     } else {
@@ -929,7 +961,7 @@ function enzymKemi(e, dt, kc, ku, kf){
       e.qU = expKvote(); e.qB = expKvote();
     } else if (hvem === 'bind'){
       const s = naermesteFrie(e);
-      if (s){ bind(e, s); e.qE = expKvote(); sidsteFri = frieAntal(); }
+      if (s && sidsteFri >= prReaktion()){ bind(e, s); e.qE = expKvote(); sidsteFri = frieAntal(); }
       e.qB = expKvote();
     } else {
       frigiv(e.bundet, Math.random() < kc / (K_OFF + kc));
@@ -984,10 +1016,11 @@ function opdater(dt){
     } else {
       // trækkes ind mod lommen; når det slipper før det når frem,
       // ser det ud som et sammenstød, der ikke førte til noget
-      const p = mundPunkt(s.enzym);
+      const p = pladsPunkt(s);
       const k = Math.min(1, dt * 13);
       s.x += (p.x - s.x) * k; s.y += (p.y - s.y) * k;
-      s.rot += s.rotV * dt * 0.4;
+      if (opbyg) s.rot = s.enzym.mund + (s.side > 0 ? 0.5 : 1.5) * Math.PI;   // grundfladerne mod hinanden
+      else s.rot += s.rotV * dt * 0.4;
     }
   }
 
@@ -1076,7 +1109,7 @@ function tegnEnzym(e){
    katalytiske grupper, og et udfoldet protein har slet intet aktivt sted.
    Samme faktor som i kcatOf, så billedet og tallet siger det samme. */
 function katalyseKraft(e){ return phFaktor(ph) * (1 - e.u); }
-function lommeRadius(e){ return POCKET_R * (1 - e.u * 0.6) * (1 - e.greb * 0.14); }
+function lommeRadius(e){ return POCKET_R * (opbyg ? 1.18 : 1) * (1 - e.u * 0.6) * (1 - e.greb * 0.14); }
 
 /* De katalytiske grupper i lommen, tegnet oven på et bundet substrat.
    Ved pH-optimum står de mørke og lange og klemmer om substratet; væk fra
@@ -1112,39 +1145,56 @@ function tegnAktivtSted(e){
   }
   ctx.restore();
 }
-function tegnSubstrat(s){
-  ctx.save();
-  ctx.translate(s.x, s.y); ctx.rotate(s.rot);
-  ctx.globalAlpha = s.ind;
-  const r = SUB_R;
-  const tegnFirkant = (dx, dy) => {
+/* Farven viser rollen (blå: substrat, lilla: produkt), formen størrelsen:
+   ét stort molekyle er en firkant, et lille er en trekant. */
+function firkant(r, farve){
+  const sti = (dx, dy) => {
     ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(-r + dx, -r + dy, r * 2, r * 2, 3.5);
     else ctx.rect(-r + dx, -r + dy, r * 2, r * 2);
   };
-  tegnFirkant(1.5, 2); ctx.fillStyle = 'rgba(23,33,31,.45)'; ctx.fill();
-  tegnFirkant(0, 0);   ctx.fillStyle = '#4FC3F7'; ctx.fill();
+  sti(1.5, 2); ctx.fillStyle = 'rgba(23,33,31,.45)'; ctx.fill();
+  sti(0, 0);   ctx.fillStyle = farve; ctx.fill();
   ctx.strokeStyle = '#17211F'; ctx.lineWidth = 1.6; ctx.stroke();
-  // hakket, der passer i lommen
-  ctx.beginPath(); ctx.moveTo(r, -2.6); ctx.lineTo(r - 3.4, 0); ctx.lineTo(r, 2.6);
-  ctx.fillStyle = '#17211F'; ctx.fill();
-  ctx.restore();
 }
-function tegnStykke(f){
-  ctx.save();
-  ctx.translate(f.x, f.y); ctx.rotate(f.rot);
-  ctx.globalAlpha = f.ud;
-  const r = FRAG_R;
-  const trekant = (dx, dy) => {
+function trekant(r, farve){
+  const sti = (dx, dy) => {
     ctx.beginPath();
     ctx.moveTo(dx, -r * 1.15 + dy);
     ctx.lineTo(r + dx, r * 0.8 + dy);
     ctx.lineTo(-r + dx, r * 0.8 + dy);
     ctx.closePath();
   };
-  trekant(1.2, 1.6); ctx.fillStyle = 'rgba(23,33,31,.42)'; ctx.fill();
-  trekant(0, 0);     ctx.fillStyle = '#A98BEC'; ctx.fill();
+  sti(1.2, 1.6); ctx.fillStyle = 'rgba(23,33,31,.42)'; ctx.fill();
+  sti(0, 0);     ctx.fillStyle = farve; ctx.fill();
   ctx.strokeStyle = '#17211F'; ctx.lineWidth = 1.5; ctx.stroke();
+}
+function tegnSubstrat(s){
+  ctx.save();
+  ctx.translate(s.x, s.y); ctx.rotate(s.rot);
+  ctx.globalAlpha = s.ind;
+  if (opbyg){
+    trekant(6.5, '#4FC3F7');
+  } else {
+    const r = SUB_R;
+    firkant(r, '#4FC3F7');
+    // hakket, der passer i lommen
+    ctx.beginPath(); ctx.moveTo(r, -2.6); ctx.lineTo(r - 3.4, 0); ctx.lineTo(r, 2.6);
+    ctx.fillStyle = '#17211F'; ctx.fill();
+  }
+  ctx.restore();
+}
+function tegnStykke(f){
+  ctx.save();
+  ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+  ctx.globalAlpha = f.ud;
+  if (opbyg){
+    firkant(SUB_R + 1, '#A98BEC');
+    // sømmen, hvor de to byggesten er sat sammen
+    ctx.beginPath(); ctx.moveTo(0, -SUB_R - 1); ctx.lineTo(0, SUB_R + 1); ctx.stroke();
+  } else {
+    trekant(FRAG_R, '#A98BEC');
+  }
   ctx.restore();
 }
 function tegn(){
@@ -1188,7 +1238,9 @@ const AKSER = {
   ph:   { navn: 'pH-værdi',                  enhed: '',   min: 1, max: 14,  tik: 2,  vaerdi: () => ph }
 };
 let xVar = 'sub';
-const punkter = { sub: [], enz: [], temp: [], ph: [] };
+const allePunkter = { ned: { sub: [], enz: [], temp: [], ph: [] },
+                       op:  { sub: [], enz: [], temp: [], ph: [] } };
+let punkter = allePunkter.ned;
 
 function levendeEnz(){ let n = 0; for (const e of enzymer) if (!e.dead) n++; return n; }
 
@@ -1445,7 +1497,7 @@ function opdaterUI(dt){
   const fAndel = foldetAndel(temp, ph) * (enzymer.length ? eLev / enzymer.length : 0);
 
   // hastighed
-  const v = hastighed(temp, ph, eLev, sidsteFri);
+  const v = sidsteFri < prReaktion() ? 0 : hastighed(temp, ph, eLev, sidsteFri);
   if (maaler){
     const rest = Math.max(0, Math.ceil(maalerSlut - tid));
     btnMaal.textContent = 'Måler … ' + rest;
@@ -1458,10 +1510,11 @@ function opdaterUI(dt){
   animFold.style.width = (fAndel * 100) + '%';
 
   // omsat — i lukket beholder også, hvor meget substrat der er tilbage
-  elValProd.textContent = omsat;
+  const brugt = omsat * prReaktion();
+  elValProd.textContent = brugt;
   if (!fastMode){
     elValRest.innerHTML = sidsteFri + '<small>µM</small>';
-    animProdBar.style.width = (omsat / Math.max(1, omsat + substrater.length) * 100) + '%';
+    animProdBar.style.width = (brugt / Math.max(1, brugt + substrater.length) * 100) + '%';
   }
 
   // fakta
@@ -1482,13 +1535,14 @@ function planlaegStatus(v, fAndel){
   if (srUr < 2.5) return;
   srUr = 0;
   const t =
+    (opbyg ? 'Opbygning. ' : 'Nedbrydning. ') +
     'Temperatur ' + Math.round(temp) + ' grader, pH ' + komma(ph, 1) + ', ' +
     'enzym ' + ENZ + ' mikromolær, substrat ' + (fastMode ? SUB : sidsteFri) + ' mikromolær. ' +
     'Hastighed ' + komma(v, 2) + ' mikromolær per sekund. ' +
     Math.round(fAndel * 100) + ' procent af enzymet er foldet. ' +
     'Det aktive sted arbejder ved ' + Math.round(phFaktor(ph) * 100) +
     ' procent af sin styrke ved pH-optimum. ' +
-    omsat + ' mikromolær omsat i alt.';
+    omsat * prReaktion() + ' mikromolær substrat brugt i alt.';
   if (t === srSidste) return;
   srSidste = t;
   elSr.textContent = t;
@@ -1498,7 +1552,7 @@ function planlaegStatus(v, fAndel){
 let hashUr = 0, hashSidste = '';
 function tilstandStreng(){
   return '#sub=' + SUB + '&enz=' + ENZ + '&t=' + Math.round(temp) +
-         '&ph=' + ph.toFixed(1) + '&fast=' + (fastMode ? 1 : 0) + '&x=' + xVar;
+         '&ph=' + ph.toFixed(1) + '&fast=' + (fastMode ? 1 : 0) + '&x=' + xVar + (opbyg ? '&r=op' : '');
 }
 function gemTilstand(){
   const h = tilstandStreng();
@@ -1520,6 +1574,7 @@ function laesTilstand(){
   const e = tal(p.get('enz'), +inpEnz.min, +inpEnz.max);
   const t = tal(p.get('t'),   +inpTemp.min, +inpTemp.max);
   const f = tal(p.get('ph'),  +inpPh.min,  +inpPh.max);
+  if (p.get('r') === 'op') saetReaktion(true);
   if (p.get('fast') === '0') saetFast(false);
   if (s !== null){ SUB = Math.round(s / 5) * 5; inpSub.value = SUB; saetSubstratAntal(SUB); }
   if (e !== null) saetEnzymAntal(e);
@@ -1548,7 +1603,7 @@ function friskForsoeg(){
   omsat = 0;
   stykker.length = 0; glimt.length = 0;
   for (const e of enzymer){
-    if (e.bundet){ e.bundet.fri = true; e.bundet.enzym = null; e.bundet = null; }
+    e.bundet = null; e.makker = null;
     e.foldet = true; e.dead = false; e.udfoldetTid = 0;
   }
   substrater.length = 0;
@@ -1581,6 +1636,33 @@ function saetXVar(x){
 btnMaal.addEventListener('click', () => { elHint.classList.add('gone'); maaler ? afbrydMaaling() : startMaaling(); });
 btnSerie.addEventListener('click', () => { elHint.classList.add('gone'); koerSerie(); });
 el('btn-ryd').addEventListener('click', () => { punkter[xVar].length = 0; plotSnavset = true; });
+
+/* ── Nedbrydning eller opbygning ───────────────────────── */
+const SIG_FIRKANT = farve => '<svg width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" rx="2" fill="' + farve + '" stroke="#17211F" stroke-width="1.5"/></svg>';
+const SIG_TREKANT = farve => '<svg width="14" height="14" aria-hidden="true"><path d="M7 2 L12.5 12 H1.5 Z" fill="' + farve + '" stroke="#17211F" stroke-width="1.5"/></svg>';
+function tegnSignatur(){
+  el('sig-sub').innerHTML  = (opbyg ? SIG_TREKANT : SIG_FIRKANT)('#4FC3F7') + (opbyg ? 'Substrat (byggesten)' : 'Substrat');
+  el('sig-prod').innerHTML = (opbyg ? SIG_FIRKANT : SIG_TREKANT)('#A98BEC') + 'Produkt';
+  canvas.setAttribute('aria-label',
+    'Beholder med enzymmolekyler og substrat. ' +
+    (opbyg ? 'To byggesten binder sig i enzymets aktive sted og samles til ét produkt. '
+           : 'Substraterne binder sig i enzymets aktive sted, og en del af dem spaltes til to produktstykker. ') +
+    'Ved høj temperatur folder enzymerne sig ud og kan ikke længere binde substrat. ' +
+    'Væk fra pH-optimum trækker klemmerne i det aktive sted sig sammen og bliver blege, så substratet stadig bindes, men sjældnere omdannes.');
+}
+/* de to reaktioner har hver sine målepunkter og begynder med et frisk forsøg */
+function saetReaktion(op){
+  if (op === opbyg) return;
+  opbyg = op;
+  el('btn-ned').setAttribute('aria-pressed', op ? 'false' : 'true');
+  el('btn-op').setAttribute('aria-pressed', op ? 'true' : 'false');
+  punkter = allePunkter[op ? 'op' : 'ned'];
+  tegnSignatur();
+  friskForsoeg();
+}
+el('btn-ned').addEventListener('click', () => saetReaktion(false));
+el('btn-op').addEventListener('click', () => saetReaktion(true));
+tegnSignatur();
 
 const btnPause = el('btn-pause');
 let pause = false;
