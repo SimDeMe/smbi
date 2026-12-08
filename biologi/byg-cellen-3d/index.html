@@ -207,7 +207,7 @@ body.fokus .view{height:calc(100vh - 92px)}
       <h2>Sådan bruger du modellen</h2>
       <ul>
         <li><b>Find strukturen:</b> Du får et navn og skal klikke på strukturen i cellen. Efter to forkerte forsøg kan du få den vist.</li>
-        <li><b>Hvad hedder den?</b> En struktur lyser op, og du vælger navnet. Kan også bruges uden mus.</li>
+        <li><b>Hvad hedder den?</b> En struktur pulserer i pink, og du vælger navnet. Kan også bruges uden mus.</li>
         <li><b>Udforsk:</b> Klik på en struktur, gæt navnet, og tjek dit svar.</li>
         <li><b>Udvidet niveau</b> tilføjer kernemembran, kerneporer, kromatin, mitokondriens membraner, matrix, mtDNA og vesikler.</li>
       </ul>
@@ -271,7 +271,7 @@ const MAAL = [
    tekst:'Foldet ind i cristae, der giver en stor overflade til elektrontransportkæden og ATP-syntase.'},
   {id:'matrix', navn:'Matrix', find:'Find matrix i en mitokondrie', niv:2, hit:(s,d)=>d==='Matrix',
    tekst:'Rummet inden for den indre membran. Her foregår citronsyrecyklussen, og her ligger mtDNA og mitokondriens egne ribosomer.'},
-  {id:'mtdna', navn:'mtDNA', find:'Find mitokondriernes DNA (mtDNA)', niv:2, hit:(s,d)=>d==='mtDNA',
+  {id:'mtdna', navn:'mtDNA', find:'Find mitokondriernes DNA (mtDNA)', niv:2, nær:true, hit:(s,d)=>d==='mtDNA',
    tekst:'Mitokondriens eget, ringformede DNA. Det nedarves næsten altid kun fra moderen.'},
   {id:'vesikel', navn:'Vesikel', find:'Find en vesikel ved golgiapparatet', niv:2, hit:(s,d)=>d==='Vesikel',
    tekst:'Små membranblærer, der transporterer stoffer, fx fra golgiapparatet ud til cellemembranen.'},
@@ -285,7 +285,7 @@ const FARVE = {
 };
 
 /* ── Tilstand ─────────────────────────────────────────── */
-const st = { mode:'find', niv:1, meshes:[], hover:null, valgt:null, runde:null, flash:null };
+const st = { mode:'find', niv:1, meshes:[], hover:null, valgt:null, runde:null, flash:null, puls:0 };
 
 /* ── Three.js-scene ───────────────────────────────────── */
 const view = document.getElementById('view');
@@ -349,7 +349,7 @@ hentModel(gltf => {
     if (m.transparent) { m.depthWrite = false; m.side = THREE.DoubleSide; }
     m.emissive = new THREE.Color(0x000000);
     o.material = m;
-    o.userData.orig = { opacity:m.opacity, transparent:m.transparent, depthWrite:m.depthWrite };
+    o.userData.orig = { color:m.color.clone(), opacity:m.opacity };
     o.geometry.computeBoundsTree();
     st.meshes.push(o);
   });
@@ -443,15 +443,36 @@ function meshesFor(maal, synlig=false){
 }
 
 /* ── Fremhævning ──────────────────────────────────────── */
-const C = { hover:new THREE.Color(0x3a3a3a), valgt:new THREE.Color(0xffb300), ok:new THREE.Color(0x5fb030), bad:new THREE.Color(0xff3b1f), spm:new THREE.Color(0xe8336d) };
-function nulstilGlød(){ st.meshes.forEach(m => { m.material.emissive.setRGB(0,0,0); m.material.emissiveIntensity = 1; }); }
+const C = { hover:new THREE.Color(0x3a3a3a), valgt:new THREE.Color(0xffb300), ok:new THREE.Color(0x5fb030), bad:new THREE.Color(0xff3b1f), puls:new THREE.Color(0xff0a6c) };
+function nulstilGlød(){
+  st.meshes.forEach(m => {
+    const o = m.userData.orig, mat = m.material;
+    mat.color.copy(o.color); mat.opacity = o.opacity;
+    mat.emissive.setRGB(0,0,0); mat.emissiveIntensity = 1;
+  });
+}
 function glød(meshes, farve, styrke){ meshes.forEach(m => { m.material.emissive.copy(farve); m.material.emissiveIntensity = styrke; }); }
+/* Den struktur, der spørges til (eller vises med «Vis mig»), pulserer. Resten af cellen er uændret. */
+function pulsMeshes(){
+  if (st.mode === 'navn') return st.runde && st.runde.aktiv ? st.runde.aktivMeshes : null;
+  return st.valgt && st.valgt.puls ? st.valgt.meshes : null;
+}
+/* k = 0: strukturens egen farve · k = 1: pink (og mindre gennemsigtig, så fx cytoplasmaet kan ses) */
+function puls(meshes, k){
+  meshes.forEach(m => {
+    const o = m.userData.orig, mat = m.material;
+    mat.color.lerpColors(o.color, C.puls, k);
+    mat.emissive.copy(C.puls); mat.emissiveIntensity = 0.3 * k;
+    if (mat.transparent) mat.opacity = THREE.MathUtils.lerp(o.opacity, Math.max(o.opacity, 0.7), k);
+  });
+}
 function genmal(){
   nulstilGlød();
-  if (st.mode === 'navn' && st.runde && st.runde.aktiv) glød(st.runde.aktivMeshes, C.spm, st.runde.puls);
-  if (st.valgt) glød(st.valgt.meshes, st.valgt.farve || C.valgt, 0.55);
+  if (st.valgt && !st.valgt.puls) glød(st.valgt.meshes, st.valgt.farve || C.valgt, 0.55);
   if (st.flash) glød(st.flash.meshes, st.flash.farve, 0.6);
   if (st.hover && (!st.valgt || !st.valgt.meshes.includes(st.hover[0]))) glød(st.hover, C.hover, 1);
+  const p = pulsMeshes();
+  if (p) puls(p, st.puls);
 }
 function sætHover(mesh){
   const m = maalFor(mesh);
@@ -460,15 +481,6 @@ function sætHover(mesh){
   view.classList.toggle('pointing', !!nye);
   genmal();
 }
-function spøgelse(behold){
-  st.meshes.forEach(m => {
-    const o = m.userData.orig, mat = m.material;
-    if (!behold || behold.includes(m)) { mat.opacity = (behold && o.transparent) ? Math.max(o.opacity, 0.6) : o.opacity; mat.transparent = o.transparent; mat.depthWrite = o.depthWrite; }
-    else { mat.transparent = true; mat.opacity = o.opacity * 0.16; mat.depthWrite = false; }
-    mat.needsUpdate = true;
-  });
-}
-
 /* ── Kamera-tur ───────────────────────────────────────── */
 let tur = null;
 const reducer = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -476,6 +488,12 @@ function flyvTil(pos, mål){
   if (reducer) { camera.position.copy(pos); controls.target.copy(mål); controls.update(); return; }
   tur = { p0:camera.position.clone(), m0:controls.target.clone(), p1:pos.clone(), m1:mål.clone(), t0:performance.now(), d:750 };
 }
+/* Meget små strukturer (nær:true): zoom ind på det forreste eksemplar i stedet for dem alle. */
+function forreste(meshes){
+  const z = m => new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()).z;
+  return meshes.reduce((a, b) => z(b) > z(a) ? b : a);
+}
+function visStruktur(maal, meshes){ fokusér(maal.nær ? [forreste(meshes)] : meshes); }
 function fokusér(meshes){
   const box = new THREE.Box3();
   meshes.forEach(m => box.expandByObject(m));
@@ -520,10 +538,10 @@ function visScore(){
 }
 
 function startRunde(){
-  st.valgt = null; st.flash = null; spøgelse(null);
+  st.valgt = null; st.flash = null;
   if (st.mode !== 'navn') flyvTil(START.pos, START.mål);
   if (st.mode === 'udforsk') { st.runde = null; tegnUdforsk(); visScore(); genmal(); return; }
-  st.runde = { liste: bland(aktuelle()), i:0, res:[], forsøg:0, prøvet:[], aktiv:null, puls:0.5 };
+  st.runde = { liste: bland(aktuelle()), i:0, res:[], forsøg:0, prøvet:[], aktiv:null };
   næste(false);
 }
 function næste(flyt=true){
@@ -531,18 +549,17 @@ function næste(flyt=true){
   st.valgt = null; st.flash = null; r.forsøg = 0; r.prøvet = [];
   if (r.i >= r.liste.length) { slut(); return; }
   r.aktiv = r.liste[r.i];
-  if (st.mode === 'find') { spøgelse(null); tegnFind(); }
+  if (st.mode === 'find') tegnFind();
   else {
     r.aktivMeshes = meshesFor(r.aktiv, true);
-    spøgelse(r.aktivMeshes);
-    fokusér(r.aktivMeshes);
+    visStruktur(r.aktiv, r.aktivMeshes);
     tegnNavn();
   }
   visScore(); genmal();
 }
 function slut(){
   const r = st.runde, ret = r.res.filter(x => x === true).length;
-  r.aktiv = null; spøgelse(null);
+  r.aktiv = null;
   sLbl.textContent = 'Færdig';
   sTit.textContent = `Du fik ${ret} af ${r.liste.length} rigtige i første forsøg`;
   sBody.innerHTML = '';
@@ -574,8 +591,8 @@ function tegnFind(fb){
 function visMig(){
   const r = st.runde, ms = meshesFor(r.aktiv, true);
   r.res[r.i] = false;
-  st.valgt = { meshes: ms, farve: C.ok };
-  fokusér(ms);
+  st.valgt = { meshes: ms, farve: C.ok, puls:true };
+  visStruktur(r.aktiv, ms);
   tegnFind({k:'ok', t:`Her er den: <b>${r.aktiv.navn}</b>. ${r.aktiv.tekst}`});
   visScore(); genmal();
 }
@@ -584,7 +601,7 @@ function visMig(){
 function tegnNavn(fb){
   const r = st.runde, færdig = fb && (fb.k === 'ok' || fb.slut);
   sLbl.textContent = `Hvad hedder den? · ${r.i + 1} af ${r.liste.length}`;
-  sTit.textContent = 'Den lysende struktur er …';
+  sTit.textContent = 'Den pulserende struktur er …';
   sBody.innerHTML = '';
   const svar = h('div', {class:'svar', role:'group', 'aria-label':'Vælg navnet'});
   aktuelle().forEach(m => {
@@ -677,8 +694,9 @@ function loop(t){
     controls.target.lerpVectors(tur.m0, tur.m1, e);
     if (k >= 1) tur = null;
   }
-  if (st.mode === 'navn' && st.runde && st.runde.aktiv && !reducer) {
-    st.runde.puls = 0.35 + 0.25 * (0.5 + 0.5 * Math.sin(t / 380));
+  if (pulsMeshes()) {
+    // ca. 1,4 sekunder pr. puls; ved «reduceret bevægelse» står farven stille
+    st.puls = reducer ? 0.85 : 0.5 - 0.5 * Math.cos(t / 220);
     genmal();
   }
   controls.update();
