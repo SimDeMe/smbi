@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energiforbrug i døgnet — smbi.dk</title>
+<meta name="description" content="Beregn dit energiforbrug i et døgn: basalstofskiftet ud fra køn, alder, højde og vægt, plus udgiften til søvn, skole, gang, cykling og sport. Se resultatet i kJ eller kcal.">
+<link rel="canonical" href="https://smbi.dk/biologi/energiforbrug.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="smbi.dk">
+<meta property="og:locale" content="da_DK">
+<meta property="og:url" content="https://smbi.dk/biologi/energiforbrug.html">
+<meta property="og:title" content="Energiforbrug i døgnet">
+<meta property="og:description" content="Beregn dit energiforbrug i et døgn: basalstofskiftet ud fra køn, alder, højde og vægt, plus udgiften til søvn, skole, gang, cykling og sport. Se resultatet i kJ eller kcal.">
+<meta property="og:image" content="https://smbi.dk/img/og-biologi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="smbi.dk — biologi: simuleringer, forløb og spil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF9EE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="energiforbrug/stil.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Energiforbrug i døgnet",
+      "url": "https://smbi.dk/biologi/energiforbrug.html",
+      "inLanguage": "da-DK",
+      "description": "Beregn dit energiforbrug i et døgn: basalstofskiftet ud fra køn, alder, højde og vægt, plus udgiften til søvn, skole, gang, cykling og sport. Se resultatet i kJ eller kcal.",
+      "learningResourceType": "interaktiv simulering",
+      "educationalLevel": "Gymnasialt niveau (stx, hf)",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Person", "name": "Simon Messell" },
+      "publisher": { "@type": "Organization", "name": "smbi.dk", "url": "https://smbi.dk/" },
+      "image": "https://smbi.dk/img/og-biologi.png",
+      "isPartOf": { "@id": "https://smbi.dk/#website" },
+      "about": { "@type": "Thing", "name": "Energiforbrug og basalstofskifte" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Forside", "item": "https://smbi.dk/" },
+        { "@type": "ListItem", "position": 2, "name": "Biologi", "item": "https://smbi.dk/biologi.html" },
+        { "@type": "ListItem", "position": 3, "name": "Energiforbrug i døgnet", "item": "https://smbi.dk/biologi/energiforbrug.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top" id="site-top">
+  <div class="rainbow"></div>
+  <div class="top-bar">
+    <div class="top-in">
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <nav class="top-nav">
+        <a href="/biologi.html">Biologi</a>
+        <a href="/">Forside</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="titel">
+    <h1>Energiforbrug i døgnet</h1>
+    <p>Basalstofskifte plus alt det, du bruger energi på, mens du sover, går i skole, cykler og træner.</p>
+  </div>
+
+  <section class="rig" aria-label="Beregner: energiforbrug i et døgn">
+    <div class="rig-bar"></div>
+    <div class="rig-head">
+      <label class="lille" for="sel-dag">Start fra</label>
+      <select id="sel-dag" class="valg" aria-label="Start fra et eksempeldøgn"></select>
+      <div class="seg" role="group" aria-label="Energienhed">
+        <button type="button" class="btn-mini" id="enh-kj" aria-pressed="true">kJ</button>
+        <button type="button" class="btn-mini" id="enh-kcal" aria-pressed="false">kcal</button>
+      </div>
+      <div class="knapper">
+        <button type="button" class="btn-mini" id="btn-fokus" aria-pressed="false" title="Skjul sidens overskrift og menu (Esc for at komme tilbage)">Fokus</button>
+      </div>
+    </div>
+
+    <div class="arbejd">
+      <div class="hoved">
+        <form class="person" id="person" aria-label="Dig" onsubmit="return false">
+          <div class="felt" role="group" aria-label="Køn">
+            <span>Køn</span>
+            <div class="seg">
+              <button type="button" class="btn-mini" id="koen-k" aria-pressed="true">Kvinde</button>
+              <button type="button" class="btn-mini" id="koen-m" aria-pressed="false">Mand</button>
+            </div>
+          </div>
+          <div class="felt"><label for="inp-alder">Alder</label>
+            <span class="felt-raekke"><input type="number" id="inp-alder" min="10" max="100" step="1" inputmode="numeric"><span class="enh">år</span></span></div>
+          <div class="felt"><label for="inp-hoejde">Højde</label>
+            <span class="felt-raekke"><input type="number" id="inp-hoejde" min="100" max="220" step="1" inputmode="numeric"><span class="enh">cm</span></span></div>
+          <div class="felt"><label for="inp-vaegt">Vægt</label>
+            <span class="felt-raekke"><input type="number" id="inp-vaegt" min="25" max="200" step="0.5" inputmode="decimal"><span class="enh">kg</span></span></div>
+          <div class="person-bmr">
+            <div class="felt"><label for="sel-formel">Basalstofskifte beregnes med</label>
+              <select id="sel-formel">
+                <option value="mifflin">Mifflin–St Jeor</option>
+                <option value="harris">Harris–Benedict (revideret)</option>
+                <option value="egen">Jeg indtaster selv …</option>
+              </select></div>
+            <div class="felt" id="felt-egen" hidden><label for="inp-egen">Dit basalstofskifte</label>
+              <span class="felt-raekke"><input type="number" id="inp-egen" min="0" step="10" inputmode="numeric"><span class="enh" id="enh-egen">kJ/døgn</span></span></div>
+          </div>
+          <p class="advarsel" id="advarsel" role="alert"></p>
+        </form>
+
+        <div class="regn" id="regn" aria-label="Energiforbrug i døgnet">
+          <div class="flise" id="fl-bmr"><span class="lab">Basalstofskifte</span><span class="val"><span id="v-bmr">–</span><small class="e-enh">kJ</small></span><span class="sub" id="s-bmr"></span></div>
+          <span class="op" aria-hidden="true">+</span>
+          <div class="flise" id="fl-extra"><span class="lab">Aktivitet udover</span><span class="val"><span id="v-extra">–</span><small class="e-enh">kJ</small></span><span class="sub" id="s-extra"></span></div>
+          <span class="op" aria-hidden="true" id="op-dit" hidden>+</span>
+          <div class="flise" id="fl-dit" hidden><span class="lab">Varmeudvikling</span><span class="val"><span id="v-dit">–</span><small class="e-enh">kJ</small></span><span class="sub">ca. 10 % oveni</span></div>
+          <span class="op" aria-hidden="true">=</span>
+          <div class="flise total" id="fl-total"><span class="lab">Energiforbrug i alt</span><span class="val"><span id="v-total">–</span><small class="e-enh">kJ</small></span><span class="sub" id="s-total"></span></div>
+        </div>
+        <div class="dit-linje">
+          <label><input type="checkbox" id="chk-dit"> Medregn kostens varmeudvikling (ca. 10 %)</label>
+        </div>
+
+        <div class="figur" id="figur" data-pladstjek="figur">
+          <div class="bjaelke-blok">
+            <div class="bjaelke-titel">Hvor går døgnets timer hen? <span>24 timer</span></div>
+            <div class="bjaelke" id="b-tid" role="img"></div>
+            <div class="akse" aria-hidden="true"><span>0 t</span><span>6 t</span><span>12 t</span><span>18 t</span><span>24 t</span></div>
+          </div>
+          <div class="bjaelke-blok">
+            <div class="bjaelke-titel">Hvor går energien hen? <span id="b-energi-enh">basalstofskifte og aktivitet udover</span></div>
+            <div class="bjaelke" id="b-energi" role="img"></div>
+            <div class="akse" aria-hidden="true"><span>0</span><span id="akse-total"></span></div>
+          </div>
+        </div>
+        <p class="figurtekst" id="figurtekst"><b>Prøv:</b> træk i en skyder under »Dit døgn« — og se, hvor meget energi én time ekstra koster udover basalstofskiftet.</p>
+      </div>
+
+      <aside class="side" aria-labelledby="h-dag">
+        <div class="side-in">
+          <h2 class="dag-titel" id="h-dag">Dit døgn <span class="lille" id="dag-sum"></span></h2>
+          <div class="tilfoej">
+            <label class="sr" for="sel-tilfoej">Tilføj en aktivitet</label>
+            <select id="sel-tilfoej"></select>
+          </div>
+          <ul class="akt-liste" id="akt-liste"></ul>
+          <p class="lille-tekst">Resten af døgnet regnes som stillesiddende (1,3 × basalstofskiftet). Rækkefølgen i bjælken er ikke klokkeslæt.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <p class="sr" id="sr-status" aria-live="polite"></p>
+
+  <details class="tabel-om" id="tabel-om">
+    <summary>Regnestykket trin for trin</summary>
+    <div class="tabel-in">
+      <p id="regn-tekst"></p>
+      <table class="regnestykke">
+        <thead><tr><th scope="col">Aktivitet</th><th scope="col">Tid (t)</th><th scope="col">MET</th><th scope="col">Energi i alt (<span class="e-enh">kJ</span>)</th><th scope="col">Heraf udover basal (<span class="e-enh">kJ</span>)</th></tr></thead>
+        <tbody id="tabel-krop"></tbody>
+        <tfoot id="tabel-fod"></tfoot>
+      </table>
+      <div class="tabel-knapper">
+        <button type="button" class="btn-mini" id="btn-kopier">Kopiér tabellen</button>
+        <span class="lille" id="kopi-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </details>
+
+  <details class="om">
+    <summary>Om modellen</summary>
+    <div class="om-in">
+      <p>Beregneren er en <b>model til at tænke med</b>, ikke en måling. Resultatet er et skøn, som kan afvige ti–femten procent fra det, en person rent faktisk bruger.</p>
+      <ul>
+        <li><b>Energiforbrug = basalstofskifte + aktivitet udover basalstofskiftet</b> (+ evt. kostens varmeudvikling).
+          Basalstofskiftet er den energi, kroppen bruger i fuldstændig hvile, vågen og fastende, til hjerte, åndedræt, hjerne, temperatur og vedligehold af cellerne.</li>
+        <li><b>Basalstofskiftet</b> beregnes med en af to ofte brugte formler for voksne:
+          <i>Mifflin–St Jeor</i> (10·vægt + 6,25·højde − 5·alder + 5 for mænd / −161 for kvinder, i kcal/døgn med kg og cm)
+          eller den <i>reviderede Harris–Benedict</i>. Begge er udviklet på voksne; for elever under 18 år er de kun et skøn.
+          Hvis opgaven opgiver et basalstofskifte, kan du vælge »Jeg indtaster selv«.</li>
+        <li><b>Aktiviteterne</b> har hver en <b>MET-værdi</b>: hvor mange gange basalstofskiftet aktiviteten koster pr. time.
+          Én time med MET 6,8 koster altså 6,8 · basalstofskiftet/24. Værdierne er afrundede, typiske værdier i den størrelsesorden,
+          som <i>Compendium of Physical Activities</i> (Ainsworth m.fl.) angiver. Den enkelte persons tempo og teknik betyder meget.
+          Søvn er sat til 1,0 (i virkeligheden er søvn lidt under basalstofskiftet).</li>
+        <li><b>Udover basalstofskiftet</b> er (MET − 1) · basalstofskiftet/24 · timer, fordi basalstofskiftet allerede løber hele døgnet.</li>
+        <li><b>PAL</b> (physical activity level) er energiforbruget uden varmeudvikling divideret med basalstofskiftet.
+          Som tommelfingerregel svarer under 1,7 til en stillesiddende eller let aktiv livsstil, 1,7–2,0 til moderat aktiv og over 2,0 til meget aktiv.</li>
+        <li><b>Kostens varmeudvikling</b> er den energi, fordøjelse og optagelse af maden koster — her sat til 10 % af resten.</li>
+        <li><b>Enheder:</b> 1 kcal = 4,184 kJ. Formlerne regner i kcal; kJ-visningen er omregnet.</li>
+        <li>Modellen kender ikke til sygdom, graviditet, ekstrem kulde eller de forskelle i muskelmasse, som gør, at to personer med samme højde og vægt kan have forskelligt basalstofskifte.</li>
+      </ul>
+    </div>
+  </details>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <div class="mono">Energiforbrug i døgnet · basalstofskifte og aktivitet</div>
+    </div>
+    <nav class="foot-links">
+      <a href="/biologi.html">Biologi</a>
+      <a href="/">Alle simuleringer</a>
+      <a href="/contact.html">Kontakt</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="module" src="energiforbrug/side.js"></script>
+<script>
+/* skjul side-krom, når siden vises i en iframe */
+(function(){try{if(window.top!==window.self){document.body.classList.add('indlejret');}}catch(x){}})();
+</script>
+<script src="/feedback.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f49c99760bf64175af7710d1eb47b1ea"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
