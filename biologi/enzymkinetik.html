@@ -221,7 +221,7 @@ canvas{
 .gauge dd small{font-size:0.62em;font-weight:700;color:#4A5C59;margin-left:3px}
 .g-viz{display:flex;align-items:center;height:10px}
 
-/* vandret søjle (hastighed, omsat) */
+/* vandret søjle (hastighed, foldet, omsat) */
 .col{
   position:relative;flex:1;height:10px;
   border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff;
@@ -231,15 +231,6 @@ canvas{
   background:var(--cc,linear-gradient(90deg,#8FE07A,#5FB030));width:0%;
   transition:width .16s linear;
 }
-
-/* enzymbrikker: én brik pr. enzymmolekyle */
-.edots{display:flex;gap:3px;align-items:center;flex:1}
-.edots i{
-  width:9px;height:9px;border-radius:3px;flex:0 1 9px;
-  border:1.5px solid var(--ink);background:var(--coral);
-}
-.edots i.uf{border-radius:50%;background:#CFD8D4}          /* foldet ud */
-.edots i.dead{background:#8C9C99;transform:rotate(45deg);border-radius:2px} /* klumpet */
 
 /* ── Måleplot ──────────────────────────────────────────── */
 .plot{
@@ -513,7 +504,7 @@ body[data-projektor="1"] .key{font-size:0.8rem}
             <div class="gauge g-fold">
               <dt>Foldet enzym</dt>
               <dd id="val-fold">100<small>%</small></dd>
-              <div class="g-viz"><div class="edots" id="anim-fold" aria-hidden="true"></div></div>
+              <div class="g-viz"><div class="col"><i id="anim-fold" style="--cc:linear-gradient(90deg,#FFB59E,#FF6A3D)"></i></div></div>
             </div>
 
             <div class="gauge g-prod skjul" id="g-prod">
@@ -568,14 +559,13 @@ body[data-projektor="1"] .key{font-size:0.8rem}
           </div>
 
           <div class="plot-acts">
-            <button type="button" class="btn-mini" id="btn-maal" title="Mål hastigheden i beholderen i 8 sekunder og sæt punktet på kurven">Mål punkt</button>
+            <button type="button" class="btn-mini" id="btn-maal" title="Mål hastigheden under de nuværende forhold og sæt punktet i grafen">Mål punkt</button>
             <button type="button" class="btn-mini" id="btn-serie" title="Kør hele måleserien i hurtigt tempo">Kør serie</button>
             <button type="button" class="btn-mini" id="btn-ryd">Ryd</button>
           </div>
           <div class="plot-legend">
             <span class="key"><svg width="18" height="10" aria-hidden="true"><line x1="1" y1="5" x2="17" y2="5" stroke="#17211F" stroke-width="2.6"/></svg>Modellens kurve</span>
             <span class="key"><svg width="13" height="13" aria-hidden="true"><rect x="1.5" y="1.5" width="10" height="10" fill="none" stroke="#17211F" stroke-width="2"/></svg>Modellen nu</span>
-            <span class="key"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="3.4" fill="#FFB300" stroke="#17211F" stroke-width="1.6"/></svg>Målt lige nu</span>
             <span class="key"><svg width="13" height="13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="#E8336D" stroke="#17211F" stroke-width="1.6"/></svg>Dit punkt</span>
             <span class="key"><svg width="13" height="13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="#fff" stroke="#17211F" stroke-width="1.6"/></svg>Punkt fra andre forhold</span>
             <span class="key" id="key-guide"><svg width="18" height="10" aria-hidden="true"><line x1="1" y1="5" x2="17" y2="5" stroke="#7A4FD6" stroke-width="1.6" stroke-dasharray="5 4"/></svg><span>V<sub>max</sub> og K<sub>M</sub></span></span>
@@ -590,6 +580,8 @@ body[data-projektor="1"] .key{font-size:0.8rem}
           <ul>
             <li>Det er en idealiseret model af et tænkt enzym, ikke måledata for et bestemt enzym.</li>
             <li>Et substrat i figuren svarer til 1 µM.</li>
+            <li>Figuren viser kun få molekyler, og de opfører sig tilfældigt. «Hastighed <span class="enhed">v</span>» og «Foldet enzym» er regnet ud for en rigtig opløsning med uhyre mange molekyler, så de står stille.</li>
+            <li>Dine målepunkter spreder sig lidt omkring kurven, ligesom målinger i et rigtigt forsøg.</li>
             <li>Med «Fast koncentration» slået til kan et udfoldet enzym folde sig sammen igen.</li>
             <li>Slår du den fra, bruges substratet op, og et enzym, der har været udfoldet i 25 sekunder, klumper uigenkaldeligt sammen.</li>
           </ul>
@@ -856,7 +848,6 @@ function frigiv(s, omdannet){
 
   if (omdannet){
     omsat++;
-    haendelser.push(tid);          // tælles med i den målte hastighed
     glimt.push({ x: p.x, y: p.y, liv: 1, farve: '#7A4FD6', r0: POCKET_R });
     for (let k = 0; k < 2; k++){
       const vinkel = Math.atan2(dy, dx) + (k ? 0.7 : -0.7);
@@ -948,7 +939,7 @@ function enzymKemi(e, dt, kc, ku, kf){
   }
 }
 
-function opdater(dt, nu){
+function opdater(dt){
   const kc = kcatOf(temp, ph);
   const ku = kUnfold(temp, ph), kf = kFold(temp, ph);
 
@@ -1015,7 +1006,7 @@ function opdater(dt, nu){
     if (glimt[i].liv <= 0) glimt.splice(i, 1);
   }
 
-  registrerTid(nu, sidsteFri);
+  if (maaler){ sSum += sidsteFri; sN++; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1177,26 +1168,15 @@ function tegn(){
 /* ═══════════════════════════════════════════════════════════════
    5. MÅLING AF HASTIGHEDEN
    ───────────────────────────────────────────────────────────────
-   Hastigheden tælles — den aflæses ikke på formlen. Vinduet nulstilles,
-   hver gang man skruer på noget, så man aldrig blander to forsøg.
+   Figurens få molekyler er alt for tilfældige til at måle på: seks
+   enzymer når kun nogle få omsætninger pr. sekund. Aflæsningen viser
+   derfor modellens værdi (grænsen for uhyre mange molekyler), og et
+   målepunkt er en optælling af samme tilfældige model over længere tid,
+   så det spreder sig lidt som i et rigtigt forsøg.
    ═══════════════════════════════════════════════════════════════ */
-const VINDUE = 8;             // s — rullende måleperiode
-let haendelser = [];          // tidsstempler (s) for hver omdannelse
-let vindueStart = 0;
-let sSum = 0, sN = 0;         // middel-[S] i vinduet
-
-function nulstilVindue(nu){ haendelser = []; vindueStart = nu; sSum = 0; sN = 0; }
-function registrerTid(nu, fri){
-  sSum += fri; sN++;
-  while (haendelser.length && nu - haendelser[0] > VINDUE){ haendelser.shift(); }
-  if (nu - vindueStart > VINDUE) vindueStart = nu - VINDUE;
-}
-function maaltTid(nu){ return Math.max(0, nu - vindueStart); }
-function maaltV(nu){
-  const t = maaltTid(nu);
-  return t < 1.2 ? null : haendelser.length / t;
-}
-function maaltS(){ return sN ? sSum / sN : SUB; }
+const MAALETID  = 3;      // s — hvor længe «Måler …» vises
+const OPTAELLING = 120;   // s modeltid, hvert målepunkt tælles over
+let sSum = 0, sN = 0;     // middel-[S] under målingen (lukket beholder)
 
 /* ═══════════════════════════════════════════════════════════════
    6. MÅLEPLOTTET
@@ -1358,11 +1338,6 @@ function tegnMarkoer(ogsaaTekst){
   g.appendChild(svgEl('rect', {
     class: 'p-mark', x: X - 6, y: sy(vTeori) - 6, width: 12, height: 12, fill: 'none'
   }));
-  const vM = maaltV(tid);
-  if (vM !== null){
-    g.appendChild(svgEl('line', { class: 'p-err', x1: X, y1: sy(vTeori), x2: X, y2: sy(vM) }));
-    g.appendChild(svgEl('circle', { class: 'p-pt', cx: X, cy: sy(vM), r: 3.2, fill: '#FFB300' }));
-  }
   if (ogsaaTekst){
     el('plot-desc').textContent =
       'Kurven viser modellens hastighed. Lige nu: ' + A.navn.toLowerCase() + ' ' +
@@ -1378,8 +1353,8 @@ const btnMaal = el('btn-maal'), btnSerie = el('btn-serie');
 function startMaaling(){
   if (maaler) return;
   saetPause(false);                   // en måling kræver, at tiden går
-  maaler = true; maalerSlut = tid + VINDUE;
-  nulstilVindue(tid);
+  maaler = true; maalerSlut = tid + MAALETID;
+  sSum = 0; sN = 0;
   btnMaal.setAttribute('aria-pressed', 'true');
   btnSerie.disabled = true;
 }
@@ -1390,8 +1365,12 @@ function afbrydMaaling(){
   btnMaal.textContent = 'Mål punkt';
   btnSerie.disabled = false;
 }
-function gemPunkt(n, t, x){
-  punkter[xVar].push({ x: x, v: n / t, err: Math.sqrt(Math.max(n, 1)) / t, ctx: forhold() });
+function gemMaaling(){
+  const c = forhold();
+  const s_ = sN ? sSum / sN : c.sub;
+  const r = mcMaal(c.temp, c.ph, c.enz, s_, OPTAELLING);
+  const x = xVar === 'sub' ? s_ : AKSER[xVar].vaerdi();
+  punkter[xVar].push({ x: x, v: r.n / r.t, err: Math.sqrt(Math.max(r.n, 1)) / r.t, ctx: c });
   if (punkter[xVar].length > 60) punkter[xVar].shift();
   plotSnavset = true;
 }
@@ -1432,7 +1411,7 @@ function koerSerie(){
     const p_ = xVar === 'ph'   ? x : c.ph;
     const e_ = xVar === 'enz'  ? x : Math.max(1, Math.round(c.enz));
     const s_ = xVar === 'sub'  ? x : c.sub;
-    const r = mcMaal(t_, p_, e_, s_, 120);   // 2 minutters måling pr. punkt
+    const r = mcMaal(t_, p_, e_, s_, OPTAELLING);
     return { x: x, v: r.n / r.t, err: Math.sqrt(Math.max(r.n, 1)) / r.t, ctx: { temp: t_, ph: p_, enz: e_, sub: s_ } };
   });
   // Punkterne dukker op ét ad gangen, så serien kan følges. Listen låses
@@ -1452,25 +1431,6 @@ function koerSerie(){
 /* ═══════════════════════════════════════════════════════════════
    7. INSTRUMENTER OG TEKST
    ═══════════════════════════════════════════════════════════════ */
-let sidsteDots = '';
-function tegnEnzymBrikker(){
-  const n = enzymer.length;
-  if (animFold.children.length !== n){
-    tom(animFold);
-    for (let i = 0; i < n; i++) animFold.appendChild(document.createElement('i'));
-  }
-  let sig = '';
-  for (let i = 0; i < n; i++){
-    const e = enzymer[i];
-    sig += e.dead ? 'd' : e.foldet ? 'f' : 'u';
-  }
-  if (sig === sidsteDots) return;
-  sidsteDots = sig;
-  for (let i = 0; i < n; i++){
-    animFold.children[i].className = sig[i] === 'd' ? 'dead' : sig[i] === 'u' ? 'uf' : '';
-  }
-}
-
 let uiUr = 0;
 function opdaterUI(dt){
   uiUr += dt;
@@ -1481,22 +1441,21 @@ function opdaterUI(dt){
   const vmax = vmaxOf(temp, ph, eLev);
   const kc = kcatOf(temp, ph);
   const km = kmOf(temp, ph);
-  const fAndel = foldetAndel(temp, ph);
+  // andelen af alle enzymer, der er foldede — klumpede tæller ikke med
+  const fAndel = foldetAndel(temp, ph) * (enzymer.length ? eLev / enzymer.length : 0);
 
   // hastighed
-  const vM = maaltV(tid);
+  const v = hastighed(temp, ph, eLev, sidsteFri);
   if (maaler){
     const rest = Math.max(0, Math.ceil(maalerSlut - tid));
     btnMaal.textContent = 'Måler … ' + rest;
   }
-  elValRate.innerHTML = (vM === null ? '–' : komma(vM, 2)) + '<small>µM/s</small>';
-  animRate.style.width = (vM === null ? 0 : Math.min(100, vM / Math.max(vmax, 1e-6) * 100)) + '%';
+  elValRate.innerHTML = komma(v, 2) + '<small>µM/s</small>';
+  animRate.style.width = Math.min(100, v / Math.max(vmax, 1e-6) * 100) + '%';
 
   // foldet enzym
-  tegnEnzymBrikker();
-  let foldede = 0;
-  for (const e of enzymer) if (e.foldet && !e.dead) foldede++;
-  elValFold.innerHTML = Math.round((enzymer.length ? foldede / enzymer.length : 0) * 100) + '<small>%</small>';
+  elValFold.innerHTML = Math.round(fAndel * 100) + '<small>%</small>';
+  animFold.style.width = (fAndel * 100) + '%';
 
   // omsat — i lukket beholder også, hvor meget substrat der er tilbage
   elValProd.textContent = omsat;
@@ -1511,21 +1470,21 @@ function opdaterUI(dt){
   el('f-kcat').textContent = komma(kc, 2);
 
   if (plotSnavset) tegnPlot(); else tegnMarkoer(false);
-  planlaegStatus(vM, fAndel);
+  planlaegStatus(v, fAndel);
   gemTilstand();
 }
 
 /* ── Skærmlæser ────────────────────────────────────────── */
 const elSr = el('sr-status');
 let srUr = 0, srSidste = '';
-function planlaegStatus(vM, fAndel){
+function planlaegStatus(v, fAndel){
   srUr += 0.1;
   if (srUr < 2.5) return;
   srUr = 0;
   const t =
     'Temperatur ' + Math.round(temp) + ' grader, pH ' + komma(ph, 1) + ', ' +
     'enzym ' + ENZ + ' mikromolær, substrat ' + (fastMode ? SUB : sidsteFri) + ' mikromolær. ' +
-    (vM === null ? 'Hastigheden måles stadig. ' : 'Målt hastighed ' + komma(vM, 2) + ' mikromolær per sekund. ') +
+    'Hastighed ' + komma(v, 2) + ' mikromolær per sekund. ' +
     Math.round(fAndel * 100) + ' procent af enzymet er foldet. ' +
     'Det aktive sted arbejder ved ' + Math.round(phFaktor(ph) * 100) +
     ' procent af sin styrke ved pH-optimum. ' +
@@ -1578,7 +1537,6 @@ function laesTilstand(){
 function roert(){
   elHint.classList.add('gone');
   afbrydMaaling();
-  nulstilVindue(tid);
   plotSnavset = true;
 }
 inpSub.addEventListener('input', () => { saetSubstratAntal(parseInt(inpSub.value, 10)); syncEtiketter(); roert(); });
@@ -1595,7 +1553,6 @@ function friskForsoeg(){
   }
   substrater.length = 0;
   for (let i = 0; i < SUB; i++) substrater.push(nytSubstrat(false));
-  sidsteDots = '';
   roert();
 }
 el('btn-frisk').addEventListener('click', friskForsoeg);
@@ -1651,7 +1608,6 @@ if (/mode=teach|projektor=1/.test(location.search)) saetProjektor(true);
 let tid = 0;                       // modeltid i sekunder
 laesTilstand();
 saetFast(fastMode);
-nulstilVindue(0);
 tegnPlot();
 
 let sidste = performance.now();
@@ -1665,13 +1621,13 @@ function frame(nu){
     sidsteFri = frieAntal();
   } else {
     tid += dt;
-    opdater(dt, tid);
+    opdater(dt);
   }
   tegn();
   opdaterUI(dt);
 
   if (maaler && tid >= maalerSlut){
-    gemPunkt(haendelser.length, maaltTid(tid), xVar === 'sub' ? maaltS() : AKSER[xVar].vaerdi());
+    gemMaaling();
     afbrydMaaling();
   }
   requestAnimationFrame(frame);
