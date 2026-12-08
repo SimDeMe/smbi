@@ -52,9 +52,9 @@
   --mono:'IBM Plex Mono',ui-monospace,monospace;
 
   --wide:'wdth' 118;
-  --max:1080px;
-  --fig:518px;         /* figurens højdebudget — sættes af
-                        scriptet "Højdebudget" nederst */
+  --max:1480px;
+  --over:206px;        /* alt over og under figurrækken: topbjælke,
+                        panelhoved og skydere */
 
   --hard:4px 4px 0 var(--ink);
   --hard-lg:7px 7px 0 var(--ink);
@@ -121,31 +121,8 @@ a{color:inherit}
 }
 .top-nav a:hover{background:#FBD3E1;border-color:var(--ink)}
 
-/* ── Sidehoved ─────────────────────────────────────────── */
+/* ── Sidens ramme ─────────────────────────────────────── */
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.head{padding:34px 0 22px;position:relative;overflow:hidden}
-.head::before{
-  content:'';position:absolute;width:380px;height:380px;border-radius:50%;
-  background:#FBD3E1;filter:blur(70px);opacity:.6;top:-200px;right:-120px;z-index:0;
-}
-.head-in{position:relative;z-index:1}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--ink);color:#FFF6E0;padding:6px 14px;border-radius:20px;
-}
-.eyebrow .blink{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
-h1{
-  font-family:var(--display);font-variation-settings:var(--wide);font-weight:800;
-  font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.03;letter-spacing:-0.032em;
-  margin:16px 0 14px;
-}
-.hi{position:relative;display:inline-block;z-index:0;white-space:nowrap}
-.hi::before{
-  content:'';position:absolute;z-index:-1;left:-8px;right:-8px;top:12%;bottom:8%;
-  background:var(--hc,var(--amber));border-radius:6px;transform:rotate(-1.3deg);
-}
-.lead{font-size:1.06rem;color:#3E4E4C;max-width:62ch}
 
 /* ── Signaturpanel: selve simuleringen ─────────────────── */
 .rig{
@@ -153,24 +130,17 @@ h1{
   background:var(--panel);
   border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;
   box-shadow:var(--hard-lg);
-  margin-top:26px;
+  margin-top:12px;
 }
-.rig-bar{height:9px;background:var(--accent)}
+.rig-bar{height:6px;background:var(--accent)}
 .rig-head{
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  padding:11px 15px;border-bottom:2px solid var(--ink);
+  padding:7px 15px;border-bottom:2px solid var(--ink);
   background:#FBD3E1;
 }
-.rig-live{display:flex;align-items:center;gap:7px}
-.rig-live .mono{color:var(--ink);font-weight:600}
-.dot{
-  width:9px;height:9px;border-radius:50%;background:var(--accent);
-  border:1.5px solid var(--ink);animation:pulse 2s ease-in-out infinite;
-}
-.rig-head .who{
-  font-family:var(--mono);font-size:0.6rem;font-weight:600;
-  letter-spacing:0.12em;text-transform:uppercase;color:#5A4451;
-  font-variant-numeric:tabular-nums;
+.rig-head h1{
+  font-family:var(--display);font-variation-settings:var(--wide);font-weight:800;
+  font-size:1.2rem;line-height:1.2;letter-spacing:-0.015em;margin-right:8px;
 }
 .rig-head .spacer{margin-left:auto}
 .btn-mini{
@@ -188,105 +158,103 @@ h1{
 }
 .btn-mini[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:2px 2px 0 var(--ink)}
 
+/* ── Arbejdsbordet: figur | graf, skydere nedenunder ───── */
+.bord{
+  --raekke:clamp(350px, calc(100svh - var(--over)), 660px);
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  grid-template-rows:var(--raekke) auto;
+  grid-template-areas:"figur graf" "skydere skydere";
+}
+.figur{grid-area:figur;display:flex;flex-direction:column;min-width:0;min-height:0}
+
 /* kanvas + overlay */
 .stage{
-  /* Højdebudget: figuren må ikke blive højere end --fig. */
-  max-width:calc(var(--fig)*820/420 + 20px);margin-inline:auto;
-  position:relative;
-  padding:10px 10px 0;
-  background:radial-gradient(circle at 1px 1px,#E6EDEB 1px,transparent 0) 0 0/16px 16px;
+  flex:1;min-height:0;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  container-type:size;margin:8px 10px 0;
 }
 canvas{
-  display:block;width:100%;height:auto;
+  display:block;width:min(100cqw, calc(100cqh * 820 / 420));height:auto;
   border:2px solid var(--ink);border-radius:12px;
   background:linear-gradient(180deg,#EAF6F0,#DCEEF6);
 }
-
 .hint{
-  position:absolute;right:22px;bottom:22px;z-index:2;pointer-events:none;
-  font-family:var(--mono);font-size:0.58rem;font-weight:600;letter-spacing:0.1em;
-  text-transform:uppercase;color:var(--ink);
-  background:rgba(255,249,238,.9);border:1.5px solid var(--ink);border-radius:14px;
+  position:absolute;left:50%;top:10px;transform:translateX(-50%);white-space:nowrap;
+  z-index:2;pointer-events:none;
+  font-family:var(--mono);font-size:0.62rem;font-weight:600;letter-spacing:0.06em;
+  color:var(--ink);
+  background:rgba(255,249,238,.94);border:1.5px solid var(--ink);border-radius:14px;
   padding:4px 10px;transition:opacity .3s;
 }
 .hint.gone{opacity:0}
 
-/* ── Instrumenter ──────────────────────────────────────── */
-.gauges{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  border-top:2px solid var(--ink);
+/* signaturforklaring lige under figuren */
+.signatur{
+  display:flex;flex-wrap:wrap;gap:3px 14px;justify-content:center;
+  padding:6px 10px;list-style:none;
+  font-family:var(--mono);font-size:0.66rem;font-weight:500;color:#3E4E4C;
 }
+.signatur li{display:inline-flex;align-items:center;gap:5px}
+.signatur svg{flex:none}
+
+/* ── Instrumenter ──────────────────────────────────────── */
+.gauges{display:flex;border-top:2px solid var(--ink)}
 .gauge{
-  padding:13px 15px 14px;border-left:2px solid var(--ink);
-  display:flex;flex-direction:column;gap:9px;
+  flex:1;min-width:0;padding:5px 10px 7px;border-left:2px solid var(--ink);
+  display:grid;grid-template-rows:auto auto auto;gap:3px;
 }
 .gauge:first-child{border-left:none}
+.gauge.skjul{display:none}
 .g-rate{background:#EDF8E4}
 .g-occ{background:#E7F4FB}
 .g-fold{background:#FFF1EC}
 .g-prod{background:#F1ECFC}
 .gauge dt{
-  font-family:var(--mono);font-size:0.57rem;font-weight:600;letter-spacing:0.12em;
-  text-transform:uppercase;color:#5A6C69;
+  font-family:var(--mono);font-size:0.57rem;font-weight:600;letter-spacing:0.08em;
+  text-transform:uppercase;color:#4A5C59;white-space:nowrap;
 }
 .gauge dd{
   font-family:var(--display);font-variation-settings:'wdth' 108;
-  font-weight:800;font-size:1.28rem;line-height:1;font-variant-numeric:tabular-nums;
+  font-weight:800;font-size:1.25rem;line-height:1.1;font-variant-numeric:tabular-nums;
+  white-space:nowrap;
 }
-.gauge dd small{font-size:0.62em;font-weight:700;color:#5A6C69;margin-left:3px}
-.g-viz{display:flex;align-items:flex-end;gap:10px;height:46px}
+.gauge dd small{font-size:0.62em;font-weight:700;color:#4A5C59;margin-left:3px}
+.g-viz{display:flex;align-items:center;height:10px}
 
-/* vandret søjle (hastighed, mætning) */
+/* vandret søjle (hastighed, mætning, omsat) */
 .col{
-  position:relative;width:100%;height:44px;flex:1;
-  border:2px solid var(--ink);border-radius:9px;overflow:hidden;
-  background:
-    repeating-linear-gradient(90deg,rgba(23,33,31,.09) 0 1.5px,transparent 1.5px 25%),
-    #fff;
+  position:relative;flex:1;height:10px;
+  border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff;
 }
 .col i{
   position:absolute;left:0;bottom:0;top:0;display:block;
   background:var(--cc,linear-gradient(90deg,#8FE07A,#5FB030));width:0%;
-  border-right:2px solid var(--ink);
   transition:width .16s linear;
-}
-.col b{
-  position:absolute;right:5px;bottom:3px;
-  font-family:var(--mono);font-size:0.5rem;font-weight:600;color:#5A6C69;letter-spacing:.06em;
-  background:rgba(255,255,255,.82);border-radius:5px;padding:0 3px;
 }
 
 /* enzymbrikker: én brik pr. enzymmolekyle */
-.edots{
-  display:flex;flex-wrap:wrap;gap:5px;align-items:center;align-content:center;
-  height:44px;flex:1;
-}
+.edots{display:flex;gap:3px;align-items:center;flex:1}
 .edots i{
-  width:12px;height:12px;border-radius:4px;flex:none;
+  width:9px;height:9px;border-radius:3px;flex:0 1 9px;
   border:1.5px solid var(--ink);background:var(--coral);
 }
 .edots i.uf{border-radius:50%;background:#CFD8D4}          /* foldet ud */
 .edots i.dead{background:#8C9C99;transform:rotate(45deg);border-radius:2px} /* klumpet */
 
-/* gennemstrømning i stedet for ophobning */
-.flowlbl{
-  display:flex;align-items:center;height:44px;flex:1;
-  border:2px dashed rgba(23,33,31,.4);border-radius:9px;padding:0 10px;
-  font-family:var(--mono);font-size:0.53rem;font-weight:600;letter-spacing:.08em;
-  text-transform:uppercase;color:#6C5A85;line-height:1.2;
-}
-.g-viz > .skjul{display:none}
-
 /* ── Måleplot ──────────────────────────────────────────── */
-.plot{border-top:2px solid var(--ink);background:#fff}
+.plot{
+  grid-area:graf;display:flex;flex-direction:column;min-width:0;min-height:0;
+  border-left:2px solid var(--ink);background:#fff;
+}
 .plot-head{
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  padding:11px 15px;border-bottom:2px solid var(--ink);background:#EDF8E4;
+  padding:7px 12px;border-bottom:2px solid var(--ink);background:#EDF8E4;
 }
 .plot-head .mono{color:#4E6349}
 .seg{display:flex;gap:5px;flex-wrap:wrap}
-.plot-acts{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap}
-.plot-svg{display:block;width:100%;height:auto;padding:10px 12px 2px}
+.plot-flade{flex:1;min-height:0;position:relative}
+.plot-svg{position:absolute;inset:0;display:block;width:100%;height:100%}
 .p-grid line{stroke:#E1EAE7;stroke-width:1}
 .p-axis line{stroke:var(--ink);stroke-width:2}
 .p-axis text{font-family:var(--mono);font-size:11px;font-weight:500;fill:#5A6C69;letter-spacing:.06em}
@@ -297,30 +265,31 @@ canvas{
 .p-pt{stroke:var(--ink);stroke-width:1.6}
 .p-err{stroke:var(--ink);stroke-width:1.3;opacity:.55}
 .p-mark{stroke:var(--ink);stroke-width:2}
-.plot-legend{
-  border-top:2px solid var(--ink);
-  padding:10px 15px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;background:#fff;
+.plot-acts{
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  padding:6px 12px 4px;border-top:2px solid var(--ink);
 }
+.plot-legend{padding:2px 12px 7px;display:flex;gap:2px 12px;flex-wrap:wrap;align-items:center}
 .key{
-  display:inline-flex;align-items:center;gap:7px;
-  font-family:var(--mono);font-size:0.58rem;font-weight:600;letter-spacing:0.1em;
-  text-transform:uppercase;color:#4A5A57;
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:0.62rem;font-weight:500;color:#3E4E4C;
 }
 .key svg{flex:none}
 
 /* ── Kontrolpanel ──────────────────────────────────────── */
 .knobs{
+  grid-area:skydere;
   border-top:2px solid var(--ink);background:var(--paper-2);
-  padding:18px 15px 20px;
-  display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;
+  padding:8px 15px 10px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px;
 }
-.knob{display:flex;flex-direction:column;gap:7px}
+.knob{display:flex;flex-direction:column;gap:3px}
 .knob-top{display:flex;align-items:baseline;gap:10px}
-.knob-top .mono{color:#5A6C69;font-size:0.62rem}
+.knob-top .mono{color:#4A5C59;font-size:0.62rem}
 .knob-val{
   margin-left:auto;font-family:var(--display);font-variation-settings:'wdth' 108;
-  font-weight:800;font-size:1rem;font-variant-numeric:tabular-nums;
-  background:#fff;border:2px solid var(--ink);border-radius:16px;padding:1px 11px;
+  font-weight:800;font-size:0.92rem;font-variant-numeric:tabular-nums;
+  background:#fff;border:2px solid var(--ink);border-radius:16px;padding:0 10px;
   white-space:nowrap;
 }
 input[type=range]{
@@ -348,15 +317,19 @@ input[type=range]::-moz-range-thumb{
 #inp-temp{--track:linear-gradient(90deg,#9BE0F5,#FFB300,#FF6A3D);--kc:var(--coral)}
 #inp-ph{--track:linear-gradient(90deg,#FF6A3D,#FFB300,#5FB030,#0E86C8,#7A4FD6);--kc:var(--grape)}
 
-/* ── Fakta-fod ─────────────────────────────────────────── */
-.facts{
-  border-top:2px solid var(--ink);background:#fff;
-  padding:12px 15px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;
+/* ── Fold-ud: forklaring, tal og antagelser ─────────────── */
+.mere{border-top:2px solid var(--ink);background:#fff}
+.mere summary{
+  cursor:pointer;padding:9px 15px;
+  font-family:var(--display);font-weight:700;font-size:0.9rem;
 }
+.mere-in{padding:2px 15px 16px;display:grid;gap:12px;max-width:78ch;font-size:0.98rem}
+.mere-in ul{padding-left:20px}
+.facts{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 .fact{
   display:inline-flex;align-items:center;gap:8px;
-  background:var(--paper);border:2px solid var(--ink);border-radius:22px;padding:5px 13px;
-  font-family:var(--mono);font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  background:var(--paper);border:2px solid var(--ink);border-radius:22px;padding:4px 13px;
+  font-family:var(--mono);font-size:0.62rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
 }
 .fact::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--fc,var(--slate));border:1.5px solid var(--ink)}
 .fact b{font-family:var(--display);font-size:0.84rem;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums}
@@ -381,48 +354,47 @@ input[type=range]::-moz-range-thumb{
 .foot-links a:nth-child(2):hover{background:var(--amber);border-color:var(--amber);color:var(--ink)}
 .foot-links a:nth-child(3):hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
 
-/* ── Projektortilstand ──────────────────────────────────── */
+/* ── Projektortilstand og indlejring ────────────────────── */
 body[data-projektor="1"] .top,
-body[data-projektor="1"] .head,
 body[data-projektor="1"] .foot{display:none}
+body[data-projektor="1"],body[data-indlejret="1"]{--over:150px}
+body[data-projektor="1"]{--over:170px}
 body[data-projektor="1"] .wrap{max-width:none;padding:0 14px}
-body[data-projektor="1"] .rig{margin-top:14px;box-shadow:var(--hard)}
-body[data-projektor="1"] .gauge dt{font-size:0.76rem}
-body[data-projektor="1"] .gauge dd{font-size:1.9rem}
-body[data-projektor="1"] .gauge dd small{font-size:0.9rem}
-body[data-projektor="1"] .knob-top .mono{font-size:0.82rem}
+body[data-projektor="1"] .rig{box-shadow:var(--hard)}
+body[data-projektor="1"] .bord{--raekke:clamp(350px, calc(100svh - var(--over)), 1100px)}
+body[data-projektor="1"] .gauge dt{font-size:0.72rem}
+body[data-projektor="1"] .gauge dd{font-size:1.8rem}
+body[data-projektor="1"] .knob-top .mono{font-size:0.78rem}
 body[data-projektor="1"] .knob-val{font-size:1.05rem}
-body[data-projektor="1"] .fact{font-size:0.74rem}
-body[data-projektor="1"] .fact b{font-size:0.92rem}
-body[data-projektor="1"] .plot-head .mono,
-body[data-projektor="1"] .key{font-size:0.74rem}
+body[data-projektor="1"] .signatur,
+body[data-projektor="1"] .key{font-size:0.8rem}
 
-/* ── Responsivt ────────────────────────────────────────── */
-@media (max-width:820px){
-  .gauges{grid-template-columns:1fr 1fr}
-  .gauge:nth-child(3){border-left:none}
-  .gauge:nth-child(n+3){border-top:2px solid var(--ink)}
-  .plot-acts{margin-left:0}
-}
-@media (max-width:700px){
-  /* plottet får sin egen vandrette rulning frem for at klemme akserne sammen */
-  .plot-scroll{overflow-x:auto}
-  .plot-svg{min-width:660px}
+/* ── Smalle vinduer: det hele under hinanden ───────────── */
+@media (max-width:900px){
+  .bord{
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto;
+    grid-template-areas:"figur" "skydere" "graf";
+  }
+  .stage{container-type:normal;flex:none}
+  canvas{width:100%}
+  .gauges{flex-wrap:wrap}
+  .gauge{flex:1 1 40%}
+  .knobs{grid-template-columns:1fr 1fr}
+  .plot{border-left:none;border-top:2px solid var(--ink)}
+  .plot-flade{flex:none;height:300px}
 }
 @media (max-width:620px){
   body{font-size:16px}
   .wrap,.top-in,.foot-in{padding-left:16px;padding-right:16px}
-  .head{padding:24px 0 18px}
   .rig{border-radius:14px;box-shadow:var(--hard)}
   .knobs{grid-template-columns:1fr}
   .hint{display:none}
-  .gauge dd{font-size:1.1rem}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
 @media print{
-  .top,.foot,.plot-acts,.seg,.rig-head .btn-mini,.btn-reset{display:none!important}
+  .top,.foot,.plot-acts,.seg,.rig-head .btn-mini{display:none!important}
   .rig{box-shadow:none}
 }
 </style>
@@ -500,135 +472,144 @@ body[data-projektor="1"] .key{font-size:0.74rem}
 </header>
 
 <main>
-  <div class="wrap head">
-    <div class="head-in">
-      <span class="eyebrow mono"><span class="blink"></span>Biologi B · enzymkinetik</span>
-      <h1>Hvad bestemmer <span class="hi" style="--hc:#FBD3E1">reaktionshastigheden</span>?</h1>
-      <p class="lead">Beholderen holder substrat- og enzymkoncentrationen fast: hver gang et substrat bliver omdannet, tilsættes et nyt, og produktet skylles ud. Derfor står hastigheden stille, så den kan aflæses og måles. Skru på de fire faktorer, mål punkter, og se Michaelis-Menten-kurven, temperaturoptimum og pH-optimum vokse frem.</p>
-    </div>
-  </div>
-
   <div class="wrap">
     <section class="rig">
       <div class="rig-bar"></div>
       <div class="rig-head">
-        <span class="rig-live"><span class="dot"></span><span class="mono">Live model</span></span>
-        <span class="who" id="who-counts">6 <span class="enhed">µM</span> enzym · 40 <span class="enhed">µM</span> substrat</span>
+        <h1>Hvad bestemmer reaktionshastigheden?</h1>
         <span class="spacer"></span>
         <button type="button" class="btn-mini" id="btn-fast" aria-pressed="true"
                 title="Til: koncentrationerne holdes konstante. Fra: lukket beholder, hvor substratet bliver brugt op">Fast koncentration</button>
+        <button type="button" class="btn-mini" id="btn-pause" aria-pressed="false"
+                title="Frys molekylerne">Pause</button>
         <button type="button" class="btn-mini" id="btn-frisk"
                 title="Nyt, ubrugt enzym og nulstillet produkttæller">Frisk forsøg</button>
         <button type="button" class="btn-mini" id="btn-projektor" aria-pressed="false"
                 title="Skjul sidens krom og forstør aflæsningerne">Projektor</button>
       </div>
 
-      <div class="stage" id="stage">
-        <canvas id="simCanvas" width="820" height="420" role="img"
-                aria-label="Beholder med enzymmolekyler og substrat. Substraterne binder sig i enzymets aktive sted, og en del af dem spaltes til to produktstykker. Ved høj temperatur folder enzymerne sig ud og kan ikke længere binde substrat. Væk fra pH-optimum trækker klemmerne i det aktive sted sig sammen og bliver blege, så substratet stadig bindes, men sjældnere omdannes."></canvas>
-        <div class="hint" id="hint">Skru på skyderne, og mål punkter ↓</div>
-      </div>
-
-      <dl class="gauges">
-        <div class="gauge g-rate">
-          <dt>Hastighed v (målt)</dt>
-          <div class="g-viz">
-            <div class="col"><i id="anim-rate" style="--cc:linear-gradient(90deg,#8FE07A,#5FB030)"></i><b id="lbl-vmax">V<sub>max</sub> 5,2</b></div>
+      <div class="bord">
+        <div class="figur">
+          <div class="stage" id="stage">
+            <canvas id="simCanvas" width="820" height="420" role="img"
+                    aria-label="Beholder med enzymmolekyler og substrat. Substraterne binder sig i enzymets aktive sted, og en del af dem spaltes til to produktstykker. Ved høj temperatur folder enzymerne sig ud og kan ikke længere binde substrat. Væk fra pH-optimum trækker klemmerne i det aktive sted sig sammen og bliver blege, så substratet stadig bindes, men sjældnere omdannes."></canvas>
+            <div class="hint" id="hint">Træk i en skyder, og tryk «Mål punkt»</div>
           </div>
-          <dd id="val-rate">–<small>µM/s</small></dd>
+
+          <ul class="signatur">
+            <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#FF6A3D" stroke="#17211F" stroke-width="1.5"/></svg>Enzym</li>
+            <li><svg width="14" height="14" aria-hidden="true"><ellipse cx="7" cy="8" rx="6" ry="4" fill="#C2CBC6" stroke="#17211F" stroke-width="1.5"/></svg>Udfoldet enzym</li>
+            <li><svg width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" rx="2" fill="#4FC3F7" stroke="#17211F" stroke-width="1.5"/></svg>Substrat</li>
+            <li><svg width="14" height="14" aria-hidden="true"><path d="M7 2 L12.5 12 H1.5 Z" fill="#A98BEC" stroke="#17211F" stroke-width="1.5"/></svg>Produkt</li>
+            <li>1 substrat = 1 µM</li>
+          </ul>
+
+          <dl class="gauges">
+            <div class="gauge g-rate" title="Søjlen viser v som andel af Vmax">
+              <dt>Hastighed <span class="enhed">v</span></dt>
+              <dd id="val-rate">–<small>µM/s</small></dd>
+              <div class="g-viz"><div class="col"><i id="anim-rate" style="--cc:linear-gradient(90deg,#8FE07A,#5FB030)"></i></div></div>
+            </div>
+
+            <div class="gauge g-occ">
+              <dt>Enzym med substrat</dt>
+              <dd id="val-occ">0<small>%</small></dd>
+              <div class="g-viz"><div class="col"><i id="anim-occ" style="--cc:linear-gradient(90deg,#9BD7F3,#0E86C8)"></i></div></div>
+            </div>
+
+            <div class="gauge g-fold">
+              <dt>Foldet enzym</dt>
+              <dd id="val-fold">100<small>%</small></dd>
+              <div class="g-viz"><div class="edots" id="anim-fold" aria-hidden="true"></div></div>
+            </div>
+
+            <div class="gauge g-prod skjul" id="g-prod">
+              <dt>Substrat tilbage</dt>
+              <dd id="val-rest">40<small>µM</small></dd>
+              <div class="g-viz" title="Andel omsat"><div class="col"><i id="anim-prodbar" style="--cc:linear-gradient(90deg,#C7A8F5,#7A4FD6)"></i></div></div>
+            </div>
+          </dl>
         </div>
 
-        <div class="gauge g-occ">
-          <dt>Enzym med substrat</dt>
-          <div class="g-viz">
-            <div class="col"><i id="anim-occ" style="--cc:linear-gradient(90deg,#9BD7F3,#0E86C8)"></i><b id="lbl-occ">ES / E<sub>tot</sub></b></div>
-          </div>
-          <dd id="val-occ">0<small>%</small></dd>
+        <div class="knobs">
+          <label class="knob" for="inp-sub">
+            <span class="knob-top"><span class="mono">Substrat [S]</span><span class="knob-val" id="lbl-sub">40 µM</span></span>
+            <input type="range" id="inp-sub" min="5" max="120" step="5" value="40">
+          </label>
+          <label class="knob" for="inp-enz">
+            <span class="knob-top"><span class="mono">Enzym [E]</span><span class="knob-val" id="lbl-enz">6 µM</span></span>
+            <input type="range" id="inp-enz" min="1" max="12" step="1" value="6">
+          </label>
+          <label class="knob" for="inp-temp">
+            <span class="knob-top"><span class="mono">Temperatur</span><span class="knob-val" id="lbl-temp">37 °C</span></span>
+            <input type="range" id="inp-temp" min="0" max="80" step="1" value="37">
+          </label>
+          <label class="knob" for="inp-ph">
+            <span class="knob-top"><span class="mono"><span class="enhed">pH</span>-værdi</span><span class="knob-val" id="lbl-ph">7,0</span></span>
+            <input type="range" id="inp-ph" min="1" max="14" step="0.1" value="7.0">
+          </label>
         </div>
 
-        <div class="gauge g-fold">
-          <dt>Foldet, aktivt enzym</dt>
-          <div class="g-viz">
-            <div class="edots" id="anim-fold" aria-hidden="true"></div>
+        <div class="plot">
+          <div class="plot-head">
+            <span class="mono"><span class="enhed">v</span> mod</span>
+            <div class="seg" role="group" aria-label="Vælg hvilken faktor der er på x-aksen">
+              <button type="button" class="btn-mini" data-x="sub"  aria-pressed="true">Substrat</button>
+              <button type="button" class="btn-mini" data-x="enz"  aria-pressed="false">Enzym</button>
+              <button type="button" class="btn-mini" data-x="temp" aria-pressed="false">Temperatur</button>
+              <button type="button" class="btn-mini" data-x="ph"   aria-pressed="false">pH</button>
+            </div>
           </div>
-          <dd id="val-fold">100<small>%</small></dd>
-        </div>
 
-        <div class="gauge g-prod">
-          <dt>Omsat i alt</dt>
-          <div class="g-viz">
-            <div class="col skjul" id="col-prod"><i id="anim-prodbar" style="--cc:linear-gradient(90deg,#C7A8F5,#7A4FD6)"></i><b id="lbl-prod">0 % omsat</b></div>
-            <div class="flowlbl" id="flow-lbl">Produktet skylles ud</div>
+          <div class="plot-flade">
+            <svg class="plot-svg" id="plot" role="img" aria-labelledby="plot-title" aria-describedby="plot-desc">
+              <title id="plot-title">Reaktionshastighed som funktion af substratkoncentration</title>
+              <desc id="plot-desc"></desc>
+              <g class="p-grid" id="p-grid"></g>
+              <g id="p-guides"></g>
+              <path class="p-curve" id="p-curve" d=""></path>
+              <g id="p-points"></g>
+              <g id="p-marker"></g>
+              <g class="p-axis" id="p-axis"></g>
+            </svg>
           </div>
-          <dd id="val-prod">0<small>µM</small></dd>
-        </div>
-      </dl>
 
-      <div class="plot">
-        <div class="plot-head">
-          <span class="mono">Hastighed som funktion af</span>
-          <div class="seg" role="group" aria-label="Vælg hvilken faktor der er på x-aksen">
-            <button type="button" class="btn-mini" data-x="sub"  aria-pressed="true">Substrat</button>
-            <button type="button" class="btn-mini" data-x="enz"  aria-pressed="false">Enzym</button>
-            <button type="button" class="btn-mini" data-x="temp" aria-pressed="false">Temperatur</button>
-            <button type="button" class="btn-mini" data-x="ph"   aria-pressed="false">pH</button>
-          </div>
           <div class="plot-acts">
             <button type="button" class="btn-mini" id="btn-maal" title="Mål hastigheden i beholderen i 8 sekunder og sæt punktet på kurven">Mål punkt</button>
             <button type="button" class="btn-mini" id="btn-serie" title="Kør hele måleserien i hurtigt tempo">Kør serie</button>
             <button type="button" class="btn-mini" id="btn-ryd">Ryd</button>
           </div>
-        </div>
-
-        <div class="plot-scroll">
-          <svg class="plot-svg" id="plot" viewBox="0 0 820 290"
-               role="img" aria-labelledby="plot-title" aria-describedby="plot-desc">
-            <title id="plot-title">Reaktionshastighed som funktion af substratkoncentration</title>
-            <desc id="plot-desc"></desc>
-            <g class="p-grid" id="p-grid"></g>
-            <g id="p-guides"></g>
-            <path class="p-curve" id="p-curve" d=""></path>
-            <g id="p-points"></g>
-            <g id="p-marker"></g>
-            <g class="p-axis" id="p-axis"></g>
-          </svg>
-        </div>
-
-        <div class="plot-legend">
-          <span class="key"><svg width="24" height="10" aria-hidden="true"><line x1="1" y1="5" x2="23" y2="5" stroke="#17211F" stroke-width="2.6"/></svg>Modellens kurve</span>
-          <span class="key"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="#E8336D" stroke="#17211F" stroke-width="1.6"/></svg>Målt her</span>
-          <span class="key"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="#fff" stroke="#17211F" stroke-width="1.6"/></svg>Målt under andre forhold</span>
-          <span class="key"><svg width="14" height="14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" fill="none" stroke="#17211F" stroke-width="2"/></svg>Beholderen lige nu</span>
-          <span class="key"><svg width="24" height="10" aria-hidden="true"><line x1="1" y1="5" x2="23" y2="5" stroke="#7A4FD6" stroke-width="1.6" stroke-dasharray="5 4"/></svg>V<sub>max</sub> og K<sub>M</sub></span>
+          <div class="plot-legend">
+            <span class="key"><svg width="18" height="10" aria-hidden="true"><line x1="1" y1="5" x2="17" y2="5" stroke="#17211F" stroke-width="2.6"/></svg>Modellens kurve</span>
+            <span class="key"><svg width="13" height="13" aria-hidden="true"><rect x="1.5" y="1.5" width="10" height="10" fill="none" stroke="#17211F" stroke-width="2"/></svg>Modellen nu</span>
+            <span class="key"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="3.4" fill="#FFB300" stroke="#17211F" stroke-width="1.6"/></svg>Målt lige nu</span>
+            <span class="key"><svg width="13" height="13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="#E8336D" stroke="#17211F" stroke-width="1.6"/></svg>Dit punkt</span>
+            <span class="key"><svg width="13" height="13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="#fff" stroke="#17211F" stroke-width="1.6"/></svg>Punkt fra andre forhold</span>
+            <span class="key" id="key-guide"><svg width="18" height="10" aria-hidden="true"><line x1="1" y1="5" x2="17" y2="5" stroke="#7A4FD6" stroke-width="1.6" stroke-dasharray="5 4"/></svg><span>V<sub>max</sub> og K<sub>M</sub></span></span>
+          </div>
         </div>
       </div>
 
-      <div class="knobs">
-        <label class="knob" for="inp-sub">
-          <span class="knob-top"><span class="mono">Substratkoncentration [S]</span><span class="knob-val" id="lbl-sub">40 µM</span></span>
-          <input type="range" id="inp-sub" min="5" max="120" step="5" value="40">
-        </label>
-        <label class="knob" for="inp-enz">
-          <span class="knob-top"><span class="mono">Enzymkoncentration [E]</span><span class="knob-val" id="lbl-enz">6 µM</span></span>
-          <input type="range" id="inp-enz" min="1" max="12" step="1" value="6">
-        </label>
-        <label class="knob" for="inp-temp">
-          <span class="knob-top"><span class="mono">Temperatur</span><span class="knob-val" id="lbl-temp">37 °C</span></span>
-          <input type="range" id="inp-temp" min="0" max="80" step="1" value="37">
-        </label>
-        <label class="knob" for="inp-ph">
-          <span class="knob-top"><span class="mono"><span class="enhed">pH</span>-værdi</span><span class="knob-val" id="lbl-ph">7,0</span></span>
-          <input type="range" id="inp-ph" min="1" max="14" step="0.1" value="7.0">
-        </label>
-      </div>
-
-      <div class="facts">
-        <span class="fact" style="--fc:var(--lime)"><span class="enhed">V<sub>max</sub></span> <b id="f-vmax">5,2</b> <span class="enhed">µM/s</span></span>
-        <span class="fact" style="--fc:var(--grape)"><span class="enhed">K<sub>M</sub></span> <b id="f-km">36</b> <span class="enhed">µM</span></span>
-        <span class="fact" style="--fc:var(--coral)"><span class="enhed">k<sub>cat</sub></span> <b id="f-kcat">0,87</b> <span class="enhed">s⁻¹</span></span>
-        <span class="fact" style="--fc:var(--amber)">Temperaturoptimum <b>≈ 40 °C</b></span>
-        <span class="fact" style="--fc:var(--blue)"><span><span class="enhed">pH</span>-optimum</span> <b>7,0</b></span>
-      </div>
+      <details class="mere">
+        <summary>Sådan virker forsøget · modellens tal og antagelser</summary>
+        <div class="mere-in">
+          <p>Beholderen holder substrat- og enzymkoncentrationen fast: hver gang et substrat bliver omdannet, tilsættes et nyt, og produktet skylles ud. Derfor står hastigheden stille, så den kan aflæses og måles. Skru på de fire faktorer, mål punkter, og sammenlign dem med Michaelis-Menten-kurven og optima for temperatur og <span class="enhed">pH</span>.</p>
+          <ul>
+            <li>Det er en idealiseret model af et tænkt enzym, ikke måledata for et bestemt enzym.</li>
+            <li>Et substrat i figuren svarer til 1 µM.</li>
+            <li>Med «Fast koncentration» slået til kan et udfoldet enzym folde sig sammen igen.</li>
+            <li>Slår du den fra, bruges substratet op, og et enzym, der har været udfoldet i 25 sekunder, klumper uigenkaldeligt sammen.</li>
+          </ul>
+          <div class="facts">
+            <span class="fact" style="--fc:var(--lime)"><span class="enhed">V<sub>max</sub></span> <b id="f-vmax">5,2</b> <span class="enhed">µM/s</span></span>
+            <span class="fact" style="--fc:var(--grape)"><span class="enhed">K<sub>M</sub></span> <b id="f-km">36</b> <span class="enhed">µM</span></span>
+            <span class="fact" style="--fc:var(--coral)"><span class="enhed">k<sub>cat</sub></span> <b id="f-kcat">0,87</b> <span class="enhed">s⁻¹</span></span>
+            <span class="fact" style="--fc:var(--amber)">Temperaturoptimum <b>≈ 40 °C</b></span>
+            <span class="fact" style="--fc:var(--blue)"><span><span class="enhed">pH</span>-optimum</span> <b>7,0</b></span>
+            <span class="fact" style="--fc:var(--grape)">Omsat i alt <b id="val-prod">0</b> <span class="enhed">µM</span></span>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- Instrumenterne opdateres mange gange i sekundet og kan derfor ikke selv
@@ -657,7 +638,7 @@ body[data-projektor="1"] .key{font-size:0.74rem}
 (function(){try{if(window.top!==window.self){
   document.getElementById('site-top').style.display='none';
   document.querySelector('.foot').style.display='none';
-  document.querySelector('.head').style.display='none';
+  document.body.setAttribute('data-indlejret','1');
 }}catch(x){}})();
 </script>
 
@@ -749,11 +730,12 @@ const inpPh   = document.getElementById('inp-ph');
 
 const el = id => document.getElementById(id);
 const elValRate = el('val-rate'), elValOcc = el('val-occ'),
-      elValFold = el('val-fold'), elValProd = el('val-prod');
+      elValFold = el('val-fold'), elValProd = el('val-prod'),
+      elValRest = el('val-rest');
 const animRate = el('anim-rate'), animOcc = el('anim-occ'),
       animFold = el('anim-fold'), animProdBar = el('anim-prodbar');
 const elHint = el('hint'),
-      elWho = el('who-counts'), elColProd = el('col-prod'), elFlowLbl = el('flow-lbl');
+      elGProd = el('g-prod');
 
 let fastMode = true;                       // konstante koncentrationer
 let ENZ = parseInt(inpEnz.value, 10);
@@ -851,7 +833,6 @@ function syncEtiketter(){
   el('lbl-sub').textContent  = SUB + ' µM';
   el('lbl-temp').textContent = Math.round(temp) + ' °C';
   el('lbl-ph').textContent   = ph.toFixed(1).replace('.', ',');
-  elWho.innerHTML = ENZ + ' <span class="enhed">µM</span> enzym · ' + (fastMode ? SUB : frieAntal()) + ' <span class="enhed">µM</span> substrat';
 }
 
 /* ── Binding og frigivelse ──────────────────────────────── */
@@ -1057,8 +1038,8 @@ function baggrund(){
   if (fastMode){
     // ind- og udløb, så det er tydeligt hvorfor koncentrationen står stille
     ctx.save();
-    ctx.font = '600 11px ' + "'IBM Plex Mono',monospace";
-    ctx.fillStyle = 'rgba(23,33,31,.42)';
+    ctx.font = '600 13px ' + "'IBM Plex Mono',monospace";
+    ctx.fillStyle = 'rgba(23,33,31,.55)';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
     ctx.fillText('SUBSTRAT IND ›', 14, 14);
@@ -1256,7 +1237,8 @@ function sammeForhold(a){
   return ok('temp', 1.5) && ok('ph', 0.25) && ok('enz', 0.5) && ok('sub', 4);
 }
 
-const PX0 = 68, PX1 = 802, PY0 = 16, PY1 = 244;
+const PX0 = 62, PY0 = 14;
+let PX1 = 802, PY1 = 244;          // sættes efter grafens faktiske størrelse
 const svgNS = 'http://www.w3.org/2000/svg';
 function svgEl(tag, attrs, tekst){
   const n = document.createElementNS(svgNS, tag);
@@ -1280,6 +1262,12 @@ function tegnPlot(){
   const A = AKSER[xVar];
   const gGrid = el('p-grid'), gGuides = el('p-guides'), gPts = el('p-points'), gAx = el('p-axis');
   tom(gGrid); tom(gGuides); tom(gPts); tom(gAx);
+
+  const svg = el('plot');
+  const bredde = Math.max(280, svg.clientWidth), hoejde = Math.max(180, svg.clientHeight);
+  svg.setAttribute('viewBox', '0 0 ' + bredde + ' ' + hoejde);
+  PX1 = bredde - 14; PY1 = hoejde - 44;
+  el('key-guide').style.visibility = xVar === 'sub' ? '' : 'hidden';
 
   // kurvepunkter
   const N = 140, xs = [], vs = [];
@@ -1354,11 +1342,11 @@ function tegnPlot(){
     gAx.appendChild(svgEl('text', { x: X, y: PY1 + 18, 'text-anchor': 'middle' }, String(Math.round(x))));
   }
   gAx.appendChild(svgEl('text', {
-    class: 'ax', x: (PX0 + PX1) / 2, y: PY1 + 40, 'text-anchor': 'middle'
+    class: 'ax', x: (PX0 + PX1) / 2, y: PY1 + 36, 'text-anchor': 'middle'
   }, A.navn + (A.enhed ? ' / ' + A.enhed : '')));
   gAx.appendChild(svgEl('text', {
-    class: 'ax', x: 16, y: (PY0 + PY1) / 2, 'text-anchor': 'middle',
-    transform: 'rotate(-90 16 ' + ((PY0 + PY1) / 2) + ')'
+    class: 'ax', x: 14, y: (PY0 + PY1) / 2, 'text-anchor': 'middle',
+    transform: 'rotate(-90 14 ' + ((PY0 + PY1) / 2) + ')'
   }, 'Hastighed v / µM·s⁻¹'));
 
   el('plot-title').textContent = 'Reaktionshastighed som funktion af ' + A.navn.toLowerCase();
@@ -1398,6 +1386,7 @@ const btnMaal = el('btn-maal'), btnSerie = el('btn-serie');
 
 function startMaaling(){
   if (maaler) return;
+  saetPause(false);                   // en måling kræver, at tiden går
   maaler = true; maalerSlut = tid + VINDUE;
   nulstilVindue(tid);
   btnMaal.setAttribute('aria-pressed', 'true');
@@ -1511,7 +1500,6 @@ function opdaterUI(dt){
   }
   elValRate.innerHTML = (vM === null ? '–' : komma(vM, 2)) + '<small>µM/s</small>';
   animRate.style.width = (vM === null ? 0 : Math.min(100, vM / Math.max(vmax, 1e-6) * 100)) + '%';
-  el('lbl-vmax').innerHTML = 'V<sub>max</sub> ' + komma(vmax, 2);
 
   // mætning
   let bundne = 0, foldede = 0;
@@ -1524,20 +1512,17 @@ function opdaterUI(dt){
   tegnEnzymBrikker();
   elValFold.innerHTML = Math.round((enzymer.length ? foldede / enzymer.length : 0) * 100) + '<small>%</small>';
 
-  // omsat — i lukket beholder er det andelen af alt substrat, der er omdannet
-  elValProd.innerHTML = omsat + '<small>µM</small>';
+  // omsat — i lukket beholder også, hvor meget substrat der er tilbage
+  elValProd.textContent = omsat;
   if (!fastMode){
-    const andel = omsat / Math.max(1, omsat + substrater.length) * 100;
-    animProdBar.style.width = andel + '%';
-    el('lbl-prod').textContent = Math.round(andel) + ' % omsat';
+    elValRest.innerHTML = sidsteFri + '<small>µM</small>';
+    animProdBar.style.width = (omsat / Math.max(1, omsat + substrater.length) * 100) + '%';
   }
 
   // fakta
   el('f-vmax').textContent = komma(vmax, 2);
   el('f-km').textContent   = Math.round(km);
   el('f-kcat').textContent = komma(kc, 2);
-
-  elWho.innerHTML = ENZ + ' <span class="enhed">µM</span> enzym · ' + (fastMode ? SUB : sidsteFri) + ' <span class="enhed">µM</span> substrat';
 
   if (plotSnavset) tegnPlot(); else tegnMarkoer(false);
   planlaegStatus(vM, occ, fAndel);
@@ -1634,8 +1619,7 @@ const btnFast = el('btn-fast');
 function saetFast(til){
   fastMode = til;
   btnFast.setAttribute('aria-pressed', til ? 'true' : 'false');
-  elColProd.classList.toggle('skjul', til);
-  elFlowLbl.classList.toggle('skjul', !til);
+  elGProd.classList.toggle('skjul', til);
   if (til){ for (const f of stykker) if (f.liv === Infinity) f.liv = rand(0.6, 2.6); topOp(); }
   else { for (const f of stykker) f.liv = Infinity; }
   syncEtiketter();
@@ -1652,9 +1636,19 @@ function saetXVar(x){
   });
   plotSnavset = true;
 }
-btnMaal.addEventListener('click', () => { maaler ? afbrydMaaling() : startMaaling(); });
-btnSerie.addEventListener('click', koerSerie);
+btnMaal.addEventListener('click', () => { elHint.classList.add('gone'); maaler ? afbrydMaaling() : startMaaling(); });
+btnSerie.addEventListener('click', () => { elHint.classList.add('gone'); koerSerie(); });
 el('btn-ryd').addEventListener('click', () => { punkter[xVar].length = 0; plotSnavset = true; });
+
+const btnPause = el('btn-pause');
+let pause = false;
+function saetPause(til){
+  pause = til;
+  btnPause.setAttribute('aria-pressed', til ? 'true' : 'false');
+}
+btnPause.addEventListener('click', () => saetPause(!pause));
+
+new ResizeObserver(() => { plotSnavset = true; }).observe(el('plot'));
 
 const btnProjektor = el('btn-projektor');
 function saetProjektor(til){
@@ -1679,9 +1673,15 @@ let sidste = performance.now();
 function frame(nu){
   const dt = Math.max(0, Math.min(0.05, (nu - sidste) / 1000));
   sidste = nu;
-  tid += dt;
-
-  opdater(dt, tid);
+  if (pause){
+    // tiden står stille, men skyderne skal stadig kunne ses i figur og graf
+    if (fastMode) topOp();
+    for (const s of substrater) if (s.vaek) s.ind = 0; else s.ind = 1;
+    sidsteFri = frieAntal();
+  } else {
+    tid += dt;
+    opdater(dt, tid);
+  }
   tegn();
   opdaterUI(dt);
 
@@ -1694,67 +1694,6 @@ function frame(nu){
 requestAnimationFrame(frame);
 </script>
 
-<!-- ── Højdebudget ──────────────────────────────────────
-     Figuren blev før målt efter spaltens bredde alene, og så voksede
-     panelet ud over skærmen: figur, instrumenter og skydere kunne ikke
-     ses på én gang. Her måles i stedet, hvad panelet bruger til alt
-     andet end figuren, og resten af skærmhøjden lægges i --fig.
-     Budgettet kan kun gøre figuren mindre — aldrig større end spalten
-     i forvejen tillod — og det rører den slet ikke, hvis panelet
-     alligevel ikke kan komme til at passe.                          -->
-<script>
-(function(){
-  const rig = document.querySelector('.rig');
-  const fig = document.querySelector('#simCanvas');
-  if(!rig || !fig) return;
-  const bjaelke = document.querySelector('.top');
-  const MIN = 240, MAKS = 620, LUFT = 16;
-  let sidst = 0, panel = 0, ventende = false;
-
-  function saet(h){
-    if(h === sidst) return;
-    sidst = h;
-    rig.style.setProperty('--fig', h + 'px');
-    /* Sider, der selv sætter lærredets størrelse, skal måle om. */
-    if(window.tilpasFigur) window.tilpasFigur();
-  }
-
-  function maal(){
-    /* Først slippes figuren fri: så er "alt andet end figuren" det
-       samme tal, uanset hvad budgettet gav sidste gang. Uden det ville
-       en sidespalte, der er højere end figuren, presse budgettet i bund. */
-    saet(MAKS);
-    const krom = bjaelke && getComputedStyle(bjaelke).display !== 'none'
-               ? bjaelke.getBoundingClientRect().height : 0;   /* den klæbende topbjælke */
-    const rum  = innerHeight - krom - LUFT;                    /* det, panelet må fylde */
-    const fast = rig.getBoundingClientRect().height - fig.getBoundingClientRect().height;
-    const h    = Math.round(rum - fast);
-    if(h < MAKS){
-      saet(Math.max(MIN, h));
-      /* Hjalp det ikke — fx fordi en sidespalte er højere end figuren —
-         så får figuren pladsen igen. */
-      if(rig.getBoundingClientRect().height > rum + 24) saet(MAKS);
-    }
-    panel = rig.getBoundingClientRect().height;
-  }
-
-  function planlaeg(){
-    if(ventende) return;
-    ventende = true;
-    requestAnimationFrame(function(){ ventende = false; maal(); });
-  }
-
-  maal();
-  addEventListener('resize', planlaeg);
-  addEventListener('load', planlaeg);            /* moduler indlæses efter dette script */
-  if(document.fonts) document.fonts.ready.then(planlaeg);
-  /* Panelets faste dele kan skifte højde undervejs (trin, tekst, projektor).
-     Vores egne ændringer springes over — dem kender vi højden på. */
-  new ResizeObserver(function(){
-    if(Math.abs(rig.getBoundingClientRect().height - panel) > 1) planlaeg();
-  }).observe(rig);
-})();
-</script>
 <script src="/feedback.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f49c99760bf64175af7710d1eb47b1ea"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
