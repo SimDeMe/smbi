@@ -1,0 +1,110 @@
+# Enzymer: progression på biologi C, B og A (stx)
+
+Opgjort 9. december 2026 ud fra læreplanens vejledning og de lærebøger, vi har
+adgang til.
+
+**Den korte udgave:** C handler om, *hvad* et enzym er, B om, *hvorfor* det
+virker, som det gør, og A om *klassificering og regulering*.
+
+## Læreplanens kernestof
+
+Læreplanerne er fra 2017, vejledningen fra juni 2023.
+
+| Niveau | Kernestof om enzymer |
+|---|---|
+| C | overordnet opbygning og funktion |
+| B | opbygning, funktion og faktorer, der påvirker enzymaktiviteten |
+| A | opbygning, funktion, enzymatiske hovedklasser og faktorer, der påvirker enzymaktiviteten |
+
+Vejledningen nævner desuden:
+
+- Eksperimenter med enzymer er teknisk overskuelige og egner sig til, at
+  eleverne selv planlægger eller varierer dem, særligt på B og A (s. 15).
+- På A indgår cofaktorernes roller i stofskiftet (ATP, NAD⁺, FAD, coenzym A),
+  genregulering og proteiners binding af ligander (s. 13).
+- Spektrofotometri med standardkurver er en eksperimentel metode på A
+  (s. 13-14).
+
+## Bøgerne
+
+| Niveau | Bog | Enzymstoffet |
+|---|---|---|
+| C | Yubio C (2023) | s. 111-112, fordøjelse s. 113-115, tungmetaller s. 454-455 |
+| C | Biologi i udvikling C | s. 19-21, fordøjelse s. 73-76 |
+| B | Biologibogen | s. 82-87, del af fordøjelsen |
+| B | Biologi i fokus (kun uddrag) | s. 73-80 |
+| B | Biologi i udvikling B | intet enzymkapitel |
+| A | Yubio A (2024) | kap. 16, s. 779-797; regulering s. 813 og kap. 20.6 |
+
+Biologi i udvikling B bruger enzymer i andre sammenhænge (hormonsignaler, hiv,
+ELISA, gensplejsning, mikrobiologi, fotosyntese og respiration), men forklarer
+ikke igen, hvordan de virker.
+
+## Begreb for begreb
+
+C er Yubio C og Biologi i udvikling C samlet, A er Yubio A.
+
+| Begreb | C | B: Biologibogen | B: Biologi i fokus | A |
+|---|---|---|---|---|
+| Protein, substrat, aktivt sted, specificitet | ja | ja | ja, + formændring ved binding | ja |
+| Temperatur og pH | kurver, optimum, denaturering | ét kort punkt, ingen kurver, ordet «denaturering» bruges ikke | + forklaring med molekylbevægelse, tertiærstruktur og ionbindinger | + Q10, reversibel og irreversibel denaturering |
+| Substrat- og enzymkoncentration | næsten intet (én sætning) | nej | kun enzymkoncentration | begge kurver og mætning |
+| Aktiveringsenergi | nej | nej | ja, med figur | nævnes |
+| Cofaktorer | kort i Biologi i udvikling C | kort: vitamin eller mineral | metalioner, prostetisk gruppe, coenzym | + apo- og holoenzym, NAD⁺, FAD, CoA |
+| Hæmning | kun tungmetaller (Yubio C) | ikke som begreb | giftstoffer, medicin, konkurrence om det aktive center | kompetitiv, ikke-kompetitiv, irreversibel |
+| Regulering | nej | pepsinogen aktiveres ved lav pH | produkthæmning | modulator, feedback, glykolysen, operon |
+| Hovedklasser | nej | nej | nej | syv klasser |
+| Anvendelse og perspektiv | fordøjelse, industri | fordøjelse, gensplejsning, kræft | industri, ølbrygning, medicin | sygdom (PKU), industri, ribozymer |
+
+Michaelis-Menten, V<sub>max</sub> og K<sub>M</sub> indgår ikke i nogen af
+bøgernes enzymafsnit eller i vejledningen.
+
+## Hvad det betyder for undervisningen
+
+- **C tager hul på B.** Temperatur og pH gennemgås allerede på C. B bør derfor
+  løfte med forklaringen og med forsøg, eleverne selv planlægger eller varierer.
+- **B-grundlaget er tyndt.** Biologibogen ligger reelt på C-niveau, og Biologi i
+  udvikling B har intet enzymkapitel. Supplér med Biologi i fokus s. 73-80 eller
+  Yubio A afsnit 16.1-16.3.
+- **A er mere end hovedklasserne.** Dybden kommer også fra cofaktorer i
+  stofskiftet, genregulering og proteiners binding af ligander.
+
+## Fejl i bøgerne
+
+- **Yubio A s. 783:** mætning forklares med, at alle *substratmolekyler* sidder i
+  et aktivt sted. Det er alle *aktive steder*, der er optaget.
+- **Yubio A figur 16.12:** «threonin-oxidase» skal være threonin-deaminase.
+- **Acetylsalicylsyre:** Yubio A (s. 785) kalder den ikke-kompetitiv, Biologi i
+  fokus (s. 80) kompetitiv. Den hæmmer COX irreversibelt ved at acetylere det
+  aktive sted.
+- **Biologi i udvikling C s. 76:** pepsin siges at nedbryde proteiner til
+  aminosyrer. Det giver peptider.
+
+## Hvad smbi.dk dækker
+
+| Materiale | Indhold | Mærket |
+|---|---|---|
+| [Enzymhastighed](enzymhastighed.html) | temperatur, enzym- og substratkoncentration (ikke pH) | C på kortet, B på selve siden |
+| [Enzymkinetik](enzymkinetik.html) | de fire faktorer, Michaelis-Menten, V<sub>max</sub>, K<sub>M</sub>, k<sub>cat</sub> | B |
+| [Byg biologi](byg-biologi.html), enzymfiguren | aktivt center, kompetitiv og ikke-kompetitiv hæmning | |
+| [Ølbrygning](oelbrygning.html) | amylaser og temperatur | B |
+| [Fordøjelsen](fordoejelse.html) | fordøjelsesenzymer og pH | |
+| Øvelserne spytamylase, bromelin og gærforsøg | temperatur og pH | |
+
+**Huller:** der er intet om aktiveringsenergi, coenzymer eller hovedklasser på
+biologisiderne.
+
+**Mulige rettelser (ikke udført):**
+
+- Mærk Enzymhastighed C både på kortet og på siden.
+- Behold Enzymkinetik på B, men markér V<sub>max</sub> og K<sub>M</sub> som
+  ekstra stof.
+- Opdatér kortteksten til Enzymkinetik på `biologi.html`, der stadig handler om
+  enzymets «lomme».
+
+## Kilder
+
+- [Vejledning til Biologi A, B og C, stx, juni 2023](https://uvm.dk/media/sjul1xnp/230608-vejledning-til-biologi-a-b-og-c-stx.pdf)
+  (kernestoffet på alle tre niveauer s. 12)
+- [Læreplaner til stx, uvm.dk](https://www.uvm.dk/gymnasiale-uddannelser/fag-og-laereplaner/stx-laereplaner)
+- Lærebøgerne i tabellen ovenfor. Sidetallene er bøgernes egne.
