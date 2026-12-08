@@ -207,7 +207,6 @@ canvas{
 .gauge:first-child{border-left:none}
 .gauge.skjul{display:none}
 .g-rate{background:#EDF8E4}
-.g-occ{background:#E7F4FB}
 .g-fold{background:#FFF1EC}
 .g-prod{background:#F1ECFC}
 .gauge dt{
@@ -222,7 +221,7 @@ canvas{
 .gauge dd small{font-size:0.62em;font-weight:700;color:#4A5C59;margin-left:3px}
 .g-viz{display:flex;align-items:center;height:10px}
 
-/* vandret søjle (hastighed, mætning, omsat) */
+/* vandret søjle (hastighed, omsat) */
 .col{
   position:relative;flex:1;height:10px;
   border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff;
@@ -511,12 +510,6 @@ body[data-projektor="1"] .key{font-size:0.8rem}
               <div class="g-viz"><div class="col"><i id="anim-rate" style="--cc:linear-gradient(90deg,#8FE07A,#5FB030)"></i></div></div>
             </div>
 
-            <div class="gauge g-occ">
-              <dt>Enzym med substrat</dt>
-              <dd id="val-occ">0<small>%</small></dd>
-              <div class="g-viz"><div class="col"><i id="anim-occ" style="--cc:linear-gradient(90deg,#9BD7F3,#0E86C8)"></i></div></div>
-            </div>
-
             <div class="gauge g-fold">
               <dt>Foldet enzym</dt>
               <dd id="val-fold">100<small>%</small></dd>
@@ -729,11 +722,9 @@ const inpTemp = document.getElementById('inp-temp');
 const inpPh   = document.getElementById('inp-ph');
 
 const el = id => document.getElementById(id);
-const elValRate = el('val-rate'), elValOcc = el('val-occ'),
-      elValFold = el('val-fold'), elValProd = el('val-prod'),
+const elValRate = el('val-rate'), elValFold = el('val-fold'), elValProd = el('val-prod'),
       elValRest = el('val-rest');
-const animRate = el('anim-rate'), animOcc = el('anim-occ'),
-      animFold = el('anim-fold'), animProdBar = el('anim-prodbar');
+const animRate = el('anim-rate'), animFold = el('anim-fold'), animProdBar = el('anim-prodbar');
 const elHint = el('hint'),
       elGProd = el('g-prod');
 
@@ -1501,15 +1492,10 @@ function opdaterUI(dt){
   elValRate.innerHTML = (vM === null ? '–' : komma(vM, 2)) + '<small>µM/s</small>';
   animRate.style.width = (vM === null ? 0 : Math.min(100, vM / Math.max(vmax, 1e-6) * 100)) + '%';
 
-  // mætning
-  let bundne = 0, foldede = 0;
-  for (const e of enzymer){ if (e.bundet) bundne++; if (e.foldet && !e.dead) foldede++; }
-  const occ = enzymer.length ? bundne / enzymer.length : 0;
-  elValOcc.innerHTML = Math.round(occ * 100) + '<small>%</small>';
-  animOcc.style.width = (occ * 100) + '%';
-
   // foldet enzym
   tegnEnzymBrikker();
+  let foldede = 0;
+  for (const e of enzymer) if (e.foldet && !e.dead) foldede++;
   elValFold.innerHTML = Math.round((enzymer.length ? foldede / enzymer.length : 0) * 100) + '<small>%</small>';
 
   // omsat — i lukket beholder også, hvor meget substrat der er tilbage
@@ -1525,14 +1511,14 @@ function opdaterUI(dt){
   el('f-kcat').textContent = komma(kc, 2);
 
   if (plotSnavset) tegnPlot(); else tegnMarkoer(false);
-  planlaegStatus(vM, occ, fAndel);
+  planlaegStatus(vM, fAndel);
   gemTilstand();
 }
 
 /* ── Skærmlæser ────────────────────────────────────────── */
 const elSr = el('sr-status');
 let srUr = 0, srSidste = '';
-function planlaegStatus(vM, occ, fAndel){
+function planlaegStatus(vM, fAndel){
   srUr += 0.1;
   if (srUr < 2.5) return;
   srUr = 0;
@@ -1540,7 +1526,6 @@ function planlaegStatus(vM, occ, fAndel){
     'Temperatur ' + Math.round(temp) + ' grader, pH ' + komma(ph, 1) + ', ' +
     'enzym ' + ENZ + ' mikromolær, substrat ' + (fastMode ? SUB : sidsteFri) + ' mikromolær. ' +
     (vM === null ? 'Hastigheden måles stadig. ' : 'Målt hastighed ' + komma(vM, 2) + ' mikromolær per sekund. ') +
-    Math.round(occ * 100) + ' procent af enzymerne har substrat bundet. ' +
     Math.round(fAndel * 100) + ' procent af enzymet er foldet. ' +
     'Det aktive sted arbejder ved ' + Math.round(phFaktor(ph) * 100) +
     ' procent af sin styrke ved pH-optimum. ' +
