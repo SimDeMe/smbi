@@ -68,6 +68,12 @@ sikkerhed og registreringsskema skal hver vejledning have to afsnit:
 
 Se `Biologi/biodiversitet-i-graesplaenen/` som forlæg for begge.
 
+**Noter om kilder og ændringer står ikke i vejledningen.** Hvad en vejledning
+bygger på, og hvad der er ændret i forhold til originalen, skrives i
+`Øvelser/omØvelserne.md` (ét `###`-afsnit pr. øvelse, alfabetisk under faget) —
+intet «Om denne udgave»-afsnit i `.qmd`-filen, som eleverne læser.
+Kildeangivelser til data og figurer bliver stående ved tabellen eller figuren.
+
 **Hver øvelse skal have sit eget kort** i staken «Forsøgsvejledninger» på
 `biologi.html` eller `geografi.html` — ét kort pr. mappe under
 `Øvelser/Biologi/` og `Øvelser/Geografi/`, uden undtagelser. Kortet står
