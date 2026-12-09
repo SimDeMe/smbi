@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enzymer — smbi.dk</title>
-<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur, pH og koncentration på B.">
+<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur, pH, koncentration og hæmning på B.">
 <!-- Deling, ikoner og kanonisk adresse -->
 <link rel="canonical" href="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="da_DK">
 <meta property="og:url" content="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:title" content="Enzymer">
-<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur, pH og koncentration på B.">
+<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur, pH, koncentration og hæmning på B.">
 <meta property="og:image" content="https://smbi.dk/img/og-biologi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -83,6 +83,7 @@
         <button type="button" class="btn-mini" data-del="temp" aria-pressed="false">Temperatur</button>
         <button type="button" class="btn-mini" data-del="ph" aria-pressed="false"><span class="enhed">pH</span></button>
         <button type="button" class="btn-mini" data-del="konc" aria-pressed="false" hidden>Koncentration</button>
+        <button type="button" class="btn-mini" data-del="haem" aria-pressed="false" hidden>Hæmning</button>
         <button type="button" class="btn-mini" data-del="brug" aria-pressed="false">Anvendelse</button>
         <button type="button" class="btn-mini" data-del="quiz" aria-pressed="false">Quiz</button>
       </div>
@@ -106,7 +107,7 @@
         <button type="button" class="niveau" data-niveau="b">
           <span class="bogstav">B</span>
           <strong>Hvorfor virker det, som det gør?</strong>
-          <span>Temperatur, <span class="enhed">pH</span> og koncentration. Flere dele kommer.</span>
+          <span>Temperatur, <span class="enhed">pH</span>, koncentration og hæmning. Flere dele kommer.</span>
         </button>
         <button type="button" class="niveau" disabled>
           <span class="bogstav">A</span>
@@ -322,6 +323,71 @@
         <div class="styring">
           <button type="button" class="btn-mini" id="k-hele" aria-pressed="false">Vis hele kurven</button>
           <button type="button" class="btn-mini" id="k-pause" aria-pressed="false" aria-label="Pause figurens bevægelse">Pause</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- B-niveau: hæmning -->
+    <div class="c-niveau" id="b-haem" hidden>
+      <aside class="ord">
+        <dl>
+          <div style="--f:#0FA593"><dt>Hæmmer</dt>
+            <dd>Et stof, der får enzymet til at arbejde langsommere. Mange medicinstoffer og giftstoffer er hæmmere.</dd></div>
+          <div data-kun="k" style="--f:#0FA593"><dt>Konkurrerende hæmmer</dt>
+            <dd>Ligner substratet så meget, at den passer i det aktive sted. Mens den sidder der, kan substratet ikke komme ind, men den slipper igen. Fx statiner mod højt kolesterol.</dd></div>
+          <div data-kun="v" style="--f:#0FA593"><dt>Varig hæmmer</dt>
+            <dd>Binder sig fast i det aktive sted med en kemisk binding og slipper aldrig igen. Enzymet er ude af spillet. Fx nervegas, penicillin og acetylsalicylsyre.</dd></div>
+          <div style="--f:#FFF9EE"><dt>Aktivt sted</dt>
+            <dd>Det er her, hæmmeren sætter sig. Substratet kan kun reagere, hvis stedet er ledigt.</dd></div>
+        </dl>
+        <p class="eksempel" data-kun="k">Gæt først: kan enzymerne komme op på samme hastighed som uden hæmmer, hvis man bare giver dem nok substrat? Undersøg det, og forklar det med de aktive steder.</p>
+        <p class="eksempel" data-kun="v">Gæt først: hjælper det at give enzymerne mere substrat, når hæmmeren sidder fast? Sammenlign med den konkurrerende hæmmer.</p>
+        <p class="model" data-kun="k">Forenklet model: hæmmeren binder lige så godt som substratet, og brugt substrat erstattes. Der findes også hæmmere, der binder uden for det aktive sted. Tallene viser princippet og er ikke målinger.</p>
+        <p class="model" data-kun="v">Forenklet model: alle hæmmere når at binde sig, før hastigheden måles. Tallene viser princippet og er ikke målinger.</p>
+      </aside>
+
+      <div class="forloeb">
+        <div class="valg">
+          <div class="seg varighed" role="group" aria-labelledby="h-type">
+            <span class="gruppe" id="h-type">Hæmmer</span>
+            <button type="button" class="btn-mini" data-htype="k" aria-pressed="true">Konkurrerende</button>
+            <button type="button" class="btn-mini" data-htype="v" aria-pressed="false">Varig</button>
+          </div>
+          <div class="seg varighed" role="group" aria-labelledby="h-undersoeg">
+            <span class="gruppe" id="h-undersoeg">Skru på</span>
+            <button type="button" class="btn-mini" data-hx="s" aria-pressed="true">Substrat</button>
+            <button type="button" class="btn-mini" data-hx="h" aria-pressed="false">Hæmmer</button>
+          </div>
+          <div class="seg varighed k-fast" role="group" aria-labelledby="h-fast">
+            <span class="gruppe" id="h-fast">Hæmmere</span>
+            <button type="button" class="btn-mini" data-hantal aria-pressed="false">4</button>
+            <button type="button" class="btn-mini" data-hantal aria-pressed="true">8</button>
+            <button type="button" class="btn-mini" data-hantal aria-pressed="false">16</button>
+          </div>
+        </div>
+
+        <div class="felter">
+          <div class="molekyle">
+            <svg class="k-boks" id="h-boks" aria-hidden="true"></svg>
+            <p class="aflaesning h-tegn" id="h-tegn" role="group"><span class="t-s" id="h-ns"></span><span class="t-i" id="h-ni"></span><span id="h-nl"></span></p>
+          </div>
+          <svg class="graf" id="h-graf" role="img" aria-label="Graf over reaktionshastigheden med og uden hæmmer. Kurven tegnes, efterhånden som du flytter skyderen."></svg>
+        </div>
+
+        <p class="regnestykke">
+          <span class="led l-uden">Uden hæmmer <strong id="h-uden"></strong></span>
+          <span class="led l-fart">Med hæmmer <strong id="h-med"></strong></span>
+          <span class="led ingen">Hastigheden er faldet <strong id="h-fald"></strong></span>
+        </p>
+
+        <div class="skyder">
+          <label for="h-skyder"><span id="h-skyder-navn">Substrat</span> <strong id="h-skyder-vaerdi"></strong></label>
+          <input type="range" id="h-skyder">
+        </div>
+        <p class="tekst" id="h-tekst" aria-live="polite"></p>
+        <div class="styring">
+          <button type="button" class="btn-mini" id="h-hele" aria-pressed="false">Vis hele kurven</button>
+          <button type="button" class="btn-mini" id="h-pause" aria-pressed="false" aria-label="Pause figurens bevægelse">Pause</button>
         </div>
       </div>
     </div>

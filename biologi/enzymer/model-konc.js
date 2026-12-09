@@ -12,7 +12,7 @@
 // K er det antal frie substratmolekyler, der holder halvdelen af stederne
 // optaget. Brugt substrat erstattes, så S er fast (hastigheden i begyndelsen af
 // et forsøg). Idealiseret model; tallene viser princippet og er ikke målinger.
-const K = 3;
+export const K = 3;
 
 export function optaget(E, S){
   const sum = E + S + K;

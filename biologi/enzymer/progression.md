@@ -74,7 +74,9 @@ bøgernes enzymafsnit eller i vejledningen.
 Farven viser, **hvilket stof eller hvilken byggesten** det er, og den skifter
 ikke i reaktionen. Det er bindingen, der kommer eller går. De to stoffer i
 reaktionsfiguren har hver sin farve (blå og gul), så man ser, at det er to
-forskellige stoffer. Farverne står i `STOF` i `reaktion.js`.
+forskellige stoffer. Farverne står i `STOF` i `reaktion.js`. Hæmmeren på B er
+turkis og har en anden top end substratet (`HAEMMER` i `reaktion.js`): den
+passer i lommen, men er ét stykke og kan ikke spaltes.
 
 ## Koncentrationsfanen på B
 
@@ -86,6 +88,33 @@ højt ved meget lidt substrat. I et rigtigt reagensglas er der langt flere
 substratmolekyler end enzymer, og dér er hastigheden proportional med
 enzymmængden. Det står i fanens modeltekst.
 
+## Hæmningsfanen på B
+
+Afgrænsningen følger Biologi i fokus (giftstoffer, medicin, konkurrence om det
+aktive sted): to slags hæmmere, og begge sidder i det aktive sted.
+
+- **Konkurrerende:** hæmmeren ligner substratet, passer i lommen og slipper
+  igen. Substrat og hæmmer kæmper om de samme steder, så mere substrat vinder
+  pladserne tilbage, og kurven nærmer sig samme loft som uden hæmmer. Eksempel:
+  statiner.
+- **Varig (irreversibel):** hæmmeren binder sig fast med en kemisk binding og
+  slipper aldrig. Enzymet er slukket for altid, så loftet falder, og mere
+  substrat hjælper ikke. Eksempler: nervegas, penicillin og acetylsalicylsyre.
+
+Eleven skruer enten på substrat eller på hæmmer, og grafen viser kurven med og
+uden hæmmer, så faldet kan aflæses. Kurver for tidligere valg bliver stående.
+
+`model-haemning.js` bruger 8 enzymer og samme K som koncentrationsfanen.
+Konkurrerende: med e ledige steder er ES = e·S/(K+e) og EI = e·I/(K+e), og
+E = e + ES + EI giver en andengradsligning i e. Hæmmeren binder lige så godt som
+substratet (samme K); en anden binding er A-stof. Varig: min(E, I) enzymer er
+slukket, de øvrige arbejder som uden hæmmer. Modellen forudsætter, at alle
+varige hæmmere har nået at binde sig. Tallene er idealiserede.
+
+**Udeladt, fordi det er A-niveau:** ikke-kompetitiv hæmning (binding uden for det
+aktive sted), K<sub>I</sub> og kurvernes ændring i V<sub>max</sub> og K<sub>M</sub>.
+Modelteksten nævner, at der findes hæmmere uden for det aktive sted.
+
 ## Fejl i bøgerne
 
 - **Yubio A s. 783:** mætning forklares med, at alle *substratmolekyler* sidder i
@@ -93,7 +122,7 @@ enzymmængden. Det står i fanens modeltekst.
 - **Yubio A figur 16.12:** «threonin-oxidase» skal være threonin-deaminase.
 - **Acetylsalicylsyre:** Yubio A (s. 785) kalder den ikke-kompetitiv, Biologi i
   fokus (s. 80) kompetitiv. Den hæmmer COX irreversibelt ved at acetylere det
-  aktive sted.
+  aktive sted. Hæmningsfanen viser den som varig hæmmer.
 - **Biologi i udvikling C s. 76:** pepsin siges at nedbryde proteiner til
   aminosyrer. Det giver peptider.
 
@@ -102,7 +131,7 @@ enzymmængden. Det står i fanens modeltekst.
 | Materiale | Indhold | Mærket |
 |---|---|---|
 | [Enzymer](../enzymer.html) | enzym, substrat, aktivt sted, E + S → ES → EP → E + P, temperatur og pH med kurver, optimum og denaturering specificitet og anvendelse i fordøjelse og industri samt en quiz til sidst | C |
-| [Enzymer, B](../enzymer.html#niveau=b) | temperatur og pH delt i to årsager (hastighed = uden skade × andel med formen), svage bindinger, ladede sidegrupper og forsøgets varighed. Substrat- og enzymkoncentration med optagne aktive steder, mætning og begrænsende faktor (uden Michaelis-Menten). Mangler: hæmning, virkemåde, forsøg og quiz | B, påbegyndt |
+| [Enzymer, B](../enzymer.html#niveau=b) | temperatur og pH delt i to årsager (hastighed = uden skade × andel med formen), svage bindinger, ladede sidegrupper og forsøgets varighed. Substrat- og enzymkoncentration med optagne aktive steder, mætning og begrænsende faktor (uden Michaelis-Menten). Hæmning: konkurrerende og varig hæmmer i det aktive sted, med kurver med og uden hæmmer. Mangler: virkemåde, forsøg og quiz | B, påbegyndt |
 | [Enzymhastighed](../enzymhastighed.html) | temperatur, enzym- og substratkoncentration (ikke pH) | C på kortet, B på selve siden |
 | [Enzymkinetik](../enzymkinetik.html) | de fire faktorer, Michaelis-Menten, V<sub>max</sub>, K<sub>M</sub>, k<sub>cat</sub> | B |
 | [Byg biologi](../byg-biologi.html), enzymfiguren | aktivt center, kompetitiv og ikke-kompetitiv hæmning | |

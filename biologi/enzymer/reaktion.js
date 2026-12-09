@@ -8,7 +8,8 @@ const NS = 'http://www.w3.org/2000/svg';
 // der kommer eller går.
 export const STOF = {
   galaktose: '#4FC3F7', glukose: '#FFD23F',   // også de to stoffer i reaktionen
-  aminosyre: '#A98BEC', glycerol: '#9BD66B', fedtsyre: '#FFD23F'
+  aminosyre: '#A98BEC', glycerol: '#9BD66B', fedtsyre: '#FFD23F',
+  haemmer: '#0FA593'                           // hæmmeren på B-niveau (fanen Hæmning)
 };
 const KORAL = [255, 106, 61], GRAA = [194, 203, 198];
 const bland = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',') + ')';
@@ -17,6 +18,9 @@ const bland = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * 
 // forneden, den højre spids. Derfor passer kun det rigtige stof.
 export const VENSTRE = 'M140,100 H200 V170 A30,30 0 0 1 140,170 Z';
 export const HOEJRE  = 'M200,100 H260 V170 L230,200 L200,170 Z';
+// En hæmmer ligner substratet: den har den samme underkant, så den passer i
+// lommen, men den er ét stykke med en anden top og kan derfor ikke spaltes.
+export const HAEMMER = 'M140,112 L170,92 H230 L260,112 V170 L230,200 L200,170 A30,30 0 0 1 140,170 Z';
 // De to former har de samme kommandoer, så den ene kan glide over i den
 // anden, når enzymet denaturerer.
 const ENZYM   = 'M140,130 L140,170 A30,30 0 0 0 200,170 L230,200 L260,170 L260,130 ' +

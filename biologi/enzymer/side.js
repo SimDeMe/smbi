@@ -5,6 +5,7 @@ import { startForloeb } from './reaktion.js';
 import { startForhold } from './forhold.js';
 import { startForholdB } from './forhold-b.js';
 import { startKoncentration } from './koncentration.js';
+import { startHaemning } from './haemning.js';
 import { startAnvendelse } from './anvendelse.js';
 import { startQuiz } from './quiz.js';
 
@@ -29,13 +30,14 @@ const forloeb = startForloeb(reaktion => husk('r', reaktion === 'op' ? 'op' : nu
 const forhold = startForhold();
 const forholdB = startForholdB();
 const koncentration = startKoncentration();
+const haemning = startHaemning();
 const brug = startAnvendelse(opgave => husk('o', opgave === 'broed' ? null : opgave));
 startQuiz();
 
 // de faner, hvert niveau har. A er ikke bygget endnu.
 const DELE = {
   c: ['reaktion', 'temp', 'ph', 'brug', 'quiz'],
-  b: ['temp', 'ph', 'konc']
+  b: ['temp', 'ph', 'konc', 'haem']
 };
 
 function visNiveau(){
@@ -52,6 +54,7 @@ function visNiveau(){
   el('c-forhold').hidden = !(c && faktor);
   el('b-forhold').hidden = !(niveau === 'b' && faktor);
   el('b-konc').hidden = del !== 'konc';
+  el('b-haem').hidden = del !== 'haem';
   el('c-brug').hidden = del !== 'brug';
   el('c-quiz').hidden = del !== 'quiz';
   el('btn-niveau').hidden = !niveau;
@@ -70,6 +73,8 @@ function visNiveau(){
   else forholdB.skjul();
   if (del === 'konc') koncentration.vis();
   else koncentration.skjul();
+  if (del === 'haem') haemning.vis();
+  else haemning.skjul();
   if (del === 'brug') brug.vis(p.get('o'));
   else brug.skjul();
 }
