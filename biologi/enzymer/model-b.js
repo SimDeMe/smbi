@@ -72,7 +72,7 @@ function phKurve(id){
   const gruppe2 = ph => 1 - andelUdenH(ph, pKa2);
   const top = gruppe1(opt) * gruppe2(opt);
   return {
-    id, navn: c.navn, sted: c.sted, akse: 'pH',
+    id, navn: c.navn, sted: c.sted, substrat: c.substrat, akse: 'pH',
     min: c.min, max: c.max, trin: c.trin, tik: c.tik, start: c.start, loft: 110,
     gruppe1, gruppe2,
     uden: ph => 100 * gruppe1(ph) * gruppe2(ph) / top,

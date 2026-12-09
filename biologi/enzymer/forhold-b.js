@@ -16,6 +16,18 @@ const BINDINGER = [
 ];
 const BRYDES = [2, 0, 4, 1, 3];   // den rækkefølge, de ryger i
 
+// Ladningerne på substratets to halvdele og de to sidegrupper i det aktive
+// sted, for hver form i reaktion.js: [x, y] for tegnene, [x, y, dx, dy] for
+// sidegrupperne, hvor dx og dy er, hvor langt de flyttes, når formen går tabt.
+const LADNINGER = {
+  laktose:  { stof: [[170, 172], [230, 172]], grupper: [[118, 176, -22, 30], [282, 176, 18, 22]] },
+  stivelse: { stof: [[170, 159], [230, 159]], grupper: [[118, 168, -22, 30], [282, 168, 18, 22]] },
+  pepsin:   { stof: [[171, 195], [229, 141]], grupper: [[127, 192, -22, 30], [282, 152, 18, 22]] },
+  trypsin:  { stof: [[171, 213], [229, 141]], grupper: [[140, 204, -22, 30], [282, 152, 18, 22]] }
+};
+// pH-enzymernes substrat og lomme (se FORMER i reaktion.js)
+const FORM = { pepsin: 'pepsin', amylase: 'stivelse', trypsin: 'trypsin' };
+
 /* Lægger bindinger, sidegrupper og ladninger oven på den fælles figur */
 function lag(svg, tegn){
   const bind = BINDINGER.map(([x1, y1, x2, y2]) => {
@@ -30,6 +42,7 @@ function lag(svg, tegn){
   // ladningerne på substratets to halvdele følger med det
   const stofmaerker = ['+', '−'].map((tegnet, i) =>
     ny(tegn.stof[i], 'text', { x: 170 + i * 60, y: 172, class: 'ladning', 'text-anchor': 'middle' }, tegnet));
+  let pladser = LADNINGER.laktose;
   const grupper = [0, 1].map(() => {
     const g = ny(svg, 'g', { class: 'gruppe-ph' });
     ny(g, 'circle', { r: 17 });
@@ -37,6 +50,13 @@ function lag(svg, tegn){
   });
 
   return {
+    form(navn){
+      pladser = LADNINGER[navn];
+      stofmaerker.forEach((m, i) => {
+        m.setAttribute('x', pladser.stof[i][0]);
+        m.setAttribute('y', pladser.stof[i][1]);
+      });
+    },
     // andel: hvor stor en del der har mistet formen. skade: hvor skævt det tegnes.
     opdater(andel, skade, ladet){
       const brudt = Math.round(BINDINGER.length * andel);
@@ -54,8 +74,8 @@ function lag(svg, tegn){
         gr.g.setAttribute('display', ph ? '' : 'none');
         stofmaerker[i].setAttribute('display', ph ? '' : 'none');
         if (!ph) return;
-        const x = i ? 282 + 18 * skade : 118 - 22 * skade;
-        gr.g.setAttribute('transform', `translate(${x} ${176 + (i ? 22 : 30) * skade})`);
+        const [x, y, dx, dy] = pladser.grupper[i];
+        gr.g.setAttribute('transform', `translate(${x + dx * skade} ${y + dy * skade})`);
         gr.tekst.textContent = ladet[i] ? (i ? '+' : '−') : '0';
         gr.g.classList.toggle('uladet', !ladet[i]);
       });
@@ -83,6 +103,7 @@ export function startForholdB(){
   let t = 0, tid = 0, sidste = null, billede = null;
 
   const kurve = () => faktor === 'temp' ? TEMP : PH[enzym];
+  const lomme = () => faktor === 'temp' ? 'laktose' : FORM[enzym];
   const st = () => tilstande[kurve().id];
   const nu = () => {
     const k = kurve(), x = st().x;
@@ -114,7 +135,7 @@ export function startForholdB(){
     const antal = Math.max(0, Math.round(10 * (1 - form) - 0.4));
     smaa.forEach((m, i) => {
       const skadet = i >= 10 - antal;
-      m.setAttribute('d', enzymform(skadet ? 1 : 0));
+      m.setAttribute('d', enzymform(skadet ? 1 : 0, lomme()));
       m.setAttribute('class', skadet ? 'skadet' : 'hel');
     });
     el('bf-antal').textContent = antal + ' af 10 har mistet formen';
@@ -135,6 +156,8 @@ export function startForholdB(){
       const frit = vis < 1 ? 1 - vis : vis - 2;
       ryst = { x: Math.sin(tid * fart) * udsving * frit, y: Math.cos(tid * fart * 1.3) * udsving * 0.5 * frit };
     }
+    tegnFigur.form(lomme());
+    ekstra.form(lomme());
     tegnFigur(vis, 'ned', skade, ryst);
     ekstra.opdater(1 - form, skade, ladet);
   }
@@ -225,7 +248,7 @@ export function startForholdB(){
     el('bf-skyder-vaerdi').textContent = faktor === 'temp' ? vaerdi(x) : komma(x);
     el('bf-forhold').textContent = faktor === 'temp'
       ? 'Nye enzymer i hvert reagensglas'
-      : `${k.navn} fra ${k.sted}, ved 37 °C`;
+      : `${k.navn} fra ${k.sted} spalter ${k.substrat}, ved 37 °C`;
     el('bf-uden').textContent = pct(uden);
     el('bf-form').textContent = pct(100 * form);
     el('bf-fart').textContent = pct(v);

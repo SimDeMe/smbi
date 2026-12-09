@@ -98,11 +98,11 @@ export const FORMER = {
     binding: { x: 188, y: 125, w: 24 }, lagvis: true
   },
   trypsin: {
-    ...enzymMedLomme([[144, 124], ...bue(171, PY, PERLE, 180, 102.8, 5),
-                      [165, 214], ...bue(171, 214, 6, 180, 0, 4), [177, 158.3],
-                      ...bue(171, PY, PERLE, 77.2, 15, 3), [200, 141],
+    ...enzymMedLomme([[144, 124], ...bue(171, PY, PERLE, 180, 107.2, 5),
+                      [163, 212], ...bue(171, 212, 8, 180, 0, 4), [179, 157.8],
+                      ...bue(171, PY, PERLE, 72.8, 15, 3), [200, 141],
                       ...bue(229, PY, PERLE, 165, 0, 6), [256, 124]]),
-    venstre: 'M165,158.3 A27,27 0 1 1 177,158.3 L177,214 A6,6 0 0 1 165,214 Z',
+    venstre: 'M163,157.8 A27,27 0 1 1 179,157.8 L179,212 A8,8 0 0 1 163,212 Z',
     hoejre: hoejrePerle, farver: [STOF.aminosyre, STOF.aminosyre],
     binding: { x: 188, y: 125, w: 24 }, lagvis: true
   }
