@@ -66,7 +66,8 @@ Biologi i fokus har vi kun uddrag af, og de er ikke gennemgået her.
 
 Grænserne er et valg, ikke et krav. Bøgerne går langt ud over det på C: Yubio C
 har både to-gensnedarvning og epistasi. Her holdes C på ét gen ad gangen, så
-princippet sidder, før der kommer flere gener på.
+princippet sidder, før der kommer flere gener på. (Bekræftet af ejeren
+2026-12-09.)
 
 ### C-simuleringen: faner
 
