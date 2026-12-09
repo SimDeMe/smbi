@@ -71,9 +71,9 @@ princippet sidder, før der kommer flere gener på. (Bekræftet af ejeren
 
 ### C-simuleringen: faner
 
-Alle fire faner har samme form: figuren til venstre, en kort tekst med titel
+Alle fem faner har samme form: figuren til venstre, en kort tekst med titel
 til højre og en trinlinje med Forrige og Næste i bunden (`trinramme.js` for de
-tre sidste). Opgaverne står som trin undervejs; de har et gult mærke i
+fire sidste). Opgaverne står som trin undervejs; de har et gult mærke i
 trinlinjen og får ✓, når de er løst. Et forkert svar giver en forklaring, ikke
 bare «forkert». Sidste trin i en fane fører videre til den næste.
 
@@ -83,7 +83,7 @@ bare «forkert». Sidste trin i en fane fører videre til den næste.
 | Nedarvningen | ni trin: forældre → kønsceller → befrugtning → barn med begrebernes eksempel (albinisme, Aa × Aa) og en optælling af mange børn; opgaver: hvilke genotyper har to raske forældre med et barn med albinisme, kan aa × aa få et barn med pigment, og hvem af børnene af en bærer og en rask mand kan blive farveblinde; et trin om X-bunden arv; til sidst «Prøv selv» | bygget |
 | Krydsningsskema | otte trin: skemaet, eleven udfylder det felt for felt (opgave), forventet andel med albinisme (opgave), familier med fire børn (3 og 1 i ca. 42 %), mange børn; opgaver med Aa × aa og med farvesyn (andel farveblinde sønner); til sidst «Prøv selv» | bygget |
 | Stamtavler | otte trin: sådan læses en stamtavle, de tre arvegange med et lille eksempel på hver, og seks opfundne familier som opgaver: find arvegangen (dominant, recessiv eller X-bunden recessiv) og træk genotyperne hen på personerne med «?» (eller klik genotype og person) | bygget |
-| Blodtyper | tre alleler og codominans; hører sammen med øvelsen om blodtyper | mangler |
+| Blodtyper | ti trin: antigenerne på de røde blodlegemer (A, B, AB, 0), de tre alleler I<sup>A</sup>, I<sup>B</sup> og i (genet koder for et enzym; enzymet fra i virker ikke), codominant og recessiv (eleven prøver alle seks genotyper); opgaver: blodtypen for hver genotype, I<sup>A</sup>i × I<sup>B</sup>i (alle fire typer), kan to med type A få et barn med type 0 (og med hvilken sandsynlighed), AB × 0 (kun A eller B); rhesus som et andet gen (D/d); aflæsning af en spotplade med anti-A, anti-B og anti-D som i øvelsen [Blodtypebestemmelse](../../Øvelser/Biologi/blodtypebestemmelse/blodtypebestemmelse.html) (opgave); til sidst «Prøv selv» med forældrenes genotyper | bygget |
 | Arv og miljø | tvillinger, og at generne sjældent afgør det alene | mangler |
 | Quiz | spørgsmål til alle faner | mangler |
 
@@ -101,6 +101,16 @@ autosomal recessiv; de tre andre familier udelukker de forkerte arvegange uden
 antagelsen. De personer, eleven skal sætte genotype på, har kun én mulig
 genotype, også uden antagelsen. Bærerprikken vises først, når eleven selv har
 sat personens genotype, for den ville ellers røbe, at egenskaben er recessiv.
+
+**Blodtyper: forudsætninger.** Ét gen ad gangen: ABO og rhesus vises hver for
+sig, aldrig i samme krydsning. Undertyper af A (A1, A2) og sjældne alleler er
+udeladt, og IᴬIᴬ og Iᴬi tegnes med lige mange antigener. Notationen er
+I<sup>A</sup>, I<sup>B</sup> og i som i bøgerne og øvelsen, og blodtypen skrives
+0 (nul) som i øvelsen. I'et forklares som isoagglutinogen (antigenet), ikke
+immunoglobulin (antistoffet); se fejlen i Yubio A fig. 21.13 nedenfor. De
+danske andele (44 % A, 41 % 0, 10 % B, 5 % AB, 84 % RhD+) er de samme som i
+øvelsen. `værktøj/blodtyper-browser.mjs` kører fanen igennem i
+laptopstørrelserne, også med tastaturet alene.
 
 Kønsbunden arv er ikke en fane for sig: rødgrøn farveblindhed er et af
 eksemplerne i de to første faner, ved siden af blomsterfarve og albinisme.
@@ -138,9 +148,9 @@ eksemplerne i de to første faner, ved siden af blomsterfarve og albinisme.
 
 | Materiale | Indhold | Niveau |
 |---|---|---|
-| [Arvelighed](../arvelighed.html) | ét gen: kønsceller, befrugtning, krydsningsskema og stamtavler; blomsterfarve, albinisme og farvesyn | C (alfa) |
+| [Arvelighed](../arvelighed.html) | ét gen: kønsceller, befrugtning, krydsningsskema og stamtavler; blomsterfarve, albinisme og farvesyn; blodtyper (ABO med codominans og tre alleler, rhesus for sig) | C (alfa) |
 | [Mitose](../mitose.html) | homologe kromosomer og alleler nævnes; meiosen vises ikke | |
-| Øvelsen [Blodtypebestemmelse](../../Øvelser/Biologi/blodtypebestemmelse/blodtypebestemmelse.html) | ABO-genotyper, codominans og rhesus | |
+| Øvelsen [Blodtypebestemmelse](../../Øvelser/Biologi/blodtypebestemmelse/blodtypebestemmelse.html) | ABO-genotyper, codominans og rhesus; fanen Blodtyper øver aflæsningen af spotpladen | |
 
 **Huller:** meiose, to gener og populationsgenetik. Stamtavlerne mangler sandsynlighed ud fra
 stamtavlen (fx at en rask søster til et sygt barn er bærer med 2/3).

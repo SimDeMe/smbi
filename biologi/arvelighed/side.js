@@ -1,14 +1,17 @@
-// Niveauvalg og faner. Alle fire faner er trin for trin, og trinnet står efter
+// Niveauvalg og faner. Alle fem faner er trin for trin, og trinnet står efter
 // # i adressen, så en lærer kan linke direkte til fx #niveau=c&s=4 (fjerde trin
 // af begreberne) eller #niveau=c&del=stamtavler&s=3. «Prøv selv» i
 // nedarvningen og krydsningsskemaet husker egenskab og forældre (e=, m=, f=),
 // fx #niveau=c&del=skema&s=8&e=farvesyn&m=Aa&f=aY. Ældre links uden s= virker
-// stadig: e=, m= og f= åbner «Prøv selv», o= en familie i stamtavlerne.
+// stadig: e=, m= og f= åbner «Prøv selv», o= en familie i stamtavlerne. I
+// blodtyperne er m= og f= forældrenes genotyper i «Prøv selv», fx
+// #niveau=c&del=blodtyper&s=10&m=AB&f=ii.
 import { EGENSKABER } from './model.js';
 import { startForloeb } from './forloeb.js';
 import { startSkema } from './skema.js';
 import { startStamtavler } from './stamtavler.js';
 import { startBegreber } from './begreber.js';
+import { startBlodtyper } from './blodtyper.js';
 
 const el = id => document.getElementById(id);
 
@@ -21,7 +24,7 @@ if (window.top !== window.self){
 
 const laes = () => new URLSearchParams(location.hash.slice(1));
 const skriv = p => history.replaceState(null, '', '#' + p);
-const DELE = ['begreber', 'forloeb', 'skema', 'stamtavler'];
+const DELE = ['begreber', 'forloeb', 'skema', 'stamtavler', 'blodtyper'];
 
 /* trinnet står som s= (1, 2, ...); det første trin skrives ikke */
 function skrivTrin(i){
@@ -40,12 +43,20 @@ function skrivKryds({ egenskab, mor, far }){
   saet('f', far, e.start[1]);
   skriv(p);
 }
+/* blodtypernes «Prøv selv»: forældrenes genotyper; startværdierne skrives ikke */
+function skrivForaeldre({ mor, far }){
+  const p = laes();
+  if (mor === 'Ai') p.delete('m'); else p.set('m', mor);
+  if (far === 'Bi') p.delete('f'); else p.set('f', far);
+  skriv(p);
+}
 const tilFane = del => () => { location.hash = `niveau=c&del=${del}`; };
 
 const begreber = startBegreber({ naarTrin: skrivTrin, videre: tilFane('forloeb') });
 const forloeb = startForloeb({ skrivTrin, skrivKryds, videre: tilFane('skema') });
 const skema = startSkema({ skrivTrin, skrivKryds, videre: tilFane('stamtavler') });
-const stamtavler = startStamtavler({ skrivTrin });
+const stamtavler = startStamtavler({ skrivTrin, videre: tilFane('blodtyper') });
+const blodtyper = startBlodtyper({ skrivTrin, skrivForaeldre });
 
 /* Fanen: begreberne er den første. Ældre links til nedarvningen havde ingen
    del=, men en egenskab eller forældre (e=, m=, f=). */
@@ -69,6 +80,7 @@ function visNiveau(){
   if (del === 'forloeb') forloeb.vis(p);
   if (del === 'skema') skema.vis(p);
   if (del === 'stamtavler') stamtavler.vis(p);
+  if (del === 'blodtyper') blodtyper.vis(p);
 }
 
 // en fane starter ved det første trin; del= skrives kun, når det er nødvendigt

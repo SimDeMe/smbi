@@ -69,7 +69,7 @@ const EKSEMPLER = [
 ];
 const FORUDSAETNING = 'Familierne er opfundet. Personer, der kommer ind udefra (uden forældre i stamtavlen), regnes ikke for bærere.';
 
-export function startStamtavler({ skrivTrin }){
+export function startStamtavler({ skrivTrin, videre }){
   const svg = el('t-fig');
   const tavler = TAVLER.map(lavTavle);
   // det rigtige svar på hver markeret person (modellen har kun én mulig genotype)
@@ -88,6 +88,7 @@ export function startStamtavler({ skrivTrin }){
 
   const ramme = trinramme(el('del-stamtavler'), {
     navn: 'Stamtavlerne', naarTrin: skrivTrin,
+    videre: videre && { tekst: 'Blodtyper ›', gaa: videre },
     trin: [...INTRO, ...tavler.map(t => ({ kort: t.knap, titel: t.navn, opgave: true }))]
   });
   const tavleTrin = t => INTRO.length + tavler.indexOf(t);

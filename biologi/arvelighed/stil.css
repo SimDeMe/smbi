@@ -237,3 +237,29 @@ body.t-traekker *{cursor:grabbing !important}
   .trinform .tr-svar.ja,.trinform .tr-svar.nej{padding:6px 10px}
   .trinform .tr-kontrol{margin-top:9px;gap:7px}
 }
+
+/* ── Blodtyper ─────────────────────────────────────────── */
+.b-figur{min-width:0}
+#b-fig{display:block;width:100%;height:clamp(200px, calc(100svh - var(--over-b)), 450px)}
+#b-fig .b-navn{font-family:var(--display);font-weight:800;font-size:19px;fill:var(--ink)}
+#b-fig .b-under{font-family:var(--display);font-weight:600;font-size:16px;fill:var(--ink)}
+#b-fig .b-lille{font-family:var(--display);font-weight:700;font-size:14px;fill:var(--slate)}
+#b-fig .b-geno{font-family:var(--display);font-weight:800;fill:var(--ink)}
+#b-fig .b-geno tspan{font-family:inherit;font-weight:inherit}
+#b-fig .b-pil{font-family:var(--display);font-weight:800;font-size:30px;fill:var(--ink)}
+#b-fig .b-spm{font-family:var(--display);font-weight:800;fill:#FFFFFF}
+#b-fig text.b-spm{fill:var(--slate)}
+#b-fig g .b-spm{fill:#FFFFFF}
+#b-fig .b-kort .ramme{fill:#fff;stroke:rgba(23,33,31,.35);stroke-width:2.5;stroke-dasharray:6 5}
+#b-fig .b-kort .skygge{fill:var(--ink);opacity:0}
+#b-fig .b-kort[role="button"]{cursor:pointer}
+#b-fig .b-kort[role="button"]:hover .ramme{stroke:var(--ink)}
+#b-fig .b-kort.valgt .ramme{fill:#FFEDF3;stroke:var(--ink);stroke-width:3;stroke-dasharray:none}
+#b-fig .b-kort.valgt .skygge{opacity:1}
+#b-fig .b-kort.loest .ramme{fill:#F4FAEF;stroke:var(--ink);stroke-width:2;stroke-dasharray:none}
+#b-fig .b-kort:focus{outline:none}
+#b-fig .b-kort:focus-visible .ramme{stroke:var(--grape);stroke-width:4.5;stroke-dasharray:none}
+.blod .bg-tekst a,.blod .tr-om a{color:inherit}
+@media (max-width:820px){
+  #b-fig{height:auto;aspect-ratio:640/300}
+}
