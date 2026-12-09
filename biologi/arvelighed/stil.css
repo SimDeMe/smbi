@@ -1,0 +1,80 @@
+/* Arvelighed — oven på enzymernes stilark, så de to simuleringer ser ens ud. */
+
+/* forældrevalg og ordliste til venstre, figuren til højre */
+.arv{display:grid;grid-template-columns:290px minmax(0,1fr);grid-template-rows:auto 1fr;
+  grid-template-areas:'valg hoved' 'ord hoved'}
+.arv .foraeldre{grid-area:valg;display:grid;gap:8px;padding:12px 16px;background:#FFEDF3;
+  border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.arv .ord{grid-area:ord;padding-top:12px}
+.arv .ord dl{gap:7px}
+.arv .ord dd,.arv .eksempel{font-size:.9rem;line-height:1.35}
+.arv .eksempel{margin-top:9px;padding-top:8px}
+.arv .forloeb{grid-area:hoved}
+
+.foraelder{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.foraelder .hvem{display:flex;align-items:center;gap:7px;font-family:var(--display);font-weight:800;font-size:.9rem}
+.foraelder .hvem::before{content:'';width:12px;height:18px;flex:none;border:2px solid var(--ink);border-radius:6px;background:var(--f)}
+.foraelder.mor{--f:#F7A8BF}
+.foraelder.far{--f:#8FD0F2}
+.foraelder .seg{flex-wrap:nowrap}
+.btn-mini.geno{font-size:.9rem;min-width:2.9em;padding:3px 8px}
+.arv .btn-mini:disabled{opacity:.4;cursor:default;transform:none;box-shadow:2px 2px 0 var(--ink)}
+.btn-mini.geno sup,.koenscelle sup,.s-tabel sup,.tekst sup,.s-andele sup{font-size:.68em;line-height:0}
+
+/* tekst i figurerne */
+.arv svg .allel{font-family:var(--display);font-weight:800;font-size:17px;fill:var(--ink)}
+.arv svg .allel.lille{font-weight:700;font-size:13px}
+.arv svg .under{font-family:var(--display);font-weight:600;font-size:15px;fill:var(--ink)}
+.arv svg .spg{font-family:var(--display);font-weight:800;font-size:72px;fill:var(--ink)}
+.arv svg .geno{font-family:var(--display);font-weight:800;font-size:34px;fill:var(--ink)}
+
+/* ── Krydsningsskema ───────────────────────────────────── */
+.skema{justify-content:flex-start}
+.skemafelt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 26px;padding-top:4px}
+.s-tabel{border-collapse:separate;border-spacing:5px;table-layout:fixed}
+.s-tabel th{font-weight:400;min-width:56px}
+.s-tabel .hjoerne{font-family:var(--display);font-weight:700;font-size:.74rem;line-height:1.5;color:var(--slate);text-align:right}
+.s-tabel .hjoerne span{display:block;white-space:nowrap}
+.koenscelle{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;
+  border:2.5px solid var(--ink);border-radius:50%;font-family:var(--display);font-weight:800;font-size:1.15rem}
+.koenscelle.mor{background:#F7A8BF}
+.koenscelle.far{background:#8FD0F2}
+.s-tabel td button{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  width:112px;height:clamp(70px, calc((100svh - 390px) / 2), 100px);
+  font-family:var(--display);color:var(--ink);cursor:pointer;
+  background:#fff;border:2.5px solid var(--ink);border-radius:12px;
+}
+.s-tabel td button.tom{font-size:2rem;font-weight:800;color:var(--slate);border-style:dashed;background:#FFFCF5}
+.s-tabel td button.ramt{background:#FFE7A3;box-shadow:3px 3px 0 var(--ink)}
+.s-tabel td button:hover{background:#FFEDF3}
+.s-tabel td .ikon{width:36px;height:36px}
+.s-tabel td .geno{font-weight:800;font-size:1.1rem;line-height:1.2}
+.s-tabel td .gange{position:absolute;top:2px;right:6px;font-weight:700;font-size:.74rem;font-variant-numeric:tabular-nums}
+
+.s-graf{display:block;flex:1 1 300px;max-width:460px;min-width:0;height:auto}
+.arv .s-graf .etiket{font-family:var(--display);font-weight:600;font-size:14px;fill:var(--ink)}
+.arv .s-graf .tal{font-family:var(--display);font-weight:800;font-size:17px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.arv .s-graf .note{font-family:var(--display);font-size:12px;fill:var(--slate)}
+.s-graf .spor{fill:#F1EDE2}
+.s-graf .soejle{fill:var(--pink);stroke:var(--ink);stroke-width:1.5}
+.s-graf .ventet{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:5 3}
+
+.s-andele{min-height:1.6em;text-align:center;font-family:var(--display);font-weight:600;font-size:.92rem}
+.skema .styring{flex-wrap:wrap;align-items:center;margin:6px 0 4px;padding-top:8px;border-top:2px solid var(--ink)}
+.lod-navn{font-family:var(--display);font-weight:700;font-size:.88rem;margin-left:10px}
+.skema .tekst{min-height:2.9em}
+.s-flok{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;min-height:36px;
+  font-family:var(--display);font-weight:700;font-size:.86rem}
+.s-flok .ikon{width:34px;height:34px}
+
+@media (max-width:820px){
+  .arv{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:'valg' 'hoved' 'ord'}
+  .arv .foraeldre{border-right:none;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .arv .ord{order:0;border-right:none}
+  .foraelder{justify-content:flex-start}
+  .scene{aspect-ratio:640/268}
+}
+@media (max-width:560px){
+  .s-tabel td button{width:84px}
+}

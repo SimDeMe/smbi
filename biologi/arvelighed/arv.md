@@ -1,0 +1,128 @@
+# Arvelighed: progression på biologi C, B og A (stx)
+
+Opgjort 9. december 2026 ud fra læreplanerne (august 2017), vejledningen (juni
+2023) og de lærebøger, vi har adgang til.
+
+**Den korte udgave:** C handler om, *hvilke* børn to forældre kan få, B om,
+*hvorfor* det går sådan, og A om, *om modellen passer til data*, både i en
+krydsning og i en hel population.
+
+## Læreplanens kernestof
+
+| Niveau | Kernestof om nedarvning |
+|---|---|
+| C | nedarvningsprincipper, det centrale dogme og mutation |
+| B | nedarvningsprincipper, replikation, proteinsyntese, mutation, **mitose, meiose** og genteknologi; desuden biologisk variation og naturlig selektion |
+| A | som B plus genregulering og bioinformatik; desuden **populationsgenetik og Hardy-Weinberg-loven** |
+
+Læreplanen siger ikke på noget niveau, hvad «nedarvningsprincipper» omfatter.
+Forskellen ligger i det, der står omkring: meiosen kommer først på B,
+populationsgenetikken først på A. Vejledningen regner krydsningsskemaer og
+stamtavler til fagets modeller (s. 7-8), og på A skal eleverne kunne lave en
+χ²-test, goodness-of-fit (s. 8).
+
+## Bøgerne
+
+| Niveau | Bog | Arvelighedsstoffet |
+|---|---|---|
+| C | Yubio C (2023) | afsnit 7.8, s. 312-338 |
+| C | Biologi i udvikling C | s. 131-143 (genotypebestemmelse i laboratoriet s. 144-148) |
+| C-B | Biologibogen | s. 207-215 |
+| B | Biologi i udvikling B | intet arvelighedskapitel; rene linjer og krydsning under forædling, s. 76-78 |
+| A | Yubio A (2024) | kap. 21, s. 928-995 |
+
+Biologi i fokus har vi kun uddrag af, og de er ikke gennemgået her.
+
+## Begreb for begreb
+
+| Begreb | C: Yubio C | C: Biologi i udvikling C | C-B: Biologibogen | A: Yubio A |
+|---|---|---|---|---|
+| Gen, allel, genotype, fænotype, homo- og heterozygot | ja | ja | ja | ja |
+| Mendels 1. lov, krydsningsskema, 1:2:1 og 3:1 | ja | ja | ja | ja |
+| Stamtavle, dominant og recessiv | ja | ja, også valg mellem modeller og sandsynlighed (2/3) | ja | ja, med skema til analysen |
+| Kønsbunden arv | X recessiv, kort X dominant og Y | X recessiv | X, kort | X, Y og X-inaktivering |
+| Blodtyper: multiple alleler og codominans | ja, med rhesus | ja, med rhesus | ja | ja, med enzymforklaringen |
+| Ufuldstændig dominans | nej | ja (løvemund) | nej | ja |
+| To gener, Mendels 2. lov, 9:3:3:1 | ja, grundigt | kun nævnt | ja | ja |
+| Kobling og overkrydsning | nej | nej | kort | ja, med afstand i cM |
+| Analysekrydsning | nej | nej | ja | ja |
+| Epistasi | kort | nej | nej | fem typer |
+| Polygene egenskaber | nævnt | nævnt | nej | additive gener, 1:6:15:20:15:6:1 |
+| Arv og miljø | tvillinger og epigenetik | kort | tvillinger | tvillinger, arvbarhed og epigenetik |
+| Maternel arv, penetrans, letale alleler, prægning | maternel og penetrans | nej | nej | alle fire |
+| Statistisk test af udspaltning | nej | nej | nej | χ² og binomialtest |
+| Hardy-Weinberg | nej | nej | nej | ja |
+
+## Forslag til progression
+
+| | C | B | A |
+|---|---|---|---|
+| Spørgsmålet | Hvilke børn kan de få? | Hvorfor går det sådan? | Passer modellen til data? |
+| Gener ad gangen | ét | to | to og flere, og mange individer |
+| Forklaringen | kønscellen får én af de to alleler | meiosen: homologe kromosomer skilles, og kromosomparrene fordeler sig uafhængigt | samspil mellem gener, statistik og allelfrekvenser |
+| Begreber | gen, allel, genotype, fænotype, dominant, recessiv, bærer, X-bunden | koblede gener, overkrydsning, analysekrydsning, codominans, ufuldstændig dominans | epistasi, polygen, rekombinationsfrekvens, χ², Hardy-Weinberg |
+| Matematik | sandsynlighed og forhold | produktreglen, 16-felters skema | χ², p² + 2pq + q² = 1 |
+| Eksempel på et godt spørgsmål | Hvordan kan to planter med lilla blomster få en med hvide? | Hvorfor følges to egenskaber nogle gange ad? | Er 428 grønne og 152 gule planter stadig 3:1? |
+
+Grænserne er et valg, ikke et krav. Bøgerne går langt ud over det på C: Yubio C
+har både to-gensnedarvning og epistasi. Her holdes C på ét gen ad gangen, så
+princippet sidder, før der kommer flere gener på.
+
+### C-simuleringen: faner
+
+| Fane | Indhold | Status |
+|---|---|---|
+| Nedarvningen | forældre → kønsceller → befrugtning → barn, trin for trin | bygget |
+| Krydsningsskema | skemaet, forventet fordeling og lodtrækning af mange børn | bygget |
+| Stamtavler | find arvegangen: dominant, recessiv eller X-bunden | mangler |
+| Blodtyper | tre alleler og codominans; hører sammen med øvelsen om blodtyper | mangler |
+| Arv og miljø | tvillinger, og at generne sjældent afgør det alene | mangler |
+| Quiz | spørgsmål til alle faner | mangler |
+
+Kønsbunden arv er ikke en fane for sig: rødgrøn farveblindhed er et af
+eksemplerne i de to første faner, ved siden af blomsterfarve og albinisme.
+
+## Det skal simuleringen passe på
+
+- **Dominant er hverken «stærkest» eller hyppigst.** Det siger kun, hvad den
+  heterozygote ser ud som (Yubio A s. 938).
+- **3:1 er en sandsynlighed, ikke et løfte.** Hvert barn er en ny lodtrækning.
+  Fire børn fordeler sig kun 3 og 1 i ca. 42 % af tilfældene.
+- **Øjenfarve er ikke et rent ét-gens-træk.** Alle bøgerne bruger det og tager
+  forbehold. Brug i stedet ærteblomster, albinisme og farvesyn.
+- **Albinisme har flere gener.** Modellen viser én form: genet for enzymet
+  tyrosinase, der er nødvendigt for at danne melanin.
+- **Recessiv hænger ofte sammen med et protein, der ikke virker.** Det kobler
+  til [enzymsimuleringen](../enzymer.html): ét virkende gen er nok enzym.
+
+## Fejl og forbehold i bøgerne
+
+- **Yubio A s. 941:** ADA-mangel kaldes ufuldstændig dominant. Heterozygote har
+  mindre enzym, men er raske; sygdommen nedarves autosomalt recessivt.
+- **Yubio A figur 21.13:** «I står for immunoglobulin». Immunoglobuliner er
+  antistoffer, ikke antigener på blodlegemerne. MN-allelerne skrives normalt
+  L<sup>M</sup> og L<sup>N</sup>, som bogen selv gør på s. 941.
+- **Analysekrydsning** (Biologibogen s. 208-209, Yubio A s. 946-947): at alle
+  afkom er ens, viser ikke sikkert, at forælderen er homozygot. Med fire afkom
+  sker det også for en heterozygot i ét ud af 16 tilfælde.
+- **Biologibogens ordforklaring:** cystisk fibrose forklares med et enzym i en
+  «chlorpumpe»; proteinet er en chloridkanal. Down syndrom kaldes en arvelig
+  sygdom; trisomi 21 skyldes oftest en fejl i meiosen og går sjældent i arv.
+- **Yubio C s. 335-338:** nedarvning af epigenetiske ændringer hos mennesker
+  fremstilles mere sikkert, end der er belæg for.
+
+## Hvad smbi.dk dækker
+
+| Materiale | Indhold | Niveau |
+|---|---|---|
+| [Arvelighed](../arvelighed.html) | ét gen: kønsceller, befrugtning, krydsningsskema; blomsterfarve, albinisme og farvesyn | C (alfa) |
+| [Mitose](../mitose.html) | homologe kromosomer og alleler nævnes; meiosen vises ikke | |
+| Øvelsen [Blodtypebestemmelse](../../Øvelser/Biologi/blodtypebestemmelse/blodtypebestemmelse.html) | ABO-genotyper, codominans og rhesus | |
+
+**Huller:** meiose, stamtavler, to gener og populationsgenetik.
+
+## Kilder
+
+- Læreplanerne i biologi A, B og C, stx, august 2017
+- [Vejledning til Biologi A, B og C, stx, juni 2023](https://uvm.dk/media/sjul1xnp/230608-vejledning-til-biologi-a-b-og-c-stx.pdf)
+- Lærebøgerne i tabellen ovenfor. Sidetallene er bøgernes egne.

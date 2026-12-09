@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arvelighed — smbi.dk</title>
+<meta name="description" content="Hvordan nedarves egenskaber? Følg allelerne fra forældre til barn, udfyld krydsningsskemaet, og se, hvorfor 3:1 er en sandsynlighed. Biologi C.">
+<link rel="canonical" href="https://smbi.dk/biologi/arvelighed.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="smbi.dk">
+<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="Arvelighed — smbi.dk">
+<meta property="og:description" content="Hvordan nedarves egenskaber? Alleler, genotype, fænotype og krydsningsskema til biologi C.">
+<meta property="og:url" content="https://smbi.dk/biologi/arvelighed.html">
+<meta property="og:image" content="https://smbi.dk/img/og-biologi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="smbi.dk — biologi: simuleringer, forløb og spil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF9EE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="enzymer/stil.css">
+<link rel="stylesheet" href="arvelighed/stil.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Arvelighed",
+      "url": "https://smbi.dk/biologi/arvelighed.html",
+      "description": "Interaktiv simulering af nedarvning: alleler, genotype, fænotype og krydsningsskema.",
+      "inLanguage": "da-DK",
+      "learningResourceType": "interaktiv simulering",
+      "educationalLevel": "Gymnasialt niveau (stx, hf)",
+      "about": "Biologi: arvelighed",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Person", "name": "Simon Messell" },
+      "publisher": { "@type": "Organization", "name": "smbi.dk" },
+      "isPartOf": { "@id": "https://smbi.dk/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Forside", "item": "https://smbi.dk/" },
+        { "@type": "ListItem", "position": 2, "name": "Biologi", "item": "https://smbi.dk/biologi.html" },
+        { "@type": "ListItem", "position": 3, "name": "Arvelighed", "item": "https://smbi.dk/biologi/arvelighed.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top" id="site-top">
+  <div class="rainbow"></div>
+  <div class="top-bar">
+    <div class="top-in">
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <nav class="top-nav"><a href="/biologi.html">Biologi</a><a href="/">Forside</a></nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="rig">
+    <div class="rig-bar"></div>
+    <div class="rig-head">
+      <h1>Arvelighed</h1>
+      <button type="button" class="btn-mini" id="btn-niveau" hidden>C-niveau · skift</button>
+      <div class="seg" id="delvalg" role="group" aria-label="Vælg emne" hidden>
+        <button type="button" class="btn-mini" data-del="forloeb" aria-pressed="true">Nedarvningen</button>
+        <button type="button" class="btn-mini" data-del="skema" aria-pressed="false">Krydsningsskema</button>
+      </div>
+      <span class="spacer"></span>
+      <div class="seg" id="egenskabsvalg" role="group" aria-label="Vælg egenskab" hidden>
+        <button type="button" class="btn-mini" data-egenskab="blomst" aria-pressed="true">Blomsterfarve</button>
+        <button type="button" class="btn-mini" data-egenskab="albinisme" aria-pressed="false">Albinisme</button>
+        <button type="button" class="btn-mini" data-egenskab="farvesyn" aria-pressed="false">Farvesyn</button>
+      </div>
+    </div>
+
+    <div class="vaelg" id="vaelg">
+      <h2>Hvilket niveau har du biologi på?</h2>
+      <div class="niveauer">
+        <button type="button" class="niveau" data-niveau="c">
+          <span class="bogstav">C</span>
+          <strong>Hvilke børn kan de få?</strong>
+          <span>Alleler, genotype, fænotype og krydsningsskema.</span>
+        </button>
+        <button type="button" class="niveau" disabled>
+          <span class="bogstav">B</span>
+          <strong>Hvorfor går det sådan?</strong>
+          <span>Kommer senere.</span>
+        </button>
+        <button type="button" class="niveau" disabled>
+          <span class="bogstav">A</span>
+          <strong>Passer modellen til data?</strong>
+          <span>Kommer senere.</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="arv" id="c-niveau" hidden>
+      <div class="foraeldre">
+        <div class="foraelder mor" id="valg-mor">
+          <span class="hvem">Mor</span>
+          <div class="seg" role="group" aria-label="Mors genotype"></div>
+        </div>
+        <div class="foraelder far" id="valg-far">
+          <span class="hvem">Far</span>
+          <div class="seg" role="group" aria-label="Fars genotype"></div>
+        </div>
+      </div>
+
+      <aside class="ord">
+        <dl>
+          <div style="--f:linear-gradient(90deg,#FFB300 50%,#fff 50%)">
+            <dt>Gen og allel</dt>
+            <dd>Et gen er opskriften på ét protein. A og a er to udgaver (alleler) af det.</dd>
+          </div>
+          <div style="--f:linear-gradient(90deg,#F7A8BF 50%,#8FD0F2 50%)">
+            <dt>Kromosompar</dt>
+            <dd>Ét kromosom fra mor (lyserødt) og ét fra far (blåt).</dd>
+          </div>
+          <div style="--f:#9B4FC9">
+            <dt>Genotype og fænotype</dt>
+            <dd>Genotypen er allelerne. Fænotypen er det, man ser.</dd>
+          </div>
+          <div style="--f:#FFB300">
+            <dt>Dominant og recessiv</dt>
+            <dd>Dominant A: ét er nok. Recessiv a: der skal to til.</dd>
+          </div>
+        </dl>
+        <p class="eksempel" id="om"></p>
+      </aside>
+
+      <div class="forloeb" id="del-forloeb">
+        <svg class="scene" id="scene" viewBox="0 30 640 268" role="img" aria-labelledby="tekst"></svg>
+        <p class="tekst" id="tekst" aria-live="polite"></p>
+        <div class="styring">
+          <button type="button" class="btn-mini" id="btn-forrige">‹ Forrige</button>
+          <button type="button" class="btn-mini stor" id="btn-afspil" aria-pressed="false">Afspil</button>
+          <button type="button" class="btn-mini" id="btn-naeste">Næste ›</button>
+        </div>
+        <ol class="trin" id="trin" aria-label="De fire trin i nedarvningen"></ol>
+      </div>
+
+      <div class="forloeb skema" id="del-skema" hidden>
+        <div class="skemafelt">
+          <table class="s-tabel" id="s-tabel" aria-label="Krydsningsskema"></table>
+          <svg class="s-graf" id="s-graf" viewBox="0 0 420 232" role="img"></svg>
+        </div>
+        <p class="s-andele" id="s-andele"></p>
+        <div class="styring">
+          <button type="button" class="btn-mini" id="btn-udfyld">Udfyld skemaet</button>
+          <span class="lod-navn">Træk lod:</span>
+          <button type="button" class="btn-mini stor" data-lod="1">1</button>
+          <button type="button" class="btn-mini stor" data-lod="4">4</button>
+          <button type="button" class="btn-mini stor" data-lod="100">100</button>
+          <button type="button" class="btn-mini" id="btn-ryd">Ryd</button>
+        </div>
+        <p class="tekst" id="s-tekst" aria-live="polite"></p>
+        <div class="s-flok" id="s-flok"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <div class="mono">Arvelighed · biologi C</div>
+    </div>
+    <nav class="foot-links">
+      <a href="/biologi.html">Biologi</a>
+      <a href="/">Alle simuleringer</a>
+      <a href="/contact.html">Kontakt</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="module" src="arvelighed/side.js"></script>
+<script src="/feedback.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f49c99760bf64175af7710d1eb47b1ea"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
