@@ -1,9 +1,11 @@
 // Fanen «Stamtavler» i trinform: to korte trin om, hvordan en stamtavle læses,
 // og hvad der kendetegner de tre arvegange. Derefter én opfundet familie pr.
-// trin: eleven finder arvegangen og sætter genotyper på de markerede personer.
+// trin: eleven finder arvegangen og sætter genotyper på personerne med «?».
 // Trinlinjen viser ✓, når en familie er løst, og en forklaring, når et svar ikke
-// passer. Prikken (bærer) vises først, når eleven selv har fundet personens
-// genotype: den ville ellers røbe, at egenskaben er recessiv.
+// passer. Personerne, der mangler en genotype, har et «?»; eleven trækker
+// genotyperne fra sidefeltet hen på dem (eller klikker genotype og person, eller
+// person og genotype). Prikken (bærer) vises først, når eleven selv har fundet
+// personens genotype: den ville ellers røbe, at egenskaben er recessiv.
 import { ny, stamtegn, genoSVG } from './figur.js';
 import { genoHTML } from './model.js';
 import { TAVLER } from './stamtavle-data.js';
@@ -16,11 +18,14 @@ const ROM = ['I', 'II', 'III', 'IV'];
 // tegningens mål (svg-enheder): søskende står COL fra hinanden, RAEKKE mellem generationerne
 const COL = 96, RAEKKE = 78, TOP = 30, HOEJDE = 232;
 
+const TRAEK = 'Træk den rigtige genotype hen på hver person med <strong>?</strong>.';
 const SPOERGSMAAL = {
-  dominant: 'Sæt genotype på de stiplede personer. A er den dominante allel og giver egenskaben.',
-  recessiv: 'Sæt genotype på de stiplede personer. A er den normale allel, a den recessive.',
-  xrec: 'Sæt genotype på de stiplede personer. X<sup>A</sup> er den normale allel, X<sup>a</sup> den recessive.'
+  dominant: `${TRAEK} A er den dominante allel og giver egenskaben.`,
+  recessiv: `${TRAEK} A er den normale allel, a den recessive.`,
+  xrec: `${TRAEK} X<sup>A</sup> er den normale allel, X<sup>a</sup> den recessive.`
 };
+/* de genotyper, der ligger klar i sidefeltet */
+const ALLE = { dominant: ['AA', 'Aa', 'aa'], recessiv: ['AA', 'Aa', 'aa'], xrec: ['AA', 'Aa', 'aa', 'AY', 'aY'] };
 const SLUT = {
   dominant: 'Ved dominant arv er der ingen bærere: har man ét A, ses egenskaben.',
   recessiv: 'Prikkerne er bærere: raske personer med a. De kan give a videre til deres børn.',
@@ -34,9 +39,9 @@ function nytTrin(){
   return {
     trin: 'arv',               // arv → geno → faerdig
     afvist: new Set(),         // arvegange, der ikke passede
-    forsoeg: {},               // person → genotyper, der ikke passede
     geno: {},                  // person → rigtig genotype
-    valgt: null,
+    valgt: null,               // personen, der er klikket på (venter på en genotype)
+    holdt: null,               // genotypen, der er klikket på (venter på en person)
     vis: [],                   // personer, forklaringen peger på
     tekst: '',
     ok: undefined              // om svaret var rigtigt (true), forkert (false) eller ingen af delene
@@ -74,6 +79,7 @@ export function startStamtavler({ skrivTrin }){
   });
   const tilstande = new Map(tavler.map(t => [t.id, nytTrin()]));
   let nu = tavler[0];
+  let rovId = null;                  // den person, Tab fører til i figuren
   const st = () => tilstande.get(nu.id);
   const x = () => nu.arv === 'xrec';
 
@@ -114,30 +120,26 @@ export function startStamtavler({ skrivTrin }){
       ny(svg, 'text', { x: min * COL - 50, y: TOP + forskyd + g * RAEKKE + 5, class: 'gen', 'aria-hidden': 'true' }, ROM[g]);
     }
 
-    const markeret = new Set(s.trin === 'arv' || intro() ? [] : Object.keys(nu.spoerg));
-    const gruppe = ny(svg, 'g', { role: 'radiogroup', 'aria-label': 'Personer, der skal have en genotype' });
     const kandidater = s.trin === 'geno' && !intro() ? aabne() : [];
+    const rov = kandidater.includes(s.valgt) ? s.valgt : kandidater.includes(rovId) ? rovId : kandidater[0];
+    const gruppe = ny(svg, 'g', { role: 'group', 'aria-label': 'Personer, der mangler en genotype' });
     for (const p of personer){
       const geno = s.geno[p.id];
-      const radio = kandidater.includes(p.id);
+      const aaben = kandidater.includes(p.id);
       const g = ny(gruppe, 'g', { transform: `translate(${X(p)} ${Y(p)})`, class: 'person', 'data-id': p.id });
-      if (radio){
+      if (aaben){
         const valgt = s.valgt === p.id;
-        g.setAttribute('role', 'radio');
-        g.setAttribute('aria-checked', valgt ? 'true' : 'false');
-        g.setAttribute('tabindex', valgt ? '0' : '-1');
+        g.setAttribute('role', 'button');
+        g.setAttribute('aria-pressed', valgt ? 'true' : 'false');
+        g.setAttribute('tabindex', p.id === rov ? '0' : '-1');
         g.setAttribute('aria-label',
-          `${p.id}, ${p.mand ? 'mand' : 'kvinde'}, ${p.syg ? 'har' : 'har ikke'} egenskaben. Vælg genotype`);
-        g.classList.add('radio');
+          `${p.id}, ${p.mand ? 'mand' : 'kvinde'}, ${p.syg ? 'har' : 'har ikke'} egenskaben. Mangler genotype`);
+        g.classList.add('aaben');
         if (valgt) g.classList.add('valgt');
+        ny(g, 'circle', { r: 33, class: 'klik' });
+        ny(g, 'circle', { r: 31, class: 'fokus' });
       } else {
         g.setAttribute('aria-hidden', 'true');
-      }
-      if (!intro() && s.vis.includes(p.id)) ny(g, 'circle', { r: 31, class: 'vis' });
-      if (markeret.has(p.id) && !geno) ny(g, 'circle', { r: 27, class: 'mark' });
-      if (radio) {
-        ny(g, 'circle', { r: 31, class: 'fokus' });
-        ny(g, 'circle', { r: 31, class: 'klik' });
       }
       stamtegn(g, p.mand, p.syg, !intro() && !!geno && erBaerer(nu.arv, p, geno));
       const navn = ny(g, 'text', { y: 43, class: 'id', 'text-anchor': 'middle' });
@@ -146,9 +148,19 @@ export function startStamtavler({ skrivTrin }){
         const t = ny(navn, 'tspan', { class: 'g-geno', dx: 6 });
         genoSVG(t, geno, x(), 15);
       }
+      // de personer, forklaringen handler om: en markering bag navnet
+      if (!intro() && s.vis.includes(p.id)){
+        const bb = navn.getBBox();
+        g.insertBefore(ny(g, 'rect', { x: bb.x - 5, y: bb.y - 1, width: bb.width + 10, height: bb.height + 2, rx: 6, class: 'vis' }), navn);
+      }
+      if (aaben){
+        const m = ny(g, 'g', { class: 'spm', transform: 'translate(24 -22)', 'aria-hidden': 'true' });
+        ny(m, 'circle', { r: 11 });
+        ny(m, 'text', { y: 5.5, 'text-anchor': 'middle' }, '?');
+      }
     }
     if (fokusId){
-      const igen = svg.querySelector(`[data-id="${fokusId}"][role="radio"]`);
+      const igen = svg.querySelector(`.aaben[data-id="${fokusId}"]`) || svg.querySelector('.aaben[tabindex="0"]');
       if (igen) igen.focus();
     }
   }
@@ -177,17 +189,15 @@ export function startStamtavler({ skrivTrin }){
         rammeKnap(seg, ARV_NAVN[a], { klasse: 'btn-mini', nej: s.afvist.has(a), klik: () => gaetArv(a) });
       }
     } else if (s.trin === 'geno'){
-      const p = nu.person.get(s.valgt);
       const seg = boks.appendChild(document.createElement('div'));
-      seg.className = 'seg t-styring';
+      seg.className = 'seg t-styring' + (ALLE[nu.arv].length > 3 ? ' fem' : '');
       seg.setAttribute('role', 'group');
-      seg.setAttribute('aria-label', `Vælg genotype for ${p.id}`);
-      const hvem = seg.appendChild(document.createElement('span'));
-      hvem.className = 't-hvem';
-      hvem.textContent = p.id;
-      for (const g of genotypeValg(nu.arv, p)){
-        rammeKnap(seg, genoHTML(g, x()), { klasse: 'btn-mini stor geno', label: `${p.id} er ${genoOrd(g, x())}`,
-          nej: s.forsoeg[p.id] && s.forsoeg[p.id].has(g), klik: () => gaetGeno(g) });
+      seg.setAttribute('aria-label', 'Genotyper, der kan trækkes hen på personerne');
+      for (const g of ALLE[nu.arv]){
+        const b = rammeKnap(seg, genoHTML(g, x()), { klasse: 'btn-mini stor geno', label: genoOrd(g, x()),
+          presset: s.holdt === g, klik: e => klikGeno(g, e) });
+        b.dataset.geno = g;
+        traekbar(b, g);
       }
     }
     k.faerdig();
@@ -218,7 +228,7 @@ export function startStamtavler({ skrivTrin }){
   function gaetArv(a){
     const s = st();
     if (a === nu.arv){
-      Object.assign(s, { trin: 'geno', vis: nu.ja.vis, tekst: nu.ja.tekst, valgt: aabne()[0], ok: true });
+      Object.assign(s, { trin: 'geno', vis: nu.ja.vis, tekst: nu.ja.tekst, valgt: null, holdt: null, ok: true });
     } else {
       s.afvist.add(a);
       Object.assign(s, { vis: nu.forkert[a].vis, tekst: nu.forkert[a].tekst, ok: false });
@@ -229,6 +239,10 @@ export function startStamtavler({ skrivTrin }){
   /* hvorfor genotypen ikke kan passe til personens egenskab, hvis det er grunden */
   function grundTilEgenskab(p, g){
     const id = `<strong>${p.id}</strong>`;
+    if (!genotypeValg(nu.arv, p).includes(g)){
+      return p.mand ? `${id} er en mand. Han har ét X og ét Y: X<sup>A</sup>Y eller X<sup>a</sup>Y.`
+        : `${id} er en kvinde. Hun har to X og intet Y.`;
+    }
     if (tilladt(nu.arv, p, false).includes(g)) return null;
     if (nu.arv === 'dominant'){
       return p.syg ? `${id} har egenskaben, og den er dominant. Så der er mindst ét A.`
@@ -247,65 +261,138 @@ export function startStamtavler({ skrivTrin }){
       : `${id} er en kvinde uden egenskaben, så mindst ét af hendes X har A.`;
   }
 
-  function gaetGeno(g){
-    const s = st(), id = s.valgt, p = nu.person.get(id);
+  /* genotypen g sættes på personen id. fraKnap: personen var valgt, og genotypen
+     blev klikket bagefter; ved et forkert svar er personen så stadig valgt. */
+  function saet(id, g, fraKnap){
+    const s = st(), p = nu.person.get(id);
     s.vis = [];
+    s.holdt = null;
     if (g === nu.svar[id]){
       s.geno[id] = g;
       const mangler = aabne();
+      const alle = Object.keys(nu.spoerg), fra = alle.indexOf(id);
+      const naeste = mangler.find(m => alle.indexOf(m) > fra) || mangler[0] || null;
+      rovId = naeste;
+      s.ok = true;
+      s.valgt = null;
       if (mangler.length){
-        // videre til den næste person til højre, ellers den første, der mangler
-        const alle = Object.keys(nu.spoerg), fra = alle.indexOf(id);
-        s.valgt = mangler.find(m => alle.indexOf(m) > fra) || mangler[0];
         s.tekst = nu.spoerg[id];
-        s.ok = true;
       } else {
         s.trin = 'faerdig';
-        s.valgt = null;
-        s.ok = true;
         const rest = tavler.filter(t => tilstande.get(t.id).trin !== 'faerdig').length;
         s.tekst = `${nu.spoerg[id]} <strong>Familien er løst.</strong>` + (rest ? '' : ' Alle seks familier er løst.');
         ramme.loes();
       }
     } else {
-      (s.forsoeg[id] = s.forsoeg[id] || new Set()).add(g);
       s.ok = false;
+      if (!fraKnap) s.valgt = null;
       s.tekst = `<strong>${id}</strong> er ikke ${genoHTML(g, x())}. ${grundTilEgenskab(p, g) || nu.spoerg[id]} Prøv igen.`;
     }
     opdater();
   }
 
-  function vaelgPerson(id){
+  /* klik på en genotype: til den valgte person, eller hold den, til der klikkes på en person */
+  function klikGeno(g, e){
+    if (blokerKlik) return;
     const s = st();
-    if (s.trin !== 'geno' || !aabne().includes(id)) return;
-    s.valgt = id;
+    if (s.valgt){ saet(s.valgt, g, true); return; }
+    s.holdt = s.holdt === g ? null : g;
     s.vis = [];
     s.ok = undefined;
-    s.tekst = `Hvilken genotype har ${id}?`;
+    s.tekst = s.holdt ? `Klik på den person med <strong>?</strong>, der har ${genoHTML(g, x())}.` : '';
+    opdater();
+    // med tastaturet går fokus videre til personerne
+    if (s.holdt && e && e.detail === 0){
+      const p = svg.querySelector('.aaben[tabindex="0"]');
+      if (p) p.focus();
+    }
+  }
+
+  /* klik på en person: får den holdte genotype, eller venter på en */
+  function klikPerson(id){
+    const s = st();
+    if (s.trin !== 'geno' || !aabne().includes(id)) return;
+    rovId = id;
+    if (s.holdt){ saet(id, s.holdt, false); return; }
+    s.valgt = s.valgt === id ? null : id;
+    s.vis = [];
+    s.ok = undefined;
+    s.tekst = s.valgt ? `Hvilken genotype har ${id}? Klik på den, eller træk den hen på ${id}.` : '';
     opdater();
   }
 
+  /* træk en genotype med mus eller finger; et kort tryk er et almindeligt klik */
+  let traek = null, blokerKlik = false;
+  const personVed = (x, y) => {
+    const e = document.elementFromPoint(x, y);
+    return e && e.closest ? e.closest('#t-fig .person.aaben') : null;
+  };
+  function slutTraek(slip){
+    if (!traek) return;
+    const { kopi, over, g } = traek;
+    traek = null;
+    if (!kopi) return;
+    kopi.remove();
+    document.body.classList.remove('t-traekker');
+    if (over) over.classList.remove('over');
+    // klikket, der følger efter et træk, er ikke et klik
+    blokerKlik = true;
+    setTimeout(() => { blokerKlik = false; }, 0);
+    if (slip && over) saet(over.dataset.id, g, false);
+  }
+  function traekbar(b, g){
+    b.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      traek = { g, id: e.pointerId, x0: e.clientX, y0: e.clientY, kopi: null, over: null };
+      b.setPointerCapture(e.pointerId);
+    });
+    b.addEventListener('pointermove', e => {
+      if (!traek || e.pointerId !== traek.id) return;
+      if (!traek.kopi){
+        if (Math.hypot(e.clientX - traek.x0, e.clientY - traek.y0) < 6) return;
+        traek.kopi = document.body.appendChild(document.createElement('div'));
+        traek.kopi.className = 't-traek';
+        traek.kopi.innerHTML = b.innerHTML;
+        document.body.classList.add('t-traekker');
+      }
+      traek.kopi.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -110%)`;
+      const p = personVed(e.clientX, e.clientY);
+      if (p !== traek.over){
+        if (traek.over) traek.over.classList.remove('over');
+        if (p) p.classList.add('over');
+        traek.over = p;
+      }
+    });
+    b.addEventListener('pointerup', e => { if (traek && e.pointerId === traek.id) slutTraek(true); });
+    b.addEventListener('pointercancel', () => slutTraek(false));
+  }
+
   svg.addEventListener('click', e => {
-    const r = e.target.closest('[role="radio"]');
+    const r = e.target.closest('.aaben');
     if (!r) return;
-    vaelgPerson(r.dataset.id);
-    const igen = svg.querySelector(`[data-id="${r.dataset.id}"][role="radio"]`);
+    klikPerson(r.dataset.id);
+    const igen = svg.querySelector(`.aaben[data-id="${r.dataset.id}"]`);
     if (igen) igen.focus({ focusVisible: false });
   });
-  // piletaster skifter person, som i en gruppe radioknapper; Tab går videre til genotyperne
+  // piletaster flytter mellem personerne; Enter eller mellemrum vælger
   svg.addEventListener('keydown', e => {
-    const r = e.target.closest && e.target.closest('[role="radio"]');
+    const r = e.target.closest && e.target.closest('.aaben');
     if (!r) return;
-    const liste = aabne(), i = liste.indexOf(r.dataset.id);
+    if (e.key === ' ' || e.key === 'Enter'){
+      e.preventDefault();
+      klikPerson(r.dataset.id);
+      return;
+    }
+    const liste = [...svg.querySelectorAll('.aaben')], i = liste.indexOf(r);
     let til = null;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') til = liste[(i + 1) % liste.length];
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') til = liste[(i - 1 + liste.length) % liste.length];
-    else if (e.key === ' ' || e.key === 'Enter') til = r.dataset.id;
-    if (til === null) return;
+    if (!til) return;
     e.preventDefault();
-    vaelgPerson(til);
-    const igen = svg.querySelector(`[data-id="${til}"][role="radio"]`);
-    if (igen) igen.focus();
+    r.setAttribute('tabindex', '-1');
+    til.setAttribute('tabindex', '0');
+    rovId = til.dataset.id;
+    til.focus();
   });
 
   /* trinnet om arvegangene: tre kort med en lille stamtavle i hvert */

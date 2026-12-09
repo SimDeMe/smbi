@@ -66,16 +66,25 @@
 #t-fig .g-geno{font-family:var(--display);font-weight:800;font-size:15px;fill:var(--ink)}
 #t-fig .g-geno tspan{font-family:inherit;font-weight:inherit}
 #t-fig .person .klik{fill:transparent}
-#t-fig .person.radio{cursor:pointer}
-#t-fig .person .mark{fill:none;stroke:var(--grape);stroke-width:2.5;stroke-dasharray:5 4}
-#t-fig .person.valgt .mark{fill:rgba(122,79,214,.14);stroke-width:3.5;stroke-dasharray:none}
-#t-fig .person .vis{fill:rgba(255,179,0,.4);stroke:var(--amber);stroke-width:3}
-#t-fig .person .fokus{fill:none;stroke:var(--grape);stroke-width:3.5;opacity:0}
+#t-fig .person.aaben{cursor:pointer}
+#t-fig .person .vis{fill:rgba(255,179,0,.55)}
+#t-fig .spm circle{fill:var(--pink);stroke:var(--ink);stroke-width:2}
+#t-fig .spm text{font-family:var(--display);font-weight:800;font-size:15px;fill:#FFFFFF;pointer-events:none}
+#t-fig .person.valgt .klik,#t-fig .person.over .klik{fill:rgba(232,62,140,.14)}
+#t-fig .person.valgt .spm circle,#t-fig .person.over .spm circle{fill:var(--ink)}
+#t-fig .person .fokus{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 3;opacity:0}
 #t-fig .person:focus{outline:none}
 #t-fig .person:focus-visible .fokus{opacity:1}
-.t-styring{align-items:center}
-.t-hvem{font-family:var(--display);font-weight:800;font-size:1.05rem;margin-right:2px}
-.t-styring .btn-mini.geno{font-size:1rem;padding:5px 16px;min-width:4.2em}
+.t-styring{align-items:center;flex-wrap:wrap}
+.t-styring .btn-mini.geno{font-size:1rem;padding:5px 16px;min-width:4.2em;touch-action:none;cursor:grab}
+/* X-bunden: fem genotyper på én linje, kvindernes og mændenes lidt fra hinanden */
+.t-styring.fem .btn-mini.geno{padding:5px 9px;min-width:0}
+.t-styring.fem [data-geno="AY"]{margin-left:10px}
+.t-traek{position:fixed;left:0;top:0;z-index:50;pointer-events:none;padding:5px 16px;border:2px solid var(--ink);border-radius:999px;
+  background:#FFFFFF;box-shadow:3px 3px 0 var(--ink);font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--ink)}
+.t-traek sup{font-size:.68em;line-height:0}
+body.t-traekker{cursor:grabbing;user-select:none;-webkit-user-select:none}
+body.t-traekker *{cursor:grabbing !important}
 .t-styring .btn-mini.geno sup{font-size:.68em;line-height:0}
 .btn-mini[data-nej]::before{content:'✕ ';content:'✕ ' / 'Passer ikke: '}
 

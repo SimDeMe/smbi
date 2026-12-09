@@ -88,7 +88,7 @@ export function trinramme(rod, { navn, trin, naarTrin, videre }){
   naesteKnap.addEventListener('click', () => nu === SIDST ? videre && videre.gaa() : gaaTil(nu + 1));
   // piletasterne bladrer, når fokus er i fanen, men ikke i en gruppe, der selv bruger dem
   rod.addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
     if (e.target.closest('[role="radiogroup"], [role="radio"], input, textarea, select')) return;
     if (e.key === 'ArrowRight' && nu < SIDST){ e.preventDefault(); gaaTil(nu + 1); }
     if (e.key === 'ArrowLeft' && nu > 0){ e.preventDefault(); gaaTil(nu - 1); }
