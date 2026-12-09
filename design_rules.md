@@ -70,8 +70,8 @@ principperne for visuel prioritering, fagligt design og elevafprøvning.
   trin og reservér ikke store tomme felter blot for ens højde.
 - Tilbyd en fokustilstand, hvor overskrift, site-header og andet sekundært
   kan skjules uden browser-fuldskærm; hvor muligt også fuldskærm/projektor.
-- Test især vinduer på 1280×577, 1366×625 og 1536×730 samt mobil
-  390×750. Test også smal visning ved siden af elevens opgave.
+- Test især vinduer på 1280×577, 1366×625 og 1536×730. Test også smal
+  visning ved siden af elevens opgave.
 - Brug `node værktøj/pladstjek.mjs <side>` hvor relevant og kig på
   skærmbillederne. Værktøjets gamle panel-højdekrav er **diagnostik,
   ikke automatisk bestået/ikke bestået**. Vurder særskilt om figur og
@@ -116,7 +116,7 @@ principperne for visuel prioritering, fagligt design og elevafprøvning.
   karakteristiske input, yderpunkter og output mod den tidligere version.
 - Når modellen bevidst ændres, dokumentér faglig begrundelse og kontroller
   den med uafhængige referenceberegninger eller faglige kilder.
-- Test i browser på elevlaptop-størrelser og mobil: figurlæsbarhed,
+- Test i browser på elevlaptop-størrelser: figurlæsbarhed,
   primære kontroller, scrollbehov, tastatur, touch, fejltilstande og
   ydeevne. Udvis omtanke med stor grafisk belastning og tung 3D.
 - Afprøv med elever, om startskærmens fokus og første handling er tydelige,
