@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geografi C-byggeren — sammensæt et forløb — smbi.dk</title>
+<meta name="description" content="Lærerværktøj til naturgeografi C: vælg underemner, læg dem i temaer og se, om kernestoffet er dækket, om forudsætningerne er på plads, og hvor fysikken skal indføres.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF9EE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/atlas/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="/forside.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="geo bygger-side">
+<header class="top" id="site-top">
+  <div class="rainbow"></div>
+  <div class="top-bar">
+    <div class="top-in">
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <nav class="top-nav">
+        <a href="/geografi.html">Naturgeografi</a>
+        <a href="/">Forside</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap bygger">
+  <div class="hoved">
+    <p class="overlinje">Naturgeografi C · lærerværktøj</p>
+    <h1>Geografi C-byggeren</h1>
+    <p class="intro">Læg underemner i 3–5 temaer. Matrixen viser, om kernestoffet er dækket, om
+      forudsætningerne kommer i den rigtige rækkefølge, og hvor hver fysikklods skal indføres.</p>
+  </div>
+
+  <section class="styring" aria-label="Indstillinger">
+    <div class="felt">
+      <label for="skabelon">Start fra</label>
+      <select id="skabelon"></select>
+      <button type="button" id="brug-skabelon" class="knap">Brug</button>
+    </div>
+    <fieldset class="felt visning">
+      <legend>Vis</legend>
+      <label><input type="radio" name="visning" value="kernestof" checked> Kernestof</label>
+      <label><input type="radio" name="visning" value="fysik"> Fysik</label>
+    </fieldset>
+    <div class="felt">
+      <button type="button" id="kopier" class="knap">Kopiér planen som tekst</button>
+      <span id="kopieret" class="kvittering" role="status"></span>
+    </div>
+    <div class="temanavne" id="temanavne" aria-label="Temaernes navne"></div>
+  </section>
+
+  <section class="status" id="status" aria-label="Status for forløbet">
+    <ul class="k-liste" id="k-liste"></ul>
+    <ul class="tal" id="tal"></ul>
+    <details class="advarsler" id="advarsler">
+      <summary id="advarsler-titel">Advarsler</summary>
+      <ul id="advarsler-liste"></ul>
+    </details>
+  </section>
+
+  <div class="tabel-ramme">
+    <table class="matrix" id="matrix">
+      <thead id="matrix-hoved"></thead>
+      <tbody id="matrix-krop"></tbody>
+    </table>
+  </div>
+
+  <section class="forklaring" aria-labelledby="forklaring-titel">
+    <h2 id="forklaring-titel">Sådan læses matrixen</h2>
+    <ul class="tegn">
+      <li><span class="tegn-k hoved">●</span> underemnet har kernestofpunktet som hovedfokus og dækker det</li>
+      <li><span class="tegn-k bi">○</span> underemnet berører punktet; det dækker det ikke alene</li>
+      <li><span class="tegn-f ind">★</span> fysikklodsen indføres her, fordi det er første valgte underemne, der bruger den</li>
+      <li><span class="tegn-f igen">•</span> fysikklodsen genbruges</li>
+      <li>Rækkefølgen er temaernes rækkefølge og inden for et tema den faglige progression.
+        Et underemne, der <em>kræver</em> et andet, giver en advarsel, hvis det andet mangler eller kommer bagefter.</li>
+      <li>Moduler er skøn á 95 minutter inklusive forsøg. 75 timer svarer til ca. 47 moduler, før prøver, repetition og aflysninger er trukket fra.</li>
+      <li>Sider er sider i <i>Naturgeografi C</i> (Praxis). Omfanget i læreplanen, 120–200 sider, gælder alle materialer.</li>
+    </ul>
+    <div class="to-spalter">
+      <div>
+        <h3>Kernestoffet</h3>
+        <ol class="k-tekst" id="k-tekst"></ol>
+      </div>
+      <div>
+        <h3>Fysikklodserne</h3>
+        <dl class="f-tekst" id="f-tekst"></dl>
+      </div>
+    </div>
+    <h3>Bøgerne</h3>
+    <ul class="boeger">
+      <li><i>Naturgeografi C</i>, Praxis (Nørrekjær, Vinther og Ladegaard-Pedersen), efter læreplanen fra 2017.
+        Grundbogen. Har intet eget afsnit om kulstofkredsløbet og intet om fronter og lavtryk.</li>
+      <li><i>Naturgeografi – vores verden</i>, Geografforlaget 2011, efter læreplanen fra 2010.
+        Emneafsnit og fagdiscipliner hver for sig. Tal og prognoser er forældede.</li>
+      <li>NaturgeografiGrundbogen C (Systime, iBog) og GEOdetektiven bruges til enkelte emner; de har ikke sidetal her.</li>
+    </ul>
+    <p class="kilde">Kernestof: <a href="https://uvm.dk/uddannelse-til-unge/gymnasiale-uddannelser/fag-og-laereplaner/stx-laereplaner/">Naturgeografi C – stx, august 2024</a>, §2.2.
+      Rammer: Vejledning til naturgeografi B/C, juni 2024, s. 6 og 10–11.
+      Progressionen bag: <code>Progressioner/3_samlet-progression-just-in-time.md</code>.</p>
+  </section>
+</main>
+
+<script type="module" src="bygger.js"></script>
+</body>
+</html>

@@ -1,10 +1,36 @@
-# Samlet progression: Naturgeografi C (stx) / Geografi C (hf) — fysik introduceret efter behov
+# Samlet progression: Naturgeografi C (stx) — fysik introduceret efter behov
+
+> **Rettet 9. december 2026** efter læreplanen fra august 2024, vejledningen fra juni 2024 og
+> grundbøgerne (se «Hvad C-niveauet kræver», «Forudsætninger, rettet» og «Bøgerne» nederst).
+> Hf er ikke gennemgået; titlen nævnte før også geografi C på hf.
+>
+> **Byggeren:** [`geografi-c-bygger/`](geografi-c-bygger/) er dette dokument som matrix. Her vælges
+> underemner og lægges i temaer, og siden viser kernestofdækning, forudsætninger, moduler og hvor
+> hver fysikklods skal indføres. Data og forudsætninger står i `geografi-c-bygger/data.js`.
 
 Dette dokument erstatter den fase-inddeling, hvor al fysik lå forrest. Grundprincippet her er **just-in-time**: en fysisk byggeklods introduceres først i det øjeblik, et geografisk emne har brug for den — aldrig før. Derfor er forløbet arrangeret, så det starter med det, man kan **se og røre** (landskab, sten, kyst) med minimal abstrakt fysik, og gradvist bevæger sig mod det, der kræver mest fysisk forståelse (atmosfærens cirkulation, vejr, klimaændringer).
 
 De pædagogiske principper, visuelle konventioner og tekniske krav fra `simulerings-instruktioner.md` gælder uændret for alle simuleringer nedenfor (intuition før terminologi, ét koncept ad gangen, partikler som gennemgående metafor, rød=varm/blå=kold osv.).
 
 Kernestoffets tre områder dækkes fuldt ud, men **koblet efter fysisk sværhedsgrad frem for efter læreplanens rækkefølge** (læreplanen tillader fri kobling af kernestoffets dele).
+
+## Hvad C-niveauet kræver
+
+Dokumentet beskriver **hele** progressionen: 20 trin, i byggeren delt i 43 underemner og ca. 67
+moduler á 95 minutter. Naturgeografi C har 75 timer, svarende til ca. 47 moduler før prøver,
+repetition og aflysninger (vejl. s. 6). Et C-hold når altså kun et udvalg. Det, der *skal* med:
+
+- **Alle 12 kernestofpunkter** (lp. §2.2, august 2024). Kernestoffet er rammen om temaerne, ikke
+  noget, der gennemgås for sig (vejl. s. 10). Punkterne er sammensatte: K1 er ikke dækket af
+  geologisk tid alene, og K5 ikke af termiske tryk alene; der skal være den globale cirkulation
+  og klimazonerne.
+- **3–5 temaer** på et C-år (vejl. s. 11), normalt **120–200 sider** i alt (lp. 2.4).
+- **Feltarbejde og ekskursioner** (lp. 3.1), ca. **20 % empiribaseret arbejde** (lp. 3.2) og
+  **et eller flere løsningsorienterede forløb** (lp. 3.2).
+
+Det mindste udvalg, der dækker alle 12 punkter og har feltarbejde og et løsningsorienteret forløb,
+er ca. 15 underemner og 25 moduler (byggerens skabelon «Det mindste, der opfylder læreplanen»).
+Resten er plads til fordybelse, cases og supplerende stof.
 
 ---
 
@@ -16,17 +42,23 @@ Dette er hele pointen. Ingen fysik introduceres, før den bruges. Hver klods gen
 |---|---|---|---|
 | Tyngdekraft, erosion/transport/aflejring | Fase 1 (istid, kyst) | Landskaber formes af vand og tyngdekraft — konkret og intuitivt | Fase 3 (vand), Fase 4 |
 | Faseskift (vand udvider sig ved frysning; smeltning) | Fase 1 (frostforvitring) | Frostsprængning kan ses direkte, uden partikelteori | Fase 2, Fase 3 |
-| Partikelmodel (temperatur = partikelfart) | Fase 2 (start) | Man kan ikke forklare, hvorfor fast klippe "flyder", uden den | Alt herefter |
+| Partikelmodel (temperatur = partikelfart) | Fase 2 (start) | Man kan ikke forklare, hvorfor fast klippe "flyder", uden den | Alt herefter, også 3.1 (varmere flader udstråler mere) |
 | Opvarmning → udvidelse → mindre tæt | Fase 2 (kappekonvektion) | Varmt materiale stiger i kappen | Fase 3, Fase 4 (havniveau) |
 | Densitet | Fase 2 (subduktion, isostasi) | Tung oceanisk skorpe synker; skorpe "flyder" på kappen | Fase 3 (havstrømme) |
 | Konvektion | Fase 2 (kappekonvektion) | Drivkraften bag pladebevægelser | Fase 3 (vind, havstrømme) |
-| Tryk (første, lette berøring) | Fase 2 (gasdrevne udbrud) | Trykfald frigiver gas i magma | Fase 3 (vind) |
+| Tryk (første, lette berøring) | Fase 2 (gasdrevne udbrud) | Trykfald frigiver gas i magma | Fase 3 (vind, fronter) |
 | Stråling, kort-/langbølget, albedo | Fase 3 (strålingsbalance) | Drivhuseffekt kan ikke forklares uden | Fase 4 |
 | Latent varme | Fase 3 (skydannelse) | Kondensation frigiver energi | Fase 4 |
 | Adiabatisk afkøling (ekspansion → koldere) | Fase 3 (vejr/fronter) | Stigende luft afkøles → skyer og nedbør | Fase 3 (vand), Fase 4 |
 | Corioliskraften | Fase 3 (vindsystem) | Afbøjning skaber vindbælterne | Fase 3 (havstrømme) |
 | Feedback, termisk udvidelse af vand | Fase 4 (klimaændringer) | Selvforstærkende processer og havniveaustigning | — |
 | Energibevarelse, energistrømme (formaliseret) | Fase 5 (energiressourcer) | Al energi spores tilbage til kilder, eleverne nu kender | — |
+
+Kortet gælder den fulde progression. Vælges kun nogle trin, flytter en klods til det første
+valgte trin, der bruger den. Byggerens fysikvisning viser det, og den advarer, når ét underemne
+skal indføre tre eller flere klodser på én gang. I den genskabte udgave af 2b's forløb 2025/26 sker
+det i «Termiske tryk og vind», hvor tryk, udvidelse, densitet og konvektion alle kom på én gang, fordi klimaforløbet lå
+før pladetektonik.
 
 Læg mærke til, at den tunge, abstrakte fysik (stråling, latent varme, adiabatik, Coriolis, feedback) alt sammen ligger i **Fase 3 og 4** — sent i forløbet. Fase 5 introducerer ingen ny svær fysik; den anvender kun det, eleverne allerede kan.
 
@@ -92,7 +124,7 @@ Læg mærke til, at den tunge, abstrakte fysik (stråling, latent varme, adiabat
 ### Trin 2.3: Jordskælv og vulkaner
 *Kernestof: Jordskælv og vulkaner samt deres betydning for mennesker. Bygger på 2.2.*
 - **Ny fysik: tryk (let berøring).** Trykfald frigiver opløst gas → eksplosive udbrud. Første gang tryk optræder — uddybes i Fase 3.
-- **Fagbegreber**: epicenter, seismiske bølger, Richterskala (logaritmisk), tsunami, magma/lava, viskositet, effusiv vs. eksplosiv vulkanisme, skjold-/stratovulkan.
+- **Fagbegreber**: epicenter, seismiske bølger, magnitude (logaritmisk skala; i dag momentmagnitude, Richterskalaen er den historiske), tsunami, magma/lava, viskositet, effusiv vs. eksplosiv vulkanisme, skjold-/stratovulkan.
 - **Simulering 1**: Spændingsopbygning ved forkastning — spænding bygges op og udløses pludseligt (viser, hvorfor skælv ikke kan tidsforudsiges).
 - **Simulering 2**: Vulkantype-vælger — viskositet + gasindhold som sliders → udbrudstype og vulkanform.
 - **Praktisk øvelse — Viskositet**: Sirup ved forskellige temperaturer ned ad skråplan → tyndtflydende basalt vs. sej magma. Tid: 15 min.
@@ -139,10 +171,12 @@ Læg mærke til, at den tunge, abstrakte fysik (stråling, latent varme, adiabat
 - **Fagbegreber**: vinddrevne overfladestrømme, termohalin cirkulation, dybvandsdannelse, Golfstrømmen/AMOC, upwelling, El Niño/La Niña (kvalitativt).
 - **Simulering**: Verdenskort med strømme; sliders for ferskvandstilførsel (issmeltning) og temperatur i Nordatlanten → svækket dybvandsdannelse. Kobl til aktuel AMOC-forskning.
 - **Praktisk øvelse — Termohalin cirkulation**: Koldt, blåt saltvand i den ene ende af et akvarium synker og strømmer langs bunden; tilføj "issmeltning" ovenpå og se lagdeling. Tid: 30 min.
-- **Kobling**: Hvorfor er Danmark mildere end Canada på samme breddegrad?
+- **Kobling**: Hvorfor er Danmark mildere end Canada på samme breddegrad? Pas på den gængse forklaring «Golfstrømmen»: den største del af forskellen skyldes, at vestenvindene bringer luft ind fra et hav, der lagrer varme, og at Canadas østkyst får kold luft fra kontinentet. Havstrømmen bidrager, men er ikke hele svaret (Seager m.fl. 2002).
 
 ### Trin 3.4: Vejret — fronter, skyer og nedbør
 *Kernestof: Klima og vejrs betydning for livsvilkår. Fysikkens toppunkt i forløbet.*
+
+*Delt i to i byggeren:* **skyer og nedbør** (luftfugtighed, adiabatisk afkøling, latent varme, nedbørstyper) og **fronter og lavtryk** (Danmarks vejr). Klimazoner og vandets kredsløb bygger kun på den første del, så fronterne kan vælges fra.
 - **Ny fysik: latent varme + adiabatisk afkøling.** Den sværeste kæde: stigende luft udvider sig (2.1) → afkøles adiabatisk → vanddamp kondenserer (faseskift, 1.2) → frigiver latent varme. Alt, hvad der er lært, mødes her.
 - **Fagbegreber**: luftmasse, varm-/koldfront, okklusion, lavtrykspassage, front-/konvektions-/orografisk nedbør, dugpunkt, relativ luftfugtighed, skytyper (cumulus, stratus, cirrus).
 - **Simulering 1**: Lavtrykspassage — eleven "står" ét sted, mens fronterne passerer; temperatur, tryk, skyer og nedbør aflæses time for time. Kobl til DMI-vejrkort.
@@ -198,7 +232,7 @@ Læg mærke til, at den tunge, abstrakte fysik (stråling, latent varme, adiabat
 *Kernestof: Jordens energiressourcer herunder energistrømme, energiteknologier og energiforbrug.*
 - **Ny fysik: energibevarelse og energistrømme (formaliseret).** Nu giver det mening: sol (3.1) → vind (3.2), biomasse, fossil (Broen); Jordens indre (Fase 2) → geotermi. Fossile brændsler afsløres som *gammelt sollys på lager*.
 - **Fagbegreber**: energistrøm vs. energilager, fossile brændsler, vedvarende energi, effekt vs. energi (W vs. kWh — vigtigste forveksling), virkningsgrad, energiregnskab, forsyningssikkerhed.
-- **Simulering 1**: "Hvor kommer energien fra?" — alle kilder føres tilbage til sol, Jordens indre eller månen.
+- **Simulering 1**: "Hvor kommer energien fra?" — alle kilder føres tilbage til solen, Jordens indre (geotermi: radioaktivt henfald og restvarme), månen (tidevand) eller grundstoffer dannet i stjerner før Jorden (uran til kernekraft).
 - **Simulering 2**: Danmarks elsystem live (Energinet-data) — balancér nettet på en blæsende vs. vindstille dag → hvorfor lagring og udveksling er nødvendig.
 - **Praktisk øvelse — Solcelle og vindmølle**: Mål effekt ved forskellige vinkler/skygge og "vindhastigheder"; kobl vinkel-forsøget tilbage til indstrålingsvinkel og breddegrad (3.1). Tid: 60 min.
 
@@ -275,7 +309,52 @@ Metoder væves ind hele vejen.
 ## Krav til LLM'en ved implementering
 
 1. Følg alle principper fra `simulerings-instruktioner.md` (intuition før terminologi, ét koncept ad gangen, faste farve- og partikelkonventioner, dansk UI, mobilvenligt).
-2. **Introducér aldrig et fysisk begreb, før det trin, hvor injektionskortet placerer det.** Hvis en simulering ser ud til at kræve fysik fra et senere trin, forsimpl den, så den klarer sig med det, eleverne allerede har.
+2. **Introducér aldrig et fysisk begreb før det første valgte trin, der bruger det** (injektionskortet for den fulde progression; byggerens fysikvisning for et udvalg). Hvis en simulering ser ud til at kræve fysik fra et senere trin, forsimpl den, så den klarer sig med det, eleverne allerede har.
 3. Hver simulering fra Fase 2 og frem skal eksplicit henvise bagud til den klods, den bygger på ("Kan du huske partiklerne fra Fase 2?").
 4. Prioritér dansk, lokal forankring (dansk landskab, grundvand, energisystem); globalt udsyn sikres gennem cases i 2.3, 3.6, 3.7, 5.2-5.4.
 5. Fase 5 skal balancere individ- og systemperspektiv og må ikke reduceres til individuel forbrugsmoral eller teknologioptimisme uden trade-offs.
+
+---
+
+## Forudsætninger, rettet
+
+Teksten ovenfor siger flere steder «bygger på». Gennemgået som forudsætninger, der skal være på
+plads, holder ikke alle, og nogle mangler. Byggeren skelner mellem *kræver* (forklaringen mister
+fodfæste uden) og *godt at have*.
+
+- **Fase 1 og Fase 2 hænger kun løst sammen.** Fase 2 forklarer to ting, eleverne har set i
+  Fase 1 (frostsprængning og landhævning), men intet i Fase 2 kræver Fase 1. Rækkefølgen er et
+  didaktisk valg (det synlige først), ikke en nødvendighed.
+- **Geologisk tid (1.1)** er godt at have før pladetektonikken: pladernes hastighed giver kun
+  mening over millioner af år (Hawaii-øvelsen).
+- **Strålingsbalance (3.1)** bruger temperaturbegrebet fra partikelmodellen (2.1). Uden fysikmodulet
+  indføres partikelmodellen i 3.1.
+- **Klimazoner (3.6)** *kræver* den globale cirkulation (3.2). Strålingsbalance, nedbør og
+  havstrømme er godt at have, men ikke nødvendige; zonerne kan forklares af cellerne og ITK.
+- **Havstrømme (3.3)** bygger på densitet; vinden (3.2) er godt at have, ikke et krav, hvis
+  forløbet handler om den termohaline cirkulation.
+- **Klimaændringer (Fase 4)** *kræver* drivhuseffekten (3.1); kulstofkredsløbet og havstrømmene
+  er godt at have.
+- **Bæredygtighed og verdensmål (5.3–5.4)** kræver intet bestemt; de kan ligge først, som i 2b's
+  forløb «Klima og fødevarer».
+
+## Bøgerne
+
+| Bog | Udgave | Brug |
+|---|---|---|
+| *Naturgeografi C*, Praxis (Nørrekjær, Vinther og Ladegaard-Pedersen) | 4. udg., efter læreplanen 2017 | Grundbogen, 7 kapitler, s. 7–190. Sidetal pr. underemne i byggeren. |
+| *Naturgeografi – vores verden*, Geografforlaget (Mangelsen m.fl.) | 1. udg. 2011, efter læreplanen 2010 | Emneafsnit plus fagdiscipliner. Godt til cases (olie, regnskov, sult, vulkaner, Jordanfloden, vindmøller); tal og prognoser er forældede. |
+| NaturgeografiGrundbogen C (Systime, iBog) og GEOdetektiven | – | Enkelte emner; ikke kortlagt med sidetal. |
+
+Begge bøger ligger i SM-DRIVE under *Undervisningsmateriale Katalog/Bøger/*.
+
+**Huller i grundbogen.** *Naturgeografi C* har intet eget afsnit om kulstofkredsløbet (K3) og
+intet om fronter og lavtryk; *Vores verden* har begge (s. 283 og 254–255). FN's verdensmål
+(K12) er vinklen på hele bogen, men har heller intet afsnit.
+
+**Forældet eller unøjagtigt i grundbogen**
+- s. 114: «en temperaturstigning på mellem 1,4 °C og 5,8 °C i løbet af de næste 100 år» er
+  IPCC's tal fra 2001. IPCC's 6. hovedrapport (2021) giver bedste skøn fra ca. 1,4 °C til 4,4 °C
+  for 2081–2100 over niveauet i 1850–1900, afhængigt af scenariet.
+- s. 114: Golfstrømmen «som giver det nordlige Skandinavien et lunt klima». Se rettelsen ved trin
+  3.3: havstrømmen er kun en del af forklaringen.

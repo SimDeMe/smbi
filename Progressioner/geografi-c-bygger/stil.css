@@ -1,0 +1,122 @@
+/* Geografi C-byggeren. Bygger på forside.css (farver, skrift, site-header). */
+
+/* Statuslinjen skal kunne klæbe øverst, så site-headeren ruller væk her. */
+body.bygger-side .top{position:static}
+
+.bygger{padding-bottom:64px}
+.bygger .hoved{padding:18px 0 10px}
+.bygger .overlinje{font-family:var(--mono);font-size:.78rem;color:var(--slate);letter-spacing:.02em}
+.bygger h1{font-family:var(--display);font-variation-settings:var(--wide);font-weight:800;font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.05;margin:4px 0 8px}
+.bygger .intro{max-width:62ch;font-size:1.02rem;color:var(--ink)}
+.bygger h2{font-family:var(--display);font-weight:750;font-size:1.25rem;margin:0 0 10px}
+.bygger h3{font-family:var(--display);font-weight:700;font-size:1rem;margin:18px 0 6px}
+
+/* ── Styring ─────────────────────────────────────── */
+.styring{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px 0;border-top:2px solid var(--ink)}
+.styring .felt{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:.9rem}
+.styring select,.styring input[type=text]{font:inherit;font-family:var(--body);font-size:.92rem;padding:4px 8px;border:1.5px solid var(--ink);border-radius:6px;background:var(--panel);color:var(--ink)}
+.knap{font-family:var(--display);font-weight:650;font-size:.88rem;padding:5px 12px;border:2px solid var(--ink);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.knap:hover{background:#E1F1FA}
+.knap:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.visning{border:none;display:flex;gap:12px}
+.visning legend{float:left;margin-right:8px;font-weight:650}
+.visning label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.kvittering{font-family:var(--mono);font-size:.8rem;color:var(--slate)}
+.temanavne{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.temanavn{display:flex;align-items:center;gap:0;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--panel)}
+.temanavn .nr{font-family:var(--mono);font-weight:600;font-size:.85rem;padding:5px 8px;border-right:1.5px solid var(--ink);background:var(--tc)}
+.temanavn input[type=text]{border:none;border-radius:0;width:11.5em}
+
+/* temafarver: tal og navn bærer også betydningen */
+.t1{--tc:#CBE7F8}.t2{--tc:#C8EFE8}.t3{--tc:#E3D9F8}.t4{--tc:#FFD9CC}.t5{--tc:#FFEBB0}
+
+/* ── Status ──────────────────────────────────────── */
+.status{position:sticky;top:0;z-index:5;background:var(--paper);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 0 6px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.k-liste{list-style:none;display:flex;flex-wrap:wrap;gap:4px}
+.k{display:flex;gap:4px;align-items:baseline;font-family:var(--mono);font-size:.82rem;padding:3px 7px;border:1.5px solid var(--ink);border-radius:5px;cursor:help}
+.k .tegn{font-weight:700}
+.k.daekket{background:#DDF0CF}
+.k.beroert{background:#FFEFB8}
+.k.mangler{background:#FFD8CB}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tal{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--display);font-size:.88rem;align-items:center}
+.tal b{font-family:var(--mono);font-size:.95rem}
+.tal .over{color:#A3341A}
+.tal .over b{text-decoration:underline wavy #A3341A 1px;text-underline-offset:3px}
+.maaler{display:inline-block;width:70px;height:8px;border:1.5px solid var(--ink);border-radius:4px;margin-left:6px;vertical-align:middle;overflow:hidden;background:var(--panel)}
+.maaler span{display:block;height:100%;background:var(--geo)}
+.over .maaler span{background:#E8573A}
+.advarsler{width:100%;font-size:.9rem}
+.advarsler summary{font-family:var(--display);font-weight:650;cursor:pointer;color:#A3341A}
+.advarsler.ok summary{color:#2F6B12}
+.advarsler ul{margin:4px 0 2px 20px;max-height:30vh;overflow:auto}
+.advarsler li.obs{color:var(--slate)}
+
+/* ── Matrix ──────────────────────────────────────── */
+.tabel-ramme{overflow-x:auto;margin-top:10px}
+.matrix{border-collapse:collapse;width:100%;font-size:.9rem}
+.matrix thead th{position:sticky;top:0;background:var(--paper-2);font-family:var(--display);font-weight:650;font-size:.8rem;padding:6px 4px;border-bottom:2px solid var(--ink);text-align:center;vertical-align:bottom}
+.matrix thead th.c-titel{text-align:left}
+.matrix thead th.c-k,.matrix thead th.c-f{font-family:var(--mono);font-size:.78rem;font-weight:600}
+.matrix td,.matrix tbody th{padding:3px 4px;border-bottom:1px solid #E7DECB;vertical-align:middle}
+.matrix .c-k,.matrix .c-f{width:34px;text-align:center;font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:1.3rem;line-height:1}
+.matrix tr.ue td,.matrix tr.ue th{height:30px}
+.matrix .c-k{border-left:1px dotted #D9CDB4}
+.matrix.fysikvisning .c-f{width:30px;border-left:1px dotted #D9CDB4}
+.lodret{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:.76rem;display:inline-block;max-height:140px}
+.matrix .c-tema{width:52px}
+.matrix .c-nr{width:32px;text-align:right;font-family:var(--mono);font-size:.8rem;color:var(--slate)}
+.matrix .c-titel{text-align:left;font-weight:400;min-width:230px}
+.matrix .c-mod{width:44px;text-align:right;font-family:var(--mono);font-size:.82rem}
+.matrix .c-s{width:96px;text-align:right;font-family:var(--mono);font-size:.78rem;color:var(--slate)}
+.matrix tr.omraade th{background:var(--ink);color:var(--paper);font-family:var(--display);font-weight:700;font-size:.85rem;text-align:left;padding:6px 8px}
+.matrix tr.emne th{font-family:var(--display);font-weight:700;font-size:.85rem;text-align:left;padding:10px 6px 3px;border-bottom:1.5px solid var(--ink);color:var(--ink)}
+.tema-valg{font:inherit;font-family:var(--mono);font-size:.82rem;width:46px;padding:2px;border:1.5px solid #B9AE98;border-radius:4px;background:var(--panel);color:var(--ink)}
+tr.valgt .tema-valg{border-color:var(--ink);background:var(--tc);font-weight:600}
+
+tr.ue{color:#5E6B68}
+tr.ue .c-k.hoved,tr.ue .c-k.bi{color:#8A938F}
+tr.ue.valgt{color:var(--ink);background:var(--panel)}
+tr.ue.valgt .c-titel{box-shadow:inset 5px 0 0 var(--tc)}
+tr.ue.valgt .c-k.hoved{color:var(--geo)}
+tr.ue.valgt .c-k.bi{color:#5A8CB0}
+tr.ue.fejl .c-titel{background:#FFF1EB}
+.mangler{color:#A3341A;font-weight:700}
+.c-f.ind{color:#B35C00;font-size:1.05rem}
+.c-f.igen{color:var(--ink);font-size:1.6rem}
+.c-f.mulig{color:#A69D8C}
+
+.aabn{font:inherit;color:inherit;background:none;border:none;padding:2px 0;text-align:left;cursor:pointer}
+.aabn::before{content:'▸ ';font-size:.75em;color:var(--slate)}
+.aabn[aria-expanded=true]::before{content:'▾ '}
+.aabn:hover{text-decoration:underline}
+.aabn:focus-visible,.tema-valg:focus-visible,.knap:focus-visible{outline:3px solid var(--geo);outline-offset:2px}
+
+tr.detaljer td{background:var(--paper-2);padding:10px 14px 14px 110px;border-bottom:1.5px solid var(--ink)}
+.detalje .kort{margin-bottom:8px;max-width:75ch}
+.detalje dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;font-size:.88rem;max-width:110ch}
+.detalje dt{font-family:var(--display);font-weight:650;color:var(--slate)}
+.detalje ul{margin-left:18px}
+.detalje .ref{color:var(--slate)}
+.detalje .ref.valgt{color:var(--ink);font-weight:600}
+.detalje a{color:#0A5F8F}
+
+/* ── Forklaring ──────────────────────────────────── */
+.forklaring{margin-top:34px;padding-top:16px;border-top:2px solid var(--ink);max-width:110ch}
+.tegn{list-style:none;display:grid;gap:4px;font-size:.92rem}
+.tegn-k,.tegn-f{display:inline-block;width:1.4em;text-align:center}
+.tegn-k.hoved{color:var(--geo)}.tegn-k.bi{color:#5A8CB0}.tegn-f.ind{color:#B35C00}
+.to-spalter{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+.k-tekst{list-style:none;font-size:.88rem;display:grid;gap:3px}
+.f-tekst{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;font-size:.88rem}
+.f-tekst dt{font-weight:600}
+.boeger{margin-left:20px;font-size:.92rem;display:grid;gap:4px}
+.kilde{font-size:.82rem;color:var(--slate);margin-top:14px}
+.kilde a{color:#0A5F8F}
+
+@media (max-width:820px){
+  .to-spalter{grid-template-columns:1fr}
+  .status{position:static}
+  tr.detaljer td{padding-left:14px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
