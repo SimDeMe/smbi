@@ -1,14 +1,13 @@
 // Anvendelse: eleven vælger enzymet til en opgave i kroppen eller i industrien.
 // Under hver binding hænger et mærke, og enzymets aktive sted har samme form
 // som de bindinger, det kan klippe. Derfor passer kun ét enzym til hver opgave.
-// Figuren er skematisk: farver som i reaktionen (blå substrat, lilla produkt).
-import { ny } from './reaktion.js';
+// Figuren er skematisk: farven viser byggestenen (se STOF i reaktion.js) og
+// skifter ikke, når bindingen klippes.
+import { ny, STOF } from './reaktion.js';
 
 const el = id => document.getElementById(id);
 const klem = x => Math.max(0, Math.min(1, x));
 const blidt = x => { const k = klem(x); return k * k * (3 - 2 * k); };
-const BLAA = [79, 195, 247], LILLA = [169, 139, 236];
-const bland = k => 'rgb(' + BLAA.map((v, i) => Math.round(v + (LILLA[i] - v) * k)).join(',') + ')';
 
 // formen på bindingens mærke og på enzymets aktive sted
 const FORM = {
@@ -115,25 +114,26 @@ const sekskant = r => `M${-r},0 L${-r / 2},${-r * 0.87} L${r / 2},${-r * 0.87} L
 // en fedtsyre: en lang zigzag-hale, tegnet som en tyk streg med sort kant
 function hale(g, punkter){
   ny(g, 'polyline', { points: punkter, fill: 'none', ...STREG, 'stroke-width': 17 });
-  return ny(g, 'polyline', { points: punkter, fill: 'none', ...STREG, stroke: bland(0), 'stroke-width': 11 });
+  ny(g, 'polyline', { points: punkter, fill: 'none', ...STREG, stroke: STOF.fedtsyre, 'stroke-width': 11 });
 }
 
-// returnerer de elementer, der skifter farve, når produktet dannes
 function tegnDel(g, d){
   const FEDTSYRE = '0,-33 8,-45 -8,-69 8,-93 -8,-117 8,-141 -8,-165 0,-177';
   if (d.type === 'hale'){
-    return [{ n: hale(g, FEDTSYRE), egenskab: 'stroke' }];
+    hale(g, FEDTSYRE);
+    return;
   }
   if (d.type === 'glycerol'){
     // den midterste fedtsyre bliver siddende på glycerol
     ny(g, 'path', { d: 'M0,-17 L0,-33', ...STREG });
-    const f = hale(g, FEDTSYRE);
-    const r = ny(g, 'rect', { x: -70, y: -17, width: 140, height: 34, rx: 6, fill: bland(0), ...STREG });
+    hale(g, FEDTSYRE);
+    ny(g, 'rect', { x: -70, y: -17, width: 140, height: 34, rx: 6, fill: STOF.glycerol, ...STREG });
     ny(g, 'text', { y: 5, transform: 'rotate(180)', class: 'inde', 'text-anchor': 'middle' }, 'Glycerol');
-    return [{ n: r, egenskab: 'fill' }, { n: f, egenskab: 'stroke' }];
+    return;
   }
   if (d.type === 'aminosyre'){
-    return [{ n: ny(g, 'circle', { r: 21, fill: bland(0), ...STREG }), egenskab: 'fill' }];
+    ny(g, 'circle', { r: 21, fill: STOF.aminosyre, ...STREG });
+    return;
   }
   if (d.op !== undefined){
     // sidegruppen viser, hvilken vej glukosen vender
@@ -141,10 +141,9 @@ function tegnDel(g, d){
     ny(g, 'path', { d: `M0,${y * 19} L0,${y * 30}`, ...STREG });
     ny(g, 'circle', { cy: y * 33, r: 5, fill: '#FFF9EE', ...STREG, 'stroke-width': 2.5 });
   }
-  const s = ny(g, 'path', { d: sekskant(23), fill: bland(0), ...STREG });
+  ny(g, 'path', { d: sekskant(23), fill: STOF[d.type], ...STREG });
   const navn = d.type === 'galaktose' ? 'Gal' : d.maerke;
   if (navn) ny(g, 'text', { y: 5, class: 'inde', 'text-anchor': 'middle' }, navn);
-  return [{ n: s, egenskab: 'fill' }];
 }
 
 export function startAnvendelse(naarOpgaveSkiftes){
@@ -184,7 +183,8 @@ export function startAnvendelse(naarOpgaveSkiftes){
     });
     dele = mol.dele.map(d => {
       const g = ny(scene, 'g', {});
-      return { g, farves: tegnDel(g, d) };
+      tegnDel(g, d);
+      return { g };
     });
     enzym = ny(scene, 'g', {});
     enzymForm = ny(enzym, 'path', { fill: '#FF6A3D', ...STREG });
@@ -212,7 +212,6 @@ export function startAnvendelse(naarOpgaveSkiftes){
     const faerdig = op.snit.reduce((s, nr) => s + snit[nr], 0) / op.snit.length;
     dele.forEach((d, i) => {
       d.g.setAttribute('transform', `translate(${mol.dele[i].x + skub(i)} ${Y - fri(i)})`);
-      d.farves.forEach(f => f.n.setAttribute(f.egenskab, bland(faerdig)));
     });
     bindinger.forEach((b, nr) => {
       const x = bindingX(nr);

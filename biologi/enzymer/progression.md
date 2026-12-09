@@ -69,6 +69,13 @@ bøgernes enzymafsnit eller i vejledningen.
 - **A er mere end hovedklasserne.** Dybden kommer også fra cofaktorer i
   stofskiftet, genregulering og proteiners binding af ligander.
 
+## Farveregel i simuleringen (C, B og A)
+
+Farven viser, **hvilket stof eller hvilken byggesten** det er, og den skifter
+ikke i reaktionen. Det er bindingen, der kommer eller går. De to stoffer i
+reaktionsfiguren har hver sin farve (blå og gul), så man ser, at det er to
+forskellige stoffer. Farverne står i `STOF` i `reaktion.js`.
+
 ## Fejl i bøgerne
 
 - **Yubio A s. 783:** mætning forklares med, at alle *substratmolekyler* sidder i

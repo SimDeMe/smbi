@@ -3,7 +3,13 @@
 // og de fire små tegnes af samme funktion, så de altid viser det samme.
 
 const NS = 'http://www.w3.org/2000/svg';
-const BLAA = [79, 195, 247], LILLA = [169, 139, 236];
+// Farveregel på alle niveauer (C, B og A): farven viser, hvilket stof eller
+// hvilken byggesten det er, og skifter ikke i reaktionen. Det er bindingen,
+// der kommer eller går.
+export const STOF = {
+  galaktose: '#4FC3F7', glukose: '#FFD23F',   // også de to stoffer i reaktionen
+  aminosyre: '#A98BEC', glycerol: '#9BD66B', fedtsyre: '#FFD23F'
+};
 const KORAL = [255, 106, 61], GRAA = [194, 203, 198];
 const bland = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',') + ')';
 
@@ -71,9 +77,7 @@ function tilstand(t, reaktion){
     // hvor langt de to halvdele er fra hinanden
     spredt: ned ? 55 * blidt(t - 2) : 55 * (1 - blidt(t)),
     // 1 når der er en kemisk binding mellem dem
-    binding: ned ? 1 - klem((t - 1.3) / 0.4) : klem((t - 1.3) / 0.4),
-    // 0 = substrat (blå), 1 = produkt (lilla)
-    produkt: klem((t - 1.3) / 0.4)
+    binding: ned ? 1 - klem((t - 1.3) / 0.4) : klem((t - 1.3) / 0.4)
   };
 }
 
@@ -85,8 +89,8 @@ export function figur(svg, medNavne, tyk = medNavne ? 3 : 7){
   const enzym = ny(g, 'path', { d: ENZYM, fill: '#FF6A3D', ...streg });
   let sidsteSkade = 0;
   const v = ny(g, 'g', {}), h = ny(g, 'g', {});
-  const vf = ny(v, 'path', { d: VENSTRE, ...streg });
-  const hf = ny(h, 'path', { d: HOEJRE, ...streg });
+  ny(v, 'path', { d: VENSTRE, fill: STOF.galaktose, ...streg });
+  ny(h, 'path', { d: HOEJRE, fill: STOF.glukose, ...streg });
   const binding = ny(g, 'rect', {
     x: 183, y: 126, width: 34, height: 14, rx: 7,
     fill: '#FFF9EE', stroke: '#17211F', 'stroke-width': medNavne ? 3 : Math.min(6, tyk)
@@ -104,7 +108,6 @@ export function figur(svg, medNavne, tyk = medNavne ? 3 : 7){
 
   const tegn = (t, reaktion, skade = 0, ryst = null) => {
     const s = tilstand(t, reaktion);
-    const farve = bland(BLAA, LILLA, s.produkt);
     if (skade !== sidsteSkade){
       sidsteSkade = skade;
       enzym.setAttribute('d', enzymform(skade));
@@ -113,8 +116,6 @@ export function figur(svg, medNavne, tyk = medNavne ? 3 : 7){
     const dx = ryst ? ryst.x : 0, dy = ryst ? ryst.y : 0;
     v.setAttribute('transform', `translate(${dx - s.spredt} ${dy - s.loeft})`);
     h.setAttribute('transform', `translate(${dx + s.spredt} ${dy - s.loeft})`);
-    vf.setAttribute('fill', farve);
-    hf.setAttribute('fill', farve);
     binding.setAttribute('transform', `translate(${dx} ${dy - s.loeft})`);
     // bindingen ses kun, når halvdelene hænger sammen
     binding.setAttribute('opacity', s.spredt > 2 ? 0 : s.binding);

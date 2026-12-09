@@ -76,6 +76,8 @@ a{color:inherit}
 .ord dt{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:.95rem}
 .ord dt::before{content:'';width:14px;height:14px;flex:none;border-radius:4px;border:2px solid var(--ink);background:var(--f)}
 .ord dd{font-size:.94rem;line-height:1.4;color:#2F3F3D}
+/* substrat og produkt: de samme to farver som stofferne i figuren */
+.to-stoffer{--f:linear-gradient(90deg,#4FC3F7 50%,#FFD23F 50%)}
 .eksempel{margin-top:12px;padding-top:10px;border-top:2px dashed rgba(23,33,31,.3);font-size:.94rem;line-height:1.4}
 
 .forloeb{display:flex;flex-direction:column;min-width:0;padding:8px 14px 12px}

@@ -23,9 +23,9 @@ export const SPOERGSMAAL = [
     hvorfor: 'Enzymer er proteiner. De får reaktionen til at gå meget hurtigere uden selv at blive brugt op.'
   },
   {
-    emne: 'reaktion', spm: 'Hvilket trin i reaktionen viser figuren?',
+    emne: 'reaktion', spm: 'Enzymet her spalter et substrat. Hvilket trin viser figuren?',
     figur: 'ep', svar: ['EP', 'E + S', 'ES', 'E + P'], orden: ['E + S', 'ES', 'EP', 'E + P'],
-    hvorfor: 'Stofferne er blevet til produkter (lilla, uden binding imellem), men sidder stadig i det aktive sted: EP.'
+    hvorfor: 'Bindingen mellem de to dele er væk, så substratet er blevet til to produkter. De sidder stadig i det aktive sted: EP.'
   },
   {
     emne: 'reaktion', spm: 'Hvad sker der med enzymet, når produkterne har sluppet det?',
@@ -110,7 +110,7 @@ function tegnFigur(svg, type){
   svg.textContent = '';
   if (type === 'ep'){
     svg.setAttribute('viewBox', '40 80 320 232');
-    svg.setAttribute('aria-label', 'Enzym med to lilla stoffer i det aktive sted. Der er ingen binding mellem dem.');
+    svg.setAttribute('aria-label', 'Enzym med et blåt og et gult stof i det aktive sted. Der er ingen binding mellem dem.');
     figur(svg, false, 5)(2, 'ned');
     return;
   }
