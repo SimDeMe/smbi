@@ -35,14 +35,21 @@ function kaede(type, antal = 8){
 const stivelse = () => { const m = kaede('glukose'); m.dele.forEach(d => d.op = true); return m; };
 const cellulose = () => kaede('glukose');   // hver anden glukose vender på hovedet
 const protein = () => kaede('aminosyre');
+// Triglyceridet tegnes med glycerol liggende og fedtsyrerne opad, og hele
+// figuren drejes en kvart omgang: så står glycerol lodret, alle tre fedtsyrer
+// peger mod højre, og lipasen kommer fra venstre. Kun de to yderste klippes af.
+// loes: den binding, der slipper delen fri. k: -1 betyder, at intet skubbes.
 const fedt = () => ({
+  drejet: true,
   dele: [
-    { type: 'hale', x: 188, k: 0 },
-    { type: 'glycerol', x: 320, k: 0 },
-    { type: 'hale', x: 452, k: 0 }
+    { type: 'glycerol', x: 320 },
+    { type: 'hale', x: 270, loes: 0 },
+    { type: 'hale', x: 370, loes: 1 }
   ],
-  bindinger: [{ a: 0, b: 1, x: 273.5, k: 0 }, { a: 1, b: 2, x: 366.5, k: 0 }]
+  bindinger: [{ a: 0, b: 1, x: 270, k: -1 }, { a: 0, b: 2, x: 370, k: -1 }]
 });
+// hvor det drejede molekyles midte (320, Y) havner på skærmen
+const DREJ = { x: 305, y: 144 };
 const laktose = () => {
   const dele = [], bindinger = [];
   [130, 320, 510].forEach((midt, k) => {
@@ -113,14 +120,16 @@ function hale(g, punkter){
 
 // returnerer de elementer, der skifter farve, når produktet dannes
 function tegnDel(g, d){
+  const FEDTSYRE = '0,-33 8,-45 -8,-69 8,-93 -8,-117 8,-141 -8,-165 0,-177';
   if (d.type === 'hale'){
-    return [{ n: hale(g, '-72,6 -48,-8 -24,6 0,-8 24,6 48,-8 72,6'), egenskab: 'stroke' }];
+    return [{ n: hale(g, FEDTSYRE), egenskab: 'stroke' }];
   }
   if (d.type === 'glycerol'){
     // den midterste fedtsyre bliver siddende på glycerol
-    const f = hale(g, '0,-18 -8,-29 6,-39 -8,-49 6,-59 -2,-66');
-    const r = ny(g, 'rect', { x: -33, y: -19, width: 66, height: 38, rx: 6, fill: bland(0), ...STREG });
-    ny(g, 'text', { y: 5, class: 'inde', 'text-anchor': 'middle' }, 'Glycerol');
+    ny(g, 'path', { d: 'M0,-17 L0,-33', ...STREG });
+    const f = hale(g, FEDTSYRE);
+    const r = ny(g, 'rect', { x: -70, y: -17, width: 140, height: 34, rx: 6, fill: bland(0), ...STREG });
+    ny(g, 'text', { y: 5, transform: 'rotate(180)', class: 'inde', 'text-anchor': 'middle' }, 'Glycerol');
     return [{ n: r, egenskab: 'fill' }, { n: f, egenskab: 'stroke' }];
   }
   if (d.type === 'aminosyre'){
@@ -150,6 +159,8 @@ export function startAnvendelse(naarOpgaveSkiftes){
   /* hvor meget en del er skubbet, når kæden er klippet */
   const skub = i => mol.bindinger.reduce((s, b, nr) =>
     b.k === mol.dele[i].k ? s + (i > b.a ? 1 : -1) * snit[nr] * 13 : s, 0);
+  /* en fri fedtsyre glider væk fra glycerol */
+  const fri = i => mol.dele[i].loes === undefined ? 0 : snit[mol.dele[i].loes] * 34;
   const bindingX = nr => {
     const b = mol.bindinger[nr];
     return b.x + (skub(b.a) + skub(b.b)) / 2;
@@ -161,8 +172,10 @@ export function startAnvendelse(naarOpgaveSkiftes){
     snit = mol.bindinger.map(() => 0);
     pos = { ...HVILE };
     navnet = ny(svg, 'text', { x: 4, y: 18, class: 'navn' }, op.stof);
+    const scene = ny(svg, 'g', mol.drejet
+      ? { transform: `translate(${DREJ.x} ${DREJ.y}) rotate(90) translate(-320 ${-Y})` } : {});
     bindinger = mol.bindinger.map(() => {
-      const g = ny(svg, 'g', {});
+      const g = ny(scene, 'g', {});
       return {
         g,
         streg: ny(g, 'path', STREG),
@@ -170,12 +183,15 @@ export function startAnvendelse(naarOpgaveSkiftes){
       };
     });
     dele = mol.dele.map(d => {
-      const g = ny(svg, 'g', {});
+      const g = ny(scene, 'g', {});
       return { g, farves: tegnDel(g, d) };
     });
-    enzym = ny(svg, 'g', {});
+    enzym = ny(scene, 'g', {});
     enzymForm = ny(enzym, 'path', { fill: '#FF6A3D', ...STREG });
-    enzymNavn = ny(enzym, 'text', { y: 52, class: 'navn', 'text-anchor': 'middle' });
+    // navnet holdes vandret, også når enzymet kommer fra siden
+    enzymNavn = ny(enzym, 'text', mol.drejet
+      ? { y: 69, transform: 'rotate(-90 0 63)', class: 'navn', 'text-anchor': 'middle' }
+      : { y: 52, class: 'navn', 'text-anchor': 'middle' });
     nej = ny(svg, 'text', { class: 'nej', 'text-anchor': 'start' }, '✕ passer ikke');
     nej.setAttribute('opacity', 0);
     visEnzym(null);
@@ -185,7 +201,9 @@ export function startAnvendelse(naarOpgaveSkiftes){
     enzymForm.setAttribute('opacity', ase ? 1 : 0.4);
     // uden valg: et blegt, stiplet enzym uden aktivt sted
     const lomme = ase ? ` L${FORM[ase]}` : '';
-    enzymForm.setAttribute('d', `M-62,0${lomme} L62,0 C80,26 62,72 0,72 C-62,72 -80,26 -62,0 Z`);
+    // fra siden skal enzymet være dybere, så navnet kan være i det
+    const d = mol.drejet ? 106 : 72, side = Math.round(d * 0.36);
+    enzymForm.setAttribute('d', `M-62,0${lomme} L62,0 C80,${side} 62,${d} 0,${d} C-62,${d} -80,${side} -62,0 Z`);
     enzymForm.setAttribute('stroke-dasharray', ase ? 'none' : '7 6');
     enzymNavn.textContent = ase ? NAVN[ase] : 'Enzym?';
   }
@@ -193,7 +211,7 @@ export function startAnvendelse(naarOpgaveSkiftes){
   function tegn(){
     const faerdig = op.snit.reduce((s, nr) => s + snit[nr], 0) / op.snit.length;
     dele.forEach((d, i) => {
-      d.g.setAttribute('transform', `translate(${mol.dele[i].x + skub(i)} ${Y})`);
+      d.g.setAttribute('transform', `translate(${mol.dele[i].x + skub(i)} ${Y - fri(i)})`);
       d.farves.forEach(f => f.n.setAttribute(f.egenskab, bland(faerdig)));
     });
     bindinger.forEach((b, nr) => {
@@ -201,7 +219,10 @@ export function startAnvendelse(naarOpgaveSkiftes){
       const { a, b: bb } = mol.bindinger[nr];
       const fra = mol.dele[a].x + skub(a), til = mol.dele[bb].x + skub(bb);
       b.g.setAttribute('opacity', 1 - klem(snit[nr] * 1.6));
-      b.streg.setAttribute('d', `M${fra},${Y} L${til},${Y} M${x},${Y} L${x},${DOK}`);
+      // i fedtet går bindingen opad fra glycerol til fedtsyren, ellers vandret
+      b.streg.setAttribute('d', mol.drejet
+        ? `M${x},${Y - 33} L${x},${DOK}`
+        : `M${fra},${Y} L${til},${Y} M${x},${Y} L${x},${DOK}`);
       b.maerke.setAttribute('transform', `translate(${x} ${DOK})`);
     });
     enzym.setAttribute('transform', `translate(${pos.x} ${pos.y})`);
@@ -238,8 +259,9 @@ export function startAnvendelse(naarOpgaveSkiftes){
       el('b-tekst').textContent = op.ja;
     } else {
       nej.setAttribute('opacity', 1);
-      nej.setAttribute('x', pos.x + 78);
-      nej.setAttribute('y', pos.y + 42);
+      // teksten står ved enzymet: til højre for det, eller under det fra siden
+      nej.setAttribute('x', mol.drejet ? DREJ.x - (pos.y - Y) - 100 : pos.x + 78);
+      nej.setAttribute('y', mol.drejet ? DREJ.y + (pos.x - 320) + 88 : pos.y + 42);
       el('b-tekst').textContent = (op.forkert && op.forkert[ase]) ||
         `${NAVN[ase]} passer ikke: det aktive sted har en anden form end bindingen. Et enzym virker kun på bestemte stoffer. Prøv et andet.`;
     }
