@@ -9,7 +9,8 @@ const NS = 'http://www.w3.org/2000/svg';
 export const STOF = {
   galaktose: '#4FC3F7', glukose: '#FFD23F',   // også de to stoffer i reaktionen
   aminosyre: '#A98BEC', glycerol: '#9BD66B', fedtsyre: '#FFD23F',
-  haemmer: '#0FA593'                           // hæmmeren på B-niveau (fanen Hæmning)
+  haemmer: '#0FA593',                          // hæmmeren på B-niveau (fanen Hæmning)
+  cofaktor: '#D9A066'                          // cofaktoren på B-niveau (fanen Virkemåde)
 };
 const KORAL = [255, 106, 61], GRAA = [194, 203, 198];
 const bland = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',') + ')';

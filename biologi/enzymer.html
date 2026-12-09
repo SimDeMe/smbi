@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enzymer — smbi.dk</title>
-<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur, pH, koncentration og hæmning på B.">
+<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur, pH, koncentration, hæmning og virkemåde (aktiveringsenergi, formændring og cofaktorer) på B.">
 <!-- Deling, ikoner og kanonisk adresse -->
 <link rel="canonical" href="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="da_DK">
 <meta property="og:url" content="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:title" content="Enzymer">
-<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur, pH, koncentration og hæmning på B.">
+<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur, pH, koncentration, hæmning og virkemåde (aktiveringsenergi, formændring og cofaktorer) på B.">
 <meta property="og:image" content="https://smbi.dk/img/og-biologi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -84,6 +84,7 @@
         <button type="button" class="btn-mini" data-del="ph" aria-pressed="false"><span class="enhed">pH</span></button>
         <button type="button" class="btn-mini" data-del="konc" aria-pressed="false" hidden>Koncentration</button>
         <button type="button" class="btn-mini" data-del="haem" aria-pressed="false" hidden>Hæmning</button>
+        <button type="button" class="btn-mini" data-del="virk" aria-pressed="false" hidden>Virkemåde</button>
         <button type="button" class="btn-mini" data-del="brug" aria-pressed="false">Anvendelse</button>
         <button type="button" class="btn-mini" data-del="quiz" aria-pressed="false">Quiz</button>
       </div>
@@ -107,7 +108,7 @@
         <button type="button" class="niveau" data-niveau="b">
           <span class="bogstav">B</span>
           <strong>Hvorfor virker det, som det gør?</strong>
-          <span>Temperatur, <span class="enhed">pH</span>, koncentration og hæmning. Flere dele kommer.</span>
+          <span>Temperatur, <span class="enhed">pH</span>, koncentration, hæmning og virkemåde. Flere dele kommer.</span>
         </button>
         <button type="button" class="niveau" disabled>
           <span class="bogstav">A</span>
@@ -389,6 +390,100 @@
           <button type="button" class="btn-mini" id="h-hele" aria-pressed="false">Vis hele kurven</button>
           <button type="button" class="btn-mini" id="h-pause" aria-pressed="false" aria-label="Pause figurens bevægelse">Pause</button>
         </div>
+      </div>
+    </div>
+
+    <!-- B-niveau: virkemåde. Energiprofil, formændring og cofaktorer -->
+    <div class="c-niveau" id="b-virk" hidden>
+      <aside class="ord">
+        <dl data-kun="a">
+          <div style="--f:#E8336D"><dt>Aktiveringsenergi</dt>
+            <dd>Den energi, substratet skal op på, før reaktionen kan ske: højden af energibjerget.</dd></div>
+          <div style="--f:#FFB300"><dt>Overgangstilstand</dt>
+            <dd>Toppen af bjerget. Bindingen er halvt brudt, og molekylet er ustabilt.</dd></div>
+          <div style="--f:#FF6A3D"><dt>Enzymets virkning</dt>
+            <dd>Det sænker toppen, men flytter ikke start og slut. Reaktionen frigiver lige meget energi med og uden enzym.</dd></div>
+        </dl>
+        <dl data-kun="b">
+          <div style="--f:#FFF9EE"><dt>Lås og nøgle</dt>
+            <dd>Lommen har på forhånd substratets form. Det forklarer, hvorfor kun det rette stof passer.</dd></div>
+          <div style="--f:#FF6A3D"><dt>Formændring</dt>
+            <dd>Enzymet ændrer form, når substratet binder. Lommen former sig om substratet og trækker i det.</dd></div>
+          <div style="--f:#FFB300"><dt>Overgangstilstand</dt>
+            <dd>Substratets ustabile mellemform. Passer lommen til den, bliver energibjerget lavere.</dd></div>
+        </dl>
+        <dl data-kun="c">
+          <div style="--f:#D9A066"><dt>Cofaktor</dt>
+            <dd>En ion eller et molekyle, som enzymet skal have for at virke. Uden den er enzymet slukket.</dd></div>
+          <div style="--f:#D9A066"><dt>Metalion</dt>
+            <dd>Fx Zn²⁺ eller Mg²⁺. Den sidder i det aktive sted.</dd></div>
+          <div style="--f:#D9A066"><dt>Prostetisk gruppe</dt>
+            <dd>En hjælpegruppe, der sidder fast på enzymet hele tiden. Fx hæm.</dd></div>
+          <div style="--f:#D9A066"><dt>Coenzym</dt>
+            <dd>Et lille organisk molekyle, der binder løst og forlader enzymet igen. Fx NAD⁺.</dd></div>
+        </dl>
+        <p class="eksempel" data-kun="a">Gæt først: hvad sker der med den energi, reaktionen frigiver, når enzymet er med? Undersøg det på grafen.</p>
+        <p class="eksempel" data-kun="b">Find formændringen, der giver den laveste barriere. Hvad ville en stiv lås, der kun passer til substratet, betyde for reaktionen?</p>
+        <p class="eksempel" data-kun="c">Prøv alle tre slags. Hvad er forskellen på, hvor fast de sidder? Hvad sker der med barrieren, når cofaktoren mangler?</p>
+        <p class="model" data-kun="a">Idealiseret profil: tallene viser princippet og er ikke målinger. Et rigtigt enzym kan sænke toppen endnu mere.</p>
+        <p class="model" data-kun="b">Forenklet: jo bedre lommen passer til overgangstilstanden, jo lavere barriere. Strækket tegnes som to halvdele, der trækkes fra hinanden; i virkeligheden sker det på mange måder.</p>
+        <p class="model" data-kun="c">Forenklet: uden cofaktor har enzymet ingen virkning. Metalionen, hæm-gruppen og coenzymet er eksempler; der findes mange andre.</p>
+      </aside>
+
+      <div class="forloeb">
+        <div class="valg">
+          <div class="seg varighed" role="group" aria-labelledby="v-se">
+            <span class="gruppe" id="v-se">Se på</span>
+            <button type="button" class="btn-mini" data-vvis="a" aria-pressed="true">Barrieren</button>
+            <button type="button" class="btn-mini" data-vvis="b" aria-pressed="false">Formændring</button>
+            <button type="button" class="btn-mini" data-vvis="c" aria-pressed="false">Cofaktorer</button>
+          </div>
+          <div class="seg varighed k-fast" role="group" aria-label="Med eller uden enzym" data-kun="a">
+            <button type="button" class="btn-mini" data-venzym="uden" aria-pressed="false">Uden enzym</button>
+            <button type="button" class="btn-mini" data-venzym="med" aria-pressed="true">Med enzym</button>
+          </div>
+          <div class="seg varighed k-fast" role="group" aria-label="Substratet før og efter binding" data-kun="b" hidden>
+            <button type="button" class="btn-mini" data-vbind="ud" aria-pressed="false">Før binding</button>
+            <button type="button" class="btn-mini" data-vbind="ind" aria-pressed="true">Efter binding</button>
+          </div>
+          <div class="seg varighed k-fast" role="group" aria-labelledby="v-slags" data-kun="c" hidden>
+            <span class="gruppe" id="v-slags">Slags</span>
+            <button type="button" class="btn-mini" data-vtype="metal" aria-pressed="true">Metalion</button>
+            <button type="button" class="btn-mini" data-vtype="prost" aria-pressed="false">Prostetisk gruppe</button>
+            <button type="button" class="btn-mini" data-vtype="co" aria-pressed="false">Coenzym</button>
+          </div>
+        </div>
+
+        <div class="felter">
+          <div class="molekyle">
+            <svg class="f-scene" id="v-scene" viewBox="30 0 340 315" aria-hidden="true"></svg>
+          </div>
+          <svg class="graf" id="v-graf" role="img" aria-label="Energiprofil: energien gennem reaktionen fra substrat over overgangstilstand til produkter, med og uden enzym."></svg>
+        </div>
+
+        <p class="regnestykke">
+          <span class="led ingen">Aktiveringsenergi</span>
+          <span class="led l-uden">Uden enzym <strong id="v-uden"></strong></span>
+          <span class="led l-fart"><span id="v-med-navn">Med enzym</span> <strong id="v-med"></strong></span>
+          <span class="led ingen">Sænket med <strong id="v-saenket"></strong></span>
+        </p>
+
+        <div class="skyder" data-kun="a">
+          <label for="v-skyder-a">Reaktionens forløb <strong id="v-vaerdi-a"></strong></label>
+          <input type="range" id="v-skyder-a" min="0" max="100" step="1" data-faktor="vp">
+        </div>
+        <div class="skyder" data-kun="b" hidden>
+          <label for="v-skyder-b">Formændring <strong id="v-vaerdi-b"></strong></label>
+          <input type="range" id="v-skyder-b" min="0" max="100" step="1" data-faktor="vf">
+        </div>
+        <div class="skyder" data-kun="c" hidden>
+          <span class="skyder-navn" id="v-cof-navn">Cofaktoren</span>
+          <div class="seg varighed" role="group" aria-labelledby="v-cof-navn">
+            <button type="button" class="btn-mini" data-vcof="uden" aria-pressed="true">Mangler</button>
+            <button type="button" class="btn-mini" data-vcof="med" aria-pressed="false">På plads</button>
+          </div>
+        </div>
+        <p class="tekst" id="v-tekst" aria-live="polite"></p>
       </div>
     </div>
 

@@ -1,11 +1,12 @@
 // Niveauvalg og adresse. Niveau, del og valg står efter # i adressen, så en
 // lærer kan linke direkte til fx #niveau=c&r=op, #niveau=c&del=ph
-// #niveau=c&del=brug&o=maelk eller #niveau=b&del=konc.
+// #niveau=c&del=brug&o=maelk eller #niveau=b&del=konc eller #niveau=b&del=virk.
 import { startForloeb } from './reaktion.js';
 import { startForhold } from './forhold.js';
 import { startForholdB } from './forhold-b.js';
 import { startKoncentration } from './koncentration.js';
 import { startHaemning } from './haemning.js';
+import { startVirkemaade } from './virkemaade.js';
 import { startAnvendelse } from './anvendelse.js';
 import { startQuiz } from './quiz.js';
 
@@ -31,13 +32,14 @@ const forhold = startForhold();
 const forholdB = startForholdB();
 const koncentration = startKoncentration();
 const haemning = startHaemning();
+const virkemaade = startVirkemaade();
 const brug = startAnvendelse(opgave => husk('o', opgave === 'broed' ? null : opgave));
 startQuiz();
 
 // de faner, hvert niveau har. A er ikke bygget endnu.
 const DELE = {
   c: ['reaktion', 'temp', 'ph', 'brug', 'quiz'],
-  b: ['temp', 'ph', 'konc', 'haem']
+  b: ['temp', 'ph', 'konc', 'haem', 'virk']
 };
 
 function visNiveau(){
@@ -55,6 +57,7 @@ function visNiveau(){
   el('b-forhold').hidden = !(niveau === 'b' && faktor);
   el('b-konc').hidden = del !== 'konc';
   el('b-haem').hidden = del !== 'haem';
+  el('b-virk').hidden = del !== 'virk';
   el('c-brug').hidden = del !== 'brug';
   el('c-quiz').hidden = del !== 'quiz';
   el('btn-niveau').hidden = !niveau;
@@ -75,6 +78,8 @@ function visNiveau(){
   else koncentration.skjul();
   if (del === 'haem') haemning.vis();
   else haemning.skjul();
+  if (del === 'virk') virkemaade.vis();
+  else virkemaade.skjul();
   if (del === 'brug') brug.vis(p.get('o'));
   else brug.skjul();
 }

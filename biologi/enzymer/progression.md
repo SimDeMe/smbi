@@ -76,7 +76,8 @@ ikke i reaktionen. Det er bindingen, der kommer eller går. De to stoffer i
 reaktionsfiguren har hver sin farve (blå og gul), så man ser, at det er to
 forskellige stoffer. Farverne står i `STOF` i `reaktion.js`. Hæmmeren på B er
 turkis og har en anden top end substratet (`HAEMMER` i `reaktion.js`): den
-passer i lommen, men er ét stykke og kan ikke spaltes.
+passer i lommen, men er ét stykke og kan ikke spaltes. Cofaktorerne er
+lysbrune (`STOF.cofaktor`) og skifter heller ikke farve.
 
 ## Koncentrationsfanen på B
 
@@ -115,6 +116,35 @@ varige hæmmere har nået at binde sig. Tallene er idealiserede.
 aktive sted), K<sub>I</sub> og kurvernes ændring i V<sub>max</sub> og K<sub>M</sub>.
 Modelteksten nævner, at der findes hæmmere uden for det aktive sted.
 
+## Virkemådesfanen på B
+
+Dækker det, Biologi i fokus s. 73-80 og Yubio A afsnit 16.1-16.3 har ud over
+C: aktiveringsenergi, formændring og cofaktorer. Én energiprofil og enzymets
+lomme ved siden af, tre visninger med én pointe hver:
+
+- **Barrieren:** eleven trækker i reaktionens forløb og ser energien stige til
+  overgangstilstanden og falde til produkterne. Med enzym er toppen lavere
+  (90 → 50 kJ/mol), men start og slut ligger det samme sted: reaktionen
+  frigiver 20 kJ/mol med og uden enzym.
+- **Formændring:** skyderen gør lommen mere og mere tilpasset overgangstilstanden
+  (substratets to halvdele trækkes fra hinanden, og lommen følger med). Ved 0 %
+  er lommen en stiv lås, der binder substratet, men ikke sænker barrieren; ved
+  100 % er barrieren lavest. Knapperne Før/Efter binding viser, at enzymet
+  skifter form, når substratet kommer.
+- **Cofaktorer:** metalion (Zn²⁺, holdt af sidegrupper), prostetisk gruppe
+  (hæm, fast bundet med en kemisk binding) og coenzym (NAD⁺, løst bundet).
+  Uden cofaktor mangler lommen en del, og barrieren er den samme som uden enzym.
+
+`model-virkemaade.js`: E(x) = ΔG·glat(x) + A·exp(−((x − ½)/0,17)²), hvor A vælges,
+så toppen ligger præcis Ea over substratet. Ea uden enzym 90 kJ/mol, med fuld
+formændring 50 kJ/mol, ΔG = −20 kJ/mol. Tallene er idealiserede.
+
+**Forenklinger, som modelteksten nævner:** barrieren falder lineært med
+formændringen; strækket tegnes som to halvdele, der trækkes fra hinanden;
+uden cofaktor er enzymet helt uden virkning (virkelige enzymer er mere
+nuancerede). Sammenhængen mellem barriere og hastighed (Boltzmann/Arrhenius)
+er udeladt, og apo- og holoenzym er A-stof.
+
 ## Fejl i bøgerne
 
 - **Yubio A s. 783:** mætning forklares med, at alle *substratmolekyler* sidder i
@@ -131,7 +161,7 @@ Modelteksten nævner, at der findes hæmmere uden for det aktive sted.
 | Materiale | Indhold | Mærket |
 |---|---|---|
 | [Enzymer](../enzymer.html) | enzym, substrat, aktivt sted, E + S → ES → EP → E + P, temperatur og pH med kurver, optimum og denaturering specificitet og anvendelse i fordøjelse og industri samt en quiz til sidst | C |
-| [Enzymer, B](../enzymer.html#niveau=b) | temperatur og pH delt i to årsager (hastighed = uden skade × andel med formen), svage bindinger, ladede sidegrupper og forsøgets varighed. Substrat- og enzymkoncentration med optagne aktive steder, mætning og begrænsende faktor (uden Michaelis-Menten). Hæmning: konkurrerende og varig hæmmer i det aktive sted, med kurver med og uden hæmmer. Mangler: virkemåde, forsøg og quiz | B, påbegyndt |
+| [Enzymer, B](../enzymer.html#niveau=b) | temperatur og pH delt i to årsager (hastighed = uden skade × andel med formen), svage bindinger, ladede sidegrupper og forsøgets varighed. Substrat- og enzymkoncentration med optagne aktive steder, mætning og begrænsende faktor (uden Michaelis-Menten). Hæmning: konkurrerende og varig hæmmer i det aktive sted, med kurver med og uden hæmmer. Virkemåde: energiprofil med og uden enzym (aktiveringsenergi), formændring ved binding og cofaktorer (metalion, prostetisk gruppe, coenzym). Mangler: forsøg og quiz | B, påbegyndt |
 | [Enzymhastighed](../enzymhastighed.html) | temperatur, enzym- og substratkoncentration (ikke pH) | C på kortet, B på selve siden |
 | [Enzymkinetik](../enzymkinetik.html) | de fire faktorer, Michaelis-Menten, V<sub>max</sub>, K<sub>M</sub>, k<sub>cat</sub> | B |
 | [Byg biologi](../byg-biologi.html), enzymfiguren | aktivt center, kompetitiv og ikke-kompetitiv hæmning | |
@@ -139,8 +169,8 @@ Modelteksten nævner, at der findes hæmmere uden for det aktive sted.
 | [Fordøjelsen](../fordoejelse.html) | fordøjelsesenzymer og pH | |
 | Øvelserne spytamylase, bromelin og gærforsøg | temperatur og pH | |
 
-**Huller:** aktiveringsenergi nævnes kun kort på B, og der er intet om coenzymer
-eller hovedklasser på biologisiderne.
+**Huller:** aktiveringsenergi og cofaktorer findes kun i Enzymer, B (fanen
+Virkemåde), og der er intet om hovedklasser på biologisiderne.
 
 **Mulige rettelser (ikke udført):**
 

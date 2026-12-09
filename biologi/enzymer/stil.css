@@ -201,6 +201,27 @@ a{color:inherit}
 .skyder input[data-faktor="h"]{--spor:linear-gradient(90deg,#fff,#0FA593)}
 .led.ingen::before{display:none}
 
+/* ── B-niveau: virkemåde ───────────────────────────────── */
+#b-virk .gruppe{min-width:0;margin-right:4px}
+#b-virk .felter{grid-template-columns:minmax(0,5fr) minmax(0,6fr);height:clamp(190px, calc(100svh - var(--over) + 60px), 400px)}
+#b-virk .tekst{min-height:3.1em;font-size:.98rem}
+#b-virk .led strong{min-width:5.6em}
+#b-virk .skyder-navn{font-family:var(--display);font-weight:700;font-size:.95rem;white-space:nowrap;min-width:9.6em}
+#v-scene .navn{font-family:var(--display);font-weight:700;font-size:17px;fill:var(--ink)}
+#v-scene .inde{font-family:var(--display);font-weight:800;font-size:15px;fill:var(--ink)}
+.skyder input[data-faktor="vp"]{--spor:linear-gradient(90deg,#fff,#E8336D)}
+.skyder input[data-faktor="vf"]{--spor:linear-gradient(90deg,#fff,#FF6A3D)}
+#v-graf .navn{paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+#v-graf .toplinje{stroke-width:1.5;stroke-dasharray:2 4}
+#v-graf .uden-linje,#v-graf .pil-uden{stroke:#0A6698;fill:#0A6698}
+#v-graf .med-linje,#v-graf .pil-med{stroke:#B3124A;fill:#B3124A}
+#v-graf .pil-dg{stroke:var(--slate);fill:var(--slate)}
+#v-graf .pil-uden:not(.hoved),#v-graf .pil-med:not(.hoved),#v-graf .pil-dg:not(.hoved){stroke-width:2}
+#v-graf .hoved{stroke:none}
+#v-graf .ea-uden{fill:#0A6698}
+#v-graf .ea-med{fill:#B3124A}
+#v-graf .dg{fill:var(--slate)}
+
 /* ── Anvendelse ────────────────────────────────────────── */
 .opgaver{display:grid;gap:7px}
 .raekke{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
@@ -276,7 +297,8 @@ a{color:inherit}
   .felter{grid-template-columns:minmax(0,1fr);height:auto}
   .f-scene{height:130px;flex:none}
   .graf{height:230px}
-  #b-konc .felter,#b-haem .felter{grid-template-columns:minmax(0,1fr);height:auto}
+  #b-konc .felter,#b-haem .felter,#b-virk .felter{grid-template-columns:minmax(0,1fr);height:auto}
+  #b-virk .f-scene{height:230px}
   .k-boks{height:230px;flex:none}
   .k-fast{margin-left:0}
   .forholdet{margin-left:0}
