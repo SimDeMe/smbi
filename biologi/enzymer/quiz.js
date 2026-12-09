@@ -1,4 +1,4 @@
-// Quiz til sidst: ti spørgsmål om de tre faner, ét ad gangen, med forklaring
+// Quiz til sidst: ti spørgsmål om de fire faner, ét ad gangen, med forklaring
 // efter hvert svar. Svaret står først i listen; rækkefølgen blandes, medmindre
 // fast er sat. Quizzen huskes, når eleven går tilbage til en anden fane.
 import { figur, ny } from './reaktion.js';
@@ -8,7 +8,8 @@ const el = id => document.getElementById(id);
 
 const EMNER = {
   reaktion: { navn: 'Reaktionen', link: '#niveau=c' },
-  forhold:  { navn: 'Temperatur og pH', link: '#niveau=c&del=forhold' },
+  temp:     { navn: 'Temperatur', link: '#niveau=c&del=temp' },
+  ph:       { navn: 'pH', link: '#niveau=c&del=ph' },
   brug:     { navn: 'Anvendelse', link: '#niveau=c&del=brug' }
 };
 
@@ -35,7 +36,7 @@ export const SPOERGSMAAL = [
     hvorfor: 'Enzymet kommer uændret ud af reaktionen. Derfor kan det samme molekyle bruges mange gange.'
   },
   {
-    emne: 'forhold', spm: 'Hvorfor går en enzymreaktion langsomt ved 5 °C?',
+    emne: 'temp', spm: 'Hvorfor går en enzymreaktion langsomt ved 5 °C?',
     svar: ['Molekylerne bevæger sig langsomt og støder sjældnere sammen',
            'Enzymet er denatureret af kulden',
            'Det aktive sted lukker sig, når det er koldt',
@@ -43,7 +44,7 @@ export const SPOERGSMAAL = [
     hvorfor: 'Kulde sænker farten, men skader ikke enzymet. Varmes det op igen, virker det.'
   },
   {
-    emne: 'forhold', spm: 'Hvorfor falder kurven så brat efter toppen?',
+    emne: 'temp', spm: 'Hvorfor falder kurven så brat efter toppen?',
     figur: 'temp',
     svar: ['Enzymerne denaturerer, så substratet ikke længere passer',
            'Molekylerne bevæger sig langsommere i varmen',
@@ -52,7 +53,7 @@ export const SPOERGSMAAL = [
     hvorfor: 'For høj temperatur ændrer proteinets rumlige form. Det aktive sted passer ikke længere.'
   },
   {
-    emne: 'forhold', spm: 'Et enzym har været kogt og køles ned til 37 °C. Hvad sker der?',
+    emne: 'temp', spm: 'Et enzym har været kogt og køles ned til 37 °C. Hvad sker der?',
     svar: ['Det virker stadig ikke, for formen er varigt ændret',
            'Det virker som før, fordi 37 °C er tæt på optimum',
            'Det virker hurtigere end før opvarmningen',
@@ -60,7 +61,7 @@ export const SPOERGSMAAL = [
     hvorfor: 'Denaturering er som regel varig. Proteinet folder sig ikke tilbage ved afkøling.'
   },
   {
-    emne: 'forhold', spm: 'Hvilken kurve passer til pepsin fra mavesækken?',
+    emne: 'ph', spm: 'Hvilken kurve passer til pepsin fra mavesækken?',
     figur: 'ph', svar: ['A', 'B', 'C'], orden: ['A', 'B', 'C'],
     hvorfor: 'Der er meget surt i mavesækken, og pepsin har pH-optimum omkring 2. B er amylase fra spyttet, C er trypsin fra tyndtarmen.'
   },

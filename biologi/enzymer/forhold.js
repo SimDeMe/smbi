@@ -1,4 +1,4 @@
-// Temperatur og pH: skyderen styrer forholdene, figuren viser enzymets form
+// Fanerne Temperatur og pH: skyderen styrer forholdene, figuren viser enzymets form
 // og hvor hurtigt reaktionen går, og grafen tegnes, efterhånden som eleven
 // undersøger den.
 import { KURVER, hastighed, denatureret, skaevhed } from './model.js';
@@ -11,7 +11,7 @@ const klem = (x, a, b) => Math.max(a, Math.min(b, x));
 const tal = (k, x) => k.id === 'temp' ? String(Math.round(x)) : x.toFixed(1).replace('.', ',');
 const vaerdi = (k, x) => k.id === 'temp' ? tal(k, x) + ' °C' : 'pH ' + tal(k, x);
 
-export function startForhold(naarFaktorSkiftes){
+export function startForhold(){
   const roligt = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   const tegnFigur = figur(el('f-scene'), false, 3);
   const graf = el('graf');
@@ -231,8 +231,7 @@ export function startForhold(naarFaktorSkiftes){
 
   function saetFaktor(valg){
     faktor = valg;
-    marker('faktor', faktor);
-    el('enzymvalg').classList.toggle('skjult', faktor !== 'ph');
+    document.querySelectorAll('#c-forhold [data-kun]').forEach(n => n.hidden = n.dataset.kun !== faktor);
     t = 0;
     vis();
   }
@@ -250,10 +249,6 @@ export function startForhold(naarFaktorSkiftes){
     el('btn-pause').setAttribute('aria-pressed', pause ? 'true' : 'false');
     styrAnimation();
   });
-  document.querySelectorAll('[data-faktor]').forEach(b => b.addEventListener('click', () => {
-    saetFaktor(b.dataset.faktor);
-    naarFaktorSkiftes(faktor);
-  }));
   document.querySelectorAll('[data-enzym]').forEach(b => b.addEventListener('click', () => {
     enzym = b.dataset.enzym;
     marker('enzym', enzym);

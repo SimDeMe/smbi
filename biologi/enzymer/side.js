@@ -1,5 +1,5 @@
 // Niveauvalg og adresse. Niveau, del og valg står efter # i adressen, så en
-// lærer kan linke direkte til fx #niveau=c&r=op, #niveau=c&del=forhold&f=ph
+// lærer kan linke direkte til fx #niveau=c&r=op, #niveau=c&del=ph
 // eller #niveau=c&del=brug&o=maelk.
 import { startForloeb } from './reaktion.js';
 import { startForhold } from './forhold.js';
@@ -24,17 +24,21 @@ function husk(navn, vaerdi){
 }
 
 const forloeb = startForloeb(reaktion => husk('r', reaktion === 'op' ? 'op' : null));
-const forhold = startForhold(faktor => husk('f', faktor === 'ph' ? 'ph' : null));
+const forhold = startForhold();
 const brug = startAnvendelse(opgave => husk('o', opgave === 'broed' ? null : opgave));
 startQuiz();
 
 function visNiveau(){
   const p = laes();
   const c = p.get('niveau') === 'c';       // B og A er ikke bygget endnu
-  const del = !c ? null : ['forhold', 'brug', 'quiz'].includes(p.get('del')) ? p.get('del') : 'reaktion';
+  let valgt = p.get('del');
+  // ældre links havde temperatur og pH i samme fane: del=forhold&f=ph
+  if (valgt === 'forhold') valgt = p.get('f') === 'ph' ? 'ph' : 'temp';
+  const del = !c ? null : ['temp', 'ph', 'brug', 'quiz'].includes(valgt) ? valgt : 'reaktion';
+  const faktor = del === 'temp' || del === 'ph';
   el('vaelg').hidden = c;
   el('c-niveau').hidden = del !== 'reaktion';
-  el('c-forhold').hidden = del !== 'forhold';
+  el('c-forhold').hidden = !faktor;
   el('c-brug').hidden = del !== 'brug';
   el('c-quiz').hidden = del !== 'quiz';
   el('btn-niveau').hidden = !c;
@@ -44,7 +48,7 @@ function visNiveau(){
     b.setAttribute('aria-pressed', b.dataset.del === del ? 'true' : 'false'));
   if (del === 'reaktion') forloeb.saetReaktion(p.get('r') === 'op' ? 'op' : 'ned');
   else forloeb.stop();
-  if (del === 'forhold') forhold.vis(p.get('f') === 'ph' ? 'ph' : 'temp');
+  if (faktor) forhold.vis(del);
   else forhold.skjul();
   if (del === 'brug') brug.vis(p.get('o'));
   else brug.skjul();

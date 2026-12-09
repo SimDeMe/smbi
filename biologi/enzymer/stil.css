@@ -208,7 +208,6 @@ a{color:inherit}
   #f-scene{height:130px;flex:none}
   #graf{height:230px}
   .forholdet{margin-left:0}
-  #enzymvalg.skjult{display:none}
 }
 @media (max-width:560px){
   .wrap,.top-in,.foot-in{padding-left:12px;padding-right:12px}
