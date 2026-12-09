@@ -76,7 +76,7 @@
 #t-fig .person:focus{outline:none}
 #t-fig .person:focus-visible .fokus{opacity:1}
 .t-styring{align-items:center;flex-wrap:wrap}
-.t-styring .btn-mini.geno{font-size:1rem;padding:5px 16px;min-width:4.2em;touch-action:none;cursor:grab}
+.t-styring .btn-mini.geno{font-size:1rem;padding:5px 16px;min-width:4.2em;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 /* X-bunden: fem genotyper på én linje, kvindernes og mændenes lidt fra hinanden */
 .t-styring.fem .btn-mini.geno{padding:5px 9px;min-width:0}
 .t-styring.fem [data-geno="AY"]{margin-left:10px}

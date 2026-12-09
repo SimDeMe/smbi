@@ -327,7 +327,14 @@ export function startStamtavler({ skrivTrin }){
     const e = document.elementFromPoint(x, y);
     return e && e.closest ? e.closest('#t-fig .person.aaben') : null;
   };
+  // Bevægelse og slip følges på hele vinduet, ikke kun på knappen: ikke alle
+  // browsere sender slippet tilbage til knappen (pointer capture), og så ville
+  // kopien blive hængende.
   function slutTraek(slip){
+    window.removeEventListener('pointermove', flyt);
+    window.removeEventListener('pointerup', slipTraek);
+    window.removeEventListener('pointercancel', afbryd);
+    window.removeEventListener('blur', afbryd);
     if (!traek) return;
     const { kopi, over, g } = traek;
     traek = null;
@@ -340,31 +347,46 @@ export function startStamtavler({ skrivTrin }){
     setTimeout(() => { blokerKlik = false; }, 0);
     if (slip && over) saet(over.dataset.id, g, false);
   }
+  const afbryd = () => slutTraek(false);
+  function slipTraek(e){
+    if (!traek || e.pointerId !== traek.id) return;
+    if (traek.kopi) flyt(e);
+    slutTraek(true);
+  }
+  function flyt(e){
+    if (!traek || e.pointerId !== traek.id) return;
+    // musen er sluppet, uden at slippet nåede frem: træk slutter, hvor det er
+    if (e.pointerType === 'mouse' && e.buttons === 0){ slutTraek(true); return; }
+    if (!traek.kopi){
+      if (Math.hypot(e.clientX - traek.x0, e.clientY - traek.y0) < 6) return;
+      traek.kopi = document.body.appendChild(document.createElement('div'));
+      traek.kopi.className = 't-traek';
+      traek.kopi.innerHTML = traek.html;
+      document.body.classList.add('t-traekker');
+    }
+    traek.kopi.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -110%)`;
+    const p = personVed(e.clientX, e.clientY);
+    if (p !== traek.over){
+      if (traek.over) traek.over.classList.remove('over');
+      if (p) p.classList.add('over');
+      traek.over = p;
+    }
+  }
   function traekbar(b, g){
     b.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
-      traek = { g, id: e.pointerId, x0: e.clientX, y0: e.clientY, kopi: null, over: null };
-      b.setPointerCapture(e.pointerId);
+      slutTraek(false);                                   // et gammelt træk, der aldrig blev sluppet
+      document.querySelectorAll('.t-traek').forEach(k => k.remove());
+      traek = { g, html: b.innerHTML, id: e.pointerId, x0: e.clientX, y0: e.clientY, kopi: null, over: null };
+      window.addEventListener('pointermove', flyt);
+      window.addEventListener('pointerup', slipTraek);
+      window.addEventListener('pointercancel', afbryd);
+      window.addEventListener('blur', afbryd);
+      // berøring: ellers sender browseren resten af bevægelsen til knappen
+      if (b.hasPointerCapture && b.hasPointerCapture(e.pointerId)) b.releasePointerCapture(e.pointerId);
     });
-    b.addEventListener('pointermove', e => {
-      if (!traek || e.pointerId !== traek.id) return;
-      if (!traek.kopi){
-        if (Math.hypot(e.clientX - traek.x0, e.clientY - traek.y0) < 6) return;
-        traek.kopi = document.body.appendChild(document.createElement('div'));
-        traek.kopi.className = 't-traek';
-        traek.kopi.innerHTML = b.innerHTML;
-        document.body.classList.add('t-traekker');
-      }
-      traek.kopi.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -110%)`;
-      const p = personVed(e.clientX, e.clientY);
-      if (p !== traek.over){
-        if (traek.over) traek.over.classList.remove('over');
-        if (p) p.classList.add('over');
-        traek.over = p;
-      }
-    });
-    b.addEventListener('pointerup', e => { if (traek && e.pointerId === traek.id) slutTraek(true); });
-    b.addEventListener('pointercancel', () => slutTraek(false));
+    // en browser må ikke trække knappens tekst eller selve knappen
+    b.addEventListener('dragstart', e => e.preventDefault());
   }
 
   svg.addEventListener('click', e => {

@@ -37,6 +37,17 @@ async function traek(page, g, id){
   tjek(await page.locator(`#t-fig .person.over[data-id="${id}"]`).count() === 1, `træk: ${id} lyser ikke op under genotypen`);
   await page.mouse.up();
   tjek(await page.locator('.t-traek').count() === 0, 'træk: kopien bliver hængende efter slip');
+  tjek(await page.locator('#t-fig .over').count() === 0, 'træk: personen lyser stadig op efter slip');
+}
+/* et træk, der slippes et sted uden personer: intet sker, og kopien forsvinder */
+async function traekVaek(page, g){
+  const k = await geno(page, g).boundingBox();
+  await page.mouse.move(k.x + k.width / 2, k.y + k.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(k.x - 150, k.y + 140, { steps: 6 });
+  await page.mouse.move(20, 20, { steps: 6 });
+  await page.mouse.up();
+  tjek(await page.locator('.t-traek').count() === 0, 'træk: kopien bliver hængende efter slip uden for personerne');
 }
 /* sæt genotypen på en af tre måder */
 async function saet(page, g, id, maade){
@@ -111,6 +122,7 @@ for (const skaerm of SKAERME){
     tjek(await prikker() === 0, `${ved}: prikker, før en genotype er sat`);
     if (skaerm.w === 1366 && def.id === 'farveblind') await page.screenshot({ path: UD + 'stamtavler_genotype.png' });
 
+    await traekVaek(page, 'Aa');
     // genotyper: først en forkert, så den rigtige, på skiftende måder
     let nr = 0;
     for (const id of Object.keys(def.spoerg)){
