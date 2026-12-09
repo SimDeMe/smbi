@@ -133,6 +133,22 @@ a{color:inherit}
 #c-forhold .styring{margin-bottom:0;flex-wrap:wrap}
 .btn-mini.nyt{background:var(--amber)}
 
+/* ── Anvendelse ────────────────────────────────────────── */
+.opgaver{display:grid;gap:7px}
+.raekke{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.gruppe{font-family:var(--display);font-weight:700;font-size:.84rem;min-width:6.8em}
+.btn-mini[data-loest]::after{content:' ✓';content:' ✓' / ' (løst)'}
+.spoergsmaal{margin-top:8px;padding-top:6px;border-top:2px solid var(--ink);text-align:center;
+  font-family:var(--display);font-weight:600;font-size:.98rem;line-height:1.3;min-height:2.9em;
+  display:flex;align-items:center;justify-content:center}
+#b-scene{display:block;width:100%;height:clamp(180px, calc(100svh - var(--over) + 24px), 380px)}
+#b-scene .navn{font-family:var(--display);font-weight:700;font-size:19px;fill:var(--ink)}
+#b-scene .inde{font-family:var(--display);font-weight:700;font-size:15px;fill:var(--ink)}
+#b-scene .nej{font-family:var(--display);font-weight:800;font-size:19px;fill:#B3124A}
+.styring.enzymer{flex-wrap:wrap;margin-bottom:4px}
+.enzymer .btn-mini.stor{padding:5px 16px}
+#b-tekst{min-height:3.1em;font-size:.98rem}
+
 /* ── Bund ──────────────────────────────────────────────── */
 .foot{margin-top:34px;background:var(--ink);color:#FFF6E0;padding:26px 0 32px}
 .foot-in{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
@@ -147,6 +163,7 @@ a{color:inherit}
   .c-niveau{grid-template-columns:minmax(0,1fr)}
   .ord{order:2;border-right:none;border-top:2px solid var(--ink)}
   .scene{height:auto;aspect-ratio:640/310}
+  #b-scene{height:auto;aspect-ratio:640/272}
   .niveauer{grid-template-columns:1fr}
   .felter{grid-template-columns:minmax(0,1fr);height:auto}
   #f-scene{height:130px;flex:none}

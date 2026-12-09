@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enzymer — smbi.dk</title>
-<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P trin for trin, og undersøg, hvordan temperatur og pH påvirker et enzym: optimum og denaturering. Biologi C.">
+<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C.">
 <!-- Deling, ikoner og kanonisk adresse -->
 <link rel="canonical" href="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="da_DK">
 <meta property="og:url" content="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:title" content="Enzymer">
-<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P trin for trin, og undersøg, hvordan temperatur og pH påvirker et enzym: optimum og denaturering. Biologi C.">
+<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C.">
 <meta property="og:image" content="https://smbi.dk/img/og-biologi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
       "name": "Enzymer",
       "url": "https://smbi.dk/biologi/enzymer.html",
       "inLanguage": "da-DK",
-      "description": "Følg reaktionen E + S → ES → EP → E + P trin for trin, og undersøg, hvordan temperatur og pH påvirker et enzym: optimum og denaturering.",
+      "description": "Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien.",
       "learningResourceType": "interaktiv simulering",
       "educationalLevel": "Gymnasialt niveau (stx, hf)",
       "isAccessibleForFree": true,
@@ -81,6 +81,7 @@
       <div class="seg" id="delvalg" role="group" aria-label="Vælg emne" hidden>
         <button type="button" class="btn-mini" data-del="reaktion" aria-pressed="true">Reaktionen</button>
         <button type="button" class="btn-mini" data-del="forhold" aria-pressed="false">Temperatur og pH</button>
+        <button type="button" class="btn-mini" data-del="brug" aria-pressed="false">Anvendelse</button>
       </div>
       <span class="spacer"></span>
       <div class="seg" id="reaktionsvalg" role="group" aria-label="Vælg reaktionstype" hidden>
@@ -187,6 +188,50 @@
           <button type="button" class="btn-mini" id="btn-hele" aria-pressed="false">Vis hele kurven</button>
           <button type="button" class="btn-mini" id="btn-pause" aria-pressed="false" aria-label="Pause figurens bevægelse">Pause</button>
         </div>
+      </div>
+    </div>
+    <!-- C-niveau: anvendelse i kroppen og i industrien -->
+    <div class="c-niveau" id="c-brug" hidden>
+      <aside class="ord">
+        <dl>
+          <div style="--f:#FF6A3D"><dt>Specifikt</dt>
+            <dd>Et enzym virker kun på bestemte stoffer, fordi kun de passer i det aktive sted.</dd></div>
+          <div style="--f:#4FC3F7"><dt>Navnet</dt>
+            <dd>Det ender tit på -ase og siger, hvad enzymet virker på: lakt<strong>ase</strong> på laktose, lip<strong>ase</strong> på lipider (fedt), prote<strong>ase</strong> på protein.</dd></div>
+          <div style="--f:#A98BEC"><dt>I industrien</dt>
+            <dd>Enzymer virker ved lav temperatur og mild <span class="enhed">pH</span> og ændrer kun det stof, man vil ændre.</dd></div>
+        </dl>
+        <p class="eksempel">Vælg en opgave, og prøv enzymerne. Hvad er det, der afgør, om et enzym passer?</p>
+        <p class="model">Skematisk: rigtige molekyler er meget større. <a href="fordoejelse.html">Følg hele fordøjelsen i 3D</a>.</p>
+      </aside>
+
+      <div class="forloeb">
+        <div class="opgaver">
+          <div class="raekke" role="group" aria-labelledby="b-krop">
+            <span class="gruppe" id="b-krop">I kroppen</span>
+            <button type="button" class="btn-mini" data-opgave="broed">Brød</button>
+            <button type="button" class="btn-mini" data-opgave="koed">Kød</button>
+            <button type="button" class="btn-mini" data-opgave="olie">Olie</button>
+            <button type="button" class="btn-mini" data-opgave="salat">Salat</button>
+          </div>
+          <div class="raekke" role="group" aria-labelledby="b-industri">
+            <span class="gruppe" id="b-industri">I industrien</span>
+            <button type="button" class="btn-mini" data-opgave="plet">Æggeplet</button>
+            <button type="button" class="btn-mini" data-opgave="maelk">Laktosefri mælk</button>
+            <button type="button" class="btn-mini" data-opgave="sirup">Sirup</button>
+            <button type="button" class="btn-mini" data-opgave="jeans">Slidte jeans</button>
+          </div>
+        </div>
+        <p class="spoergsmaal" id="b-spm" aria-live="polite"></p>
+        <svg id="b-scene" viewBox="0 0 640 272" role="img"></svg>
+        <div class="styring enzymer" role="group" aria-label="Prøv et enzym">
+          <button type="button" class="btn-mini stor" data-ase="amylase">Amylase</button>
+          <button type="button" class="btn-mini stor" data-ase="protease">Protease</button>
+          <button type="button" class="btn-mini stor" data-ase="lipase">Lipase</button>
+          <button type="button" class="btn-mini stor" data-ase="laktase">Laktase</button>
+          <button type="button" class="btn-mini stor" data-ase="cellulase">Cellulase</button>
+        </div>
+        <p class="tekst" id="b-tekst" aria-live="polite"></p>
       </div>
     </div>
   </section>

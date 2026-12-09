@@ -1,7 +1,9 @@
 // Niveauvalg og adresse. Niveau, del og valg står efter # i adressen, så en
-// lærer kan linke direkte til fx #niveau=c&r=op eller #niveau=c&del=forhold&f=ph.
+// lærer kan linke direkte til fx #niveau=c&r=op, #niveau=c&del=forhold&f=ph
+// eller #niveau=c&del=brug&o=maelk.
 import { startForloeb } from './reaktion.js';
 import { startForhold } from './forhold.js';
+import { startAnvendelse } from './anvendelse.js';
 
 const el = id => document.getElementById(id);
 
@@ -22,14 +24,16 @@ function husk(navn, vaerdi){
 
 const forloeb = startForloeb(reaktion => husk('r', reaktion === 'op' ? 'op' : null));
 const forhold = startForhold(faktor => husk('f', faktor === 'ph' ? 'ph' : null));
+const brug = startAnvendelse(opgave => husk('o', opgave === 'broed' ? null : opgave));
 
 function visNiveau(){
   const p = laes();
   const c = p.get('niveau') === 'c';       // B og A er ikke bygget endnu
-  const del = !c ? null : p.get('del') === 'forhold' ? 'forhold' : 'reaktion';
+  const del = !c ? null : ['forhold', 'brug'].includes(p.get('del')) ? p.get('del') : 'reaktion';
   el('vaelg').hidden = c;
   el('c-niveau').hidden = del !== 'reaktion';
   el('c-forhold').hidden = del !== 'forhold';
+  el('c-brug').hidden = del !== 'brug';
   el('btn-niveau').hidden = !c;
   el('delvalg').hidden = !c;
   el('reaktionsvalg').hidden = del !== 'reaktion';
@@ -39,11 +43,13 @@ function visNiveau(){
   else forloeb.stop();
   if (del === 'forhold') forhold.vis(p.get('f') === 'ph' ? 'ph' : 'temp');
   else forhold.skjul();
+  if (del === 'brug') brug.vis(p.get('o'));
+  else brug.skjul();
 }
 
 document.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
   const p = laes();
-  if (b.dataset.del === 'forhold') p.set('del', 'forhold'); else p.delete('del');
+  if (b.dataset.del !== 'reaktion') p.set('del', b.dataset.del); else p.delete('del');
   location.hash = p;
 }));
 
