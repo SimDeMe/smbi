@@ -1,4 +1,4 @@
-/# Udvidet progression: Naturgeografi C (stx) / Geografi C (hf)
+# Udvidet progression: Naturgeografi C (stx) / Geografi C (hf)
 
 Dette dokument udvider den fysiske grundprogression (trin 1-10 i `simulerings-instruktioner.md`) til en fuld faglig progression, der dækker **alt kernestof** i læreplanen for naturgeografi C (stx, august 2024) og kan bruges tilsvarende til geografi C på hf. De pædagogiske principper, visuelle konventioner og tekniske krav fra instruktionsfilen gælder uændret for alle simuleringer nedenfor.
 

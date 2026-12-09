@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progressioner og lærerværktøjer — smbi.dk</title>
+<!-- Lærerside: ligger på sitet, men linkes ikke fra andre sider og står ikke i sitemap.xml -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF9EE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/atlas/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="/forside.css">
+<style>
+  .oversigt{padding:22px 32px 64px;max-width:860px;margin:0 auto}
+  .oversigt .overlinje{font-family:var(--mono);font-size:.78rem;color:var(--slate)}
+  .oversigt h1{font-family:var(--display);font-variation-settings:var(--wide);font-weight:800;font-size:clamp(1.8rem,3.2vw,2.4rem);line-height:1.05;margin:4px 0 8px}
+  .oversigt h2{font-family:var(--display);font-weight:750;font-size:1.15rem;margin:28px 0 10px;padding-top:12px;border-top:2px solid var(--ink)}
+  .oversigt .intro{max-width:62ch}
+  .kort-liste{list-style:none;display:grid;gap:12px}
+  .kort-liste li{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:12px 16px;box-shadow:3px 3px 0 var(--ink)}
+  .kort-liste a.titel{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none}
+  .kort-liste a.titel:hover{text-decoration:underline}
+  .kort-liste a.titel:focus-visible{outline:3px solid var(--geo);outline-offset:3px}
+  .kort-liste p{margin-top:4px;font-size:.95rem}
+  .kort-liste .meta{font-family:var(--mono);font-size:.76rem;color:var(--slate);margin-top:6px}
+  .kort-liste .meta a{color:#0A5F8F}
+  @media (max-width:600px){.oversigt{padding:18px 16px 48px}}
+</style>
+</head>
+<body class="geo">
+<header class="top" id="site-top">
+  <div class="rainbow"></div>
+  <div class="top-bar">
+    <div class="top-in">
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <nav class="top-nav">
+        <a href="/geografi.html">Naturgeografi</a>
+        <a href="/">Forside</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="oversigt">
+  <p class="overlinje">Lærerværktøjer · ikke linket fra sitet</p>
+  <h1>Progressioner</h1>
+  <p class="intro">Planlægningsværktøjer og progressionsdokumenter til naturgeografi.</p>
+
+  <h2>Værktøjer</h2>
+  <ul class="kort-liste">
+    <li>
+      <a class="titel" href="geografi-c-bygger/">Geografi C-byggeren</a>
+      <p>Læg underemner i 3–5 temaer og se, om kernestoffet er dækket, om forudsætningerne kommer
+        i den rigtige rækkefølge, og hvor hver fysikklods skal indføres.</p>
+      <p class="meta">Naturgeografi C, stx · læreplanen 2024</p>
+    </li>
+  </ul>
+
+  <h2>Dokumenter</h2>
+  <ul class="kort-liste">
+    <li>
+      <a class="titel" href="3_samlet-progression-just-in-time.html">Samlet progression: fysik efter behov</a>
+      <p>Den gældende progression for naturgeografi C. Fysikken introduceres først, når et emne
+        har brug for den. Med læreplanens krav, forudsætninger og bøgerne.</p>
+      <p class="meta">Rettet 9. december 2026 · <a href="3_samlet-progression-just-in-time.md">markdown</a></p>
+    </li>
+    <li>
+      <a class="titel" href="2_udvidet-progression-naturgeografi-c.html">Udvidet progression</a>
+      <p>Den tidligere udgave, hvor al fysikken ligger forrest. Erstattet af den samlede progression.</p>
+      <p class="meta"><a href="2_udvidet-progression-naturgeografi-c.md">markdown</a></p>
+    </li>
+    <li>
+      <a class="titel" href="1_simulerings-instruktioner.html">Instruktioner til simuleringer</a>
+      <p>Pædagogiske principper og konventioner for simuleringer af fysiske begreber til elever
+        uden forkundskaber i fysik.</p>
+      <p class="meta"><a href="1_simulerings-instruktioner.md">markdown</a></p>
+    </li>
+  </ul>
+</main>
+</body>
+</html>
