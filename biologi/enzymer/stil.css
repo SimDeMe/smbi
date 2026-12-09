@@ -66,6 +66,9 @@ a{color:inherit}
 .niveau .bogstav{font-family:var(--display);font-weight:800;font-size:2.8rem;line-height:1}
 .niveau:disabled{cursor:default;color:#5A6C69;background:#F1F3F2;border-style:dashed;box-shadow:none;transform:none}
 
+/* arbejdsarket står under C-kortet; i én spalte lige efter det */
+.niveauer .ark{grid-column:1;grid-row:2;justify-self:center;text-decoration:none}
+
 /* ── C-niveau ──────────────────────────────────────────── */
 .c-niveau{display:grid;grid-template-columns:290px minmax(0,1fr)}
 .ord{border-right:2px solid var(--ink);padding:14px 16px;background:#FFFCF5}
@@ -204,6 +207,7 @@ a{color:inherit}
   .q-svar:not(.korte){grid-template-columns:minmax(0,1fr)}
   #q-figur{height:170px}
   .niveauer{grid-template-columns:1fr}
+  .niveauer .ark{grid-row:auto}
   .felter{grid-template-columns:minmax(0,1fr);height:auto}
   #f-scene{height:130px;flex:none}
   #graf{height:230px}
