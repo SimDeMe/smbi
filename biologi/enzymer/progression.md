@@ -145,6 +145,44 @@ uden cofaktor er enzymet helt uden virkning (virkelige enzymer er mere
 nuancerede). Sammenhængen mellem barriere og hastighed (Boltzmann/Arrhenius)
 er udeladt, og apo- og holoenzym er A-stof.
 
+## Forsøgsfanen på B
+
+Læreplanens vejledning fremhæver, at eleverne selv kan planlægge og variere
+enzymforsøg. Fanen har virtuelle udgaver af øvelserne
+[spytamylase](../../Øvelser/Biologi/spytamylase-nedbrydning-af-stivelse/spytamylase-nedbrydning-af-stivelse.qmd)
+og [bromelin](../../Øvelser/Biologi/bromelin-i-ananas/bromelin-i-ananas.qmd),
+så den kan bruges før eller efter laboratoriearbejdet. Direkte link til
+bromelin: `#niveau=b&del=forsoeg&ovelse=bromelin`.
+
+Eleven vælger uafhængig variabel, hypotese, værdier, hvad der holdes konstant,
+kontrolglas og antal gentagelser, kører forsøget, ser glas, graf og tabel og
+svarer til sidst: støttes, afvises eller kan ikke afgøres.
+
+- **Det, der ikke holdes konstant,** får sin egen værdi i hver gruppe af glas og
+  ændrer sig altså sammen med den uafhængige variabel. Så kan intet afgøres.
+- **Uden kontrol eller med kun én værdi** kan intet afgøres. Med ét glas pr.
+  værdi kan en stor forskel godt tydes, men siden gør opmærksom på spredningen.
+- **Optimum** kan kun ses med værdier på begge sider. Øvelsens pH 7 mod pH 2
+  viser, at syren stopper amylasen, ikke at optimum er 7.
+
+`model-forsoeg.js`:
+
+- **Spytamylase:** tiden til farveskift findes ved at lade den samme mængde
+  stivelse blive nedbrudt med hastigheden fra `model-b.js` (temperatur med varig
+  skade og amylasens pH-kurve) og `model-konc.js` (0,5 mL spyt = 8 enzymer,
+  40 substratmolekyler). Referenceglasset (40 °C, pH 7) skifter efter 60 s;
+  efter 10 minutter noteres «blå». Hastigheden er v = 1/t som i vejledningen.
+  Spredningen på en tidtagning er ca. 10 %.
+- **Bromelin:** gelatinen er stivnet, delvist eller flydende. Andelen af aktivt
+  bromelin efter opvarmning (60 °C: det meste virker, 80 °C: næsten intet) og
+  syre er skønnede tal, der viser princippet. Bromelin tåler mere varme end
+  enzymet på fanen Temperatur.
+
+**Forenklinger:** jodfarven antages ikke at blegne af varme eller base i sig
+selv, og stivelsen er altid i overskud i forhold til enzymet, så mere stivelse
+bare tager længere tid. Syren antages ikke at påvirke gelatinen selv. Alle data
+er simulerede, og det står på fanen.
+
 ## Fejl i bøgerne
 
 - **Yubio A s. 783:** mætning forklares med, at alle *substratmolekyler* sidder i
@@ -161,7 +199,7 @@ er udeladt, og apo- og holoenzym er A-stof.
 | Materiale | Indhold | Mærket |
 |---|---|---|
 | [Enzymer](../enzymer.html) | enzym, substrat, aktivt sted, E + S → ES → EP → E + P, temperatur og pH med kurver, optimum og denaturering specificitet og anvendelse i fordøjelse og industri samt en quiz til sidst | C |
-| [Enzymer, B](../enzymer.html#niveau=b) | temperatur og pH delt i to årsager (hastighed = uden skade × andel med formen), svage bindinger, ladede sidegrupper og forsøgets varighed. Substrat- og enzymkoncentration med optagne aktive steder, mætning og begrænsende faktor (uden Michaelis-Menten). Hæmning: konkurrerende og varig hæmmer i det aktive sted, med kurver med og uden hæmmer. Virkemåde: energiprofil med og uden enzym (aktiveringsenergi), formændring ved binding og cofaktorer (metalion, prostetisk gruppe, coenzym). Mangler: forsøg og quiz | B, påbegyndt |
+| [Enzymer, B](../enzymer.html#niveau=b) | temperatur og pH delt i to årsager (hastighed = uden skade × andel med formen), svage bindinger, ladede sidegrupper og forsøgets varighed. Substrat- og enzymkoncentration med optagne aktive steder, mætning og begrænsende faktor (uden Michaelis-Menten). Hæmning: konkurrerende og varig hæmmer i det aktive sted, med kurver med og uden hæmmer. Virkemåde: energiprofil med og uden enzym (aktiveringsenergi), formændring ved binding og cofaktorer (metalion, prostetisk gruppe, coenzym). Forsøg: eleven planlægger virtuelle forsøg med spytamylase og bromelin (variabel, hypotese, konstanter, kontrol, gentagelser) og konkluderer på simulerede data. Mangler: quiz | B, påbegyndt |
 | [Enzymhastighed](../enzymhastighed.html) | temperatur, enzym- og substratkoncentration (ikke pH) | C på kortet, B på selve siden |
 | [Enzymkinetik](../enzymkinetik.html) | de fire faktorer, Michaelis-Menten, V<sub>max</sub>, K<sub>M</sub>, k<sub>cat</sub> | B |
 | [Byg biologi](../byg-biologi.html), enzymfiguren | aktivt center, kompetitiv og ikke-kompetitiv hæmning | |

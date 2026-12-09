@@ -222,6 +222,70 @@ a{color:inherit}
 #v-graf .ea-med{fill:#B3124A}
 #v-graf .dg{fill:var(--slate)}
 
+/* ── B-niveau: forsøg ──────────────────────────────────── */
+#b-forsoeg{grid-template-columns:250px minmax(0,1fr)}
+.fs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;
+  height:clamp(410px, calc(100svh - 160px), 560px)}
+body[data-indlejret="1"] .fs{height:clamp(410px, calc(100svh - 90px), 560px)}
+.fs-plan{display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-height:0;overflow-y:auto;padding:0 4px 4px 0}
+.fs-r{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:8px;align-items:center;
+  border-bottom:1.5px dashed rgba(23,33,31,.18);padding-bottom:5px}
+.fs-r .gruppe{min-width:0;font-size:.8rem;line-height:1.2}
+.fs-r.bred{grid-template-columns:minmax(0,1fr);gap:2px}
+.fs-r .btn-mini{padding:4px 9px}
+.fs-r select{width:100%;min-width:0;font-family:var(--display);font-size:.82rem;font-weight:600;color:var(--ink);
+  background:#fff;border:2px solid var(--ink);border-radius:10px;padding:5px 6px}
+#fs-fast .btn-mini::before{content:'○ ';content:'○ ' / ''}
+#fs-fast .btn-mini[aria-pressed="true"]::before{content:'✓ ';content:'✓ ' / ''}
+.fs-start{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.fs-start span{font-size:.86rem;color:var(--slate)}
+.btn-mini:disabled{cursor:default;color:#5A6C69;background:#F1F3F2;border-style:dashed;box-shadow:none;transform:none}
+.fs-ud{display:flex;flex-direction:column;min-width:0;min-height:0}
+.fs-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.fs-sim{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  border:1.5px dashed var(--ink);border-radius:8px;padding:2px 8px}
+.fs-vis{flex:1;min-height:170px;margin:6px 0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;position:relative}
+.fs-vis > svg,#fs-tabel{position:absolute;inset:0;width:100%;height:100%}
+.fs-vis > .graf{inset:4px 2px;width:calc(100% - 4px);height:calc(100% - 8px)}
+#fs-glas .flade{stroke:var(--ink);stroke-width:1.5}
+#fs-glas .glas{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+#fs-glas text{font-family:var(--display);font-size:11.5px;fill:var(--ink)}
+#fs-glas .g-navn{font-weight:800}
+#fs-glas .g-udfald{font-weight:600}
+#fs-glas .g-loes{font-weight:700;fill:#B3124A}
+#fs-glas .ur{font-family:var(--mono);font-size:13px;font-weight:600}
+#fs-glas .tom{font-size:14px;fill:var(--slate)}
+#fs-graf .snit{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+#fs-graf .punkt{stroke-width:1.8;fill-opacity:.85}
+#fs-tabel{overflow:auto;padding:0 8px 6px}
+#fs-tabel table{width:100%;border-collapse:collapse;font-family:var(--display);font-size:.78rem;
+  font-variant-numeric:tabular-nums;text-align:center}
+#fs-tabel caption{text-align:left;font-weight:800;padding:5px 0 2px}
+#fs-tabel th{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--ink);padding:3px 4px}
+#fs-tabel td{border-bottom:1px solid rgba(23,33,31,.15);padding:2px 4px;white-space:nowrap}
+#fs-tabel td.x{background:#FFEDF3;font-weight:700}
+#fs-tabel td.loes{color:#B3124A;font-weight:700;text-decoration:underline dotted}
+#fs-tabel .note{font-size:.78rem;color:var(--slate);margin-top:4px}
+#fs-konkl{flex:none;max-height:50%;overflow-y:auto;line-height:1.35;font-size:.9rem;padding:0 4px 4px 0}
+.fs-hjaelp{color:var(--slate)}
+.fs-hyp{font-family:var(--display);font-weight:700;font-size:.86rem;margin-bottom:5px}
+.fs-svar{margin-top:5px}
+.fs-svar ul{margin:2px 0 4px 1.1em}
+.fs-dom{font-family:var(--display);font-weight:800;border-radius:8px;padding:2px 8px;margin-bottom:3px}
+.fs-dom.rigtig{background:#CFEBBE}
+.fs-dom.forkert{background:#FBD3E1}
+@media (max-width:1060px){
+  #b-forsoeg{grid-template-columns:minmax(0,1fr)}
+  #b-forsoeg .ord{order:2;border-right:none;border-top:2px solid var(--ink)}
+}
+@media (max-width:760px){
+  .fs{grid-template-columns:minmax(0,1fr);height:auto}
+  body[data-indlejret="1"] .fs{height:auto}
+  .fs-plan{overflow:visible}
+  .fs-vis{flex:none;height:300px}
+  #fs-konkl{max-height:none}
+}
+
 /* ── Anvendelse ────────────────────────────────────────── */
 .opgaver{display:grid;gap:7px}
 .raekke{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}

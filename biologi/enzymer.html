@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enzymer — smbi.dk</title>
-<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur, pH, koncentration, hæmning og virkemåde (aktiveringsenergi, formændring og cofaktorer) på B.">
+<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og på B temperatur, pH, koncentration, hæmning, virkemåde og virtuelle forsøg med spytamylase og bromelin.">
 <!-- Deling, ikoner og kanonisk adresse -->
 <link rel="canonical" href="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="da_DK">
 <meta property="og:url" content="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:title" content="Enzymer">
-<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur, pH, koncentration, hæmning og virkemåde (aktiveringsenergi, formændring og cofaktorer) på B.">
+<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og på B temperatur, pH, koncentration, hæmning, virkemåde og virtuelle forsøg med spytamylase og bromelin.">
 <meta property="og:image" content="https://smbi.dk/img/og-biologi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
       "name": "Enzymer",
       "url": "https://smbi.dk/biologi/enzymer.html",
       "inLanguage": "da-DK",
-      "description": "Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien.",
+      "description": "Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og på B temperatur, pH, koncentration, hæmning, virkemåde og virtuelle forsøg med spytamylase og bromelin.",
       "learningResourceType": "interaktiv simulering",
       "educationalLevel": "Gymnasialt niveau (stx, hf)",
       "isAccessibleForFree": true,
@@ -85,6 +85,7 @@
         <button type="button" class="btn-mini" data-del="konc" aria-pressed="false" hidden>Koncentration</button>
         <button type="button" class="btn-mini" data-del="haem" aria-pressed="false" hidden>Hæmning</button>
         <button type="button" class="btn-mini" data-del="virk" aria-pressed="false" hidden>Virkemåde</button>
+        <button type="button" class="btn-mini" data-del="forsoeg" aria-pressed="false" hidden>Forsøg</button>
         <button type="button" class="btn-mini" data-del="brug" aria-pressed="false">Anvendelse</button>
         <button type="button" class="btn-mini" data-del="quiz" aria-pressed="false">Quiz</button>
       </div>
@@ -108,7 +109,7 @@
         <button type="button" class="niveau" data-niveau="b">
           <span class="bogstav">B</span>
           <strong>Hvorfor virker det, som det gør?</strong>
-          <span>Temperatur, <span class="enhed">pH</span>, koncentration, hæmning og virkemåde. Flere dele kommer.</span>
+          <span>Temperatur, <span class="enhed">pH</span>, koncentration, hæmning, virkemåde og forsøg. Quiz kommer.</span>
         </button>
         <button type="button" class="niveau" disabled>
           <span class="bogstav">A</span>
@@ -484,6 +485,74 @@
           </div>
         </div>
         <p class="tekst" id="v-tekst" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- B-niveau: forsøg. Planlægning til venstre, glas, data og konklusion til højre -->
+    <div class="c-niveau" id="b-forsoeg" hidden>
+      <aside class="ord">
+        <dl>
+          <div style="--f:#E8336D"><dt>Uafhængig variabel</dt>
+            <dd>Det ene, du selv ændrer. Det, du måler, er den afhængige variabel.</dd></div>
+          <div style="--f:#FFF9EE"><dt>Konstante variable</dt>
+            <dd>Alt andet, der kan påvirke resultatet, skal være ens i alle glas.</dd></div>
+          <div style="--f:#C2CBC6"><dt>Kontrolforsøg</dt>
+            <dd>Et glas uden det, der skal give virkningen. Det viser, hvad der sker af sig selv.</dd></div>
+          <div style="--f:#FFB300"><dt>Gentagelser</dt>
+            <dd>Flere glas under samme forhold viser, hvor meget målingerne spreder sig.</dd></div>
+        </dl>
+        <p class="eksempel" data-kun="amylase">Jod farver stivelse blå. Når amylasen har spaltet stivelsen, bliver væsken gullig. Planlæg et forsøg, der kan vise, om der er et optimum.</p>
+        <p class="eksempel" data-kun="bromelin">Bromelin i ananas spalter proteinet gelatine, så det ikke kan stivne. Planlæg et forsøg, der kan vise, hvad der ødelægger enzymet.</p>
+        <p class="model">Alle data er simulerede og viser princippet. <span data-kun="amylase">Hastigheden følger modellerne på fanerne Temperatur, <span class="enhed">pH</span> og Koncentration.</span><span data-kun="bromelin">Tallene for bromelin er idealiserede.</span> <a id="fs-vejledning" href="#" target="_blank" rel="noopener">Vejledningen til det rigtige forsøg</a>.</p>
+      </aside>
+
+      <div class="forloeb">
+        <div class="fs">
+          <div class="fs-plan" role="group" aria-label="Planlæg forsøget">
+            <div class="fs-r"><span class="gruppe" id="fs-oevelse">Øvelse</span>
+              <div class="seg" role="group" aria-labelledby="fs-oevelse">
+                <button type="button" class="btn-mini" data-fsx="amylase" aria-pressed="true">Spytamylase</button>
+                <button type="button" class="btn-mini" data-fsx="bromelin" aria-pressed="false">Bromelin</button>
+              </div></div>
+            <div class="fs-r"><span class="gruppe" id="fs-x-navn">Uafhængig variabel</span>
+              <div class="seg" id="fs-x" role="group" aria-labelledby="fs-x-navn"></div></div>
+            <div class="fs-r bred"><label class="gruppe" for="fs-hypotese">Hypotese</label>
+              <select id="fs-hypotese"></select></div>
+            <div class="fs-r"><span class="gruppe" id="fs-vaerdier-navn">Værdier</span>
+              <div class="seg" id="fs-vaerdier" role="group" aria-labelledby="fs-vaerdier-navn"></div></div>
+            <div class="fs-r"><span class="gruppe" id="fs-fast-navn">Holdes konstant</span>
+              <div class="seg" id="fs-fast" role="group" aria-labelledby="fs-fast-navn"></div></div>
+            <div class="fs-r"><span class="gruppe" id="fs-kontrol-navn">Kontrolglas</span>
+              <div class="seg" id="fs-kontrol" role="group" aria-labelledby="fs-kontrol-navn"></div></div>
+            <div class="fs-r"><span class="gruppe" id="fs-antal-navn">Glas pr. værdi</span>
+              <div class="seg" id="fs-antal" role="group" aria-labelledby="fs-antal-navn">
+                <button type="button" class="btn-mini" data-antal="1" aria-pressed="true">1</button>
+                <button type="button" class="btn-mini" data-antal="3" aria-pressed="false">3</button>
+                <button type="button" class="btn-mini" data-antal="5" aria-pressed="false">5</button>
+              </div></div>
+            <div class="fs-start">
+              <button type="button" class="btn-mini stor nyt" id="fs-koer">Kør forsøget</button>
+              <span id="fs-mangler" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="fs-ud">
+            <div class="fs-top">
+              <span class="fs-sim">Simulerede data</span>
+              <div class="seg" role="group" aria-label="Vælg visning">
+                <button type="button" class="btn-mini" data-fsvis="glas" aria-pressed="true">Glas</button>
+                <button type="button" class="btn-mini" data-fsvis="graf" aria-pressed="false">Graf</button>
+                <button type="button" class="btn-mini" data-fsvis="tabel" aria-pressed="false">Tabel</button>
+              </div>
+            </div>
+            <div class="fs-vis">
+              <svg id="fs-glas" role="img"></svg>
+              <svg class="graf" id="fs-graf" role="img" hidden></svg>
+              <div id="fs-tabel" tabindex="0" role="region" aria-label="Tabel med målingerne" hidden></div>
+            </div>
+            <div id="fs-konkl"></div>
+          </div>
+        </div>
       </div>
     </div>
 
