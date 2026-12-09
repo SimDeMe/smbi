@@ -6,6 +6,7 @@ import {
   KCAL_TIL_KJ, REST_ID, REST_MET, TRIN, KATEGORIER, AKTIVITETER, AKT, DAGE, FORMLER,
   bmrKcal, beregn, palTekst, bmi, bmiTekst,
 } from './model.js';
+import { lavBalance } from './balance.js';
 
 const el = (id) => document.getElementById(id);
 
@@ -134,6 +135,8 @@ function byggRaekker() {
   }
 }
 
+const balance = lavBalance({ tilstand, tal, kommatal, punktum });
+
 /* ── Tegn alt ud fra tilstanden ── */
 let srTimer = 0;
 let seneste = null;
@@ -224,6 +227,8 @@ function opdater() {
         : `<b>${AKT[p.id].kort}</b> i ${tid(p.timer)} bruger ${tal(p.samlet)} ${E}, heraf ${tal(p.extra)} ${E} udover basalstofskiftet. Resten af døgnet er stillesiddende: ${tid(r.rest)}.`;
     }
   }
+
+  balance.opdater(r);
 
   /* skærmlæser */
   clearTimeout(srTimer);

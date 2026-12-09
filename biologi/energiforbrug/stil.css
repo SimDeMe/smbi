@@ -186,6 +186,8 @@ table.regnestykke{border-collapse:collapse;font-size:.9rem;min-width:520px;width
   .side{min-height:0}
   .side-in{position:static;overflow:visible}
   .person-bmr{margin-left:0}
+  .bal-krop{grid-template-columns:minmax(0,1fr)}
+  .bal-tal{border-right:none;border-bottom:2px solid var(--ink)}
 }
 @media (max-width:560px){
   .wrap{padding:0 10px}
@@ -204,6 +206,33 @@ table.regnestykke{border-collapse:collapse;font-size:.9rem;min-width:520px;width
   .op{display:none}
 }
 body.fokus .side{min-height:0}
+
+/* ── Energibalance ── */
+.balance{margin:16px 0 0;background:var(--panel);border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:var(--hard-lg)}
+.balance h2{font-family:var(--display);font-size:1rem;font-weight:800}
+.bal-krop{display:grid;grid-template-columns:minmax(330px,420px) minmax(0,1fr)}
+.bal-tal{padding:10px 14px 12px;border-right:2px solid var(--ink);background:var(--paper-2);display:flex;flex-direction:column;gap:8px}
+#inp-indtag{width:6em}
+.bal-tal input[type=range]{--kc:var(--pink)}
+.bal-regn{font-family:var(--display);font-size:.95rem;font-weight:600;line-height:1.35}
+.bal-regn b{font-weight:800}
+.bal-fliser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bal-fliser .flise{padding:4px 9px 5px}
+.bal-fliser .val{font-size:1.2rem}
+.bal-note{font-size:.88rem;line-height:1.35;color:var(--slate-2)}
+.bal-note:empty{display:none}
+.bal-note span{display:block;margin-bottom:4px}
+.bal-note .vigtig{color:#B0194A;font-weight:600}
+.bal-graf{padding:8px 14px 8px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bal-forklaring{display:flex;gap:4px 18px;flex-wrap:wrap;font-family:var(--display);font-size:.8rem;font-weight:600;color:var(--slate-2)}
+.bal-forklaring span{display:flex;align-items:center;gap:6px}
+.streg{display:inline-block;width:22px;border-top:3px solid var(--pink)}
+.streg.simpel{border-top:2px dashed var(--slate)}
+.bal-plot{flex:1;min-height:270px;position:relative;touch-action:pan-y}
+.bal-plot svg{position:absolute;inset:0;display:block}
+.bal-plot text{font-family:var(--mono);font-size:11px;font-weight:500;fill:var(--slate)}
+.bal-plot text.vaerdi{font-family:var(--display);font-size:12px;font-weight:800;fill:var(--ink)}
+.bal-aflaes{font-family:var(--display);font-size:.82rem;color:var(--slate-2);min-height:1.5em}
 
 /* ── Om modellen ── */
 .om{margin:16px 0 0;border:2px solid var(--ink);border-radius:12px;background:#fff}

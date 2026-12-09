@@ -166,6 +166,42 @@
 
   <p class="sr" id="sr-status" aria-live="polite"></p>
 
+  <section class="balance" aria-labelledby="h-balance">
+    <div class="rig-bar"></div>
+    <div class="rig-head">
+      <h2 id="h-balance">Energibalance — hvad sker der med vægten?</h2>
+      <div class="seg knapper" role="group" aria-label="Tidsrum i grafen">
+        <button type="button" class="btn-mini" data-dage="91" aria-pressed="false">3 måneder</button>
+        <button type="button" class="btn-mini" data-dage="365" aria-pressed="true">1 år</button>
+        <button type="button" class="btn-mini" data-dage="1095" aria-pressed="false">3 år</button>
+      </div>
+    </div>
+    <div class="bal-krop">
+      <div class="bal-tal">
+        <div class="felt"><label for="inp-indtag">Så meget energi får du gennem maden</label>
+          <span class="felt-raekke"><input type="number" id="inp-indtag" min="0" inputmode="numeric"><span class="enh" id="enh-indtag">kJ/døgn</span>
+            <button type="button" class="btn-mini" id="btn-balance" title="Sæt indtaget lig med energiforbruget">Sæt i balance</button></span></div>
+        <input type="range" id="sl-indtag" aria-label="Energiindtag pr. døgn">
+        <p class="bal-regn" id="bal-regn"></p>
+        <div class="bal-fliser">
+          <div class="flise"><span class="lab">Tid til 1 kg</span><span class="val" id="v-kg">–</span><span class="sub" id="s-kg"></span></div>
+          <div class="flise"><span class="lab">Efter 1 måned</span><span class="val" id="v-md">–</span><span class="sub" id="s-md"></span></div>
+          <div class="flise"><span class="lab">Efter 1 år</span><span class="val" id="v-aar">–</span><span class="sub" id="s-aar"></span></div>
+        </div>
+        <p class="bal-note" id="bal-note"></p>
+      </div>
+      <div class="bal-graf">
+        <div class="bal-forklaring">
+          <span><i class="streg model"></i>Forbruget følger vægten</span>
+          <span><i class="streg simpel"></i>Hvis forbruget var uændret</span>
+        </div>
+        <div class="bal-plot" id="bal-plot" tabindex="0" role="img"></div>
+        <p class="bal-aflaes" id="bal-aflaes">Peg på grafen (eller brug piletasterne) for at aflæse vægten.</p>
+      </div>
+    </div>
+  </section>
+  <p class="sr" id="sr-balance" aria-live="polite"></p>
+
   <details class="tabel-om" id="tabel-om">
     <summary>Regnestykket trin for trin</summary>
     <div class="tabel-in">
@@ -204,6 +240,10 @@
         <li><b>PAL</b> (physical activity level) er energiforbruget uden varmeudvikling divideret med basalstofskiftet.
           Som tommelfingerregel svarer under 1,7 til en stillesiddende eller let aktiv livsstil, 1,7–2,0 til moderat aktiv og over 2,0 til meget aktiv.</li>
         <li><b>Kostens varmeudvikling</b> er den energi, fordøjelse og optagelse af maden koster — her sat til 10 % af resten.</li>
+        <li><b>Energibalance:</b> får man mere energi gennem maden, end man bruger, lagres overskuddet; får man mindre, tæres der på kroppens depoter.
+          Grafen regner 1 kg vægtændring som 7.700 kcal (ca. 32 MJ), svarende til fedtvæv. Dag for dag beregnes forbruget igen ud fra den nye vægt,
+          så kurven flader ud. Den stiplede linje viser, hvad man får, hvis man glemmer det. De første uger ændrer vægten sig i virkeligheden ofte hurtigere,
+          fordi kroppens lagre af glykogen og vand også ændres. Vækst, ændringer i muskelmasse, appetit og tilpasning af stofskiftet er ikke med.</li>
         <li><b>Enheder:</b> 1 kcal = 4,184 kJ. Formlerne regner i kcal; kJ-visningen er omregnet.</li>
         <li>Modellen kender ikke til sygdom, graviditet, ekstrem kulde eller de forskelle i muskelmasse, som gør, at to personer med samme højde og vægt kan have forskelligt basalstofskifte.</li>
       </ul>

@@ -58,6 +58,35 @@ export function bmiTekst(v, alder) {
   return 'svær overvægt';
 }
 
+/* ── Energibalance og vægt ───────────────────────────────── */
+export const KCAL_PR_KG = 7700;     // energien i 1 kg fedtvæv, ca. 32 MJ
+export const BMI_STOP = 16;         // under dette gælder modellen ikke
+
+/** Hvor mange kcal/døgn basalstofskiftet ændrer sig pr. kg kropsvægt.
+    Ved indtastet basalstofskifte bruges Mifflins tal. */
+export function bmrPrKg({ formel, koen }) {
+  if (formel === 'harris') return koen === 'm' ? 13.397 : 9.247;
+  return 10;
+}
+
+/**
+ * Vægten dag for dag, når indtaget holdes fast (alt i kcal/døgn og kg).
+ * forbrug er forbruget ved startvægten; det følger vægten med forbrugPrKg.
+ * stop = sidste dag, før vægten ville komme under BMI_STOP (ellers null).
+ */
+export function vaegtforloeb({ vaegt, hoejde, indtag, forbrug, forbrugPrKg, dage }) {
+  const mindst = BMI_STOP * (hoejde / 100) ** 2;
+  const punkter = [vaegt];
+  let w = vaegt, stop = null;
+  for (let d = 1; d <= dage; d++) {
+    const ny = w + (indtag - forbrug - forbrugPrKg * (w - vaegt)) / KCAL_PR_KG;
+    if (ny < w && ny < mindst) { stop = d - 1; break; }
+    w = ny;
+    punkter.push(w);
+  }
+  return { punkter, stop, ligevaegt: vaegt + (indtag - forbrug) / forbrugPrKg };
+}
+
 /* ── Aktiviteter ─────────────────────────────────────────── */
 export const KATEGORIER = {
   soevn:     { navn: 'Søvn',                 farve: '#7A4FD6', tekst: '#fff' },
