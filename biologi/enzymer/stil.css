@@ -135,7 +135,7 @@ a{color:inherit}
 .skyder input::-moz-range-track{height:8px;border-radius:8px;border:2px solid var(--ink);background:var(--spor)}
 .skyder input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
 .skyder input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
-#c-forhold .styring,#b-forhold .styring{margin-bottom:0;flex-wrap:wrap}
+#c-forhold .styring,#b-forhold .styring,#b-konc .styring{margin-bottom:0;flex-wrap:wrap}
 .btn-mini.nyt{background:var(--amber)}
 
 /* ── B-niveau ──────────────────────────────────────────── */
@@ -150,7 +150,7 @@ a{color:inherit}
 .graf .p-uden{fill:var(--blue);stroke:var(--ink);stroke-width:1.5}
 .graf .p-form{fill:var(--ink)}
 /* lys kant, så navne kan læses oven på kurverne */
-#bf-graf .navn,#bf-graf .titel{paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+#bf-graf .navn,#bf-graf .titel,#k-graf .navn{paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
 .regnestykke{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 12px;margin-top:4px;
   font-family:var(--display);font-weight:600;font-size:.88rem}
 .led{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -162,6 +162,26 @@ a{color:inherit}
 #b-forhold .felter{height:clamp(190px, calc(100svh - var(--over) - 12px), 380px)}
 #b-forhold .tekst{min-height:3.1em;font-size:.98rem}
 .svage{margin-top:8px;text-align:center;font-size:.84rem;color:var(--slate)}
+
+/* ── B-niveau: koncentration ───────────────────────────── */
+.k-fast{margin-left:auto}
+#b-konc .gruppe{min-width:0;margin-right:4px}
+.k-fast .btn-mini{min-width:3.2em}
+#b-konc .felter{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:clamp(190px, calc(100svh - var(--over) + 24px), 380px)}
+.k-boks{display:block;width:100%;flex:1;min-height:0;margin-bottom:3px;background:#EEF8FD;border:2px solid var(--ink);border-radius:12px}
+.k-boks path,.k-boks rect{stroke:var(--ink);stroke-width:1.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.k-boks .ring{fill:#F8C0D5;stroke:var(--pink);stroke-width:2}
+.optagne::before{content:'';display:inline-block;width:16px;height:12px;margin-right:7px;vertical-align:-1px;
+  border-radius:50%;background:#F8C0D5;border:2px solid var(--pink)}
+#k-graf .loft{fill:#0A6698}
+.l-uden strong,.l-fart strong{min-width:2.2em}
+.fordobl{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-top:2px;
+  font-family:var(--display);font-size:.84rem;color:var(--slate)}
+.fordobl strong{display:inline-block;min-width:3.4em;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.fordobl span:last-child strong{min-width:5.6em}
+.skyder input[data-faktor="s"]{--spor:linear-gradient(90deg,#fff,#4FC3F7)}
+.skyder input[data-faktor="e"]{--spor:linear-gradient(90deg,#fff,#FF6A3D)}
+#b-konc .tekst{min-height:3.1em;font-size:.98rem}
 
 /* ── Anvendelse ────────────────────────────────────────── */
 .opgaver{display:grid;gap:7px}
@@ -238,6 +258,9 @@ a{color:inherit}
   .felter{grid-template-columns:minmax(0,1fr);height:auto}
   .f-scene{height:130px;flex:none}
   .graf{height:230px}
+  #b-konc .felter{grid-template-columns:minmax(0,1fr);height:auto}
+  .k-boks{height:230px;flex:none}
+  .k-fast{margin-left:0}
   .forholdet{margin-left:0}
 }
 @media (max-width:560px){

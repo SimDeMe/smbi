@@ -15,8 +15,8 @@ const bland = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * 
 
 // Substratets to halvdele passer præcis i lommen: den venstre er rund
 // forneden, den højre spids. Derfor passer kun det rigtige stof.
-const VENSTRE = 'M140,100 H200 V170 A30,30 0 0 1 140,170 Z';
-const HOEJRE  = 'M200,100 H260 V170 L230,200 L200,170 Z';
+export const VENSTRE = 'M140,100 H200 V170 A30,30 0 0 1 140,170 Z';
+export const HOEJRE  = 'M200,100 H260 V170 L230,200 L200,170 Z';
 // De to former har de samme kommandoer, så den ene kan glide over i den
 // anden, når enzymet denaturerer.
 const ENZYM   = 'M140,130 L140,170 A30,30 0 0 0 200,170 L230,200 L260,170 L260,130 ' +

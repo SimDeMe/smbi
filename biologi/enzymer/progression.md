@@ -76,6 +76,16 @@ ikke i reaktionen. Det er bindingen, der kommer eller går. De to stoffer i
 reaktionsfiguren har hver sin farve (blå og gul), så man ser, at det er to
 forskellige stoffer. Farverne står i `STOF` i `reaktion.js`.
 
+## Koncentrationsfanen på B
+
+`model-konc.js` regner de optagne aktive steder ud af antallet af enzymer og
+substratmolekyler i udsnittet (bundne molekyler er ikke frie). Derfor kan
+substratet være begrænsende, når der er mange enzymer og lidt substrat. Det
+koster, at to kurver med forskellig enzymmængde ligger tættere end dobbelt så
+højt ved meget lidt substrat. I et rigtigt reagensglas er der langt flere
+substratmolekyler end enzymer, og dér er hastigheden proportional med
+enzymmængden. Det står i fanens modeltekst.
+
 ## Fejl i bøgerne
 
 - **Yubio A s. 783:** mætning forklares med, at alle *substratmolekyler* sidder i
@@ -92,7 +102,7 @@ forskellige stoffer. Farverne står i `STOF` i `reaktion.js`.
 | Materiale | Indhold | Mærket |
 |---|---|---|
 | [Enzymer](../enzymer.html) | enzym, substrat, aktivt sted, E + S → ES → EP → E + P, temperatur og pH med kurver, optimum og denaturering specificitet og anvendelse i fordøjelse og industri samt en quiz til sidst | C |
-| [Enzymer, B](../enzymer.html#niveau=b) | temperatur og pH delt i to årsager (hastighed = uden skade × andel med formen), svage bindinger, ladede sidegrupper og forsøgets varighed. Mangler: koncentration, hæmning, virkemåde, forsøg og quiz | B, påbegyndt |
+| [Enzymer, B](../enzymer.html#niveau=b) | temperatur og pH delt i to årsager (hastighed = uden skade × andel med formen), svage bindinger, ladede sidegrupper og forsøgets varighed. Substrat- og enzymkoncentration med optagne aktive steder, mætning og begrænsende faktor (uden Michaelis-Menten). Mangler: hæmning, virkemåde, forsøg og quiz | B, påbegyndt |
 | [Enzymhastighed](../enzymhastighed.html) | temperatur, enzym- og substratkoncentration (ikke pH) | C på kortet, B på selve siden |
 | [Enzymkinetik](../enzymkinetik.html) | de fire faktorer, Michaelis-Menten, V<sub>max</sub>, K<sub>M</sub>, k<sub>cat</sub> | B |
 | [Byg biologi](../byg-biologi.html), enzymfiguren | aktivt center, kompetitiv og ikke-kompetitiv hæmning | |

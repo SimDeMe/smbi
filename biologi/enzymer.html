@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enzymer — smbi.dk</title>
-<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur og pH på B.">
+<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur, pH og koncentration på B.">
 <!-- Deling, ikoner og kanonisk adresse -->
 <link rel="canonical" href="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="da_DK">
 <meta property="og:url" content="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:title" content="Enzymer">
-<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur og pH på B.">
+<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur, pH og koncentration på B.">
 <meta property="og:image" content="https://smbi.dk/img/og-biologi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,6 +82,7 @@
         <button type="button" class="btn-mini" data-del="reaktion" aria-pressed="true">Reaktionen</button>
         <button type="button" class="btn-mini" data-del="temp" aria-pressed="false">Temperatur</button>
         <button type="button" class="btn-mini" data-del="ph" aria-pressed="false"><span class="enhed">pH</span></button>
+        <button type="button" class="btn-mini" data-del="konc" aria-pressed="false" hidden>Koncentration</button>
         <button type="button" class="btn-mini" data-del="brug" aria-pressed="false">Anvendelse</button>
         <button type="button" class="btn-mini" data-del="quiz" aria-pressed="false">Quiz</button>
       </div>
@@ -105,7 +106,7 @@
         <button type="button" class="niveau" data-niveau="b">
           <span class="bogstav">B</span>
           <strong>Hvorfor virker det, som det gør?</strong>
-          <span>Temperatur og <span class="enhed">pH</span>. Flere dele kommer.</span>
+          <span>Temperatur, <span class="enhed">pH</span> og koncentration. Flere dele kommer.</span>
         </button>
         <button type="button" class="niveau" disabled>
           <span class="bogstav">A</span>
@@ -258,6 +259,70 @@
           <button type="button" class="btn-mini" id="bf-pause" aria-pressed="false" aria-label="Pause figurens bevægelse">Pause</button>
         </div>
         <p class="svage"><span aria-hidden="true">●┄●</span> svage bindinger, der holder foldningen<span data-kun="ph"> · <b>+</b> <b>−</b> ladninger, <b>0</b> uladet</span></p>
+      </div>
+    </div>
+
+    <!-- B-niveau: substrat- og enzymkoncentration -->
+    <div class="c-niveau" id="b-konc" hidden>
+      <aside class="ord">
+        <dl>
+          <div class="to-stoffer"><dt>Koncentration</dt>
+            <dd>Hvor mange molekyler der er i et bestemt rumfang. Jo flere, jo oftere rammer substrat og enzym hinanden.</dd></div>
+          <div style="--f:#E8336D"><dt>Mætning</dt>
+            <dd>Næsten alle aktive steder er optaget. Mere substrat gør så ikke reaktionen hurtigere.</dd></div>
+          <div style="--f:#FFB300"><dt>Begrænsende faktor</dt>
+            <dd>Det, der holder hastigheden nede lige nu. Det hjælper at få mere af netop det.</dd></div>
+        </dl>
+        <p class="eksempel" data-kun="s">Gæt først: hvad sker der med kurven, hvis der er dobbelt så mange enzymer? Undersøg det, og forklar det med de aktive steder.</p>
+        <p class="eksempel" data-kun="e">Hvornår er kurven næsten en ret linje, og hvornår bøjer den af? Forklar forskellen.</p>
+        <p class="model">Forenklet model ved samme temperatur og <span class="enhed">pH</span>, og brugt substrat erstattes. I et rigtigt reagensglas er der langt flere substratmolekyler end enzymer, og så giver dobbelt så meget enzym dobbelt hastighed, også før mætning.</p>
+      </aside>
+
+      <div class="forloeb">
+        <div class="valg">
+          <div class="seg varighed" role="group" aria-labelledby="k-undersoeg">
+            <span class="gruppe" id="k-undersoeg">Skru på</span>
+            <button type="button" class="btn-mini" data-kx="s" aria-pressed="true">Substrat</button>
+            <button type="button" class="btn-mini" data-kx="e" aria-pressed="false">Enzym</button>
+          </div>
+          <div class="seg varighed k-fast" role="group" aria-labelledby="k-fast">
+            <span class="gruppe" id="k-fast">Enzymer</span>
+            <button type="button" class="btn-mini" data-kantal aria-pressed="false">4</button>
+            <button type="button" class="btn-mini" data-kantal aria-pressed="true">8</button>
+            <button type="button" class="btn-mini" data-kantal aria-pressed="false">16</button>
+          </div>
+        </div>
+
+        <div class="felter">
+          <div class="molekyle">
+            <svg class="k-boks" id="k-boks" aria-hidden="true"></svg>
+            <p class="aflaesning optagne"><span id="k-antal"></span></p>
+          </div>
+          <svg class="graf" id="k-graf" role="img" aria-label="Graf over reaktionshastigheden mod koncentrationen. Kurven tegnes, efterhånden som du flytter skyderen."></svg>
+        </div>
+
+        <p class="regnestykke">
+          <span class="led l-uden">Aktive steder <strong id="k-steder"></strong></span>
+          <span aria-label="gange">×</span>
+          <span class="led">Andel optaget <strong id="k-andel"></strong></span>
+          <span aria-label="er lig med">=</span>
+          <span class="led l-fart">Hastighed <strong id="k-fart"></strong></span>
+        </p>
+        <p class="fordobl">
+          <span>Dobbelt så meget substrat <strong id="k-mere-s"></strong></span>
+          <span>Dobbelt så meget enzym <strong id="k-mere-e"></strong></span>
+          <span>Begrænsende: <strong id="k-faktor"></strong></span>
+        </p>
+
+        <div class="skyder">
+          <label for="k-skyder"><span id="k-skyder-navn">Substrat</span> <strong id="k-skyder-vaerdi"></strong></label>
+          <input type="range" id="k-skyder">
+        </div>
+        <p class="tekst" id="k-tekst" aria-live="polite"></p>
+        <div class="styring">
+          <button type="button" class="btn-mini" id="k-hele" aria-pressed="false">Vis hele kurven</button>
+          <button type="button" class="btn-mini" id="k-pause" aria-pressed="false" aria-label="Pause figurens bevægelse">Pause</button>
+        </div>
       </div>
     </div>
 
