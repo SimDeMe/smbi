@@ -1,4 +1,4 @@
-// Quiz til sidst: ti spørgsmål om de fire faner, ét ad gangen, med forklaring
+// Quiz til sidst: elleve spørgsmål om de fire faner, ét ad gangen, med forklaring
 // efter hvert svar. Svaret står først i listen; rækkefølgen blandes, medmindre
 // fast er sat. Quizzen huskes, når eleven går tilbage til en anden fane.
 import { figur, ny } from './reaktion.js';
@@ -64,6 +64,14 @@ export const SPOERGSMAAL = [
     emne: 'ph', spm: 'Hvilken kurve passer til pepsin fra mavesækken?',
     figur: 'ph', svar: ['A', 'B', 'C'], orden: ['A', 'B', 'C'],
     hvorfor: 'Der er meget surt i mavesækken, og pepsin har pH-optimum omkring 2. B er amylase fra spyttet, C er trypsin fra tyndtarmen.'
+  },
+  {
+    emne: 'ph', spm: 'Pepsin følger maden fra mavesækken (pH 2) ned i tyndtarmen (pH 8). Hvad sker der med det?',
+    svar: ['Det mister formen og holder op med at virke',
+           'Det virker hurtigere, fordi der er mindre syre',
+           'Det virker som før, men nu på fedt',
+           'Det bliver lavet om til trypsin'],
+    hvorfor: 'Pepsin har optimum omkring pH 2 og denaturerer, når det bliver basisk. I tyndtarmen tager andre enzymer over, fx trypsin.'
   },
   {
     emne: 'brug', spm: 'Hvorfor kan amylase spalte stivelse, men ikke cellulose?',
