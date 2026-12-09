@@ -19,10 +19,17 @@ const BRYDES = [2, 0, 4, 1, 3];   // den rækkefølge, de ryger i
 // Ladningerne på substratets to halvdele og de to sidegrupper i det aktive
 // sted, for hver form i reaktion.js: [x, y] for tegnene, [x, y, dx, dy] for
 // sidegrupperne, hvor dx og dy er, hvor langt de flyttes, når formen går tabt.
+//
+// Amylase og pepsin holder ikke substratet med ionbindinger: stivelse og den
+// store, upolære aminosyre er uladede. De spalter bindingen med et par sure
+// sidegrupper ved bindingen (to aspartat hos pepsin, glutamat og aspartat hos
+// amylase), hvor den ene skal have afgivet sin H⁺, og den anden skal have sin
+// endnu, så den kan give den videre til substratet (katalyse). Trypsin holder
+// lysins eller arginins positive ende med en negativ sidegruppe i spalten.
 const LADNINGER = {
   laktose:  { stof: [[170, 172], [230, 172]], grupper: [[118, 176, -22, 30], [282, 176, 18, 22]] },
-  stivelse: { stof: [[170, 159], [230, 159]], grupper: [[118, 168, -22, 30], [282, 168, 18, 22]] },
-  pepsin:   { stof: [[171, 195], [229, 141]], grupper: [[127, 192, -22, 30], [282, 152, 18, 22]] },
+  stivelse: { katalyse: true, grupper: [[178, 204, -20, 20], [222, 204, 20, 20]] },
+  pepsin:   { katalyse: true, grupper: [[213, 186, -14, 22], [254, 178, 18, 22]] },
   trypsin:  { stof: [[171, 213], [229, 141]], grupper: [[140, 204, -22, 30], [282, 152, 18, 22]] }
 };
 // pH-enzymernes substrat og lomme (se FORMER i reaktion.js)
@@ -52,7 +59,7 @@ function lag(svg, tegn){
   return {
     form(navn){
       pladser = LADNINGER[navn];
-      stofmaerker.forEach((m, i) => {
+      if (pladser.stof) stofmaerker.forEach((m, i) => {
         m.setAttribute('x', pladser.stof[i][0]);
         m.setAttribute('y', pladser.stof[i][1]);
       });
@@ -72,12 +79,15 @@ function lag(svg, tegn){
       const ph = ladet !== null;
       grupper.forEach((gr, i) => {
         gr.g.setAttribute('display', ph ? '' : 'none');
-        stofmaerker[i].setAttribute('display', ph ? '' : 'none');
+        stofmaerker[i].setAttribute('display', ph && !pladser.katalyse ? '' : 'none');
         if (!ph) return;
         const [x, y, dx, dy] = pladser.grupper[i];
         gr.g.setAttribute('transform', `translate(${x + dx * skade} ${y + dy * skade})`);
-        gr.tekst.textContent = ladet[i] ? (i ? '+' : '−') : '0';
-        gr.g.classList.toggle('uladet', !ladet[i]);
+        // katalyse: den første skal være negativ, den anden skal have sin H⁺
+        gr.tekst.textContent = pladser.katalyse
+          ? ((i === 0) === ladet[i] ? '−' : 'H')
+          : ladet[i] ? (i ? '+' : '−') : '0';
+        gr.g.classList.toggle('forkert', !ladet[i]);
       });
     }
   };
@@ -126,6 +136,11 @@ export function startForholdB(){
       return 'Varmere: sammenstødene bliver lidt hyppigere, og især får flere af dem energi nok til, at reaktionen sker.';
     }
     if (form < 0.5) return 'Så langt fra optimum skifter mange sidegrupper i hele enzymet ladning. Ionbindinger brydes, og tertiærstrukturen går tabt.';
+    if (LADNINGER[lomme()].katalyse){
+      if (v >= 0.9 * hoejest) return 'Tæt på optimum: den ene sure sidegruppe ved bindingen har afgivet sin H⁺, den anden har sin endnu. Sammen kan de spalte bindingen i substratet.';
+      if (x < opt) return 'Surere end optimum: der er mange H⁺. Den negative sidegruppe optager en H⁺ og mister sin ladning. Substratet passer stadig, men bindingen spaltes dårligere.';
+      return 'Mere basisk end optimum: der er få H⁺. Sidegruppen, der skal give sin H⁺ videre til substratet, har afgivet den til væsken. Substratet passer stadig, men bindingen spaltes dårligere.';
+    }
     if (v >= 0.9 * hoejest) return 'Tæt på optimum: begge sidegrupper i det aktive sted har den rette ladning og holder substratet fast.';
     if (x < opt) return 'Surere end optimum: der er mange H⁺. Den negative sidegruppe optager flere af dem og mister sin ladning, så substratet bindes dårligere.';
     return 'Mere basisk end optimum: der er få H⁺. Den positive sidegruppe afgiver sin og mister ladningen, så substratet bindes dårligere.';
@@ -147,8 +162,11 @@ export function startForholdB(){
     const skade = skaevhed(form);
     const ladet = ladninger(k, x);
     const passer = skade <= 0.5 && v >= 2 && (ladet === null || (ladet[0] && ladet[1]));
+    // et uladet substrat passer stadig i lommen, men bliver ikke spaltet
+    const sidder = !passer && skade <= 0.5 && ladet !== null && LADNINGER[lomme()].katalyse;
     let vis, ryst = null;
-    if (roligt) vis = passer ? 1 : 0.4;
+    if (sidder) vis = 1;
+    else if (roligt) vis = passer ? 1 : 0.4;
     else if (passer) vis = t;
     else vis = 0.55 * Math.abs(Math.sin(tid * 2.4));
     if (!roligt && faktor === 'temp' && (vis < 1 || vis > 2)){
@@ -249,6 +267,9 @@ export function startForholdB(){
     el('bf-forhold').textContent = faktor === 'temp'
       ? 'Nye enzymer i hvert reagensglas'
       : `${k.navn} fra ${k.sted} spalter ${k.substrat}, ved 37 °C`;
+    el('bf-tegn').innerHTML = LADNINGER[lomme()].katalyse
+      ? '<b>−</b> har afgivet sin H⁺, <b>H</b> har sin H⁺'
+      : '<b>+</b> <b>−</b> ladninger, <b>0</b> uladet';
     el('bf-uden').textContent = pct(uden);
     el('bf-form').textContent = pct(100 * form);
     el('bf-fart').textContent = pct(v);

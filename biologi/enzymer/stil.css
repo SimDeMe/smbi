@@ -143,7 +143,7 @@ a{color:inherit}
 .f-scene .binding line{stroke:var(--ink);stroke-width:6;stroke-dasharray:8 5}
 .f-scene .binding circle{fill:var(--ink)}
 .f-scene .gruppe-ph circle{fill:#fff;stroke:var(--ink);stroke-width:3}
-.f-scene .gruppe-ph.uladet circle{fill:#C2CBC6;stroke-dasharray:4 3}
+.f-scene .gruppe-ph.forkert circle{fill:#C2CBC6;stroke-dasharray:4 3}
 .f-scene .ladning{font-family:var(--display);font-weight:800;font-size:25px;fill:var(--ink)}
 .graf .uden{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-dasharray:8 5}
 .graf .form{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:2 4;stroke-linecap:round}
