@@ -1,11 +1,29 @@
-// Fanen «Nedarvningen»: forældre → kønsceller → befrugtning → afkom.
-// Hvilken ægcelle og sædcelle der mødes, trækkes der lod om, når man når til
-// befrugtningen. Nyt afkom giver en ny lodtrækning.
-import { figur, ny } from './figur.js';
+// Fanen «Nedarvningen» i trinform: først fire trin med samme eksempel som
+// begreberne (albinisme, to forældre, der er bærere): forældre → kønsceller →
+// befrugtning → barn. Så opgaver undervejs, et trin om X-bunden arv (farvesyn)
+// og til sidst «Prøv selv» med frit valg af egenskab og forældre.
+//
+// Figuren er den samme som før: tiden t løber fra 0 (forældre) til 3 (barnet),
+// og hvilken ægcelle og sædcelle der mødes (valg), trækkes der lod om.
+import { figur, ikonSVG } from './figur.js';
 import { EGENSKABER, faenotype, samlet, genoHTML } from './model.js';
+import { trinramme, knap, raekke } from './trinramme.js';
 
 const el = id => document.getElementById(id);
-const NAVNE = ['Forældre', 'Kønsceller', 'Befrugtning', 'Afkom'];
+const lod = () => Math.random() < 0.5 ? 0 : 1;
+
+const TRIN = [
+  { kort: 'Forældre', titel: 'Forældrene' },
+  { kort: 'Kønsceller', titel: 'Kønscellerne' },
+  { kort: 'Befrugtning', titel: 'Befrugtningen' },
+  { kort: 'Barnet', titel: 'Barnet' },
+  { kort: 'Bærere', titel: 'Hvem er forældrene?', opgave: true },
+  { kort: 'Albinisme', titel: 'Kan de få et barn med pigment?', opgave: true },
+  { kort: 'På X', titel: 'Genet sidder på X' },
+  { kort: 'Farvesyn', titel: 'Hvem kan blive farveblind?', opgave: true },
+  { kort: 'Prøv selv', titel: 'Prøv selv' }
+];
+const PROEV = TRIN.length - 1;
 
 function omAfkommet(egenskab, barn){
   const f = faenotype(egenskab, barn);
@@ -28,111 +46,360 @@ function omAfkommet(egenskab, barn){
     : 'En pige med normalt farvesyn.';
 }
 
-function tekst(trin, s){
+/* hvad barnet fik fra hver forælder, og hvad det betyder */
+function barnTekst(s){
   const e = EGENSKABER[s.egenskab];
-  const G = g => `<strong>${genoHTML(g, e.x)}</strong>`;
-  if (trin === 0){
-    return e.x
-      ? 'Mor har to X-kromosomer, far har et X og et Y. Y har ikke genet for farvesyn.'
-      : `${e.morNavn} er ${G(s.mor)}, og ${e.farNavn.toLowerCase()} er ${G(s.far)}: to alleler hver, én på hvert kromosom i parret.`;
-  }
-  if (trin === 1){
-    // en sædcelle med Y får ingen allel af genet
-    if (e.x) return 'Hver kønscelle får kun ét kromosom fra parret (Mendels 1. lov). Halvdelen af sædcellerne får X med en allel, resten Y uden.';
-    const halvt = s.mor === 'Aa' || s.far === 'Aa' ? ' Fra en Aa får halvdelen A og halvdelen a.' : '';
-    return `Hver kønscelle får kun det ene kromosom i parret, altså én allel (Mendels 1. lov).${halvt}`;
-  }
-  if (trin === 2){
-    return s.egenskab === 'blomst'
-      ? 'Et pollenkorn befrugter en ægcelle. Hvilke to det bliver, er rent held.'
-      : 'En sædcelle befrugter en ægcelle. Hvilke to det bliver, er rent held.';
-  }
   const aeg = s.mor[s.valg.mor], saed = s.far[s.valg.far], barn = samlet(aeg, saed);
   const paa = a => a === 'Y' ? 'Y' : genoHTML(a, e.x);
-  return `${e.afkom} fik <strong>${paa(aeg)}</strong> fra mor og <strong>${paa(saed)}</strong> fra far. ${omAfkommet(s.egenskab, barn)}`;
+  return `${e.afkom} fik <strong>${paa(aeg)}</strong> fra ${s.egenskab === 'blomst' ? 'mor-planten' : 'mor'} og ` +
+    `<strong>${paa(saed)}</strong> fra ${s.egenskab === 'blomst' ? 'far-planten' : 'far'}. ${omAfkommet(s.egenskab, barn)}`;
 }
 
-export function startForloeb(kryds){
+const barnAf = s => samlet(s.mor[s.valg.mor], s.far[s.valg.far]);
+
+export function startForloeb({ skrivTrin, skrivKryds, videre }){
   const roligt = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const stor = figur(el('scene'), true);
-
-  let valg = null, t = 0, maal = 0;
-  let afspiller = false, ventetid = 0, sidste = null, billede = null;
-  const tilstand = () => ({ ...kryds(), valg });
-  let vistTekst = '';
-
-  // de fire små trin, som også er knapper
-  const smaa = NAVNE.map((navn, i) => {
-    const li = el('trin').appendChild(document.createElement('li'));
-    const knap = li.appendChild(document.createElement('button'));
-    knap.type = 'button';
-    const svg = ny(knap, 'svg', { viewBox: '10 30 630 268', 'aria-hidden': 'true' });
-    knap.appendChild(document.createTextNode(navn));
-    knap.addEventListener('click', () => { saetAfspil(false); gaaTil(i); });
-    return { knap, tegn: figur(svg, false) };
+  const scene = el('scene');
+  const tegnFigur = figur(scene, true);
+  const ramme = trinramme(el('del-forloeb'), {
+    navn: 'Nedarvningen', trin: TRIN, naarTrin: skrivTrin,
+    videre: { tekst: 'Krydsningsskema ›', gaa: videre }
   });
 
-  function vis(){
-    stor(t, tilstand());
-    smaa.forEach((s, i) => {
-      s.tegn(i, tilstand());
-      if (i === maal) s.knap.setAttribute('aria-current', 'step');
-      else s.knap.removeAttribute('aria-current');
-    });
-    const html = tekst(maal, tilstand());
-    if (html !== vistTekst){ vistTekst = html; el('tekst').innerHTML = `<span>${html}</span>`; }
-    el('btn-forrige').disabled = maal === 0;
-    el('btn-naeste').textContent = maal === 3 ? EGENSKABER[kryds().egenskab].ny : 'Næste ›';
-  }
+  // det, figuren viser lige nu
+  let s = { egenskab: 'albinisme', mor: 'Aa', far: 'Aa', valg: null };
 
-  function gaaTil(i){
-    if (i >= 2 && !valg){
-      valg = { mor: Math.random() < 0.5 ? 0 : 1, far: Math.random() < 0.5 ? 0 : 1 };
-    }
-    maal = i;
-    if (roligt) t = i;
-    koer();
-  }
-  function forfra(){
-    valg = null;
-    t = maal = 0;
-    koer();
-  }
-  const naeste = () => maal >= 3 ? forfra() : gaaTil(maal + 1);
+  // hvert trins egen tilstand, så den er der endnu, når eleven kommer tilbage
+  const albino = { valg: null, boern: [] };                       // trin 1-4
+  const baerer = { mor: 'AA', far: 'AA', forsoeg: new Set() };    // opgave: bærere
+  const begge = { forkert: false, valg: null };                   // opgave: aa × aa
+  const xbund = { valg: null, boern: [] };                        // farvesyn
+  const hvem = { forkert: new Set() };                            // opgave: hvem bliver farveblind
+  const selv = { egenskab: 'blomst', mor: 'Aa', far: 'Aa', valg: null };
 
-  function saetAfspil(til){
-    afspiller = til;
-    ventetid = 0.6;
-    el('btn-afspil').setAttribute('aria-pressed', til ? 'true' : 'false');
-    el('btn-afspil').textContent = til ? 'Pause' : 'Afspil';
-    if (til) koer();
-  }
-
-  function koer(){
-    vis();
+  /* ── animationen ─────────────────────────────────────── */
+  let t = 0, maal = 0, billede = null, sidste = null, vedMaal = null;
+  const tegn = () => {
+    tegnFigur(t, s);
+    scene.setAttribute('aria-label', figurTekst());
+  };
+  // nye forældre eller et skridt tilbage: figuren springer, i stedet for at
+  // spille baglæns eller glide fra et andet krydsningsforsøg
+  let foraeldre = '';
+  function animer(til, { fra, saa } = {}){
+    const nye = [s.egenskab, s.mor, s.far].join();
+    if (fra !== undefined) t = fra;
+    maal = til;
+    vedMaal = saa || null;
+    if (roligt || til < t || nye !== foraeldre) t = til;
+    foraeldre = nye;
+    tegn();
+    if (t === maal){ faerdig(); return; }
     if (billede === null){ sidste = null; billede = requestAnimationFrame(loekke); }
+  }
+  function faerdig(){
+    const f = vedMaal;
+    vedMaal = null;
+    if (f) f();
   }
   function loekke(nu){
     const dt = sidste === null ? 0 : Math.min(0.05, (nu - sidste) / 1000);
     sidste = nu;
-    if (t !== maal){
-      const skridt = dt / 1.1;                       // 1,1 s pr. trin
-      t = Math.abs(maal - t) <= skridt ? maal : t + Math.sign(maal - t) * skridt;
-      if (t === maal) ventetid = 2.4;
-    } else if (afspiller){
-      ventetid -= dt;
-      if (ventetid <= 0){ ventetid = 2.4; naeste(); }
-    }
-    stor(t, tilstand());
-    billede = (t !== maal || afspiller) ? requestAnimationFrame(loekke) : null;
+    const skridt = dt / 1.1;                         // 1,1 s pr. trin
+    t = Math.abs(maal - t) <= skridt ? maal : t + Math.sign(maal - t) * skridt;
+    tegn();
+    if (t !== maal){ billede = requestAnimationFrame(loekke); return; }
+    billede = null;
+    faerdig();
+  }
+  function figurTekst(){
+    const e = EGENSKABER[s.egenskab];
+    const g = x => genoHTML(x, e.x).replace(/<\/?sup>/g, '');
+    let tekst = `${e.morNavn}: ${g(s.mor)}, ${faenotype(s.egenskab, s.mor).navn}. ${e.farNavn}: ${g(s.far)}, ${faenotype(s.egenskab, s.far).navn}.`;
+    if (maal >= 3 && s.valg) tekst += ` Afkom: ${g(barnAf(s))}, ${faenotype(s.egenskab, barnAf(s)).navn}.`;
+    return tekst;
   }
 
-  el('btn-forrige').addEventListener('click', () => { saetAfspil(false); gaaTil(maal - 1); });
-  el('btn-naeste').addEventListener('click', () => { saetAfspil(false); naeste(); });
-  el('btn-afspil').addEventListener('click', () => saetAfspil(!afspiller));
+  /* ── små dele til sidefeltet ─────────────────────────── */
+  function genoKnapper(boks, hvad, valgt, valg, vaelg){
+    const e = EGENSKABER[s.egenskab];
+    const seg = raekke(boks, hvad === 'mor' ? e.morNavn : e.farNavn, hvad);
+    for (const g of valg){
+      knap(seg, genoHTML(g, e.x), { klasse: 'btn-mini geno', presset: g === valgt,
+        label: `${hvad === 'mor' ? e.morNavn : e.farNavn}: ${genoHTML(g, e.x).replace(/<\/?sup>/g, '')}`,
+        klik: () => vaelg(g) });
+    }
+  }
+  /* en række af de børn, der er lavet indtil nu, og en optælling */
+  function flok(boern, egenskab, optael){
+    const boks = ramme.ekstra();
+    boks.textContent = '';
+    if (!boern.length) return;
+    const r = boks.appendChild(document.createElement('div'));
+    r.className = 'tr-flok';
+    boern.slice(-24).forEach(g => r.append(ikonSVG(egenskab, g, 'ikon')));
+    const p = boks.appendChild(document.createElement('p'));
+    p.className = 'tr-optael';
+    p.innerHTML = optael;
+  }
+  const flertal = (n, en, flere) => `${n} ${n === 1 ? en : flere}`;
+
+  /* ── trinene ─────────────────────────────────────────── */
+  // start: når eleven kommer til trinnet. side: tekst og knapper.
+  const TRINENE = [
+    { // 1. forældrene
+      start(){ s = { egenskab: 'albinisme', mor: 'Aa', far: 'Aa', valg: albino.valg }; animer(0); },
+      side(){
+        ramme.tekst('Mor og far har ikke albinisme. Men begge er <strong>Aa</strong>: de er bærere af a. ' +
+          'Hver har to alleler af genet for tyrosinase, én på hvert kromosom i parret.');
+      }
+    },
+    { // 2. kønscellerne
+      start(){ s = { egenskab: 'albinisme', mor: 'Aa', far: 'Aa', valg: albino.valg }; animer(1); },
+      side(){
+        ramme.tekst('Når der dannes ægceller og sædceller, får hver <strong>kønscelle</strong> kun det ene kromosom fra parret, ' +
+          'altså én allel. Fra Aa får halvdelen A og halvdelen a. Det er <strong>Mendels 1. lov</strong>.');
+      }
+    },
+    { // 3. befrugtningen
+      start(){
+        if (!albino.valg) albino.valg = { mor: lod(), far: lod() };
+        s = { egenskab: 'albinisme', mor: 'Aa', far: 'Aa', valg: albino.valg };
+        animer(2);
+      },
+      side(){
+        ramme.tekst('En sædcelle befrugter en ægcelle. Hvilke to det bliver, er rent held: ' +
+          'hver af mors ægceller og hver af fars sædceller har samme chance.');
+      }
+    },
+    { // 4. barnet
+      start(){
+        if (!albino.valg) albino.valg = { mor: lod(), far: lod() };
+        s = { egenskab: 'albinisme', mor: 'Aa', far: 'Aa', valg: albino.valg };
+        if (!albino.boern.length) albino.boern.push(barnAf(s));
+        animer(3, { saa: side });
+      },
+      side(){
+        const klar = t === 3;
+        ramme.tekst(klar ? barnTekst(s) + ' Tryk på <strong>Nyt barn</strong> nogle gange. Hvor ofte får barnet albinisme?' : '&nbsp;');
+        const k = ramme.kontrol();
+        knap(k.boks, 'Nyt barn', { klasse: 'btn-mini stor', klik: nytAlbino });
+        k.faerdig();
+        if (!klar) return;
+        const syge = albino.boern.filter(g => g === 'aa').length, n = albino.boern.length;
+        flok(albino.boern, 'albinisme',
+          `${flertal(n, 'barn', 'børn')}: ${n - syge} med pigment, ${syge} med albinisme.` +
+          (n >= 4 ? ' I gennemsnit får hvert fjerde barn albinisme, men hvert barn er en ny lodtrækning.' : ''));
+      }
+    },
+    { // 5. opgave: to forældre uden albinisme får et barn med
+      start(){
+        if (ramme.erLoest()){
+          s = { egenskab: 'albinisme', mor: 'Aa', far: 'Aa', valg: { mor: 1, far: 1 } };
+          animer(3);
+        } else {
+          s = { egenskab: 'albinisme', mor: baerer.mor, far: baerer.far, valg: null };
+          animer(0);
+        }
+      },
+      side(){
+        ramme.tekst('Et par uden albinisme får et barn med albinisme. Hvilke genotyper har forældrene? Vælg, og tryk på <strong>Tjek</strong>.');
+        const k = ramme.kontrol();
+        if (ramme.erLoest()){
+          ramme.svar('Rigtigt. Begge er bærere: Aa. Når begge giver a videre, bliver barnet aa. Det sker for hvert fjerde barn.', true);
+          return;
+        }
+        const valg = ['AA', 'Aa', 'aa'];
+        for (const p of ['mor', 'far']){
+          genoKnapper(k.boks, p, baerer[p], valg, g => {
+            baerer[p] = g;
+            s = { egenskab: 'albinisme', mor: baerer.mor, far: baerer.far, valg: null };
+            animer(0);
+            ramme.svar('');
+            side();
+          });
+        }
+        knap(k.boks, 'Tjek', { klasse: 'btn-mini stor tjek', klik: tjekBaerer });
+        k.faerdig();
+      }
+    },
+    { // 6. opgave: aa × aa
+      start(){
+        s = { egenskab: 'albinisme', mor: 'aa', far: 'aa', valg: ramme.erLoest() ? begge.valg : null };
+        animer(ramme.erLoest() ? 3 : 0);
+      },
+      side(){
+        ramme.tekst('Begge forældre har albinisme. Kan de få et barn, der danner pigment?');
+        const k = ramme.kontrol();
+        if (ramme.erLoest()){
+          ramme.svar('Rigtigt. Begge er aa og kan kun give a videre. Alle deres børn bliver aa og får albinisme.', true);
+          knap(k.boks, 'Nyt barn', { klasse: 'btn-mini stor', klik: () => {
+            begge.valg = { mor: lod(), far: lod() };
+            s = { ...s, valg: begge.valg };
+            animer(3, { fra: 1 });
+          } });
+        } else {
+          knap(k.boks, 'Ja', { klasse: 'btn-mini stor', nej: begge.forkert, klik: () => {
+            begge.forkert = true;
+            ramme.svar('Se på allelerne. Begge forældre er aa, så hver kønscelle får a. Hvor skulle barnet få et A fra?', false);
+            side();
+          } });
+          knap(k.boks, 'Nej', { klasse: 'btn-mini stor', klik: () => {
+            begge.valg = { mor: lod(), far: lod() };
+            s = { ...s, valg: begge.valg };
+            ramme.loes();
+            side();
+            animer(3);
+          } });
+        }
+        k.faerdig();
+      }
+    },
+    { // 7. farvesyn: genet sidder på X
+      start(){
+        s = { egenskab: 'farvesyn', mor: 'Aa', far: 'AY', valg: xbund.valg };
+        animer(xbund.valg ? 3 : 0, { saa: side });
+      },
+      side(){
+        ramme.tekst('Rødgrøn farveblindhed er <strong>X-bunden</strong>. En kvinde har to X, en mand ét X og ét Y, ' +
+          'og Y har ikke genet. Mor er bærer (X<sup>A</sup>X<sup>a</sup>), far ser normalt.');
+        const k = ramme.kontrol();
+        knap(k.boks, 'Nyt barn', { klasse: 'btn-mini stor', klik: nytX });
+        k.faerdig();
+        if (t !== 3 || !xbund.valg){ ramme.svar(xbund.valg ? '' : 'Tryk på <strong>Nyt barn</strong> nogle gange. Hvem bliver farveblinde?'); return; }
+        ramme.svar(barnTekst(s));
+        const tael = (koen, rec) => xbund.boern.filter(g => g.includes('Y') === (koen === 'dreng') && !g.includes('A') === rec).length;
+        flok(xbund.boern, 'farvesyn',
+          `Piger: ${tael('pige', false)} ser normalt, ${tael('pige', true)} farveblinde.<br>` +
+          `Drenge: ${tael('dreng', false)} ser normalt, ${tael('dreng', true)} farveblinde.`);
+      }
+    },
+    { // 8. opgave: hvem kan blive farveblind?
+      start(){
+        if (ramme.erLoest()){
+          s = { egenskab: 'farvesyn', mor: 'Aa', far: 'AY', valg: { mor: 1, far: 1 } };
+          animer(3);
+        } else {
+          s = { egenskab: 'farvesyn', mor: 'Aa', far: 'AY', valg: null };
+          animer(0);
+        }
+      },
+      side(){
+        ramme.tekst('Mor er bærer, og far har normalt farvesyn. Hvem af deres børn kan blive farveblinde?');
+        const k = ramme.kontrol();
+        if (ramme.erLoest()){
+          ramme.svar('Rigtigt: kun sønner. En søn får sit eneste X fra mor, og halvdelen af hendes ægceller har X<sup>a</sup>. ' +
+            'En datter får også fars X med A. Hun ser normalt, men kan være bærer.', true);
+          return;
+        }
+        const SVAR = {
+          soenner: ['Kun sønner'],
+          doetre: ['Kun døtre', 'En datter får fars X, og det har A. Så har hun mindst ét A og ser normalt.'],
+          begge: ['Både sønner og døtre', 'En datter får fars X, og det har A. Så har hun mindst ét A og ser normalt.'],
+          ingen: ['Ingen', 'Mor er bærer. En søn, der får hendes X med a, har intet andet X med A.']
+        };
+        const seg = k.boks.appendChild(document.createElement('div'));
+        seg.className = 'tr-svarvalg';
+        for (const [id, [navn, hvorfor]] of Object.entries(SVAR)){
+          knap(seg, navn, { nej: hvem.forkert.has(id), klik: () => {
+            if (id === 'soenner'){ ramme.loes(); TRINENE[7].start(); side(); return; }
+            hvem.forkert.add(id);
+            ramme.svar(hvorfor + ' Prøv igen.', false);
+            side();
+          } });
+        }
+        k.faerdig();
+      }
+    },
+    { // 9. prøv selv
+      start(){
+        s = { ...selv };
+        animer(selv.valg ? 3 : 0);
+      },
+      side(){
+        const e = EGENSKABER[selv.egenskab];
+        ramme.tekst('Vælg en egenskab og forældrenes genotyper. Tryk så på <strong>' + e.ny.replace(' ›', '') + '</strong>.');
+        const k = ramme.kontrol();
+        const seg = raekke(k.boks, 'Egenskab', 'egenskab');
+        for (const [id, def] of Object.entries(EGENSKABER)){
+          knap(seg, def.navn, { presset: id === selv.egenskab, klik: () => {
+            if (id === selv.egenskab) return;
+            const [mor, far] = def.start;
+            Object.assign(selv, { egenskab: id, mor, far, valg: null });
+            nytSelv(false);
+          } });
+        }
+        for (const p of ['mor', 'far']){
+          genoKnapper(k.boks, p, selv[p], e[p], g => { selv[p] = g; selv.valg = null; nytSelv(false); });
+        }
+        knap(k.boks, e.ny.replace(' ›', ''), { klasse: 'btn-mini stor', klik: () => nytSelv(true) });
+        k.faerdig();
+        ramme.svar(selv.valg && t === 3 ? barnTekst(s) : '');
+      }
+    }
+  ];
+  const side = () => TRINENE[ramme.trin].side();
+
+  function nytAlbino(){
+    albino.valg = { mor: lod(), far: lod() };
+    s = { egenskab: 'albinisme', mor: 'Aa', far: 'Aa', valg: albino.valg };
+    albino.boern.push(barnAf(s));
+    animer(3, { fra: 1, saa: side });
+    side();
+  }
+  function tjekBaerer(){
+    const { mor, far } = baerer;
+    const navn = { mor: 'Mor', far: 'Far' };
+    let tekst;
+    if (mor === 'aa' || far === 'aa'){
+      tekst = mor === far ? 'Begge er aa og ville selv have albinisme. Men forældrene danner pigment.'
+        : `${navn[mor === 'aa' ? 'mor' : 'far']} er aa og ville selv have albinisme. Men forældrene danner pigment.`;
+    } else if (mor === 'AA' || far === 'AA'){
+      tekst = mor === far ? 'Begge er AA og kan kun give A videre. Så får barnet mindst ét A og danner pigment.'
+        : `${navn[mor === 'AA' ? 'mor' : 'far']} er AA og kan kun give A videre. Så får barnet mindst ét A og danner pigment.`;
+    }
+    if (tekst){ ramme.svar(tekst + ' Prøv igen.', false); return; }
+    ramme.loes();
+    s = { egenskab: 'albinisme', mor: 'Aa', far: 'Aa', valg: { mor: 1, far: 1 } };
+    side();
+    animer(3);
+  }
+  function nytX(){
+    xbund.valg = { mor: lod(), far: lod() };
+    s = { egenskab: 'farvesyn', mor: 'Aa', far: 'AY', valg: xbund.valg };
+    xbund.boern.push(barnAf(s));
+    animer(3, { fra: xbund.boern.length > 1 ? 1 : 0, saa: side });
+    side();
+  }
+  function nytSelv(barn){
+    if (barn) selv.valg = { mor: lod(), far: lod() };
+    s = { ...selv };
+    skrivKryds(selv);
+    if (barn) animer(3, { fra: 0, saa: side }); else animer(0);
+    side();
+  }
+
+  ramme.vedSkift(i => {
+    TRINENE[i].start();
+    side();
+  });
 
   return {
-    nulstil(){ saetAfspil(false); forfra(); },
-    stop: () => saetAfspil(false)
+    /* fra adressen: s= er trinnet (1-9). Ældre links havde kun egenskab og
+       forældre (e=, m=, f=); de åbner «Prøv selv» med dem. */
+    vis(p){
+      const n = parseInt(p.get('s'), 10);
+      let i = Number.isInteger(n) ? n - 1 : 0;
+      if (!p.has('s') && ['e', 'm', 'f'].some(x => p.has(x))) i = PROEV;
+      if (i === PROEV){
+        const id = Object.hasOwn(EGENSKABER, p.get('e') || '') ? p.get('e') : selv.egenskab;
+        const e = EGENSKABER[id];
+        const v = (liste, x, start) => liste.includes(x) ? x : start;
+        const ny = { egenskab: id, mor: v(e.mor, p.get('m'), e.start[0]), far: v(e.far, p.get('f'), e.start[1]) };
+        if (ny.egenskab !== selv.egenskab || ny.mor !== selv.mor || ny.far !== selv.far) Object.assign(selv, ny, { valg: null });
+        if (ramme.trin === PROEV){ s = { ...selv }; animer(selv.valg ? 3 : 0); side(); }
+      }
+      ramme.vis(i);
+    }
   };
 }

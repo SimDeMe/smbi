@@ -71,12 +71,18 @@ princippet sidder, før der kommer flere gener på. (Bekræftet af ejeren
 
 ### C-simuleringen: faner
 
+Alle fire faner har samme form: figuren til venstre, en kort tekst med titel
+til højre og en trinlinje med Forrige og Næste i bunden (`trinramme.js` for de
+tre sidste). Opgaverne står som trin undervejs; de har et gult mærke i
+trinlinjen og får ✓, når de er løst. Et forkert svar giver en forklaring, ikke
+bare «forkert». Sidste trin i en fane fører videre til den næste.
+
 | Fane | Indhold | Status |
 |---|---|---|
 | Begreberne | ni korte trin med figur: celle og DNA, kromosomer, gener, kromosompar (diploid), alleler, genotype (homo- og heterozygot), fænotype (gen → enzym → melanin → udseende) og dominant/recessiv/bærer, som eleven selv finder ved at prøve de tre genotyper; eksemplet er albinisme (tyrosinase). Første fane, så eleven ikke møder en ordliste, men får begreberne ét ad gangen | bygget |
-| Nedarvningen | forældre → kønsceller → befrugtning → barn, trin for trin | bygget |
-| Krydsningsskema | skemaet, forventet fordeling og lodtrækning af mange børn | bygget |
-| Stamtavler | seks opfundne familier: find arvegangen (dominant, recessiv eller X-bunden recessiv) og sæt genotyper på de markerede personer | bygget |
+| Nedarvningen | ni trin: forældre → kønsceller → befrugtning → barn med begrebernes eksempel (albinisme, Aa × Aa) og en optælling af mange børn; opgaver: hvilke genotyper har to raske forældre med et barn med albinisme, kan aa × aa få et barn med pigment, og hvem af børnene af en bærer og en rask mand kan blive farveblinde; et trin om X-bunden arv; til sidst «Prøv selv» | bygget |
+| Krydsningsskema | otte trin: skemaet, eleven udfylder det felt for felt (opgave), forventet andel med albinisme (opgave), familier med fire børn (3 og 1 i ca. 42 %), mange børn; opgaver med Aa × aa og med farvesyn (andel farveblinde sønner); til sidst «Prøv selv» | bygget |
+| Stamtavler | otte trin: sådan læses en stamtavle, de tre arvegange med et lille eksempel på hver, og seks opfundne familier som opgaver: find arvegangen (dominant, recessiv eller X-bunden recessiv) og sæt genotyper på de markerede personer | bygget |
 | Blodtyper | tre alleler og codominans; hører sammen med øvelsen om blodtyper | mangler |
 | Arv og miljø | tvillinger, og at generne sjældent afgør det alene | mangler |
 | Quiz | spørgsmål til alle faner | mangler |

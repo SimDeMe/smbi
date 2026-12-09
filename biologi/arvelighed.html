@@ -80,12 +80,6 @@
         <button type="button" class="btn-mini" data-del="skema" aria-pressed="false">Krydsningsskema</button>
         <button type="button" class="btn-mini" data-del="stamtavler" aria-pressed="false">Stamtavler</button>
       </div>
-      <span class="spacer"></span>
-      <div class="seg" id="egenskabsvalg" role="group" aria-label="Vælg egenskab" hidden>
-        <button type="button" class="btn-mini" data-egenskab="blomst" aria-pressed="true">Blomsterfarve</button>
-        <button type="button" class="btn-mini" data-egenskab="albinisme" aria-pressed="false">Albinisme</button>
-        <button type="button" class="btn-mini" data-egenskab="farvesyn" aria-pressed="false">Farvesyn</button>
-      </div>
     </div>
 
     <div class="vaelg" id="vaelg">
@@ -110,65 +104,6 @@
     </div>
 
     <div class="arv" id="c-niveau" hidden>
-      <div class="foraeldre" id="valg-foraeldre">
-        <div class="foraelder mor" id="valg-mor">
-          <span class="hvem">Mor</span>
-          <div class="seg" role="group" aria-label="Mors genotype"></div>
-        </div>
-        <div class="foraelder far" id="valg-far">
-          <span class="hvem">Far</span>
-          <div class="seg" role="group" aria-label="Fars genotype"></div>
-        </div>
-      </div>
-
-      <aside class="ord" id="ord-kryds">
-        <details class="ord-fold">
-        <summary>Begreberne</summary>
-        <dl>
-          <div style="--f:linear-gradient(90deg,#FFB300 50%,#fff 50%)">
-            <dt>Gen og allel</dt>
-            <dd>Et gen er opskriften på ét protein. A og a er to udgaver (alleler) af det.</dd>
-          </div>
-          <div style="--f:linear-gradient(90deg,#F7A8BF 50%,#8FD0F2 50%)">
-            <dt>Kromosompar</dt>
-            <dd>Ét kromosom fra mor (lyserødt) og ét fra far (blåt).</dd>
-          </div>
-          <div style="--f:#9B4FC9">
-            <dt>Genotype og fænotype</dt>
-            <dd>Genotypen er allelerne. Fænotypen er det, man ser.</dd>
-          </div>
-          <div style="--f:#FFB300">
-            <dt>Dominant og recessiv</dt>
-            <dd>Dominant A: ét er nok. Recessiv a: der skal to til.</dd>
-          </div>
-        </dl>
-        <a class="igen" href="#niveau=c">Gennemgå dem trin for trin</a>
-        </details>
-        <p class="eksempel" id="om"></p>
-      </aside>
-
-      <aside class="ord" id="ord-stam" hidden>
-        <dl>
-          <div style="--f:#17211F">
-            <dt>Stamtavle</dt>
-            <dd>Cirkel er en kvinde, firkant en mand. Fyldt har egenskaben.</dd>
-          </div>
-          <div style="--f:#FFB300">
-            <dt>Dominant</dt>
-            <dd>Ét A er nok. Et barn med egenskaben har en forælder med den.</dd>
-          </div>
-          <div style="--f:#9B4FC9">
-            <dt>Recessiv</dt>
-            <dd>Der skal to a til, og genet sidder ikke på X. To forældre uden egenskaben kan få et barn med den, hvis begge er bærere.</dd>
-          </div>
-          <div style="--f:#8FD0F2">
-            <dt>X-bunden recessiv</dt>
-            <dd>Genet sidder på X. En mand har kun ét X og rammes oftere end en kvinde.</dd>
-          </div>
-        </dl>
-        <p class="model">Familierne er opfundet. En bærer er rask, men har allelen a. Personer, der kommer ind udefra (uden forældre i stamtavlen), regnes ikke for bærere.</p>
-      </aside>
-
       <div class="forloeb begreber" id="del-begreber" hidden>
         <div class="bg-felt">
           <svg class="bg-scene" id="bg-scene" viewBox="0 0 640 300" role="img" aria-labelledby="bg-titel bg-tekst"></svg>
@@ -202,46 +137,27 @@
         </nav>
       </div>
 
-      <div class="forloeb" id="del-forloeb">
-        <svg class="scene" id="scene" viewBox="0 30 640 268" role="img" aria-labelledby="tekst"></svg>
-        <p class="tekst" id="tekst" aria-live="polite"></p>
-        <div class="styring">
-          <button type="button" class="btn-mini" id="btn-forrige">‹ Forrige</button>
-          <button type="button" class="btn-mini stor" id="btn-afspil" aria-pressed="false">Afspil</button>
-          <button type="button" class="btn-mini" id="btn-naeste">Næste ›</button>
-        </div>
-        <ol class="trin" id="trin" aria-label="De fire trin i nedarvningen"></ol>
+      <div class="forloeb trinform" id="del-forloeb" hidden>
+        <svg class="tr-figur scene" id="scene" viewBox="0 30 640 268" role="img"></svg>
       </div>
 
-      <div class="forloeb skema" id="del-skema" hidden>
-        <div class="skemafelt">
-          <table class="s-tabel" id="s-tabel" aria-label="Krydsningsskema"></table>
-          <svg class="s-graf" id="s-graf" viewBox="0 0 420 232" role="img"></svg>
-        </div>
-        <p class="s-andele" id="s-andele"></p>
-        <div class="styring">
-          <button type="button" class="btn-mini" id="btn-udfyld">Udfyld skemaet</button>
-          <span class="lod-navn">Træk lod:</span>
-          <button type="button" class="btn-mini stor" data-lod="1">1</button>
-          <button type="button" class="btn-mini stor" data-lod="4">4</button>
-          <button type="button" class="btn-mini stor" data-lod="100">100</button>
-          <button type="button" class="btn-mini" id="btn-ryd">Ryd</button>
-        </div>
-        <p class="tekst" id="s-tekst" aria-live="polite"></p>
-        <div class="s-flok" id="s-flok"></div>
-      </div>
-
-      <div class="forloeb stam" id="del-stamtavler" hidden>
-        <div class="opgaver">
-          <div class="raekke" role="group" aria-labelledby="t-familie" id="t-opgaver">
-            <span class="gruppe" id="t-familie">Familie</span>
+      <div class="forloeb trinform skema" id="del-skema" hidden>
+        <div class="tr-figur s-figur">
+          <div class="skemafelt">
+            <table class="s-tabel" id="s-tabel" aria-label="Krydsningsskema"></table>
+            <svg class="s-graf" id="s-graf" viewBox="0 0 420 232" role="img"></svg>
           </div>
+          <p class="s-andele" id="s-andele"></p>
+          <div class="s-flok" id="s-flok" aria-live="polite"></div>
         </div>
-        <p class="spoergsmaal" id="t-spm"></p>
-        <svg id="t-fig" role="group" aria-describedby="t-beskriv" viewBox="0 0 400 232"></svg>
-        <p class="sr" id="t-beskriv"></p>
-        <div class="styring t-styring" id="t-styring" role="group"></div>
-        <p class="tekst" id="t-tekst" aria-live="polite"></p>
+      </div>
+
+      <div class="forloeb trinform stam" id="del-stamtavler" hidden>
+        <div class="tr-figur t-figur">
+          <svg id="t-fig" role="group" aria-describedby="t-beskriv" viewBox="0 0 400 232"></svg>
+          <div class="t-kendetegn" id="t-kendetegn" hidden></div>
+          <p class="sr" id="t-beskriv"></p>
+        </div>
       </div>
     </div>
   </section>

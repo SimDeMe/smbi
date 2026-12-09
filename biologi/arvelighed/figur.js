@@ -186,3 +186,13 @@ export function figur(svg, medNavne){
     tegn(t);
   };
 }
+
+/* fænotypens symbol som et lille svg-element, fx i en række af afkom */
+export function ikonSVG(egenskab, geno, klasse){
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '-25 -25 50 50');
+  svg.setAttribute('class', klasse);
+  svg.setAttribute('aria-hidden', 'true');
+  ikon(svg, egenskab, geno);
+  return svg;
+}
