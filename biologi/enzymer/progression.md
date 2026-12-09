@@ -84,11 +84,12 @@ bøgernes enzymafsnit eller i vejledningen.
 
 | Materiale | Indhold | Mærket |
 |---|---|---|
-| [Enzymhastighed](enzymhastighed.html) | temperatur, enzym- og substratkoncentration (ikke pH) | C på kortet, B på selve siden |
-| [Enzymkinetik](enzymkinetik.html) | de fire faktorer, Michaelis-Menten, V<sub>max</sub>, K<sub>M</sub>, k<sub>cat</sub> | B |
-| [Byg biologi](byg-biologi.html), enzymfiguren | aktivt center, kompetitiv og ikke-kompetitiv hæmning | |
-| [Ølbrygning](oelbrygning.html) | amylaser og temperatur | B |
-| [Fordøjelsen](fordoejelse.html) | fordøjelsesenzymer og pH | |
+| [Enzymer](../enzymer.html) | enzym, substrat, aktivt sted og E + S → ES → EP → E + P (under opbygning) | C |
+| [Enzymhastighed](../enzymhastighed.html) | temperatur, enzym- og substratkoncentration (ikke pH) | C på kortet, B på selve siden |
+| [Enzymkinetik](../enzymkinetik.html) | de fire faktorer, Michaelis-Menten, V<sub>max</sub>, K<sub>M</sub>, k<sub>cat</sub> | B |
+| [Byg biologi](../byg-biologi.html), enzymfiguren | aktivt center, kompetitiv og ikke-kompetitiv hæmning | |
+| [Ølbrygning](../oelbrygning.html) | amylaser og temperatur | B |
+| [Fordøjelsen](../fordoejelse.html) | fordøjelsesenzymer og pH | |
 | Øvelserne spytamylase, bromelin og gærforsøg | temperatur og pH | |
 
 **Huller:** der er intet om aktiveringsenergi, coenzymer eller hovedklasser på

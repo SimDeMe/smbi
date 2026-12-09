@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enzymer — smbi.dk</title>
+<meta name="description" content="Hvad er et enzym, og hvad er et substrat? Følg reaktionen E + S → ES → EP → E + P trin for trin, både ved nedbrydning og opbygning. Biologi C.">
+<!-- Deling, ikoner og kanonisk adresse -->
+<link rel="canonical" href="https://smbi.dk/biologi/enzymer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="smbi.dk">
+<meta property="og:locale" content="da_DK">
+<meta property="og:url" content="https://smbi.dk/biologi/enzymer.html">
+<meta property="og:title" content="Enzymer">
+<meta property="og:description" content="Hvad er et enzym, og hvad er et substrat? Følg reaktionen E + S → ES → EP → E + P trin for trin, både ved nedbrydning og opbygning. Biologi C.">
+<meta property="og:image" content="https://smbi.dk/img/og-biologi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="smbi.dk — biologi: simuleringer, forløb og spil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF9EE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="enzymer/stil.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Enzymer",
+      "url": "https://smbi.dk/biologi/enzymer.html",
+      "inLanguage": "da-DK",
+      "description": "Hvad er et enzym, og hvad er et substrat? Følg reaktionen E + S → ES → EP → E + P trin for trin, både ved nedbrydning og opbygning.",
+      "learningResourceType": "interaktiv simulering",
+      "educationalLevel": "Gymnasialt niveau (stx, hf)",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Person", "name": "Simon Messell" },
+      "publisher": { "@type": "Organization", "name": "smbi.dk", "url": "https://smbi.dk/" },
+      "image": "https://smbi.dk/img/og-biologi.png",
+      "isPartOf": { "@id": "https://smbi.dk/#website" },
+      "about": { "@type": "Thing", "name": "Enzymer" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Forside", "item": "https://smbi.dk/" },
+        { "@type": "ListItem", "position": 2, "name": "Biologi", "item": "https://smbi.dk/biologi.html" },
+        { "@type": "ListItem", "position": 3, "name": "Enzymer", "item": "https://smbi.dk/biologi/enzymer.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top" id="site-top">
+  <div class="rainbow"></div>
+  <div class="top-bar">
+    <div class="top-in">
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <nav class="top-nav">
+        <a href="/biologi.html">Biologi</a>
+        <a href="/">Forside</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="rig">
+    <div class="rig-bar"></div>
+    <div class="rig-head">
+      <h1>Enzymer</h1>
+      <button type="button" class="btn-mini" id="btn-niveau" hidden>C-niveau · skift</button>
+      <span class="spacer"></span>
+      <div class="seg" id="reaktionsvalg" role="group" aria-label="Vælg reaktionstype" hidden>
+        <button type="button" class="btn-mini" data-reaktion="ned" aria-pressed="true">Nedbrydning</button>
+        <button type="button" class="btn-mini" data-reaktion="op" aria-pressed="false">Opbygning</button>
+      </div>
+    </div>
+
+    <!-- Niveauvalg -->
+    <div class="vaelg" id="vaelg">
+      <h2>Hvilket niveau har du biologi på?</h2>
+      <div class="niveauer">
+        <button type="button" class="niveau" data-niveau="c">
+          <span class="bogstav">C</span>
+          <strong>Hvad er et enzym?</strong>
+          <span>Opbygning og funktion.</span>
+        </button>
+        <button type="button" class="niveau" disabled>
+          <span class="bogstav">B</span>
+          <strong>Hvorfor virker det, som det gør?</strong>
+          <span>Kommer senere.</span>
+        </button>
+        <button type="button" class="niveau" disabled>
+          <span class="bogstav">A</span>
+          <strong>Hovedklasser og regulering</strong>
+          <span>Kommer senere.</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- C-niveau -->
+    <div class="c-niveau" id="c-niveau" hidden>
+      <aside class="ord">
+        <dl>
+          <div style="--f:#FF6A3D"><dt>Enzym (E)</dt>
+            <dd>Et protein, der får en bestemt kemisk reaktion til at gå meget hurtigere. Det bliver ikke brugt op.</dd></div>
+          <div style="--f:#4FC3F7"><dt>Substrat (S)</dt>
+            <dd>Det stof, enzymet virker på.</dd></div>
+          <div style="--f:#FFF9EE"><dt>Aktivt sted</dt>
+            <dd>Lommen i enzymet, hvor substratet passer ind. Derfor virker et enzym kun på bestemte stoffer.</dd></div>
+          <div style="--f:#A98BEC"><dt>Produkt (P)</dt>
+            <dd>Det, der kommer ud af reaktionen.</dd></div>
+        </dl>
+        <p class="eksempel" id="eksempel"></p>
+      </aside>
+
+      <div class="forloeb">
+        <svg class="scene" id="scene" viewBox="0 0 640 310" role="img" aria-labelledby="tekst"></svg>
+        <p class="tekst" id="tekst" aria-live="polite"></p>
+        <div class="styring">
+          <button type="button" class="btn-mini" id="btn-forrige">‹ Forrige</button>
+          <button type="button" class="btn-mini stor" id="btn-afspil" aria-pressed="false">Afspil</button>
+          <button type="button" class="btn-mini" id="btn-naeste">Næste ›</button>
+        </div>
+        <ol class="trin" id="trin" aria-label="Reaktionens fire trin"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <div class="mono">Enzymer · biologi C</div>
+    </div>
+    <nav class="foot-links">
+      <a href="/biologi.html">Biologi</a>
+      <a href="/">Alle simuleringer</a>
+      <a href="/contact.html">Kontakt</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="module" src="enzymer/side.js"></script>
+<script src="/feedback.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f49c99760bf64175af7710d1eb47b1ea"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
