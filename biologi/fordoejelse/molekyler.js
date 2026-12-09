@@ -1,5 +1,5 @@
 // Næringsstofferne som små molekyletegninger, der spaltes undervejs i rundturen.
-// Stivelse → maltose → glukose, protein → peptider → aminosyrer, fedt → fedtsyrer + glycerol,
+// Stivelse → maltose → glukose, protein → peptider → aminosyrer, fedt → fedtsyrer + monoglycerid,
 // kostfibre (spaltes ikke af kroppens enzymer). Produkterne optages og forsvinder op mod blod/lymfe.
 import {værdi, forhold} from './indhold.js';
 
@@ -94,13 +94,14 @@ function fedt() {
       mol.forEach(({g, gly, haler}, k) => {
         const x = x0 + k * afstand;
         // kun et helt spaltet fedtmolekyle kan optages
-        const fri = li >= (k * 3 + 2.5) / 9;
+        const fri = li >= (k * 2 + 1.5) / 6;
         const t = fri ? Math.min(1, Math.max(0, (op - k * 0.2) / 0.4)) : 0;
         g.setAttribute('transform', `translate(${x - 12},${MIDT - t * 14})`);
         g.style.opacity = 1 - t;
         haler.forEach((h, j) => {
-          const løs = li >= (k * 3 + j + 0.5) / 9;
-          h.setAttribute('transform', `translate(${løs ? 9 + j * 2 : 3},${løs ? (j - 1) * 2.5 : 0})`);
+          // lipase klipper de to yderste fedtsyrer af; den midterste bliver siddende
+          const løs = j !== 1 && li >= (k * 2 + j / 2 + 0.5) / 6;
+          h.setAttribute('transform', `translate(${løs ? 12 + j : 2},${løs ? (j - 1) * 3 : 0})`);
         });
         gly.style.opacity = 1;
       });
@@ -164,8 +165,8 @@ export function skabMolekyler(rod) {
         if (!forhold.galde && værdi('fedt_optag', u).v > 0.95) return 'kun en del er optaget — resten ender i afføringen';
         if (!forhold.galde && li > 0.05) return 'lipase spalter langsomt på overfladen af de store dråber';
         if (værdi('fedt_optag', u).v > 0.95) return 'optaget i lymfen';
-        if (li > 0.95) return 'fedtsyrer og glycerol';
-        if (li > 0.05) return 'fedt, fedtsyrer og glycerol';
+        if (li > 0.95) return 'fedtsyrer og monoglycerid';
+        if (li > 0.05) return 'fedt, fedtsyrer og monoglycerid';
         if (værdi('fedt_galde', u).v > 0.05) return 'små fedtdråber (emulgeret af galde)';
         return 'store fedtdråber';
       },

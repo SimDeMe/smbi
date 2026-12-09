@@ -49,7 +49,7 @@ export const DELE = {
   },
   tyndtarm: {
     navn: 'Tyndtarmen', gruppe: 'Fordøjelseskanalen',
-    tekst: 'Her bliver nedbrydningen færdig, og næringsstofferne optages gennem tarmtotterne (villi): glukose og aminosyrer til blodet, fedtsyrer og glycerol til lymfen. Folder, villi og mikrovilli giver en overflade på ca. 30 m².',
+    tekst: 'Her bliver nedbrydningen færdig, og næringsstofferne optages gennem tarmtotterne (villi): glukose og aminosyrer til blodet. Fedtsyrer og monoglycerid optages, samles til fedt igen i tarmcellerne og føres til lymfen. Folder, villi og mikrovilli giver en overflade på ca. 30 m².',
     fakta: [['Længde', '5–6 m (kortere i modellen)'], ['Tid', '3–5 timer']],
   },
   tyktarm: {
@@ -120,14 +120,14 @@ export const TRIN = [
     id: 'tolvfingertarm', navn: 'Tolvfingertarmen', dele: ['tolvfingertarm', 'galdegang', 'galdeblaere', 'bugspytkirtel'],
     andel: 0.13, tid: [210, 240], ph: [2, 7.5],
     mekanisk: 'Galden emulgerer fedtet: store dråber deles i små. Det er en fysisk proces, ikke en spaltning.',
-    kemisk: [['Amylase', 'stivelse → maltose'], ['Trypsin', 'peptider → kortere peptider'], ['Lipase', 'fedt → fedtsyrer + glycerol']],
+    kemisk: [['Amylase', 'stivelse → maltose'], ['Trypsin', 'peptider → kortere peptider'], ['Lipase', 'fedt → fedtsyrer + monoglycerid']],
     note: 'Bikarbonat fra bugspytkirtlen neutraliserer mavesyren, så bugspyttets enzymer kan virke.',
   },
   {
     id: 'tyndtarm', navn: 'Tyndtarmen', dele: ['tyndtarm'], andel: 0.22, tid: [240, 480], ph: [7.5, 7.5],
     mekanisk: 'Peristaltik og blandebevægelser fører tarmindholdet hen over tarmtotterne.',
     kemisk: [['Maltase', 'maltose → glukose'], ['Peptidaser', 'peptider → aminosyrer']],
-    optag: 'Glukose og aminosyrer → blodet (via portåren til leveren). Fedtsyrer og glycerol → lymfen.',
+    optag: 'Glukose og aminosyrer → blodet (via portåren til leveren). Fedtsyrer og monoglycerid → tarmcellerne, samles til fedt igen → lymfen.',
   },
   {
     id: 'tyktarm', navn: 'Tyktarmen', dele: ['tyktarm', 'vedhaeng'], andel: 0.18, tid: [480, 1800], ph: [6.5, 6.5],
@@ -154,7 +154,7 @@ export const ENZYMER = [
   {id: 'trypsin', navn: 'Trypsin', opt: 8, b: 1.6, farve: '#7A4FD6',
     hvor: 'Tolvfingertarmen (bugspyt)', hvad: 'peptider → kortere peptider', dele: ['tolvfingertarm', 'bugspytkirtel']},
   {id: 'lipase', navn: 'Lipase', opt: 8, b: 1.5, farve: '#0E86C8',
-    hvor: 'Tolvfingertarmen (bugspyt)', hvad: 'fedt → fedtsyrer + glycerol', dele: ['tolvfingertarm', 'bugspytkirtel']},
+    hvor: 'Tolvfingertarmen (bugspyt)', hvad: 'fedt → fedtsyrer + monoglycerid', dele: ['tolvfingertarm', 'bugspytkirtel']},
   {id: 'maltase', navn: 'Maltase', opt: 6.5, b: 1.5, farve: '#0FA593',
     hvor: 'Tyndtarmens slimhinde', hvad: 'maltose → glukose', dele: ['tyndtarm']},
 ];

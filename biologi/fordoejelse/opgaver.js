@@ -37,7 +37,7 @@ export const OPGAVER = [
     spm: 'Hvor optages glukose, aminosyrer, fedt og vand — og hvor ender de?',
     gør: 'Se trinene Tyndtarmen og Tyktarmen. Hvad står der under «Optagelse», og hvad sker der med vandet?',
     vis: {fane: 'forloeb', normale: true, trin: ['tyndtarm', 0.5]},
-    forklaring: 'Glukose og aminosyrer optages gennem tarmtotterne i tyndtarmen til blodet og føres via portåren til leveren. Fedtsyrer og glycerol optages også i tyndtarmen, men går til lymfen. Det meste vand optages faktisk i tyndtarmen, men der kommer hele tiden nye fordøjelsessafter til, så tarmindholdet er tyndt. Tyktarmen optager det vand og salt, der er tilbage, så afføringen bliver fast.',
+    forklaring: 'Glukose og aminosyrer optages gennem tarmtotterne i tyndtarmen til blodet og føres via portåren til leveren. Fedtsyrer og monoglycerid optages også i tyndtarmen, men samles til fedt igen i tarmcellerne og går til lymfen. Det meste vand optages faktisk i tyndtarmen, men der kommer hele tiden nye fordøjelsessafter til, så tarmindholdet er tyndt. Tyktarmen optager det vand og salt, der er tilbage, så afføringen bliver fast.',
   },
   {
     spm: 'Hvorfor ender kostfibrene i afføringen?',
