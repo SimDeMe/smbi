@@ -486,6 +486,7 @@ img{display:block;max-width:100%}
   background:var(--c);color:#fff;border:2px solid var(--ink);border-radius:14px;padding:2px 9px;
 }
 .sim-meta .lvl{margin-left:auto}
+.sim-meta .lvl+.lvl{margin-left:0}  /* flere niveauer står samlet til højre */
 .sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
 .sub a{
   position:relative;z-index:2;
