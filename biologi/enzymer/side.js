@@ -37,12 +37,12 @@ const haemning = startHaemning();
 const virkemaade = startVirkemaade();
 const forsoeg = startForsoeg(ovelse => husk('ovelse', ovelse === 'amylase' ? null : ovelse));
 const brug = startAnvendelse(opgave => husk('o', opgave === 'broed' ? null : opgave));
-startQuiz();
+const quiz = startQuiz();
 
 // de faner, hvert niveau har. A er ikke bygget endnu.
 const DELE = {
   c: ['reaktion', 'temp', 'ph', 'brug', 'quiz'],
-  b: ['temp', 'ph', 'konc', 'haem', 'virk', 'forsoeg']
+  b: ['temp', 'ph', 'konc', 'haem', 'virk', 'forsoeg', 'quiz']
 };
 
 function visNiveau(){
@@ -63,7 +63,7 @@ function visNiveau(){
   el('b-virk').hidden = del !== 'virk';
   el('b-forsoeg').hidden = del !== 'forsoeg';
   el('c-brug').hidden = del !== 'brug';
-  el('c-quiz').hidden = del !== 'quiz';
+  el('quiz').hidden = del !== 'quiz';
   el('btn-niveau').hidden = !niveau;
   if (niveau) el('btn-niveau').textContent = niveau.toUpperCase() + '-niveau · skift';
   el('delvalg').hidden = !niveau;
@@ -86,6 +86,7 @@ function visNiveau(){
   else virkemaade.skjul();
   if (del === 'forsoeg') forsoeg.vis(p.get('ovelse'));
   else forsoeg.skjul();
+  if (del === 'quiz') quiz.vis(niveau);
   if (del === 'brug') brug.vis(p.get('o'));
   else brug.skjul();
 }

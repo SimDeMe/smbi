@@ -1,8 +1,10 @@
-// Quiz til sidst: elleve spørgsmål om de fire faner, ét ad gangen, med forklaring
-// efter hvert svar. Svaret står først i listen; rækkefølgen blandes, medmindre
-// fast er sat. Quizzen huskes, når eleven går tilbage til en anden fane.
+// Quiz til sidst: ét spørgsmål ad gangen med forklaring efter hvert svar. Svaret
+// står først i listen; rækkefølgen blandes, medmindre orden er sat. C og B har
+// hver deres spørgsmål (B's står i quiz-b.js), og hver quiz huskes, når eleven
+// går til en anden fane eller skifter niveau.
 import { figur, ny } from './reaktion.js';
 import { KURVER, hastighed } from './model.js';
+import { EMNER_B, SPOERGSMAAL_B, tegnFigurB } from './quiz-b.js';
 
 const el = id => document.getElementById(id);
 
@@ -143,74 +145,91 @@ function tegnFigur(svg, type){
     : 'Graf med tre kurver over hastighed mod pH. A har sin top ved pH 2, B ved pH 7 og C ved pH 8.');
 }
 
+const SAET = {
+  c: { emner: EMNER, spm: SPOERGSMAAL, tegn: tegnFigur },
+  b: { emner: EMNER_B, spm: SPOERGSMAAL_B, tegn: tegnFigurB }
+};
+
 export function startQuiz(){
-  let nr = 0, rigtige = [];
+  const gemt = {};                            // hvor langt eleven er på hvert niveau
+  const forfra = () => ({ nr: 0, svar: [], orden: null, slut: false });
+  let niveau = null, t = null;
+
+  const spm = () => SAET[niveau].spm;
+  const rigtige = () => t.svar.map((s, i) => s === spm()[i].svar[0]);
 
   function visSpoergsmaal(){
-    const q = SPOERGSMAAL[nr];
+    const q = spm()[t.nr];
     el('q-slut').hidden = true;
     el('q-spil').hidden = false;
-    el('q-nr').textContent = `Spørgsmål ${nr + 1} af ${SPOERGSMAAL.length} · ${EMNER[q.emne].navn}`;
+    el('q-nr').textContent = `Spørgsmål ${t.nr + 1} af ${spm().length} · ${SAET[niveau].emner[q.emne].navn}`;
     el('q-spm').textContent = q.spm;
     const svg = el('q-figur');
     svg.toggleAttribute('hidden', !q.figur);
-    if (q.figur) tegnFigur(svg, q.figur);
+    if (q.figur) SAET[niveau].tegn(svg, q.figur);
 
     const boks = el('q-svar');
     boks.textContent = '';
     boks.classList.toggle('korte', q.svar.every(s => s.length < 12));
-    (q.orden || bland(q.svar)).forEach(tekst => {
+    t.orden ||= q.orden || bland(q.svar);
+    t.orden.forEach(tekst => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'q-knap';
       b.textContent = tekst;
-      b.addEventListener('click', () => besvar(b, tekst === q.svar[0]));
+      b.addEventListener('click', () => besvar(tekst));
       boks.appendChild(b);
     });
     el('q-forklaring').textContent = '';
     el('q-naeste').classList.add('skjult');
-    el('q-naeste').textContent = nr === SPOERGSMAAL.length - 1 ? 'Se resultatet' : 'Næste ›';
+    el('q-naeste').textContent = t.nr === spm().length - 1 ? 'Se resultatet' : 'Næste ›';
+    if (t.svar.length > t.nr) visDom();
     visPrikker();
   }
 
-  function besvar(valgt, rigtigt){
-    if (rigtige.length > nr) return;          // kun første svar tæller
-    const q = SPOERGSMAAL[nr];
-    rigtige.push(rigtigt);
+  function visDom(){
+    const q = spm()[t.nr], valgt = t.svar[t.nr];
     el('q-svar').querySelectorAll('button').forEach(b => {
       b.setAttribute('aria-disabled', 'true');
       if (b.textContent === q.svar[0]) b.dataset.dom = 'rigtig';
+      else if (b.textContent === valgt) b.dataset.dom = 'forkert';
     });
-    if (!rigtigt) valgt.dataset.dom = 'forkert';
-    el('q-forklaring').textContent = (rigtigt ? 'Rigtigt. ' : 'Ikke helt. ') + q.hvorfor;
+    el('q-forklaring').textContent = (valgt === q.svar[0] ? 'Rigtigt. ' : 'Ikke helt. ') + q.hvorfor;
     el('q-naeste').classList.remove('skjult');
+  }
+
+  function besvar(tekst){
+    if (t.svar.length > t.nr) return;         // kun første svar tæller
+    t.svar.push(tekst);
+    visDom();
     visPrikker();
     el('q-naeste').focus({ preventScroll: true });
   }
 
   function visPrikker(){
+    const r = rigtige();
     el('q-prikker').textContent = '';
-    SPOERGSMAAL.forEach((_, i) => {
+    spm().forEach((_, i) => {
       const li = document.createElement('li');
-      if (i < rigtige.length){
-        li.className = rigtige[i] ? 'rigtig' : 'forkert';
-        li.textContent = rigtige[i] ? '✓' : '✗';
+      if (i < r.length){
+        li.className = r[i] ? 'rigtig' : 'forkert';
+        li.textContent = r[i] ? '✓' : '✗';
       }
-      if (i === nr) li.classList.add('nu');
+      if (i === t.nr) li.classList.add('nu');
       el('q-prikker').appendChild(li);
     });
   }
 
   function visResultat(){
+    const r = rigtige();
     el('q-spil').hidden = true;
     el('q-slut').hidden = false;
     el('q-nr').textContent = 'Resultat';
-    const point = rigtige.filter(Boolean).length;
-    el('q-point').textContent = `Du svarede rigtigt på ${point} af ${SPOERGSMAAL.length}`;
+    el('q-point').textContent = `Du svarede rigtigt på ${r.filter(Boolean).length} af ${spm().length}`;
     const liste = el('q-emner');
     liste.textContent = '';
-    for (const [id, emne] of Object.entries(EMNER)){
-      const mine = SPOERGSMAAL.map((q, i) => q.emne === id ? rigtige[i] : null).filter(r => r !== null);
+    for (const [id, emne] of Object.entries(SAET[niveau].emner)){
+      const mine = spm().map((q, i) => q.emne === id ? r[i] : null).filter(x => x !== null);
       const ok = mine.filter(Boolean).length;
       const li = document.createElement('li');
       const navn = document.createElement('strong');
@@ -225,21 +244,33 @@ export function startQuiz(){
       liste.appendChild(li);
     }
     visPrikker();
-    el('q-point').focus({ preventScroll: true });
   }
 
   el('q-naeste').addEventListener('click', () => {
-    if (nr === SPOERGSMAAL.length - 1) return visResultat();
-    nr++;
+    if (t.nr === spm().length - 1){
+      t.slut = true;
+      visResultat();
+      el('q-point').focus({ preventScroll: true });
+      return;
+    }
+    t.nr++;
+    t.orden = null;
     visSpoergsmaal();
     el('q-spm').focus({ preventScroll: true });
   });
   el('q-forfra').addEventListener('click', () => {
-    nr = 0;
-    rigtige = [];
+    t = gemt[niveau] = forfra();
     visSpoergsmaal();
     el('q-spm').focus({ preventScroll: true });
   });
 
-  visSpoergsmaal();
+  return {
+    vis(valgt){
+      if (valgt === niveau) return;
+      niveau = valgt;
+      t = gemt[niveau] ||= forfra();
+      if (t.slut) visResultat();
+      else visSpoergsmaal();
+    }
+  };
 }

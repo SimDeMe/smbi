@@ -320,6 +320,11 @@ body[data-indlejret="1"] .fs{height:clamp(410px, calc(100svh - 90px), 560px)}
 #q-figur .kurve{fill:none;stroke:var(--pink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #q-figur .k1{stroke:var(--blue);stroke-dasharray:7 4}
 #q-figur .k2{stroke:var(--ink);stroke-dasharray:2 4}
+#q-figur .kurve.hel{stroke-dasharray:none}
+#q-figur .kurve.stiplet{stroke-dasharray:7 4}
+#q-figur .hjaelp{fill:none;stroke:rgba(23,33,31,.4);stroke-width:1.2;stroke-dasharray:3 3}
+#q-figur .pil{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+#q-figur .punkt{fill:var(--ink)}
 .q-svar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .q-svar.korte{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .q-knap{

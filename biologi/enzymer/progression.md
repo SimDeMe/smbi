@@ -183,6 +183,14 @@ selv, og stivelsen er altid i overskud i forhold til enzymet, så mere stivelse
 bare tager længere tid. Syren antages ikke at påvirke gelatinen selv. Alle data
 er simulerede, og det står på fanen.
 
+## Quizzen på B
+
+14 spørgsmål i fanernes rækkefølge: temperatur 2, pH 2, koncentration 2,
+hæmning 2, virkemåde 3 og forsøg 3. Fire har en figur, der tegnes af fanens egen
+model. Spørgsmålene går efter forklaringen og forsøgsdesignet frem for navnene,
+og resultatet linker tilbage til de faner, der drillede. Spørgsmål og figurer
+står i `quiz-b.js`; C og B deler motoren i `quiz.js` og huskes hver for sig.
+
 ## Fejl i bøgerne
 
 - **Yubio A s. 783:** mætning forklares med, at alle *substratmolekyler* sidder i
@@ -199,7 +207,7 @@ er simulerede, og det står på fanen.
 | Materiale | Indhold | Mærket |
 |---|---|---|
 | [Enzymer](../enzymer.html) | enzym, substrat, aktivt sted, E + S → ES → EP → E + P, temperatur og pH med kurver, optimum og denaturering specificitet og anvendelse i fordøjelse og industri samt en quiz til sidst | C |
-| [Enzymer, B](../enzymer.html#niveau=b) | temperatur og pH delt i to årsager (hastighed = uden skade × andel med formen), svage bindinger, ladede sidegrupper og forsøgets varighed. Substrat- og enzymkoncentration med optagne aktive steder, mætning og begrænsende faktor (uden Michaelis-Menten). Hæmning: konkurrerende og varig hæmmer i det aktive sted, med kurver med og uden hæmmer. Virkemåde: energiprofil med og uden enzym (aktiveringsenergi), formændring ved binding og cofaktorer (metalion, prostetisk gruppe, coenzym). Forsøg: eleven planlægger virtuelle forsøg med spytamylase og bromelin (variabel, hypotese, konstanter, kontrol, gentagelser) og konkluderer på simulerede data. Mangler: quiz | B, påbegyndt |
+| [Enzymer, B](../enzymer.html#niveau=b) | temperatur og pH delt i to årsager (hastighed = uden skade × andel med formen), svage bindinger, ladede sidegrupper og forsøgets varighed. Substrat- og enzymkoncentration med optagne aktive steder, mætning og begrænsende faktor (uden Michaelis-Menten). Hæmning: konkurrerende og varig hæmmer i det aktive sted, med kurver med og uden hæmmer. Virkemåde: energiprofil med og uden enzym (aktiveringsenergi), formændring ved binding og cofaktorer (metalion, prostetisk gruppe, coenzym). Forsøg: eleven planlægger virtuelle forsøg med spytamylase og bromelin (variabel, hypotese, konstanter, kontrol, gentagelser) og konkluderer på simulerede data. Quiz til sidst | B |
 | [Enzymhastighed](../enzymhastighed.html) | temperatur, enzym- og substratkoncentration (ikke pH) | C på kortet, B på selve siden |
 | [Enzymkinetik](../enzymkinetik.html) | de fire faktorer, Michaelis-Menten, V<sub>max</sub>, K<sub>M</sub>, k<sub>cat</sub> | B |
 | [Byg biologi](../byg-biologi.html), enzymfiguren | aktivt center, kompetitiv og ikke-kompetitiv hæmning | |
