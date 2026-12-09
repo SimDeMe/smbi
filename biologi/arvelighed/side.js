@@ -142,7 +142,10 @@ function visNiveau(){
 
 document.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
   const p = laes();
-  if (b.dataset.del === 'begreber') p.delete('del'); else p.set('del', b.dataset.del);
+  // del= skrives kun, når adressen ellers ville pege et andet sted hen: med
+  // e=, m= eller f= og uden del= læses den som et ældre link til nedarvningen
+  p.delete('del');
+  if (laesDel(p) !== b.dataset.del) p.set('del', b.dataset.del);
   p.delete('o');
   p.delete('s');
   location.hash = p;
