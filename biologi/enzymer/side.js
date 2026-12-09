@@ -1,6 +1,7 @@
-// Niveauvalg og adresse. Niveauet og reaktionstypen står efter # i adressen,
-// så en lærer kan linke direkte til fx #niveau=c&r=op.
+// Niveauvalg og adresse. Niveau, del og valg står efter # i adressen, så en
+// lærer kan linke direkte til fx #niveau=c&r=op eller #niveau=c&del=forhold&f=ph.
 import { startForloeb } from './reaktion.js';
+import { startForhold } from './forhold.js';
 
 const el = id => document.getElementById(id);
 
@@ -13,22 +14,38 @@ if (window.top !== window.self){
 
 const laes = () => new URLSearchParams(location.hash.slice(1));
 
-const forloeb = startForloeb(reaktion => {
+function husk(navn, vaerdi){
   const p = laes();
-  if (reaktion === 'op') p.set('r', 'op'); else p.delete('r');
+  if (vaerdi) p.set(navn, vaerdi); else p.delete(navn);
   history.replaceState(null, '', '#' + p);
-});
+}
+
+const forloeb = startForloeb(reaktion => husk('r', reaktion === 'op' ? 'op' : null));
+const forhold = startForhold(faktor => husk('f', faktor === 'ph' ? 'ph' : null));
 
 function visNiveau(){
   const p = laes();
   const c = p.get('niveau') === 'c';       // B og A er ikke bygget endnu
+  const del = !c ? null : p.get('del') === 'forhold' ? 'forhold' : 'reaktion';
   el('vaelg').hidden = c;
-  el('c-niveau').hidden = !c;
+  el('c-niveau').hidden = del !== 'reaktion';
+  el('c-forhold').hidden = del !== 'forhold';
   el('btn-niveau').hidden = !c;
-  el('reaktionsvalg').hidden = !c;
-  if (c) forloeb.saetReaktion(p.get('r') === 'op' ? 'op' : 'ned');
+  el('delvalg').hidden = !c;
+  el('reaktionsvalg').hidden = del !== 'reaktion';
+  document.querySelectorAll('[data-del]').forEach(b =>
+    b.setAttribute('aria-pressed', b.dataset.del === del ? 'true' : 'false'));
+  if (del === 'reaktion') forloeb.saetReaktion(p.get('r') === 'op' ? 'op' : 'ned');
   else forloeb.stop();
+  if (del === 'forhold') forhold.vis(p.get('f') === 'ph' ? 'ph' : 'temp');
+  else forhold.skjul();
 }
+
+document.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+  const p = laes();
+  if (b.dataset.del === 'forhold') p.set('del', 'forhold'); else p.delete('del');
+  location.hash = p;
+}));
 
 document.querySelector('[data-niveau="c"]').addEventListener('click', () => {
   location.hash = 'niveau=c';

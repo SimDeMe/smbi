@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enzymer — smbi.dk</title>
-<meta name="description" content="Hvad er et enzym, og hvad er et substrat? Følg reaktionen E + S → ES → EP → E + P trin for trin, både ved nedbrydning og opbygning. Biologi C.">
+<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P trin for trin, og undersøg, hvordan temperatur og pH påvirker et enzym: optimum og denaturering. Biologi C.">
 <!-- Deling, ikoner og kanonisk adresse -->
 <link rel="canonical" href="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="da_DK">
 <meta property="og:url" content="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:title" content="Enzymer">
-<meta property="og:description" content="Hvad er et enzym, og hvad er et substrat? Følg reaktionen E + S → ES → EP → E + P trin for trin, både ved nedbrydning og opbygning. Biologi C.">
+<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P trin for trin, og undersøg, hvordan temperatur og pH påvirker et enzym: optimum og denaturering. Biologi C.">
 <meta property="og:image" content="https://smbi.dk/img/og-biologi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
       "name": "Enzymer",
       "url": "https://smbi.dk/biologi/enzymer.html",
       "inLanguage": "da-DK",
-      "description": "Hvad er et enzym, og hvad er et substrat? Følg reaktionen E + S → ES → EP → E + P trin for trin, både ved nedbrydning og opbygning.",
+      "description": "Følg reaktionen E + S → ES → EP → E + P trin for trin, og undersøg, hvordan temperatur og pH påvirker et enzym: optimum og denaturering.",
       "learningResourceType": "interaktiv simulering",
       "educationalLevel": "Gymnasialt niveau (stx, hf)",
       "isAccessibleForFree": true,
@@ -78,6 +78,10 @@
     <div class="rig-head">
       <h1>Enzymer</h1>
       <button type="button" class="btn-mini" id="btn-niveau" hidden>C-niveau · skift</button>
+      <div class="seg" id="delvalg" role="group" aria-label="Vælg emne" hidden>
+        <button type="button" class="btn-mini" data-del="reaktion" aria-pressed="true">Reaktionen</button>
+        <button type="button" class="btn-mini" data-del="forhold" aria-pressed="false">Temperatur og pH</button>
+      </div>
       <span class="spacer"></span>
       <div class="seg" id="reaktionsvalg" role="group" aria-label="Vælg reaktionstype" hidden>
         <button type="button" class="btn-mini" data-reaktion="ned" aria-pressed="true">Nedbrydning</button>
@@ -132,6 +136,57 @@
           <button type="button" class="btn-mini" id="btn-naeste">Næste ›</button>
         </div>
         <ol class="trin" id="trin" aria-label="Reaktionens fire trin"></ol>
+      </div>
+    </div>
+
+    <!-- C-niveau: temperatur og pH -->
+    <div class="c-niveau" id="c-forhold" hidden>
+      <aside class="ord">
+        <dl>
+          <div style="--f:#E8336D"><dt>Reaktionshastighed</dt>
+            <dd>Hvor mange substratmolekyler der omdannes pr. sekund.</dd></div>
+          <div style="--f:#FFB300"><dt>Optimum</dt>
+            <dd>Den temperatur eller <span class="enhed">pH</span>-værdi, hvor enzymet arbejder hurtigst.</dd></div>
+          <div style="--f:#C2CBC6"><dt>Denaturering</dt>
+            <dd>Proteinet mister sin rumlige form. Det aktive sted passer ikke længere, og det er som regel varigt.</dd></div>
+        </dl>
+        <p class="eksempel">Skru på skyderen, og find optimum. Hvad sker der, hvis du først går for højt og så tilbage?</p>
+        <p class="model">Forenklet model med rigeligt substrat. Den ser bort fra, at denaturering tager tid, og rigtige enzymer tåler ikke alle det samme.</p>
+      </aside>
+
+      <div class="forloeb">
+        <div class="valg">
+          <div class="seg" role="group" aria-label="Vælg hvad du vil ændre">
+            <button type="button" class="btn-mini" data-faktor="temp" aria-pressed="true">Temperatur</button>
+            <button type="button" class="btn-mini" data-faktor="ph" aria-pressed="false"><span class="enhed">pH</span></button>
+          </div>
+          <div class="seg" id="enzymvalg" role="group" aria-label="Vælg enzym">
+            <button type="button" class="btn-mini" data-enzym="pepsin" aria-pressed="false">Pepsin</button>
+            <button type="button" class="btn-mini" data-enzym="amylase" aria-pressed="true">Amylase</button>
+            <button type="button" class="btn-mini" data-enzym="trypsin" aria-pressed="false">Trypsin</button>
+          </div>
+          <span class="forholdet" id="f-forhold"></span>
+        </div>
+
+        <div class="felter">
+          <div class="molekyle">
+            <svg id="f-scene" viewBox="30 0 340 315" aria-hidden="true"></svg>
+            <svg id="f-molekyler" viewBox="45 110 3380 200" aria-hidden="true"></svg>
+            <p class="aflaesning"><span id="f-antal"></span> · hastighed <strong id="f-fart"></strong></p>
+          </div>
+          <svg id="graf" role="img" aria-label="Graf over reaktionshastigheden. Kurven tegnes, efterhånden som du flytter skyderen."></svg>
+        </div>
+
+        <div class="skyder">
+          <label for="skyder"><span id="skyder-navn">Temperatur</span> <strong id="skyder-vaerdi"></strong></label>
+          <input type="range" id="skyder">
+        </div>
+        <p class="tekst" id="f-tekst" aria-live="polite"></p>
+        <div class="styring">
+          <button type="button" class="btn-mini nyt skjult" id="btn-nyt">Nyt enzym</button>
+          <button type="button" class="btn-mini" id="btn-hele" aria-pressed="false">Vis hele kurven</button>
+          <button type="button" class="btn-mini" id="btn-pause" aria-pressed="false" aria-label="Pause figurens bevægelse">Pause</button>
+        </div>
       </div>
     </div>
   </section>

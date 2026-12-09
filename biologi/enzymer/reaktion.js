@@ -4,14 +4,28 @@
 
 const NS = 'http://www.w3.org/2000/svg';
 const BLAA = [79, 195, 247], LILLA = [169, 139, 236];
+const KORAL = [255, 106, 61], GRAA = [194, 203, 198];
+const bland = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',') + ')';
 
 // Substratets to halvdele passer præcis i lommen: den venstre er rund
 // forneden, den højre spids. Derfor passer kun det rigtige stof.
 const VENSTRE = 'M140,100 H200 V170 A30,30 0 0 1 140,170 Z';
 const HOEJRE  = 'M200,100 H260 V170 L230,200 L200,170 Z';
-const ENZYM   = 'M140,130 V170 A30,30 0 0 0 200,170 L230,200 L260,170 V130 ' +
+// De to former har de samme kommandoer, så den ene kan glide over i den
+// anden, når enzymet denaturerer.
+const ENZYM   = 'M140,130 L140,170 A30,30 0 0 0 200,170 L230,200 L260,170 L260,130 ' +
                 'C310,112 352,150 346,208 C340,276 276,302 200,302 ' +
                 'C118,302 54,272 54,208 C54,150 90,112 140,130 Z';
+const UDFOLDET = 'M104,156 L156,164 A55,28 0 0 0 190,148 L212,184 L300,150 L262,122 ' +
+                'C306,128 380,168 350,228 C322,268 318,240 258,288 ' +
+                'C190,312 106,300 60,248 C24,190 108,196 104,156 Z';
+const TAL = /-?\d+(\.\d+)?/g;
+const MAAL = UDFOLDET.match(TAL).map(Number);
+export function enzymform(skade){
+  let i = 0;
+  // afrundes uden decimalnul, for buens flag skal stå som 0 eller 1
+  return ENZYM.replace(TAL, n => Math.round((+n + (MAAL[i++] - n) * skade) * 10) / 10);
+}
 
 const TEKSTER = {
   ned: {
@@ -40,7 +54,7 @@ const FORMLER = ['E + S', 'ES', 'EP', 'E + P'];
 const klem = x => Math.max(0, Math.min(1, x));
 const blidt = x => { const k = klem(x); return k * k * (3 - 2 * k); };
 
-function ny(foraelder, tag, attr, tekst){
+export function ny(foraelder, tag, attr, tekst){
   const n = document.createElementNS(NS, tag);
   for (const k in attr) n.setAttribute(k, attr[k]);
   if (tekst !== undefined) n.textContent = tekst;
@@ -63,17 +77,19 @@ function tilstand(t, reaktion){
   };
 }
 
-/* Bygger en figur i et svg-element og giver en funktion, der flytter den */
-function figur(svg, medNavne){
+/* Bygger en figur i et svg-element og giver en funktion, der flytter den.
+   skade (0-1) folder enzymet ud, ryst forskyder det frie stof. */
+export function figur(svg, medNavne, tyk = medNavne ? 3 : 7){
   const g = ny(svg, 'g', medNavne ? { transform: 'translate(120 0)' } : {});
-  const streg = { stroke: '#17211F', 'stroke-width': medNavne ? 3 : 7, 'stroke-linejoin': 'round' };
-  ny(g, 'path', { d: ENZYM, fill: '#FF6A3D', ...streg });
+  const streg = { stroke: '#17211F', 'stroke-width': tyk, 'stroke-linejoin': 'round' };
+  const enzym = ny(g, 'path', { d: ENZYM, fill: '#FF6A3D', ...streg });
+  let sidsteSkade = 0;
   const v = ny(g, 'g', {}), h = ny(g, 'g', {});
   const vf = ny(v, 'path', { d: VENSTRE, ...streg });
   const hf = ny(h, 'path', { d: HOEJRE, ...streg });
   const binding = ny(g, 'rect', {
     x: 183, y: 126, width: 34, height: 14, rx: 7,
-    fill: '#FFF9EE', stroke: '#17211F', 'stroke-width': medNavne ? 3 : 6
+    fill: '#FFF9EE', stroke: '#17211F', 'stroke-width': medNavne ? 3 : Math.min(6, tyk)
   });
 
   let aktivt, stof;
@@ -86,14 +102,20 @@ function figur(svg, medNavne){
     stof = ny(g, 'text', { x: 334, class: 'navn' });
   }
 
-  return (t, reaktion) => {
+  return (t, reaktion, skade = 0, ryst = null) => {
     const s = tilstand(t, reaktion);
-    const farve = 'rgb(' + BLAA.map((b, i) => Math.round(b + (LILLA[i] - b) * s.produkt)).join(',') + ')';
-    v.setAttribute('transform', `translate(${-s.spredt} ${-s.loeft})`);
-    h.setAttribute('transform', `translate(${s.spredt} ${-s.loeft})`);
+    const farve = bland(BLAA, LILLA, s.produkt);
+    if (skade !== sidsteSkade){
+      sidsteSkade = skade;
+      enzym.setAttribute('d', enzymform(skade));
+      enzym.setAttribute('fill', bland(KORAL, GRAA, skade));
+    }
+    const dx = ryst ? ryst.x : 0, dy = ryst ? ryst.y : 0;
+    v.setAttribute('transform', `translate(${dx - s.spredt} ${dy - s.loeft})`);
+    h.setAttribute('transform', `translate(${dx + s.spredt} ${dy - s.loeft})`);
     vf.setAttribute('fill', farve);
     hf.setAttribute('fill', farve);
-    binding.setAttribute('transform', `translate(0 ${-s.loeft})`);
+    binding.setAttribute('transform', `translate(${dx} ${dy - s.loeft})`);
     // bindingen ses kun, når halvdelene hænger sammen
     binding.setAttribute('opacity', s.spredt > 2 ? 0 : s.binding);
     if (medNavne){

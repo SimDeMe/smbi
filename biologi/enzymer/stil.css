@@ -91,6 +91,48 @@ a{color:inherit}
 .trin button[aria-current="step"]{border-color:var(--ink);background:#FFEDF3;box-shadow:3px 3px 0 var(--ink)}
 .trin svg{display:block;width:100%;height:62px}
 
+/* ── Temperatur og pH ──────────────────────────────────── */
+.enhed{text-transform:none}
+.skjult{visibility:hidden}
+.model{margin-top:10px;font-size:.84rem;line-height:1.4;color:var(--slate)}
+.valg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:32px}
+.forholdet{margin-left:auto;font-size:.92rem;color:var(--slate)}
+.felter{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;margin-top:4px;
+  height:clamp(190px, calc(100svh - var(--over) + 6px), 380px)}
+.molekyle{display:flex;flex-direction:column;min-height:0}
+#f-scene{display:block;width:100%;flex:1;min-height:0}
+#f-molekyler{display:block;width:100%;max-width:300px;height:20px;flex:none;margin:2px auto}
+#f-molekyler path{stroke:var(--ink);stroke-width:14;stroke-linejoin:round}
+#f-molekyler .hel{fill:var(--coral)}
+#f-molekyler .skadet{fill:#C2CBC6}
+.aflaesning{text-align:center;font-family:var(--display);font-size:.88rem;font-weight:600;white-space:nowrap}
+.aflaesning strong{font-variant-numeric:tabular-nums;display:inline-block;min-width:3.2em;text-align:left}
+#graf{display:block;width:100%;height:100%;min-height:0}
+#graf .net{stroke:rgba(23,33,31,.12);stroke-width:1}
+#graf .akse{stroke:var(--ink);stroke-width:1.5}
+#graf .tik{font-family:var(--mono);font-size:11px;fill:var(--slate)}
+#graf .titel{font-family:var(--display);font-size:12px;font-weight:700;fill:var(--ink)}
+#graf .kurve{fill:none;stroke:var(--pink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#graf .anden{fill:none;stroke:#8A9C99;stroke-width:2;stroke-dasharray:6 4}
+#graf .optimum{stroke:#B07C00;stroke-width:2;stroke-dasharray:4 4}
+#graf .punkt{fill:var(--amber);stroke:var(--ink);stroke-width:2.5}
+#graf .friskt{fill:#fff;stroke:var(--pink);stroke-width:2.5}
+#graf .tab{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+.skyder{display:flex;align-items:center;gap:14px;margin-top:6px}
+.skyder label{font-family:var(--display);font-weight:700;font-size:.95rem;white-space:nowrap;min-width:9.6em}
+.skyder strong{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
+.skyder input{
+  -webkit-appearance:none;appearance:none;flex:1;min-width:0;height:34px;background:transparent;cursor:pointer;
+  --spor:linear-gradient(90deg,#4FC3F7,#5FB030,#FFB300,#FF6A3D,#E8336D);
+}
+.skyder input[data-faktor="ph"]{--spor:linear-gradient(90deg,#FF6A3D,#FFB300,#5FB030,#0E86C8,#7A4FD6)}
+.skyder input::-webkit-slider-runnable-track{height:12px;border-radius:8px;border:2px solid var(--ink);background:var(--spor)}
+.skyder input::-moz-range-track{height:8px;border-radius:8px;border:2px solid var(--ink);background:var(--spor)}
+.skyder input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.skyder input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+#c-forhold .styring{margin-bottom:0;flex-wrap:wrap}
+.btn-mini.nyt{background:var(--amber)}
+
 /* ── Bund ──────────────────────────────────────────────── */
 .foot{margin-top:34px;background:var(--ink);color:#FFF6E0;padding:26px 0 32px}
 .foot-in{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
@@ -106,11 +148,18 @@ a{color:inherit}
   .ord{order:2;border-right:none;border-top:2px solid var(--ink)}
   .scene{height:auto;aspect-ratio:640/310}
   .niveauer{grid-template-columns:1fr}
+  .felter{grid-template-columns:minmax(0,1fr);height:auto}
+  #f-scene{height:130px;flex:none}
+  #graf{height:230px}
+  .forholdet{margin-left:0}
+  #enzymvalg.skjult{display:none}
 }
 @media (max-width:560px){
   .wrap,.top-in,.foot-in{padding-left:12px;padding-right:12px}
   .trin li + li::before{font-size:.9rem;padding:0 1px}
   .trin svg{height:46px}
+  .skyder{flex-wrap:wrap;gap:0 14px}
+  .skyder input{flex-basis:100%}
 }
 
 /* navne inde i den store figur */

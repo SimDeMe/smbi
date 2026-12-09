@@ -84,7 +84,7 @@ bøgernes enzymafsnit eller i vejledningen.
 
 | Materiale | Indhold | Mærket |
 |---|---|---|
-| [Enzymer](../enzymer.html) | enzym, substrat, aktivt sted og E + S → ES → EP → E + P (under opbygning) | C |
+| [Enzymer](../enzymer.html) | enzym, substrat, aktivt sted, E + S → ES → EP → E + P samt temperatur og pH med kurver, optimum og denaturering | C |
 | [Enzymhastighed](../enzymhastighed.html) | temperatur, enzym- og substratkoncentration (ikke pH) | C på kortet, B på selve siden |
 | [Enzymkinetik](../enzymkinetik.html) | de fire faktorer, Michaelis-Menten, V<sub>max</sub>, K<sub>M</sub>, k<sub>cat</sub> | B |
 | [Byg biologi](../byg-biologi.html), enzymfiguren | aktivt center, kompetitiv og ikke-kompetitiv hæmning | |
