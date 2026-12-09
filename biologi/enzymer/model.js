@@ -32,13 +32,13 @@ const temperatur = {
 };
 
 // pH-optimum og de grænser, hvor enzymet går varigt i stykker
-function phKurve(id, navn, sted, opt, surGraense, basiskGraense){
+function phKurve(id, navn, sted, substrat, opt, surGraense, basiskGraense){
   const SIGMA = 1.3;
   const stykker = ph => Math.max(
     surGraense === null ? 0 : klem(surGraense + 0.5 - ph),
     basiskGraense === null ? 0 : klem(ph - basiskGraense + 0.5));
   return {
-    id, navn, sted, akse: 'pH',
+    id, navn, sted, substrat, akse: 'pH',
     min: 0, max: 13, trin: 0.1, tik: 1, start: 5,
     grund: ph => Math.exp(-((ph - opt) ** 2) / (2 * SIGMA * SIGMA)),
     nu: stykker,
@@ -50,9 +50,9 @@ function phKurve(id, navn, sted, opt, surGraense, basiskGraense){
 
 export const KURVER = {
   temp:    temperatur,
-  pepsin:  phKurve('pepsin',  'Pepsin',  'mavesækken',  2, null, 7),
-  amylase: phKurve('amylase', 'Amylase', 'spyttet',     7, 4, 11),
-  trypsin: phKurve('trypsin', 'Trypsin', 'tyndtarmen',  8, null, 11.5)
+  pepsin:  phKurve('pepsin',  'Pepsin',  'mavesækken', 'protein',  2, null, 7),
+  amylase: phKurve('amylase', 'Amylase', 'spyttet',    'stivelse', 7, 4, 11),
+  trypsin: phKurve('trypsin', 'Trypsin', 'tyndtarmen', 'protein',  8, null, 11.5)
 };
 
 // den højeste hastighed og hvor den ligger (optimum)

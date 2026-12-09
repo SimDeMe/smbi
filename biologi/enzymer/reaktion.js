@@ -31,11 +31,88 @@ const UDFOLDET = 'M104,156 L156,164 A55,28 0 0 0 190,148 L212,184 L300,150 L262,
                 'C306,128 380,168 350,228 C322,268 318,240 258,288 ' +
                 'C190,312 106,300 60,248 C24,190 108,196 104,156 Z';
 const TAL = /-?\d+(\.\d+)?/g;
-const MAAL = UDFOLDET.match(TAL).map(Number);
-export function enzymform(skade){
+
+/* ── Enzymer med hver sit substrat (fanen pH på C-niveau) ─────────────────
+   Lommen beskrives som en række punkter fra venstre til højre. Den udfoldede
+   lomme fås ved at lægge de samme punkter ud langs den udfoldede lomme fra
+   ENZYM/UDFOLDET, så alle formerne krøller sammen på samme måde. Kroppen
+   under lommen er den samme for alle. */
+const r1 = x => Math.round(x * 10) / 10;
+// punkter på en cirkelbue; vinkler i grader, 0 er til højre og 90 nedad
+const bue = (cx, cy, r, fra, til, n) => Array.from({ length: n + 1 }, (_, i) => {
+  const v = (fra + (til - fra) * i / n) * Math.PI / 180;
+  return [r1(cx + r * Math.cos(v)), r1(cy + r * Math.sin(v))];
+});
+const LOMME_UD = [[104, 156], [156, 164], [165, 165], [175, 163], [184, 157], [190, 148],
+                  [212, 184], [300, 150], [262, 122]];
+const KROP    = 'C310,112 352,150 346,208 C340,276 276,302 200,302 C118,302 54,272 54,208 C54,150 90,112';
+const KROP_UD = 'C306,128 380,168 350,228 C322,268 318,240 258,288 C190,312 106,300 60,248 C24,190 108,196';
+
+/* Lægger punkterne ud langs en anden linje med samme andel af længden */
+function langs(punkter, linje){
+  const laengder = l => l.reduce((a, p, i) => (a.push(i ? a[i - 1] + Math.hypot(p[0] - l[i - 1][0], p[1] - l[i - 1][1]) : 0), a), []);
+  const a = laengder(punkter), b = laengder(linje);
+  return a.map(s => {
+    const maal = s / a[a.length - 1] * b[b.length - 1];
+    let j = 1;
+    while (j < linje.length - 1 && b[j] < maal) j++;
+    const k = (maal - b[j - 1]) / ((b[j] - b[j - 1]) || 1);
+    return [0, 1].map(i => r1(linje[j - 1][i] + (linje[j][i] - linje[j - 1][i]) * k));
+  });
+}
+function enzymMedLomme(lomme){
+  const ud = langs(lomme, LOMME_UD);
+  const sti = (p, krop) => 'M' + p.map(q => q.join(',')).join(' L') + ' ' + krop + ' ' + p[0].join(',') + ' Z';
+  return { d: sti(lomme, KROP), maal: sti(ud, KROP_UD).match(TAL).map(Number) };
+}
+
+// Stivelse: to glukoseringe (sekskanter) i en kæde. Lommen har en takket bund.
+const ring = (cx, cy) => 'M' + [-90, -30, 30, 90, 150, 210]
+  .map(v => [r1(cx + 30 * Math.cos(v * Math.PI / 180)), r1(cy + 30 * Math.sin(v * Math.PI / 180))].join(','))
+  .join(' L') + ' Z';
+// Protein: to aminosyrer i en kæde. Den venstre har den sidegruppe, enzymet
+// kender: pepsin spalter helst ved en stor, klumpet sidegruppe (fx
+// phenylalanin), trypsin ved en lang med en ladning for enden (lysin, arginin).
+const PERLE = 27, PY = 132;          // aminosyrernes radius og midte
+const hoejrePerle = 'M202,132 A27,27 0 1 1 256,132 A27,27 0 1 1 202,132 Z';
+
+export const FORMER = {
+  laktose: {
+    d: ENZYM, maal: UDFOLDET.match(TAL).map(Number),
+    venstre: VENSTRE, hoejre: HOEJRE, farver: [STOF.galaktose, STOF.glukose],
+    binding: { x: 183, y: 126, w: 34 }
+  },
+  stivelse: {
+    ...enzymMedLomme([[144, 126], [144, 165], [170, 180], [196, 165], [200, 158],
+                      [204, 165], [230, 180], [256, 165], [256, 126]]),
+    venstre: ring(170, 150), hoejre: ring(230, 150), farver: [STOF.glukose, STOF.glukose],
+    binding: { x: 186, y: 143, w: 28 }, lagvis: true
+  },
+  pepsin: {
+    ...enzymMedLomme([[144, 124], ...bue(171, PY, PERLE, 180, 107.2, 5),
+                      ...bue(171, 186, 20, 246.4, -66.4, 12),
+                      ...bue(171, PY, PERLE, 72.8, 15, 3), [200, 141],
+                      ...bue(229, PY, PERLE, 165, 0, 6), [256, 124]]),
+    venstre: 'M163,157.8 A27,27 0 1 1 179,157.8 L179,167.7 A20,20 0 1 1 163,167.7 Z',
+    hoejre: hoejrePerle, farver: [STOF.aminosyre, STOF.aminosyre],
+    binding: { x: 188, y: 125, w: 24 }, lagvis: true
+  },
+  trypsin: {
+    ...enzymMedLomme([[144, 124], ...bue(171, PY, PERLE, 180, 102.8, 5),
+                      [165, 214], ...bue(171, 214, 6, 180, 0, 4), [177, 158.3],
+                      ...bue(171, PY, PERLE, 77.2, 15, 3), [200, 141],
+                      ...bue(229, PY, PERLE, 165, 0, 6), [256, 124]]),
+    venstre: 'M165,158.3 A27,27 0 1 1 177,158.3 L177,214 A6,6 0 0 1 165,214 Z',
+    hoejre: hoejrePerle, farver: [STOF.aminosyre, STOF.aminosyre],
+    binding: { x: 188, y: 125, w: 24 }, lagvis: true
+  }
+};
+
+export function enzymform(skade, form = 'laktose'){
+  const { d, maal } = FORMER[form];
   let i = 0;
   // afrundes uden decimalnul, for buens flag skal stå som 0 eller 1
-  return ENZYM.replace(TAL, n => Math.round((+n + (MAAL[i++] - n) * skade) * 10) / 10);
+  return d.replace(TAL, n => Math.round((+n + (maal[i++] - n) * skade) * 10) / 10);
 }
 
 const TEKSTER = {
@@ -74,13 +151,15 @@ export function ny(foraelder, tag, attr, tekst){
 }
 
 /* Hvor stofferne er på tidspunktet t */
-function tilstand(t, reaktion){
+function tilstand(t, reaktion, lagvis){
   const ned = reaktion === 'ned';
+  // i en dyb lomme løftes produkterne op, før de glider fra hinanden
+  const ud = lagvis && ned;
   return {
     // højden over lommen
-    loeft: t < 1 ? 95 * (1 - blidt(t)) : t > 2 ? 95 * blidt(t - 2) : 0,
+    loeft: t < 1 ? 95 * (1 - blidt(t)) : t > 2 ? 95 * blidt(ud ? (t - 2) / 0.5 : t - 2) : 0,
     // hvor langt de to halvdele er fra hinanden
-    spredt: ned ? 55 * blidt(t - 2) : 55 * (1 - blidt(t)),
+    spredt: ned ? 55 * blidt(ud ? (t - 2.45) / 0.55 : t - 2) : 55 * (1 - blidt(t)),
     // 1 når der er en kemisk binding mellem dem
     binding: ned ? 1 - klem((t - 1.3) / 0.4) : klem((t - 1.3) / 0.4)
   };
@@ -92,10 +171,10 @@ export function figur(svg, medNavne, tyk = medNavne ? 3 : 7){
   const g = ny(svg, 'g', medNavne ? { transform: 'translate(120 0)' } : {});
   const streg = { stroke: '#17211F', 'stroke-width': tyk, 'stroke-linejoin': 'round' };
   const enzym = ny(g, 'path', { d: ENZYM, fill: '#FF6A3D', ...streg });
-  let sidsteSkade = 0;
+  let sidsteSkade = 0, form = 'laktose';
   const v = ny(g, 'g', {}), h = ny(g, 'g', {});
-  ny(v, 'path', { d: VENSTRE, fill: STOF.galaktose, ...streg });
-  ny(h, 'path', { d: HOEJRE, fill: STOF.glukose, ...streg });
+  const vs = ny(v, 'path', { d: VENSTRE, fill: STOF.galaktose, ...streg });
+  const hs = ny(h, 'path', { d: HOEJRE, fill: STOF.glukose, ...streg });
   const binding = ny(g, 'rect', {
     x: 183, y: 126, width: 34, height: 14, rx: 7,
     fill: '#FFF9EE', stroke: '#17211F', 'stroke-width': medNavne ? 3 : Math.min(6, tyk)
@@ -112,10 +191,10 @@ export function figur(svg, medNavne, tyk = medNavne ? 3 : 7){
   }
 
   const tegn = (t, reaktion, skade = 0, ryst = null) => {
-    const s = tilstand(t, reaktion);
+    const s = tilstand(t, reaktion, FORMER[form].lagvis);
     if (skade !== sidsteSkade){
       sidsteSkade = skade;
-      enzym.setAttribute('d', enzymform(skade));
+      enzym.setAttribute('d', enzymform(skade, form));
       enzym.setAttribute('fill', bland(KORAL, GRAA, skade));
     }
     const dx = ryst ? ryst.x : 0, dy = ryst ? ryst.y : 0;
@@ -132,6 +211,18 @@ export function figur(svg, medNavne, tyk = medNavne ? 3 : 7){
     }
   };
   tegn.stof = [v, h];   // B-niveauet sætter ladninger på de to halvdele
+  // skifter til et andet enzym med sit eget substrat (se FORMER)
+  tegn.form = navn => {
+    if (navn === form) return;
+    form = navn;
+    const f = FORMER[navn];
+    vs.setAttribute('d', f.venstre); vs.setAttribute('fill', f.farver[0]);
+    hs.setAttribute('d', f.hoejre);  hs.setAttribute('fill', f.farver[1]);
+    binding.setAttribute('x', f.binding.x);
+    binding.setAttribute('y', f.binding.y);
+    binding.setAttribute('width', f.binding.w);
+    enzym.setAttribute('d', enzymform(sidsteSkade, navn));
+  };
   return tegn;
 }
 

@@ -31,6 +31,8 @@ export function startForhold(){
   let t = 0, tid = 0, sidste = null, billede = null;
 
   const kurve = () => KURVER[faktor === 'temp' ? 'temp' : enzym];
+  // hvert pH-enzym har sit eget substrat og sin egen lomme
+  const form = () => faktor === 'temp' ? 'laktose' : (enzym === 'amylase' ? 'stivelse' : enzym);
   const st = () => tilstande[kurve().id];
   const nuHastighed = () => hastighed(kurve(), st().x, st().lav, st().hoej);
 
@@ -84,7 +86,7 @@ export function startForhold(){
     const antal = Math.max(0, Math.round(10 * denatureret(k, s.x, s.lav, s.hoej) - 0.4));
     smaa.forEach((m, i) => {
       const skadet = i >= 10 - antal;
-      m.setAttribute('d', enzymform(skadet ? 1 : 0));
+      m.setAttribute('d', enzymform(skadet ? 1 : 0, form()));
       m.setAttribute('class', skadet ? 'skadet' : 'hel');
     });
     el('f-antal').textContent = antal + ' af 10 denatureret';
@@ -112,6 +114,7 @@ export function startForhold(){
       const frit = vis < 1 ? 1 - vis : vis - 2;
       ryst = { x: Math.sin(tid * fart) * udsving * frit, y: Math.cos(tid * fart * 1.3) * udsving * 0.5 * frit };
     }
+    tegnFigur.form(form());
     tegnFigur(vis, 'ned', skade, ryst);
   }
 
@@ -199,7 +202,7 @@ export function startForhold(){
     el('skyder-vaerdi').textContent = faktor === 'temp' ? vaerdi(k, s.x) : tal(k, s.x);
     el('f-forhold').textContent = faktor === 'temp'
       ? 'Et enzym fra mennesket, ved dets bedste pH'
-      : `${k.navn} fra ${k.sted}, ved 37 °C`;
+      : `${k.navn} fra ${k.sted} spalter ${k.substrat}, ved 37 °C`;
     el('f-fart').textContent = Math.round(v) + ' %';
     visMolekyler();
     const tekst = forklaring();
