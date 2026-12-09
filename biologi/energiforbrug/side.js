@@ -4,7 +4,7 @@
    ═══════════════════════════════════════════════════════════ */
 import {
   KCAL_TIL_KJ, REST_ID, REST_MET, TRIN, KATEGORIER, AKTIVITETER, AKT, DAGE, FORMLER,
-  bmrKcal, beregn, palTekst,
+  bmrKcal, beregn, palTekst, bmi, bmiTekst,
 } from './model.js';
 
 const el = (id) => document.getElementById(id);
@@ -148,6 +148,11 @@ function opdater() {
   const E = enh();
   document.querySelectorAll('.e-enh').forEach(n => { n.textContent = E; });
   el('enh-egen').textContent = `${E}/døgn`;
+
+  /* BMI */
+  const b = bmi(tilstand);
+  el('v-bmi').textContent = kommatal(b);
+  el('s-bmi').textContent = bmiTekst(b, tilstand.alder);
 
   /* tal */
   el('v-bmr').textContent = tal(r.bmr);

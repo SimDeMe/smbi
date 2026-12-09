@@ -107,6 +107,8 @@
             <span class="felt-raekke"><input type="number" id="inp-hoejde" min="100" max="220" step="1" inputmode="numeric"><span class="enh">cm</span></span></div>
           <div class="felt"><label for="inp-vaegt">Vægt</label>
             <span class="felt-raekke"><input type="number" id="inp-vaegt" min="25" max="200" step="0.5" inputmode="decimal"><span class="enh">kg</span></span></div>
+          <div class="felt bmi"><span>BMI <small id="s-bmi"></small></span>
+            <span class="felt-raekke"><output id="v-bmi" for="inp-hoejde inp-vaegt">–</output><span class="enh">kg/m²</span></span></div>
           <div class="person-bmr">
             <div class="felt"><label for="sel-formel">Basalstofskifte beregnes med</label>
               <select id="sel-formel">
@@ -191,6 +193,9 @@
           <i>Mifflin–St Jeor</i> (10·vægt + 6,25·højde − 5·alder + 5 for mænd / −161 for kvinder, i kcal/døgn med kg og cm)
           eller den <i>reviderede Harris–Benedict</i>. Begge er udviklet på voksne; for elever under 18 år er de kun et skøn.
           Hvis opgaven opgiver et basalstofskifte, kan du vælge »Jeg indtaster selv«.</li>
+        <li><b>BMI</b> (body mass index) = vægt / højde², med vægt i kg og højde i meter. Det indgår ikke i energiberegningen.
+          For voksne regnes under 18,5 som undervægt, 18,5–25 som normalvægt, 25–30 som overvægt og 30 eller derover som svær overvægt (WHO).
+          Under 18 år bruges grænser, der afhænger af alder og køn. BMI skelner ikke mellem muskler og fedt, så en muskuløs person kan få et højt BMI uden at have meget fedt.</li>
         <li><b>Aktiviteterne</b> har hver en <b>MET-værdi</b>: hvor mange gange basalstofskiftet aktiviteten koster pr. time.
           Én time med MET 6,8 koster altså 6,8 · basalstofskiftet/24. Værdierne er afrundede, typiske værdier i den størrelsesorden,
           som <i>Compendium of Physical Activities</i> (Ainsworth m.fl.) angiver. Den enkelte persons tempo og teknik betyder meget.

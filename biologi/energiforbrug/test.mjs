@@ -1,6 +1,6 @@
 // Test af beregningsmodellen mod håndregnede tal.   node biologi/energiforbrug/test.mjs
 import assert from 'node:assert/strict';
-import { bmrKcal, beregn, DAGE, AKTIVITETER, AKT, KCAL_TIL_KJ } from './model.js';
+import { bmrKcal, beregn, bmi, bmiTekst, DAGE, AKTIVITETER, AKT, KCAL_TIL_KJ } from './model.js';
 
 const næsten = (a, b, tol = 1e-6, tekst = '') => assert.ok(Math.abs(a - b) <= tol, `${tekst} ${a} ≠ ${b}`);
 
@@ -54,6 +54,12 @@ for (const [id, d] of Object.entries(DAGE)) {
 }
 // Alle aktiviteter har MET ≥ 1, så »udover basalstofskiftet« aldrig er negativt
 assert.ok(AKTIVITETER.every(a => a.met >= 1));
+// BMI: 60 kg / 1,68² m² = 21,26 → 21,3
+assert.equal(bmi({ hoejde: 168, vaegt: 60 }), 21.3);
+assert.equal(bmi({ hoejde: 180, vaegt: 81 }), 25);
+assert.deepEqual([18.4, 18.5, 24.9, 25, 29.9, 30].map(v => bmiTekst(v, 18)),
+  ['undervægt', 'normalvægt', 'normalvægt', 'overvægt', 'overvægt', 'svær overvægt']);
+assert.equal(bmiTekst(21.3, 17), 'andre grænser <18 år');
 // Enhed
 næsten(1000 * KCAL_TIL_KJ, 4184, 1e-9);
 console.log('energiforbrug/model.js: alle tests bestået');

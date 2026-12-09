@@ -97,6 +97,12 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bor
 .felt input[aria-invalid="true"]{border-color:var(--pink);background:#FFF0F5}
 .felt select{max-width:16em}
 #inp-egen{width:6.2em}
+.bmi small{font:500 .72rem var(--display);margin-left:3px;white-space:nowrap}
+.person{column-gap:12px}
+.felt input[type=number]{width:4em}
+.felt select{max-width:13.5em}
+.bmi .felt-raekke{height:34px}
+.bmi output{font-size:1.15rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 .person-bmr{margin-left:auto;display:flex;gap:8px 12px;align-items:flex-end;flex-wrap:wrap}
 .advarsel{flex-basis:100%;font-size:.85rem;color:#B0194A;font-weight:600;min-height:0}
 .advarsel:empty{display:none}

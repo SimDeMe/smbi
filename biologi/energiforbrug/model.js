@@ -42,6 +42,22 @@ export function bmrKcal({ formel, koen, alder, hoejde, vaegt, egenKcal }) {
   return FORMLER[formel].beregn({ koen, alder, hoejde, vaegt });
 }
 
+/* ── BMI ─────────────────────────────────────────────────── */
+/** Body mass index i kg/m², afrundet til én decimal. */
+export function bmi({ hoejde, vaegt }) {
+  const m = hoejde / 100;
+  return Math.round(vaegt / (m * m) * 10) / 10;
+}
+
+/** WHO's grænser for voksne. Under 18 år gælder alders- og kønsopdelte grænser. */
+export function bmiTekst(v, alder) {
+  if (alder < 18) return 'andre grænser <18 år';
+  if (v < 18.5) return 'undervægt';
+  if (v < 25) return 'normalvægt';
+  if (v < 30) return 'overvægt';
+  return 'svær overvægt';
+}
+
 /* ── Aktiviteter ─────────────────────────────────────────── */
 export const KATEGORIER = {
   soevn:     { navn: 'Søvn',                 farve: '#7A4FD6', tekst: '#fff' },
