@@ -1,10 +1,12 @@
 // Niveauvalg, faner og valg af egenskab og forældre. Det hele står efter # i
-// adressen, så en lærer kan linke direkte til fx
-// #niveau=c&del=skema&e=farvesyn&m=Aa&f=aY eller #niveau=c&del=stamtavler&o=cf
+// adressen, så en lærer kan linke direkte til fx #niveau=c&s=4 (fjerde trin
+// af begreberne), #niveau=c&del=skema&e=farvesyn&m=Aa&f=aY eller
+// #niveau=c&del=stamtavler&o=cf
 import { EGENSKABER, genoHTML } from './model.js';
 import { startForloeb } from './forloeb.js';
 import { startSkema } from './skema.js';
 import { startStamtavler } from './stamtavler.js';
+import { startBegreber } from './begreber.js';
 
 const el = id => document.getElementById(id);
 
@@ -27,7 +29,24 @@ const stamtavler = startStamtavler(id => {
   history.replaceState(null, '', '#' + p);
 });
 const TAVLE_START = stamtavler.hent();
-const DELE = ['forloeb', 'skema', 'stamtavler'];
+// begreberne: trinnet står som s= (1-9) i adressen
+const begreber = startBegreber({
+  naarTrin(i){
+    const p = laes();
+    if (i === 0) p.delete('s'); else p.set('s', i + 1);
+    history.replaceState(null, '', '#' + p);
+  },
+  // videre til nedarvningen med samme eksempel: albinisme
+  videre(){ location.hash = 'niveau=c&del=forloeb&e=albinisme'; }
+});
+const DELE = ['begreber', 'forloeb', 'skema', 'stamtavler'];
+
+/* Fanen: begreberne er den første. Ældre links til nedarvningen havde ingen
+   del=, men en egenskab eller forældre (e=, m=, f=). */
+function laesDel(p){
+  if (DELE.includes(p.get('del'))) return p.get('del');
+  return ['e', 'm', 'f'].some(n => p.has(n)) ? 'forloeb' : 'begreber';
+}
 
 function laesKryds(p){
   const egenskab = Object.hasOwn(EGENSKABER, p.get('e') || '') ? p.get('e') : 'blomst';
@@ -89,24 +108,29 @@ let vist = '';
 function visNiveau(){
   const p = laes();
   const c = p.get('niveau') === 'c';       // B og A er ikke bygget endnu
-  const del = !c ? null : DELE.includes(p.get('del')) ? p.get('del') : 'forloeb';
+  const del = c ? laesDel(p) : null;
   // stamtavlerne har egne familier: ingen forældre- og egenskabsvalg, og egen ordliste
   const stam = del === 'stamtavler';
+  // begreberne fylder hele bredden: ingen forældrevalg eller ordliste
+  const fuld = del === 'begreber';
+  el('c-niveau').classList.toggle('fuld', fuld);
+  el('del-begreber').hidden = !fuld;
   el('vaelg').hidden = c;
   el('c-niveau').hidden = !c;
   el('del-forloeb').hidden = del !== 'forloeb';
   el('del-skema').hidden = del !== 'skema';
   el('del-stamtavler').hidden = !stam;
-  el('valg-foraeldre').hidden = stam;
-  el('ord-kryds').hidden = stam;
+  el('valg-foraeldre').hidden = stam || fuld;
+  el('ord-kryds').hidden = stam || fuld;
   el('ord-stam').hidden = !stam;
   el('btn-niveau').hidden = !c;
   el('delvalg').hidden = !c;
-  el('egenskabsvalg').hidden = !c || stam;
+  el('egenskabsvalg').hidden = !c || stam || fuld;
   document.querySelectorAll('[data-del]').forEach(b =>
     b.setAttribute('aria-pressed', b.dataset.del === del ? 'true' : 'false'));
   if (del !== 'forloeb') forloeb.stop();
   if (stam) stamtavler.vis(p.get('o'));
+  if (fuld) begreber.vis(parseInt(p.get('s'), 10) - 1);
 
   const nyt = laesKryds(p), noegle = JSON.stringify(nyt);
   if (noegle !== vist){
@@ -118,8 +142,9 @@ function visNiveau(){
 
 document.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
   const p = laes();
-  if (b.dataset.del === 'forloeb') p.delete('del'); else p.set('del', b.dataset.del);
+  if (b.dataset.del === 'begreber') p.delete('del'); else p.set('del', b.dataset.del);
   p.delete('o');
+  p.delete('s');
   location.hash = p;
 }));
 document.querySelectorAll('button[data-egenskab]').forEach(b => b.addEventListener('click', () => {

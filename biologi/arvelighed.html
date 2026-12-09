@@ -75,7 +75,8 @@
       <h1>Arvelighed</h1>
       <button type="button" class="btn-mini" id="btn-niveau" hidden>C-niveau · skift</button>
       <div class="seg" id="delvalg" role="group" aria-label="Vælg emne" hidden>
-        <button type="button" class="btn-mini" data-del="forloeb" aria-pressed="true">Nedarvningen</button>
+        <button type="button" class="btn-mini" data-del="begreber" aria-pressed="true">Begreberne</button>
+        <button type="button" class="btn-mini" data-del="forloeb" aria-pressed="false">Nedarvningen</button>
         <button type="button" class="btn-mini" data-del="skema" aria-pressed="false">Krydsningsskema</button>
         <button type="button" class="btn-mini" data-del="stamtavler" aria-pressed="false">Stamtavler</button>
       </div>
@@ -121,6 +122,8 @@
       </div>
 
       <aside class="ord" id="ord-kryds">
+        <details class="ord-fold">
+        <summary>Begreberne</summary>
         <dl>
           <div style="--f:linear-gradient(90deg,#FFB300 50%,#fff 50%)">
             <dt>Gen og allel</dt>
@@ -139,6 +142,8 @@
             <dd>Dominant A: ét er nok. Recessiv a: der skal to til.</dd>
           </div>
         </dl>
+        <a class="igen" href="#niveau=c">Gennemgå dem trin for trin</a>
+        </details>
         <p class="eksempel" id="om"></p>
       </aside>
 
@@ -163,6 +168,39 @@
         </dl>
         <p class="model">Familierne er opfundet. En bærer er rask, men har allelen a. Personer, der kommer ind udefra (uden forældre i stamtavlen), regnes ikke for bærere.</p>
       </aside>
+
+      <div class="forloeb begreber" id="del-begreber" hidden>
+        <div class="bg-felt">
+          <svg class="bg-scene" id="bg-scene" viewBox="0 0 640 300" role="img" aria-labelledby="bg-titel bg-tekst"></svg>
+          <div class="bg-side">
+            <p class="bg-nr" id="bg-nr"></p>
+            <h2 class="bg-titel" id="bg-titel"></h2>
+            <p class="bg-tekst" id="bg-tekst" aria-live="polite"></p>
+            <div class="bg-valg skjult" id="bg-valg" inert>
+              <div class="foraelder mor">
+                <span class="hvem">Allel fra mor</span>
+                <div class="seg" role="group" aria-label="Allel fra mor">
+                  <button type="button" class="btn-mini geno" data-bg-allel="mor" data-a="A">A</button>
+                  <button type="button" class="btn-mini geno" data-bg-allel="mor" data-a="a">a</button>
+                </div>
+              </div>
+              <div class="foraelder far">
+                <span class="hvem">Allel fra far</span>
+                <div class="seg" role="group" aria-label="Allel fra far">
+                  <button type="button" class="btn-mini geno" data-bg-allel="far" data-a="A">A</button>
+                  <button type="button" class="btn-mini geno" data-bg-allel="far" data-a="a">a</button>
+                </div>
+              </div>
+            </div>
+            <p class="sr" id="bg-status" aria-live="polite"></p>
+          </div>
+        </div>
+        <nav class="bg-nav" aria-label="Begreberne trin for trin">
+          <button type="button" class="btn-mini" id="bg-forrige">‹ Forrige</button>
+          <ol class="bg-trin" id="bg-trin"></ol>
+          <button type="button" class="btn-mini stor" id="bg-naeste">Næste ›</button>
+        </nav>
+      </div>
 
       <div class="forloeb" id="del-forloeb">
         <svg class="scene" id="scene" viewBox="0 30 640 268" role="img" aria-labelledby="tekst"></svg>

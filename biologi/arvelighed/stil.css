@@ -93,6 +93,84 @@
 .btn-mini[data-nej]::before{content:'✕ ';content:'✕ ' / 'Passer ikke: '}
 .stam .tekst{min-height:4.05em;font-size:.98rem}   /* tre linjer: ingen hop mellem trinene */
 
+/* ── Begreberne ────────────────────────────────────────── */
+.arv.fuld{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:'hoved'}
+.begreber{--over-b:222px;padding-top:10px}   /* alt andet end figuren: topbjælke, hoved og trinlinjen */
+.bg-felt{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:8px 26px;align-items:center}
+.bg-scene{display:block;width:100%;height:clamp(230px, calc(100svh - var(--over-b)), 450px)}
+.bg-side{padding:4px 6px 4px 0}
+.bg-nr{font-family:var(--display);font-weight:700;font-size:.8rem;color:var(--slate)}
+.bg-titel{font-family:var(--display);font-variation-settings:'wdth' 112;font-weight:800;font-size:1.5rem;line-height:1.15;margin:1px 0 8px}
+.bg-tekst{font-size:1.04rem;line-height:1.45}
+.bg-tekst strong{font-family:var(--display);font-weight:800;background:#FFE7A3;padding:0 2px;border-radius:5px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.bg-valg{display:grid;gap:8px;margin-top:14px;padding-top:12px;border-top:2px dashed rgba(23,33,31,.3)}
+.bg-valg.skjult{visibility:hidden}
+.bg-valg .btn-mini.geno{font-size:1rem;min-width:2.6em}
+
+.bg-nav{display:flex;align-items:center;gap:10px;margin-top:8px;padding-top:10px;border-top:2px solid var(--ink)}
+.bg-nav .btn-mini{flex:none}
+.bg-nav .btn-mini:disabled{opacity:.4;cursor:default;transform:none;box-shadow:2px 2px 0 var(--ink)}
+.bg-trin{flex:1;display:flex;gap:5px;list-style:none;min-width:0}
+.bg-trin li{flex:1 1 0;min-width:0}
+.bg-trin button{width:100%;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 4px;
+  font-family:var(--display);font-weight:700;font-size:.76rem;color:var(--ink);cursor:pointer;
+  background:#fff;border:2px solid rgba(23,33,31,.22);border-radius:10px;white-space:nowrap;overflow:hidden}
+.bg-trin button:hover{border-color:var(--ink)}
+.bg-trin .nr{flex:none;display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;
+  border:1.5px solid var(--ink);font-size:.72rem;background:#fff}
+.bg-trin .navn{overflow:hidden;text-overflow:ellipsis}
+.bg-trin button.set .nr{background:#FBD3E1}
+.bg-trin button[aria-current="step"]{border-color:var(--ink);background:#FFEDF3;box-shadow:2px 2px 0 var(--ink)}
+.bg-trin button[aria-current="step"] .nr{background:var(--pink);color:#fff;border-color:var(--ink)}
+
+/* figuren: lagene glider og toner over i hinanden */
+.bg-scene .lag,.bg-scene .kr{transform-origin:0 0;transition:transform .95s cubic-bezier(.45,0,.2,1),opacity .6s ease}
+.bg-scene .lag.af{pointer-events:none}
+.bg-scene .krop,.bg-scene .locus rect{transition:fill .6s ease}
+.bg-scene path,.bg-scene g,.bg-scene text{transition:opacity .45s ease}
+.bg-scene.stille *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.bg-scene *{transition:none!important}}
+.bg-scene .navn{font-family:var(--display);font-weight:700;font-size:17px;fill:var(--ink)}
+.bg-scene .under{font-family:var(--display);font-weight:600;font-size:15px;fill:var(--ink)}
+.bg-scene .under.fed{font-weight:800;fill:var(--slate)}
+.bg-scene .lille{font-family:var(--display);font-weight:600;font-size:13px;fill:var(--slate)}
+.bg-scene .bg-allel{font-family:var(--display);font-weight:800;font-size:23px;fill:var(--ink);pointer-events:none}
+.bg-scene .bg-geno{font-family:var(--display);font-weight:800;font-size:84px;fill:var(--ink)}
+.bg-scene .bg-geno.lille-geno{font-size:30px}
+.bg-scene .bg-geno.mellem-geno{font-size:38px}
+.bg-scene .bg-pil{font-family:var(--display);font-weight:800;font-size:34px;fill:var(--ink)}
+.bg-scene .bg-pil.lille-pil{font-size:26px}
+.bg-scene .bg-spg{font-family:var(--display);font-weight:800;font-size:64px;fill:var(--slate)}
+.bg-scene .locus.klik{cursor:pointer}
+.bg-scene .locus.klik:hover rect{stroke-width:4}
+.bg-scene .locus:focus,.bg-scene .kort:focus{outline:none}
+.bg-scene .locus:focus-visible rect{stroke:var(--grape);stroke-width:5}
+.bg-scene .kort{cursor:pointer}
+.bg-scene .kort .ramme{fill:#fff;stroke:rgba(23,33,31,.35);stroke-width:2.5;stroke-dasharray:6 5}
+.bg-scene .kort .skygge{fill:var(--ink);opacity:0}
+.bg-scene .kort:hover .ramme{stroke:var(--ink)}
+.bg-scene .kort.valgt .ramme{fill:#FFEDF3;stroke:var(--ink);stroke-width:3;stroke-dasharray:none}
+.bg-scene .kort.valgt .skygge{opacity:1}
+.bg-scene .kort:focus-visible .ramme{stroke:var(--grape);stroke-width:4.5;stroke-dasharray:none}
+
+/* ordlisten i de andre faner er foldet sammen: den er gennemgået i begreberne */
+.ord-fold summary{cursor:pointer;font-family:var(--display);font-weight:800;font-size:.95rem;list-style-position:inside}
+.ord-fold[open] summary{margin-bottom:9px}
+.ord-fold .igen{display:inline-block;margin-top:9px;font-family:var(--display);font-weight:700;font-size:.84rem}
+.arv .ord-fold + .eksempel{margin-top:10px}
+
+@media (max-width:1000px){
+  .bg-trin .navn{display:none}
+  .bg-trin button[aria-current="step"] .navn{display:inline}
+  .bg-trin li:has([aria-current="step"]){flex:2.6 1 0}
+}
+@media (max-width:820px){
+  .bg-felt{grid-template-columns:minmax(0,1fr)}
+  .bg-scene{height:auto;aspect-ratio:640/300}
+  .bg-side{padding:0 4px}
+  .bg-titel{font-size:1.3rem}
+}
 @media (max-width:820px){
   .arv{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:'valg' 'hoved' 'ord'}
   .arv .foraeldre{border-right:none;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}

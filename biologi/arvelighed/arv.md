@@ -73,6 +73,7 @@ princippet sidder, før der kommer flere gener på. (Bekræftet af ejeren
 
 | Fane | Indhold | Status |
 |---|---|---|
+| Begreberne | ni korte trin med figur: celle og DNA, kromosomer, gener, kromosompar (diploid), alleler, genotype (homo- og heterozygot), fænotype (gen → enzym → melanin → udseende) og dominant/recessiv/bærer, som eleven selv finder ved at prøve de tre genotyper; eksemplet er albinisme (tyrosinase). Første fane, så eleven ikke møder en ordliste, men får begreberne ét ad gangen | bygget |
 | Nedarvningen | forældre → kønsceller → befrugtning → barn, trin for trin | bygget |
 | Krydsningsskema | skemaet, forventet fordeling og lodtrækning af mange børn | bygget |
 | Stamtavler | seks opfundne familier: find arvegangen (dominant, recessiv eller X-bunden recessiv) og sæt genotyper på de markerede personer | bygget |
