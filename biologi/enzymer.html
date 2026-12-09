@@ -82,6 +82,7 @@
         <button type="button" class="btn-mini" data-del="reaktion" aria-pressed="true">Reaktionen</button>
         <button type="button" class="btn-mini" data-del="forhold" aria-pressed="false">Temperatur og pH</button>
         <button type="button" class="btn-mini" data-del="brug" aria-pressed="false">Anvendelse</button>
+        <button type="button" class="btn-mini" data-del="quiz" aria-pressed="false">Quiz</button>
       </div>
       <span class="spacer"></span>
       <div class="seg" id="reaktionsvalg" role="group" aria-label="Vælg reaktionstype" hidden>
@@ -232,6 +233,22 @@
           <button type="button" class="btn-mini stor" data-ase="cellulase">Cellulase</button>
         </div>
         <p class="tekst" id="b-tekst" aria-live="polite"></p>
+      </div>
+    </div>
+    <!-- C-niveau: quiz -->
+    <div class="quiz" id="c-quiz" hidden>
+      <div class="q-top"><span id="q-nr"></span><ol id="q-prikker" aria-hidden="true"></ol></div>
+      <div id="q-spil">
+        <h2 id="q-spm" tabindex="-1"></h2>
+        <svg id="q-figur" role="img" hidden></svg>
+        <div class="q-svar" id="q-svar" role="group" aria-labelledby="q-spm"></div>
+        <p id="q-forklaring" aria-live="polite"></p>
+        <div class="styring"><button type="button" class="btn-mini stor" id="q-naeste">Næste ›</button></div>
+      </div>
+      <div id="q-slut" hidden>
+        <h2 id="q-point" tabindex="-1"></h2>
+        <ul id="q-emner"></ul>
+        <div class="styring"><button type="button" class="btn-mini stor" id="q-forfra">Prøv igen</button></div>
       </div>
     </div>
   </section>

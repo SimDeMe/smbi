@@ -4,6 +4,7 @@
 import { startForloeb } from './reaktion.js';
 import { startForhold } from './forhold.js';
 import { startAnvendelse } from './anvendelse.js';
+import { startQuiz } from './quiz.js';
 
 const el = id => document.getElementById(id);
 
@@ -25,15 +26,17 @@ function husk(navn, vaerdi){
 const forloeb = startForloeb(reaktion => husk('r', reaktion === 'op' ? 'op' : null));
 const forhold = startForhold(faktor => husk('f', faktor === 'ph' ? 'ph' : null));
 const brug = startAnvendelse(opgave => husk('o', opgave === 'broed' ? null : opgave));
+startQuiz();
 
 function visNiveau(){
   const p = laes();
   const c = p.get('niveau') === 'c';       // B og A er ikke bygget endnu
-  const del = !c ? null : ['forhold', 'brug'].includes(p.get('del')) ? p.get('del') : 'reaktion';
+  const del = !c ? null : ['forhold', 'brug', 'quiz'].includes(p.get('del')) ? p.get('del') : 'reaktion';
   el('vaelg').hidden = c;
   el('c-niveau').hidden = del !== 'reaktion';
   el('c-forhold').hidden = del !== 'forhold';
   el('c-brug').hidden = del !== 'brug';
+  el('c-quiz').hidden = del !== 'quiz';
   el('btn-niveau').hidden = !c;
   el('delvalg').hidden = !c;
   el('reaktionsvalg').hidden = del !== 'reaktion';
