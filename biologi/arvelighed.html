@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arvelighed — smbi.dk</title>
-<meta name="description" content="Hvordan nedarves egenskaber? Følg allelerne fra forældre til barn, udfyld krydsningsskemaet, og se, hvorfor 3:1 er en sandsynlighed. Biologi C.">
+<meta name="description" content="Hvordan nedarves egenskaber? Følg allelerne fra forældre til barn, udfyld krydsningsskemaet, find arvegangen i stamtavler, og se, hvorfor 3:1 er en sandsynlighed. Biologi C.">
 <link rel="canonical" href="https://smbi.dk/biologi/arvelighed.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="smbi.dk">
 <meta property="og:locale" content="da_DK">
 <meta property="og:title" content="Arvelighed — smbi.dk">
-<meta property="og:description" content="Hvordan nedarves egenskaber? Alleler, genotype, fænotype og krydsningsskema til biologi C.">
+<meta property="og:description" content="Hvordan nedarves egenskaber? Alleler, genotype, fænotype, krydsningsskema og stamtavler til biologi C.">
 <meta property="og:url" content="https://smbi.dk/biologi/arvelighed.html">
 <meta property="og:image" content="https://smbi.dk/img/og-biologi.png">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
       "@type": "LearningResource",
       "name": "Arvelighed",
       "url": "https://smbi.dk/biologi/arvelighed.html",
-      "description": "Interaktiv simulering af nedarvning: alleler, genotype, fænotype og krydsningsskema.",
+      "description": "Interaktiv simulering af nedarvning: alleler, genotype, fænotype, krydsningsskema og stamtavler.",
       "inLanguage": "da-DK",
       "learningResourceType": "interaktiv simulering",
       "educationalLevel": "Gymnasialt niveau (stx, hf)",
@@ -77,6 +77,7 @@
       <div class="seg" id="delvalg" role="group" aria-label="Vælg emne" hidden>
         <button type="button" class="btn-mini" data-del="forloeb" aria-pressed="true">Nedarvningen</button>
         <button type="button" class="btn-mini" data-del="skema" aria-pressed="false">Krydsningsskema</button>
+        <button type="button" class="btn-mini" data-del="stamtavler" aria-pressed="false">Stamtavler</button>
       </div>
       <span class="spacer"></span>
       <div class="seg" id="egenskabsvalg" role="group" aria-label="Vælg egenskab" hidden>
@@ -92,7 +93,7 @@
         <button type="button" class="niveau" data-niveau="c">
           <span class="bogstav">C</span>
           <strong>Hvilke børn kan de få?</strong>
-          <span>Alleler, genotype, fænotype og krydsningsskema.</span>
+          <span>Alleler, genotype, fænotype, krydsningsskema og stamtavler.</span>
         </button>
         <button type="button" class="niveau" disabled>
           <span class="bogstav">B</span>
@@ -108,7 +109,7 @@
     </div>
 
     <div class="arv" id="c-niveau" hidden>
-      <div class="foraeldre">
+      <div class="foraeldre" id="valg-foraeldre">
         <div class="foraelder mor" id="valg-mor">
           <span class="hvem">Mor</span>
           <div class="seg" role="group" aria-label="Mors genotype"></div>
@@ -119,7 +120,7 @@
         </div>
       </div>
 
-      <aside class="ord">
+      <aside class="ord" id="ord-kryds">
         <dl>
           <div style="--f:linear-gradient(90deg,#FFB300 50%,#fff 50%)">
             <dt>Gen og allel</dt>
@@ -139,6 +140,28 @@
           </div>
         </dl>
         <p class="eksempel" id="om"></p>
+      </aside>
+
+      <aside class="ord" id="ord-stam" hidden>
+        <dl>
+          <div style="--f:#17211F">
+            <dt>Stamtavle</dt>
+            <dd>Cirkel er en kvinde, firkant en mand. Fyldt har egenskaben.</dd>
+          </div>
+          <div style="--f:#FFB300">
+            <dt>Dominant</dt>
+            <dd>Ét A er nok. Et barn med egenskaben har en forælder med den.</dd>
+          </div>
+          <div style="--f:#9B4FC9">
+            <dt>Recessiv</dt>
+            <dd>Der skal to a til, og genet sidder ikke på X. To forældre uden egenskaben kan få et barn med den, hvis begge er bærere.</dd>
+          </div>
+          <div style="--f:#8FD0F2">
+            <dt>X-bunden recessiv</dt>
+            <dd>Genet sidder på X. En mand har kun ét X og rammes oftere end en kvinde.</dd>
+          </div>
+        </dl>
+        <p class="model">Familierne er opfundet. En bærer er rask, men har allelen a. Personer, der kommer ind udefra (uden forældre i stamtavlen), regnes ikke for bærere.</p>
       </aside>
 
       <div class="forloeb" id="del-forloeb">
@@ -168,6 +191,19 @@
         </div>
         <p class="tekst" id="s-tekst" aria-live="polite"></p>
         <div class="s-flok" id="s-flok"></div>
+      </div>
+
+      <div class="forloeb stam" id="del-stamtavler" hidden>
+        <div class="opgaver">
+          <div class="raekke" role="group" aria-labelledby="t-familie" id="t-opgaver">
+            <span class="gruppe" id="t-familie">Familie</span>
+          </div>
+        </div>
+        <p class="spoergsmaal" id="t-spm"></p>
+        <svg id="t-fig" role="group" aria-describedby="t-beskriv" viewBox="0 0 400 232"></svg>
+        <p class="sr" id="t-beskriv"></p>
+        <div class="styring t-styring" id="t-styring" role="group"></div>
+        <p class="tekst" id="t-tekst" aria-live="polite"></p>
       </div>
     </div>
   </section>

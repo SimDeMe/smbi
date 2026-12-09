@@ -1,9 +1,10 @@
 // Niveauvalg, faner og valg af egenskab og forældre. Det hele står efter # i
 // adressen, så en lærer kan linke direkte til fx
-// #niveau=c&del=skema&e=farvesyn&m=Aa&f=aY
+// #niveau=c&del=skema&e=farvesyn&m=Aa&f=aY eller #niveau=c&del=stamtavler&o=cf
 import { EGENSKABER, genoHTML } from './model.js';
 import { startForloeb } from './forloeb.js';
 import { startSkema } from './skema.js';
+import { startStamtavler } from './stamtavler.js';
 
 const el = id => document.getElementById(id);
 
@@ -19,6 +20,14 @@ const laes = () => new URLSearchParams(location.hash.slice(1));
 const kryds = { egenskab: 'blomst', mor: 'Aa', far: 'Aa' };
 const forloeb = startForloeb(() => ({ ...kryds }));
 const skema = startSkema(() => ({ ...kryds }));
+// fanen med stamtavler: hvilken familie, der er valgt, står som o= i adressen
+const stamtavler = startStamtavler(id => {
+  const p = laes();
+  if (id === TAVLE_START) p.delete('o'); else p.set('o', id);
+  history.replaceState(null, '', '#' + p);
+});
+const TAVLE_START = stamtavler.hent();
+const DELE = ['forloeb', 'skema', 'stamtavler'];
 
 function laesKryds(p){
   const egenskab = Object.hasOwn(EGENSKABER, p.get('e') || '') ? p.get('e') : 'blomst';
@@ -80,17 +89,24 @@ let vist = '';
 function visNiveau(){
   const p = laes();
   const c = p.get('niveau') === 'c';       // B og A er ikke bygget endnu
-  const del = !c ? null : p.get('del') === 'skema' ? 'skema' : 'forloeb';
+  const del = !c ? null : DELE.includes(p.get('del')) ? p.get('del') : 'forloeb';
+  // stamtavlerne har egne familier: ingen forældre- og egenskabsvalg, og egen ordliste
+  const stam = del === 'stamtavler';
   el('vaelg').hidden = c;
   el('c-niveau').hidden = !c;
   el('del-forloeb').hidden = del !== 'forloeb';
   el('del-skema').hidden = del !== 'skema';
+  el('del-stamtavler').hidden = !stam;
+  el('valg-foraeldre').hidden = stam;
+  el('ord-kryds').hidden = stam;
+  el('ord-stam').hidden = !stam;
   el('btn-niveau').hidden = !c;
   el('delvalg').hidden = !c;
-  el('egenskabsvalg').hidden = !c;
+  el('egenskabsvalg').hidden = !c || stam;
   document.querySelectorAll('[data-del]').forEach(b =>
     b.setAttribute('aria-pressed', b.dataset.del === del ? 'true' : 'false'));
   if (del !== 'forloeb') forloeb.stop();
+  if (stam) stamtavler.vis(p.get('o'));
 
   const nyt = laesKryds(p), noegle = JSON.stringify(nyt);
   if (noegle !== vist){
@@ -102,7 +118,8 @@ function visNiveau(){
 
 document.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
   const p = laes();
-  if (b.dataset.del === 'skema') p.set('del', 'skema'); else p.delete('del');
+  if (b.dataset.del === 'forloeb') p.delete('del'); else p.set('del', b.dataset.del);
+  p.delete('o');
   location.hash = p;
 }));
 document.querySelectorAll('button[data-egenskab]').forEach(b => b.addEventListener('click', () => {

@@ -74,10 +74,25 @@ princippet sidder, før der kommer flere gener på.
 |---|---|---|
 | Nedarvningen | forældre → kønsceller → befrugtning → barn, trin for trin | bygget |
 | Krydsningsskema | skemaet, forventet fordeling og lodtrækning af mange børn | bygget |
-| Stamtavler | find arvegangen: dominant, recessiv eller X-bunden | mangler |
+| Stamtavler | seks opfundne familier: find arvegangen (dominant, recessiv eller X-bunden recessiv) og sæt genotyper på de markerede personer | bygget |
 | Blodtyper | tre alleler og codominans; hører sammen med øvelsen om blodtyper | mangler |
 | Arv og miljø | tvillinger, og at generne sjældent afgør det alene | mangler |
 | Quiz | spørgsmål til alle faner | mangler |
+
+**Stamtavler: forudsætninger.** Familierne er opfundet, men egenskaberne er
+virkelige: albinisme, cystisk fibrose, rødgrøn farveblindhed, hæmofili A og
+nogle former for ekstra og korte fingre. Hver stamtavle følger kun én af de tre
+arvegange. `værktøj/stamtavler-test.mjs` viser det ved at gennemgå alle mulige
+genotyper, og `værktøj/stamtavler-browser.mjs` kører fanen igennem i
+laptopstørrelserne. Personer, der kommer ind udefra (anden generation eller
+senere og uden forældre i stamtavlen), regnes ikke for bærere af den sjældne
+allel. Uden den antagelse kan X-bunden recessiv ikke skilles fra autosomal
+recessiv, for en stamtavle, der passer til den første, passer altid også til
+den anden. Det bruger farveblindhed, hæmofili og korte fingre til at udelukke
+autosomal recessiv; de tre andre familier udelukker de forkerte arvegange uden
+antagelsen. De personer, eleven skal sætte genotype på, har kun én mulig
+genotype, også uden antagelsen. Bærerprikken vises først, når eleven selv har
+sat personens genotype, for den ville ellers røbe, at egenskaben er recessiv.
 
 Kønsbunden arv er ikke en fane for sig: rødgrøn farveblindhed er et af
 eksemplerne i de to første faner, ved siden af blomsterfarve og albinisme.
@@ -115,11 +130,12 @@ eksemplerne i de to første faner, ved siden af blomsterfarve og albinisme.
 
 | Materiale | Indhold | Niveau |
 |---|---|---|
-| [Arvelighed](../arvelighed.html) | ét gen: kønsceller, befrugtning, krydsningsskema; blomsterfarve, albinisme og farvesyn | C (alfa) |
+| [Arvelighed](../arvelighed.html) | ét gen: kønsceller, befrugtning, krydsningsskema og stamtavler; blomsterfarve, albinisme og farvesyn | C (alfa) |
 | [Mitose](../mitose.html) | homologe kromosomer og alleler nævnes; meiosen vises ikke | |
 | Øvelsen [Blodtypebestemmelse](../../Øvelser/Biologi/blodtypebestemmelse/blodtypebestemmelse.html) | ABO-genotyper, codominans og rhesus | |
 
-**Huller:** meiose, stamtavler, to gener og populationsgenetik.
+**Huller:** meiose, to gener og populationsgenetik. Stamtavlerne mangler sandsynlighed ud fra
+stamtavlen (fx at en rask søster til et sygt barn er bærer med 2/3).
 
 ## Kilder
 

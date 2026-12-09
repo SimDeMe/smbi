@@ -21,7 +21,7 @@ const blidt = x => { const k = klem(x); return k * k * (3 - 2 * k); };
 const mellem = (a, b, k) => a + (b - a) * k;
 
 /* genotypen i en svg-tekst; på X skrives allelen hævet */
-function genoSVG(tekst, g, x, fs){
+export function genoSVG(tekst, g, x, fs){
   let tilbage = 0;
   for (const a of g){
     const paaX = x && a !== 'Y';
@@ -52,6 +52,15 @@ function kromosom(g, ophav, allel, x){
   if (x) ny(g, 'text', { y: 30, class: 'allel lille', 'text-anchor': 'middle' }, 'X');
 }
 
+/* stamtavlens tegn: cirkel = kvinde, firkant = mand, fyldt = har egenskaben,
+   prik = bærer. Ca. 44 × 44 med centrum i (0,0). */
+export function stamtegn(g, mand, fyldt, baerer){
+  const fyld = fyldt ? BLAEK : '#FFFFFF';
+  if (mand) ny(g, 'rect', { x: -18, y: -18, width: 36, height: 36, fill: fyld, ...STREG });
+  else ny(g, 'circle', { r: 20, fill: fyld, ...STREG });
+  if (baerer) ny(g, 'circle', { r: 6, fill: BLAEK });
+}
+
 /* symbolet for en fænotype, ca. 44 × 44 med centrum i (0,0) */
 export function ikon(g, egenskab, geno){
   const f = faenotype(egenskab, geno);
@@ -66,11 +75,7 @@ export function ikon(g, egenskab, geno){
     ny(g, 'circle', { cy: -6, r: 14, fill: f.rec ? '#FDEDE8' : '#C98F62', ...STREG });
     ny(g, 'path', { d: 'M-15,-3 C-19,-27 19,-27 15,-3 C11,-12 4,-10 -2,-15 C-5,-9 -10,-9 -15,-3 Z', fill: f.rec ? '#FFFFFF' : '#4A2E1C', ...STREG });
   } else {
-    // stamtavlens tegn: cirkel = pige, firkant = dreng, prik = bærer
-    const fyld = f.rec ? BLAEK : '#FFFFFF';
-    if (f.koen === 'dreng') ny(g, 'rect', { x: -18, y: -18, width: 36, height: 36, fill: fyld, ...STREG });
-    else ny(g, 'circle', { r: 20, fill: fyld, ...STREG });
-    if (f.baerer) ny(g, 'circle', { r: 6, fill: BLAEK });
+    stamtegn(g, f.koen === 'dreng', f.rec, f.baerer);
   }
 }
 

@@ -68,12 +68,38 @@
   font-family:var(--display);font-weight:700;font-size:.86rem}
 .s-flok .ikon{width:34px;height:34px}
 
+/* ── Stamtavler ────────────────────────────────────────── */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stam{--over-t:340px}   /* alt andet end figuren: topbjælke, hoved, familier, spørgsmål, knapper og tekst */
+.stam .spoergsmaal{margin-top:6px;min-height:1.4em}
+#t-fig{display:block;width:100%;height:clamp(190px, calc(100svh - var(--over-t)), 400px)}
+#t-fig .linjer path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+#t-fig .gen{font-family:var(--display);font-weight:800;font-size:17px;fill:var(--slate)}
+#t-fig .id{font-family:var(--display);font-weight:700;font-size:13px;fill:var(--slate)}
+#t-fig .g-geno{font-family:var(--display);font-weight:800;font-size:15px;fill:var(--ink)}
+#t-fig .g-geno tspan{font-family:inherit;font-weight:inherit}
+#t-fig .person .klik{fill:transparent}
+#t-fig .person.radio{cursor:pointer}
+#t-fig .person .mark{fill:none;stroke:var(--grape);stroke-width:2.5;stroke-dasharray:5 4}
+#t-fig .person.valgt .mark{fill:rgba(122,79,214,.14);stroke-width:3.5;stroke-dasharray:none}
+#t-fig .person .vis{fill:rgba(255,179,0,.4);stroke:var(--amber);stroke-width:3}
+#t-fig .person .fokus{fill:none;stroke:var(--grape);stroke-width:3.5;opacity:0}
+#t-fig .person:focus{outline:none}
+#t-fig .person:focus-visible .fokus{opacity:1}
+.t-styring{min-height:36px;align-items:center;flex-wrap:wrap}
+.t-hvem{font-family:var(--display);font-weight:800;font-size:1.05rem;margin-right:2px}
+.t-styring .btn-mini.geno{font-size:1rem;padding:5px 16px;min-width:4.2em}
+.t-styring .btn-mini.geno sup{font-size:.68em;line-height:0}
+.btn-mini[data-nej]::before{content:'✕ ';content:'✕ ' / 'Passer ikke: '}
+.stam .tekst{min-height:4.05em;font-size:.98rem}   /* tre linjer: ingen hop mellem trinene */
+
 @media (max-width:820px){
   .arv{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:'valg' 'hoved' 'ord'}
   .arv .foraeldre{border-right:none;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
   .arv .ord{order:0;border-right:none}
   .foraelder{justify-content:flex-start}
   .scene{aspect-ratio:640/268}
+  #t-fig{height:clamp(190px, 52vw, 300px)}
 }
 @media (max-width:560px){
   .s-tabel td button{width:84px}
