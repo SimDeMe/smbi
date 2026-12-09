@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enzymer — smbi.dk</title>
-<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C.">
+<meta name="description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur og pH på B.">
 <!-- Deling, ikoner og kanonisk adresse -->
 <link rel="canonical" href="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="da_DK">
 <meta property="og:url" content="https://smbi.dk/biologi/enzymer.html">
 <meta property="og:title" content="Enzymer">
-<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C.">
+<meta property="og:description" content="Følg reaktionen E + S → ES → EP → E + P, undersøg temperatur og pH, og vælg det rette enzym til opgaver i kroppen og i industrien. Biologi C, og temperatur og pH på B.">
 <meta property="og:image" content="https://smbi.dk/img/og-biologi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -102,10 +102,10 @@
           <span>Opbygning og funktion.</span>
         </button>
         <a class="btn-mini ark" href="enzymer/arbejdsark.html" target="_blank" rel="noopener">Arbejdsark til print</a>
-        <button type="button" class="niveau" disabled>
+        <button type="button" class="niveau" data-niveau="b">
           <span class="bogstav">B</span>
           <strong>Hvorfor virker det, som det gør?</strong>
-          <span>Kommer senere.</span>
+          <span>Temperatur og <span class="enhed">pH</span>. Flere dele kommer.</span>
         </button>
         <button type="button" class="niveau" disabled>
           <span class="bogstav">A</span>
@@ -171,11 +171,11 @@
 
         <div class="felter">
           <div class="molekyle">
-            <svg id="f-scene" viewBox="30 0 340 315" aria-hidden="true"></svg>
-            <svg id="f-molekyler" viewBox="45 110 3380 200" aria-hidden="true"></svg>
+            <svg class="f-scene" id="f-scene" viewBox="30 0 340 315" aria-hidden="true"></svg>
+            <svg class="f-molekyler" id="f-molekyler" viewBox="45 110 3380 200" aria-hidden="true"></svg>
             <p class="aflaesning"><span id="f-antal"></span> · hastighed <strong id="f-fart"></strong></p>
           </div>
-          <svg id="graf" role="img" aria-label="Graf over reaktionshastigheden. Kurven tegnes, efterhånden som du flytter skyderen."></svg>
+          <svg class="graf" id="graf" role="img" aria-label="Graf over reaktionshastigheden. Kurven tegnes, efterhånden som du flytter skyderen."></svg>
         </div>
 
         <div class="skyder">
@@ -190,6 +190,77 @@
         </div>
       </div>
     </div>
+    <!-- B-niveau: temperatur og pH med forklaringen bag kurverne -->
+    <div class="c-niveau" id="b-forhold" hidden>
+      <aside class="ord">
+        <dl data-kun="temp">
+          <div style="--f:#FFB300"><dt>Aktiveringsenergi</dt>
+            <dd>Den energi, et sammenstød skal have, før reaktionen sker. Enzymet sænker den, men fjerner den ikke.</dd></div>
+          <div style="--f:#FF6A3D"><dt>Tertiærstruktur</dt>
+            <dd>Proteinets rumlige foldning. Den holdes af mange svage bindinger, bl.a. hydrogenbindinger og ionbindinger.</dd></div>
+          <div style="--f:#C2CBC6"><dt>Denaturering</dt>
+            <dd>Bindingerne brydes, og foldningen går tabt. Det aktive sted er en del af foldningen.</dd></div>
+        </dl>
+        <dl data-kun="ph">
+          <div style="--f:#4FC3F7"><dt><span><span class="enhed">pH</span> og H⁺</span></dt>
+            <dd>Lav <span class="enhed">pH</span> betyder mange H⁺ i væsken, høj <span class="enhed">pH</span> få.</dd></div>
+          <div style="--f:#FFF9EE"><dt>Sidegrupper</dt>
+            <dd>Nogle aminosyrers sidegrupper kan optage eller afgive H⁺. Derved får eller mister de en ladning.</dd></div>
+          <div style="--f:#FF6A3D"><dt>Ionbinding</dt>
+            <dd>Tiltrækning mellem en positiv og en negativ ladning. Den holder både på substratet og på foldningen.</dd></div>
+        </dl>
+        <p class="eksempel" data-kun="temp">Gæt først: hvor ligger optimum, hvis forsøget varer 60 minutter i stedet for 1? Undersøg det, og forklar forskellen.</p>
+        <p class="eksempel" data-kun="ph">Find en <span class="enhed">pH</span>, hvor hastigheden er lav, selv om enzymet har formen. Find så en, hvor formen også er tabt. Hvad er forskellen?</p>
+        <p class="model" data-kun="temp">Forenklet model med rigeligt substrat. Tallene viser princippet og er ikke målinger. 100 % er den højeste hastighed i et forsøg på 1 minut.</p>
+        <p class="model" data-kun="ph">Forenklet model: et rigtigt aktivt sted har flere sidegrupper, og hvilke det er, afhænger af enzymet.</p>
+      </aside>
+
+      <div class="forloeb">
+        <div class="valg">
+          <div class="seg varighed" role="group" aria-labelledby="bf-varer" data-kun="temp">
+            <span class="gruppe" id="bf-varer">Forsøget varer</span>
+            <button type="button" class="btn-mini" data-minutter="1" aria-pressed="false">1 min</button>
+            <button type="button" class="btn-mini" data-minutter="10" aria-pressed="true">10 min</button>
+            <button type="button" class="btn-mini" data-minutter="60" aria-pressed="false">60 min</button>
+          </div>
+          <div class="seg" role="group" aria-label="Vælg enzym" data-kun="ph">
+            <button type="button" class="btn-mini" data-benzym="pepsin" aria-pressed="false">Pepsin</button>
+            <button type="button" class="btn-mini" data-benzym="amylase" aria-pressed="true">Amylase</button>
+            <button type="button" class="btn-mini" data-benzym="trypsin" aria-pressed="false">Trypsin</button>
+          </div>
+          <span class="forholdet" id="bf-forhold"></span>
+        </div>
+
+        <div class="felter">
+          <div class="molekyle">
+            <svg class="f-scene" id="bf-scene" viewBox="30 0 340 315" aria-hidden="true"></svg>
+            <svg class="f-molekyler" id="bf-molekyler" viewBox="45 110 3380 200" aria-hidden="true"></svg>
+            <p class="aflaesning" id="bf-antal"></p>
+          </div>
+          <svg class="graf" id="bf-graf" role="img" aria-label="Graf med de to årsager og reaktionshastigheden. Kurverne tegnes, efterhånden som du flytter skyderen."></svg>
+        </div>
+
+        <p class="regnestykke">
+          <span class="led l-uden"><span data-kun="temp">Hvis alle holdt formen</span><span data-kun="ph">Rigtig ladning</span> <strong id="bf-uden"></strong></span>
+          <span aria-label="gange">×</span>
+          <span class="led l-form">Andel med formen <strong id="bf-form"></strong></span>
+          <span aria-label="er lig med">=</span>
+          <span class="led l-fart">Hastighed <strong id="bf-fart"></strong></span>
+        </p>
+
+        <div class="skyder">
+          <label for="bf-skyder"><span id="bf-skyder-navn">Temperatur</span> <strong id="bf-skyder-vaerdi"></strong></label>
+          <input type="range" id="bf-skyder">
+        </div>
+        <p class="tekst" id="bf-tekst" aria-live="polite"></p>
+        <div class="styring">
+          <button type="button" class="btn-mini" id="bf-hele" aria-pressed="false">Vis hele kurven</button>
+          <button type="button" class="btn-mini" id="bf-pause" aria-pressed="false" aria-label="Pause figurens bevægelse">Pause</button>
+        </div>
+        <p class="svage"><span aria-hidden="true">●┄●</span> svage bindinger, der holder foldningen<span data-kun="ph"> · <b>+</b> <b>−</b> ladninger, <b>0</b> uladet</span></p>
+      </div>
+    </div>
+
     <!-- C-niveau: anvendelse i kroppen og i industrien -->
     <div class="c-niveau" id="c-brug" hidden>
       <aside class="ord">
@@ -257,7 +328,7 @@
   <div class="foot-in">
     <div>
       <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
-      <div class="mono">Enzymer · biologi C</div>
+      <div class="mono">Enzymer · biologi C og B</div>
     </div>
     <nav class="foot-links">
       <a href="/biologi.html">Biologi</a>

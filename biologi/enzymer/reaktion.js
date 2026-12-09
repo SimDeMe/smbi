@@ -102,7 +102,7 @@ export function figur(svg, medNavne, tyk = medNavne ? 3 : 7){
     stof = ny(g, 'text', { x: 334, class: 'navn' });
   }
 
-  return (t, reaktion, skade = 0, ryst = null) => {
+  const tegn = (t, reaktion, skade = 0, ryst = null) => {
     const s = tilstand(t, reaktion);
     const farve = bland(BLAA, LILLA, s.produkt);
     if (skade !== sidsteSkade){
@@ -125,6 +125,8 @@ export function figur(svg, medNavne, tyk = medNavne ? 3 : 7){
       stof.setAttribute('y', 118 - s.loeft * 0.8);
     }
   };
+  tegn.stof = [v, h];   // B-niveauet sætter ladninger på de to halvdele
+  return tegn;
 }
 
 function html(tag, foraelder){

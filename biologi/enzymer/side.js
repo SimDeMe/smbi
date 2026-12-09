@@ -1,8 +1,9 @@
 // Niveauvalg og adresse. Niveau, del og valg står efter # i adressen, så en
 // lærer kan linke direkte til fx #niveau=c&r=op, #niveau=c&del=ph
-// eller #niveau=c&del=brug&o=maelk.
+// #niveau=c&del=brug&o=maelk eller #niveau=b&del=ph.
 import { startForloeb } from './reaktion.js';
 import { startForhold } from './forhold.js';
+import { startForholdB } from './forhold-b.js';
 import { startAnvendelse } from './anvendelse.js';
 import { startQuiz } from './quiz.js';
 
@@ -25,44 +26,60 @@ function husk(navn, vaerdi){
 
 const forloeb = startForloeb(reaktion => husk('r', reaktion === 'op' ? 'op' : null));
 const forhold = startForhold();
+const forholdB = startForholdB();
 const brug = startAnvendelse(opgave => husk('o', opgave === 'broed' ? null : opgave));
 startQuiz();
 
+// de faner, hvert niveau har. A er ikke bygget endnu.
+const DELE = {
+  c: ['reaktion', 'temp', 'ph', 'brug', 'quiz'],
+  b: ['temp', 'ph']
+};
+
 function visNiveau(){
   const p = laes();
-  const c = p.get('niveau') === 'c';       // B og A er ikke bygget endnu
+  const niveau = Object.hasOwn(DELE, p.get('niveau')) ? p.get('niveau') : null;
   let valgt = p.get('del');
   // ældre links havde temperatur og pH i samme fane: del=forhold&f=ph
   if (valgt === 'forhold') valgt = p.get('f') === 'ph' ? 'ph' : 'temp';
-  const del = !c ? null : ['temp', 'ph', 'brug', 'quiz'].includes(valgt) ? valgt : 'reaktion';
+  const del = !niveau ? null : DELE[niveau].includes(valgt) ? valgt : DELE[niveau][0];
   const faktor = del === 'temp' || del === 'ph';
-  el('vaelg').hidden = c;
+  const c = niveau === 'c';
+  el('vaelg').hidden = niveau !== null;
   el('c-niveau').hidden = del !== 'reaktion';
-  el('c-forhold').hidden = !faktor;
+  el('c-forhold').hidden = !(c && faktor);
+  el('b-forhold').hidden = !(niveau === 'b' && faktor);
   el('c-brug').hidden = del !== 'brug';
   el('c-quiz').hidden = del !== 'quiz';
-  el('btn-niveau').hidden = !c;
-  el('delvalg').hidden = !c;
+  el('btn-niveau').hidden = !niveau;
+  if (niveau) el('btn-niveau').textContent = niveau.toUpperCase() + '-niveau · skift';
+  el('delvalg').hidden = !niveau;
   el('reaktionsvalg').hidden = del !== 'reaktion';
-  document.querySelectorAll('[data-del]').forEach(b =>
-    b.setAttribute('aria-pressed', b.dataset.del === del ? 'true' : 'false'));
+  document.querySelectorAll('[data-del]').forEach(b => {
+    b.hidden = !!niveau && !DELE[niveau].includes(b.dataset.del);
+    b.setAttribute('aria-pressed', b.dataset.del === del ? 'true' : 'false');
+  });
   if (del === 'reaktion') forloeb.saetReaktion(p.get('r') === 'op' ? 'op' : 'ned');
   else forloeb.stop();
-  if (faktor) forhold.vis(del);
+  if (c && faktor) forhold.vis(del);
   else forhold.skjul();
+  if (niveau === 'b' && faktor) forholdB.vis(del);
+  else forholdB.skjul();
   if (del === 'brug') brug.vis(p.get('o'));
   else brug.skjul();
 }
 
 document.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
   const p = laes();
-  if (b.dataset.del !== 'reaktion') p.set('del', b.dataset.del); else p.delete('del');
+  // den første fane på niveauet behøver ikke stå i adressen
+  const foerste = (DELE[p.get('niveau')] || DELE.c)[0];
+  if (b.dataset.del !== foerste) p.set('del', b.dataset.del); else p.delete('del');
   location.hash = p;
 }));
 
-document.querySelector('[data-niveau="c"]').addEventListener('click', () => {
-  location.hash = 'niveau=c';
-});
+document.querySelectorAll('[data-niveau]').forEach(b => b.addEventListener('click', () => {
+  location.hash = 'niveau=' + b.dataset.niveau;
+}));
 el('btn-niveau').addEventListener('click', () => { location.hash = ''; });
 window.addEventListener('hashchange', visNiveau);
 visNiveau();

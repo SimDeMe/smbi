@@ -103,24 +103,24 @@ a{color:inherit}
 .felter{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;margin-top:4px;
   height:clamp(190px, calc(100svh - var(--over) + 6px), 380px)}
 .molekyle{display:flex;flex-direction:column;min-height:0}
-#f-scene{display:block;width:100%;flex:1;min-height:0}
-#f-molekyler{display:block;width:100%;max-width:300px;height:20px;flex:none;margin:2px auto}
-#f-molekyler path{stroke:var(--ink);stroke-width:14;stroke-linejoin:round}
-#f-molekyler .hel{fill:var(--coral)}
-#f-molekyler .skadet{fill:#C2CBC6}
+.f-scene{display:block;width:100%;flex:1;min-height:0}
+.f-molekyler{display:block;width:100%;max-width:300px;height:20px;flex:none;margin:2px auto}
+.f-molekyler path{stroke:var(--ink);stroke-width:14;stroke-linejoin:round}
+.f-molekyler .hel{fill:var(--coral)}
+.f-molekyler .skadet{fill:#C2CBC6}
 .aflaesning{text-align:center;font-family:var(--display);font-size:.88rem;font-weight:600;white-space:nowrap}
 .aflaesning strong{font-variant-numeric:tabular-nums;display:inline-block;min-width:3.2em;text-align:left}
-#graf{display:block;width:100%;height:100%;min-height:0}
-#graf .net{stroke:rgba(23,33,31,.12);stroke-width:1}
-#graf .akse{stroke:var(--ink);stroke-width:1.5}
-#graf .tik{font-family:var(--mono);font-size:11px;fill:var(--slate)}
-#graf .titel{font-family:var(--display);font-size:12px;font-weight:700;fill:var(--ink)}
-#graf .kurve{fill:none;stroke:var(--pink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-#graf .anden{fill:none;stroke:#8A9C99;stroke-width:2;stroke-dasharray:6 4}
-#graf .optimum{stroke:#B07C00;stroke-width:2;stroke-dasharray:4 4}
-#graf .punkt{fill:var(--amber);stroke:var(--ink);stroke-width:2.5}
-#graf .friskt{fill:#fff;stroke:var(--pink);stroke-width:2.5}
-#graf .tab{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+.graf{display:block;width:100%;height:100%;min-height:0}
+.graf .net{stroke:rgba(23,33,31,.12);stroke-width:1}
+.graf .akse{stroke:var(--ink);stroke-width:1.5}
+.graf .tik{font-family:var(--mono);font-size:11px;fill:var(--slate)}
+.graf .titel{font-family:var(--display);font-size:12px;font-weight:700;fill:var(--ink)}
+.graf .kurve{fill:none;stroke:var(--pink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.graf .anden{fill:none;stroke:#8A9C99;stroke-width:2;stroke-dasharray:6 4}
+.graf .optimum{stroke:#B07C00;stroke-width:2;stroke-dasharray:4 4}
+.graf .punkt{fill:var(--amber);stroke:var(--ink);stroke-width:2.5}
+.graf .friskt{fill:#fff;stroke:var(--pink);stroke-width:2.5}
+.graf .tab{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
 .skyder{display:flex;align-items:center;gap:14px;margin-top:6px}
 .skyder label{font-family:var(--display);font-weight:700;font-size:.95rem;white-space:nowrap;min-width:9.6em}
 .skyder strong{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
@@ -133,8 +133,33 @@ a{color:inherit}
 .skyder input::-moz-range-track{height:8px;border-radius:8px;border:2px solid var(--ink);background:var(--spor)}
 .skyder input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
 .skyder input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
-#c-forhold .styring{margin-bottom:0;flex-wrap:wrap}
+#c-forhold .styring,#b-forhold .styring{margin-bottom:0;flex-wrap:wrap}
 .btn-mini.nyt{background:var(--amber)}
+
+/* ── B-niveau ──────────────────────────────────────────── */
+.varighed{align-items:center}
+.f-scene .binding line{stroke:var(--ink);stroke-width:6;stroke-dasharray:8 5}
+.f-scene .binding circle{fill:var(--ink)}
+.f-scene .gruppe-ph circle{fill:#fff;stroke:var(--ink);stroke-width:3}
+.f-scene .gruppe-ph.uladet circle{fill:#C2CBC6;stroke-dasharray:4 3}
+.f-scene .ladning{font-family:var(--display);font-weight:800;font-size:25px;fill:var(--ink)}
+.graf .uden{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-dasharray:8 5}
+.graf .form{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:2 4;stroke-linecap:round}
+.graf .p-uden{fill:var(--blue);stroke:var(--ink);stroke-width:1.5}
+.graf .p-form{fill:var(--ink)}
+/* lys kant, så navne kan læses oven på kurverne */
+#bf-graf .navn,#bf-graf .titel{paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.regnestykke{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 12px;margin-top:4px;
+  font-family:var(--display);font-weight:600;font-size:.88rem}
+.led{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.led::before{content:'';width:22px;flex:none}
+.led strong{font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums;min-width:3em}
+.l-uden::before{border-top:3px dashed var(--blue)}
+.l-form::before{border-top:3px dotted var(--ink)}
+.l-fart::before{border-top:4px solid var(--pink)}
+#b-forhold .felter{height:clamp(190px, calc(100svh - var(--over) - 12px), 380px)}
+#b-forhold .tekst{min-height:3.1em;font-size:.98rem}
+.svage{margin-top:8px;text-align:center;font-size:.84rem;color:var(--slate)}
 
 /* ── Anvendelse ────────────────────────────────────────── */
 .opgaver{display:grid;gap:7px}
@@ -209,8 +234,8 @@ a{color:inherit}
   .niveauer{grid-template-columns:1fr}
   .niveauer .ark{grid-row:auto}
   .felter{grid-template-columns:minmax(0,1fr);height:auto}
-  #f-scene{height:130px;flex:none}
-  #graf{height:230px}
+  .f-scene{height:130px;flex:none}
+  .graf{height:230px}
   .forholdet{margin-left:0}
 }
 @media (max-width:560px){
