@@ -1,7 +1,8 @@
-// Stofkort for klimatologi: begreberne og deres forudsætninger.
+// Stofkort: begreberne og deres forudsætninger.
 //
-// Hvert begreb har en kategori (hvilken slags viden det er) og en klynge
-// (hvilket delemne det hører til). «kraever» er forudsætninger, som
+// Stoffet er delt i emner (klimatologi, hydrologi), og hvert emne i klynger
+// (delemner). Hvert begreb har en kategori (hvilken slags viden det er) og en
+// klynge. Forudsætninger må gerne ligge i et andet emne. «kraever» er forudsætninger, som
 // forklaringen mister fodfæste uden; «godt» er forudsætninger, der gør det
 // lettere, men ikke er nødvendige. Kun direkte forudsætninger skrives op;
 // hele kæden regnes ud i model.js.
@@ -17,15 +18,25 @@ export const KATEGORIER = [
   { id: 'case', navn: 'Cases og steder', kort: 'Steder og eksempler, bøgerne bruger' },
 ];
 
+export const EMNER = [
+  { id: 'klima', navn: 'Klimatologi' },
+  { id: 'hydro', navn: 'Hydrologi' },
+];
+
 export const KLYNGER = [
-  { id: 'straaling', navn: 'Atmosfæren og strålingen' },
-  { id: 'temp', navn: 'Temperatur og varme' },
-  { id: 'tryk', navn: 'Tryk og vind' },
-  { id: 'fugt', navn: 'Fugt, skyer og nedbør' },
-  { id: 'global', navn: 'Global cirkulation og havstrømme' },
-  { id: 'vejr', navn: 'Vejret på mellembredderne' },
-  { id: 'zoner', navn: 'Klimazoner og livsvilkår' },
-  { id: 'aendr', navn: 'Klimaændringer' },
+  { id: 'straaling', emne: 'klima', navn: 'Atmosfæren og strålingen' },
+  { id: 'temp', emne: 'klima', navn: 'Temperatur og varme' },
+  { id: 'tryk', emne: 'klima', navn: 'Tryk og vind' },
+  { id: 'fugt', emne: 'klima', navn: 'Fugt, skyer og nedbør' },
+  { id: 'global', emne: 'klima', navn: 'Global cirkulation og havstrømme' },
+  { id: 'vejr', emne: 'klima', navn: 'Vejret på mellembredderne' },
+  { id: 'zoner', emne: 'klima', navn: 'Klimazoner og livsvilkår' },
+  { id: 'aendr', emne: 'klima', navn: 'Klimaændringer' },
+  { id: 'vkreds', emne: 'hydro', navn: 'Vandets kredsløb og vandbalancen' },
+  { id: 'vjord', emne: 'hydro', navn: 'Vandet i jorden og grundvandet' },
+  { id: 'vforur', emne: 'hydro', navn: 'Forurening og vandmiljø' },
+  { id: 'vforvalt', emne: 'hydro', navn: 'Vandforsyning og klimatilpasning i Danmark' },
+  { id: 'vverden', emne: 'hydro', navn: 'Vandmangel og vandkonflikter' },
 ];
 
 const S = {
@@ -38,6 +49,9 @@ const S = {
   cirkulation: ['Global cirkulation (atlas)', '/atlas/cirkulation/'],
   hav: ['Havstrømme (atlas)', '/atlas/havstroemme/'],
   kulstof: ['Byg kulstofkredsløbet', '/geografi/byg-kulstof.html'],
+  vandkreds: ['Byg vandets kredsløb', '/geografi/byg-figuren.html'],
+  poroesitet: ['Øvelse: porøsitet og permeabilitet', '/Øvelser/Geografi/poroesitet-og-permeabilitet-hf/poroesitet-og-permeabilitet-hf.html'],
+  vandbalance: ['Øvelse: vandbalancen', '/Øvelser/Geografi/vandbalancen/vandbalancen.html'],
 };
 
 // [id, kategori, klynge, navn, kort forklaring, kræver, godt at have, smbi-links]
@@ -283,8 +297,139 @@ const RAA = [
     'Den hurtigste opvarmning: havis, albedo og indlandsis.', ['p.feedback'], []],
   ['c.lavland', 'case', 'aendr', 'Lavtliggende kyster',
     'Bangladesh, Maldiverne og stillehavsøerne.', ['fn.havstigning'], []],
+  // ---------- Hydrologi ----------
+  // Vandets kredsløb og vandbalancen
+  ['r.vandfordeling', 'rumtid', 'vkreds', 'Jordens vandmængder',
+    'Ca. 97 % er saltvand. Ferskvandet er mest is og grundvand; kun en lille del er lettilgængeligt i søer, floder og øvre grundvand.', [], []],
+  ['s.vandkredsloeb', 'system', 'vkreds', 'Vandets kredsløb',
+    'Fordampning, transport i luften, nedbør, afstrømning og nedsivning, drevet af Solen og tyngdekraften. Kort kredsløb over havet, længere over land.',
+    ['f.faseskift'], ['p.sky'], [S.vandkreds]],
+  ['r.opholdstid', 'rumtid', 'vkreds', 'Opholdstid i vandets magasiner',
+    'Dage i atmosfæren, år i søer og grundvand, tusinder af år i iskapper og dybt grundvand.', ['s.vandkredsloeb'], []],
+  ['p.fordampning', 'proces', 'vkreds', 'Fordampning: evaporation og transpiration',
+    'Fra vand- og jordoverflader (evaporation) og gennem planternes spalteåbninger (transpiration). Kræver energi og vand; vind og tør luft holder den i gang.',
+    ['f.faseskift', 'f.luftfugt'], ['p.vind']],
+  ['p.potaktfordamp', 'proces', 'vkreds', 'Potentiel og aktuel fordampning',
+    'Potentiel fordampning er det, der kunne fordampe fra et plantedække med rigeligt vand. Mangler der vand, er den aktuelle mindre.',
+    ['p.fordampning'], []],
+  ['s.vandbalance', 'system', 'vkreds', 'Vandbalanceligningen',
+    'N = F + Ao + Au + ΔR: nedbøren fordeles på fordampning, overfladisk og underjordisk afstrømning og ændring i magasinet. Opstilles for et opland eller hele Jorden.',
+    ['s.vandkredsloeb', 'p.fordampning', 'p.afstroemning'], ['p.infiltration'], [S.vandbalance]],
+  ['rp.vandbalancediagram', 'repr', 'vkreds', 'Vandbalancediagram',
+    'Månedlig nedbør mod potentiel og aktuel fordampning: vandoverskud, forbrug af jordvand og vandunderskud.',
+    ['s.vandbalance', 'p.potaktfordamp'], ['rp.klimadiagram']],
+  ['r.vandbalanceregional', 'rumtid', 'vkreds', 'Positiv og negativ vandbalance',
+    'Danmark har overskud på årsbasis, men underskud om sommeren. I ørkener overstiger fordampningen nedbøren hele året, og der dannes intet grundvand.',
+    ['s.vandbalance', 'r.nedboersmoenster'], ['p.potaktfordamp']],
+  ['r.nedboerdk', 'rumtid', 'vkreds', 'Nedbøren i Danmark',
+    'Ca. 800–900 mm om året i Sydvestjylland, 500–600 mm over Sjælland og de indre farvande: vestenvinden møder land i vest.',
+    ['r.vindbaelter'], ['fn.nedboerstyper', 'r.luvlae']],
+  ['fn.afloebsloes', 'faenomen', 'vkreds', 'Afløbsløse søer og saltsøer',
+    'Uden afløb til havet fordamper vandet, og saltet bliver tilbage: Det Døde Hav.', ['p.fordampning'], []],
+
+  // Vandet i jorden og grundvandet
+  ['fn.sandler', 'faenomen', 'vjord', 'Sand- og lerjord i Danmark',
+    'Sorteret smeltevandssand i Vestjylland, usorteret moræneler i Østdanmark. Kornstørrelsen styrer, hvordan vandet bevæger sig.', [], []],
+  ['f.poroesitet', 'fysik', 'vjord', 'Porøsitet og permeabilitet',
+    'Porøsitet er hulrummenes andel af jorden; permeabilitet er, hvor let vand strømmer igennem. Ler har mange, men små porer: høj porøsitet, lav permeabilitet.',
+    [], ['fn.sandler'], [S.poroesitet]],
+  ['p.infiltration', 'proces', 'vjord', 'Infiltration og nedsivning',
+    'Vandet siver ned med tyngdekraften. Hurtigt i sand, langsomt i ler; kraftig regn og mættet eller befæstet jord giver mindre nedsivning.',
+    ['f.poroesitet'], []],
+  ['p.afstroemning', 'proces', 'vjord', 'Overfladisk og underjordisk afstrømning',
+    'Det vand, der hverken fordamper eller bliver i jorden, løber af – på overfladen til vandløb eller gennem jorden.',
+    ['p.infiltration'], []],
+  ['s.jordvand', 'system', 'vjord', 'Umættet og mættet zone, grundvandsspejlet',
+    'Over grundvandsspejlet er porerne fyldt med både luft og vand, under det kun med vand: grundvand.',
+    ['f.poroesitet'], ['p.infiltration']],
+  ['p.plantevand', 'proces', 'vjord', 'Plantetilgængeligt vand og rodzonekapacitet',
+    'Vand i små porer sidder for fast til rødderne. Rodzonekapaciteten er roddybden gange det plantetilgængelige vand.',
+    ['s.jordvand', 'f.poroesitet'], []],
+  ['s.magasiner', 'system', 'vjord', 'Grundvandsmagasiner',
+    'Primære og sekundære, frie og spændte magasiner. Under et tæt lerlag kan vandet stå under tryk (artesisk boring).',
+    ['s.jordvand'], ['fn.sandler']],
+  ['p.grundvandsstroem', 'proces', 'vjord', 'Grundvandets strømning',
+    'Grundvandsspejlet følger terrænet, og grundvandet strømmer langsomt (cm pr. dag) mod vandløb, søer og hav, som det føder.',
+    ['s.jordvand'], ['p.infiltration']],
+  ['s.opland', 'system', 'vjord', 'Opland og vandskel',
+    'Området, hvorfra et vandløb får sit vand, afgrænset af vandskel. Grundvandsoplandet kan afvige fra det topografiske.',
+    ['p.afstroemning'], ['p.grundvandsstroem']],
+  ['r.grundvandsalder', 'rumtid', 'vjord', 'Grundvandsdannelse og grundvandets alder',
+    'Grundvand dannes mest om vinteren, ca. 100 mm/år på ler og 300 mm/år på sand. Ungt grundvand er under 50 år; fossilt grundvand fornyes ikke.',
+    ['p.infiltration', 's.vandbalance'], ['r.opholdstid']],
+  ['p.saltvandsintrusion', 'proces', 'vjord', 'Saltvandsindtrængning',
+    'Salt grundvand er tungere og ligger under det ferske. Pumpes der for meget nær kysten, trænger det ind i boringerne.',
+    ['f.densitet', 's.magasiner'], []],
+
+  // Forurening og vandmiljø
+  ['f.ionbinding', 'fysik', 'vforur', 'Ler og humus binder positive ioner',
+    'Ler og humus har negativt ladede overflader, der holder på kationer (fx kalium og ammonium). Nitrat er negativt ladet og udvaskes.', [], []],
+  ['m.forureningstyper', 'menneske', 'vforur', 'Punkt-, linje- og fladeforurening',
+    'Fra en losseplads eller tankstation, langs veje og kloakker, eller spredt over markerne.', [], ['p.infiltration']],
+  ['m.nitrat', 'menneske', 'vforur', 'Udvaskning af nitrat og pesticider',
+    'Gødning og planterester giver nitrat, der siver ned uden for vækstsæsonen; mest fra sandjord. Pesticidrester lukker boringer.',
+    ['p.infiltration'], ['f.ionbinding', 'm.forureningstyper']],
+  ['m.saarbarhed', 'menneske', 'vforur', 'Grundvandets sårbarhed',
+    'Frie magasiner uden lerdæklag forurenes lettest; sprækker i ler kan lede forurening hurtigt ned.',
+    ['s.magasiner', 'p.infiltration'], ['m.forureningstyper']],
+  ['p.eutrofiering', 'proces', 'vforur', 'Eutrofiering og iltsvind',
+    'Næringssalte giver algeopblomstring; når algerne nedbrydes, bruges ilten. God vandudskiftning dæmper det.', [], ['m.nitrat']],
+  ['m.vandmiljoplaner', 'menneske', 'vforur', 'Vandmiljøplaner og vandområdeplaner',
+    'Danske handlingsplaner siden 1987 og EU’s vandrammedirektiv skal mindske udledningen af næringsstoffer og forbedre søer, vandløb og hav.',
+    ['m.nitrat', 'p.eutrofiering'], []],
+  ['m.vandbehandling', 'menneske', 'vforur', 'Fra grundvand til drikkevand',
+    'På vandværket iltes og filtreres grundvandet; jern, mangan og ammonium fjernes. Søvand kræver langt mere rensning.', [], ['m.forureningstyper']],
+  ['c.oestersoeen', 'case', 'vforur', 'Østersøen',
+    'Lille vandudskiftning gennem de danske bælter (ca. 25 år): iltsvind og miljøgifte, der kun kan løses af alle landene sammen.',
+    ['p.eutrofiering'], []],
+
+  // Vandforsyning og klimatilpasning i Danmark
+  ['m.indvinding', 'menneske', 'vforvalt', 'Grundvandsindvinding',
+    'Boringer med filter, gruspakning og lerforsegling på kildepladser; planlagt ud fra magasinerne og vandløbenes vandføring.', ['s.magasiner'], []],
+  ['m.udnyttelig', 'menneske', 'vforvalt', 'Den udnyttelige grundvandsressource',
+    'Det, der kan pumpes op, uden at vandløb, vådområder og vandkvalitet tager skade. Hovedstadsområdet pumper mere op, end der dannes.',
+    ['m.indvinding', 's.vandbalance'], ['p.grundvandsstroem']],
+  ['rp.vandmodel', 'repr', 'vforvalt', 'Kortlægning og vandmodeller',
+    'Geofysisk kortlægning (SkyTEM) og den nationale vandressourcemodel beregner magasiner og vandbalance.', ['s.magasiner'], ['s.vandbalance']],
+  ['m.klimavand', 'menneske', 'vforvalt', 'Klimaændringernes følger for vandet',
+    'Ændret nedbør og fordampning ændrer grundvandsdannelsen; tørre egne bliver tørrere, og havstigningen øger saltvandsindtrængningen.',
+    ['m.konsekvens', 's.vandbalance'], ['fn.havstigning', 'p.saltvandsintrusion']],
+  ['fn.skybrud', 'faenomen', 'vforvalt', 'Skybrud og oversvømmelse',
+    'Mere end 15 mm på 30 minutter. Jorden og kloakkerne kan ikke tage vandet, så det løber af på overfladen.',
+    ['p.afstroemning'], ['fn.nedboerstyper']],
+  ['m.lar', 'menneske', 'vforvalt', 'Lokal afledning af regnvand',
+    'Regnvandsbede, faskiner, regnvandsbassiner og klimasikrede vandløb holder vandet tilbage og lader det sive ned.',
+    ['p.afstroemning', 'p.infiltration'], ['fn.skybrud', 'm.tilpasning']],
+  ['rp.hoejdemodel', 'repr', 'vforvalt', 'Højdemodel og oversvømmelseskort',
+    'En digital højdemodel viser, hvor vandet samler sig, og udpeger lavtliggende områder før en storm eller et skybrud.', [], ['s.opland']],
+  ['c.danmarkvand', 'case', 'vforvalt', 'Danmarks grundvand',
+    'Næsten alt drikkevand er grundvand. Stor dannelse i Vestjylland, overudnyttelse i Nordsjælland og omkring de store byer.',
+    ['m.udnyttelig'], ['r.nedboerdk', 'fn.sandler']],
+
+  // Vandmangel og vandkonflikter
+  ['r.vandmangel', 'rumtid', 'vverden', 'Vandmangel og vandstress i verden',
+    'Mest i ørkenerne omkring 30° og i tætbefolkede, kunstvandede egne, hvor der bruges mere vand, end der dannes.',
+    ['r.nedboersmoenster', 's.vandbalance'], ['r.vandbalanceregional']],
+  ['m.kunstvanding', 'menneske', 'vverden', 'Kunstvanding',
+    'Landbruget bruger ca. 70 % af verdens vand. Åbne kanaler taber meget ved fordampning; drypvanding sparer.', [], ['p.fordampning', 'r.vandmangel']],
+  ['m.vandteknologi', 'menneske', 'vverden', 'Afsaltning, genbrug og vandrensning',
+    'Afsaltning er energikrævende og dyr; renset spildevand kan genbruges; små filtre kan rense drikkevand lokalt.', [], ['r.vandmangel']],
+  ['m.virtueltvand', 'menneske', 'vverden', 'Virtuelt vand og vandfodaftryk',
+    'Vandet, der er brugt til at fremstille en vare. Grønt (nedbør), blåt (indvundet) og gråt (til fortynding af forurening).', [], ['m.kunstvanding']],
+  ['m.vandkonflikt', 'menneske', 'vverden', 'Vandkonflikter over grænser',
+    'Dæmninger og forbrug opstrøms tager vandet fra landene nedstrøms; adgangen følger ofte magt og købekraft.', ['r.vandmangel'], ['s.opland']],
+  ['m.drikkevand', 'menneske', 'vverden', 'Rent drikkevand og sanitet (verdensmål 6)',
+    'Hvor der mangler boringer og kloakering, drikker man forurenet overfladevand. Hænger sammen med fattigdom.', [], ['r.vandmangel']],
+  ['c.jordan', 'case', 'vverden', 'Jordanfloden',
+    'Lille, afløbsløs flod i et tørt og tætbefolket område. Israel, Palæstina, Jordan og Syrien deler vandet meget ulige.',
+    ['m.vandkonflikt'], ['fn.afloebsloes', 'c.middelhav']],
+  ['c.libyen', 'case', 'vverden', 'Libyen og det fossile grundvand',
+    'Grundvand fra et fugtigere klima pumpes op og ledes 1.000 km mod kysten; det fornyes ikke, og ved kysten trænger saltvand ind.',
+    ['r.grundvandsalder'], ['p.saltvandsintrusion']],
 ];
 
+const EMNE_AF = Object.fromEntries(KLYNGER.map((k) => [k.id, k.emne]));
+
 export const BEGREBER = RAA.map(([id, kat, klynge, navn, kort, kraever, godt, sim = []]) => ({
-  id, kat, klynge, navn, kort, kraever, godt, sim,
+  id, kat, klynge, emne: EMNE_AF[klynge], navn, kort, kraever, godt, sim,
 }));

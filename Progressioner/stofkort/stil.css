@@ -1,4 +1,4 @@
-/* Stofkort: klimatologi */
+/* Stofkort */
 body.stofkort-side .top{position:static}
 
 .stofkort{max-width:1480px;margin:0 auto;padding:18px 24px 56px}
@@ -6,6 +6,12 @@ body.stofkort-side .top{position:static}
 .stofkort .overlinje{font-family:var(--mono);font-size:.78rem;color:var(--slate)}
 .stofkort h1{font-family:var(--display);font-variation-settings:var(--wide);font-weight:800;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.05;margin:4px 0 6px}
 .stofkort .intro{max-width:70ch}
+.titellinje{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.emnevalg{display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.emnevalg button{font:600 .92rem var(--display);padding:5px 14px;border:none;background:var(--paper-2);color:var(--ink);cursor:pointer}
+.emnevalg button+button{border-left:2px solid var(--ink)}
+.emnevalg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.emnevalg button:focus-visible{outline:3px solid var(--geo);outline-offset:-3px}
 
 /* Kategorifarver */
 .stofkort{
@@ -48,6 +54,8 @@ body.stofkort-side .top{position:static}
 .gitter .celle{padding:4px 3px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .gitter .rh,.gitter .celle{border-bottom:1px solid #DDD6C6}
 .gitter .skille{border-left:1px dashed #C9C1AF}
+.gitter .rh.andet{font-style:italic;color:var(--slate);border-top:2px solid var(--ink)}
+.gitter .celle.andet{background:var(--paper);border-top:2px solid var(--ink)}
 
 .chip{position:relative;z-index:3;display:block;width:100%;text-align:left;font:500 .74rem/1.2 var(--display);color:var(--ink);background:color-mix(in srgb,var(--kc) 10%,#fff);border:1px solid color-mix(in srgb,var(--kc) 45%,#fff);border-left:4px solid var(--kc);border-radius:4px;padding:3px 4px 3px 5px;cursor:pointer;hyphens:auto;overflow-wrap:anywhere;transition:opacity .15s}
 .chip:hover{background:color-mix(in srgb,var(--kc) 22%,#fff)}

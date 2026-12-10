@@ -1,6 +1,6 @@
 // Stofkort: visningen.
 import {
-  BEGREBER, KATEGORIER, KLYNGER, BOEGER, B, ANALYSER,
+  BEGREBER, KATEGORIER, KLYNGER, EMNER, BOEGER, B, ANALYSER,
   bygger, forfaedre, efterkommere, iBoegerne, alleFejl, sted,
 } from './model.js';
 
@@ -19,7 +19,12 @@ function el(tag, attr = {}, ...born) {
 }
 
 const KAT = Object.fromEntries(KATEGORIER.map((k) => [k.id, k]));
-const tilstand = { valgt: null, vis: 'kort', bog: '' };
+const EMNE = Object.fromEntries(EMNER.map((e) => [e.id, e]));
+const tilstand = { valgt: null, vis: 'kort', bog: '', emne: EMNER[0].id };
+
+const iEmnet = (id) => B[id].emne === tilstand.emne;
+const emnetsBegreber = () => BEGREBER.filter((b) => b.emne === tilstand.emne);
+const emnetsAfsnit = (bog) => bog.afsnit.filter((a) => a.emne === tilstand.emne);
 
 // ---------- adresse ----------
 function fraAdresse() {
@@ -28,9 +33,12 @@ function fraAdresse() {
   tilstand.valgt = b && B[b] ? b : null;
   tilstand.vis = ['kort', 'boeger', 'fejl'].includes(p.get('vis')) ? p.get('vis') : 'kort';
   tilstand.bog = ['ngc', 'vv', 'ibog'].includes(p.get('bog')) ? p.get('bog') : '';
+  const e = p.get('emne');
+  tilstand.emne = EMNE[e] ? e : tilstand.valgt ? B[tilstand.valgt].emne : EMNER[0].id;
 }
 function tilAdresse() {
   const p = new URLSearchParams();
+  if (tilstand.emne !== EMNER[0].id) p.set('emne', tilstand.emne);
   if (tilstand.vis !== 'kort') p.set('vis', tilstand.vis);
   if (tilstand.valgt) p.set('b', tilstand.valgt);
   if (tilstand.bog) p.set('bog', tilstand.bog);
@@ -39,17 +47,34 @@ function tilAdresse() {
 }
 
 // ---------- gitteret ----------
-const chips = {};
+let chips = {};
+
+// Begreber i andre emner, som emnets begreber bygger direkte på.
+function fraAndre() {
+  const ids = new Set();
+  for (const b of emnetsBegreber()) for (const r of [...b.kraever, ...b.godt]) if (!iEmnet(r)) ids.add(r);
+  return BEGREBER.filter((b) => ids.has(b.id));
+}
+
 function tegnGitter() {
   const g = $('gitter');
   g.replaceChildren();
+  chips = {};
   g.append(el('div', { class: 'kh tom', text: '' }));
   KATEGORIER.forEach((k, i) => g.append(el('div', { class: 'kh' + (i ? ' skille' : ''), 'data-kat': k.id, title: k.kort, text: k.navn })));
-  for (const kl of KLYNGER) {
-    g.append(el('div', { class: 'rh', text: kl.navn }));
+  const andre = fraAndre();
+  const raekker = KLYNGER.filter((kl) => kl.emne === tilstand.emne)
+    .map((kl) => ({ navn: kl.navn, begreber: BEGREBER.filter((x) => x.klynge === kl.id) }));
+  if (andre.length) {
+    const hvorfra = [...new Set(andre.map((b) => EMNE[b.emne].navn.toLowerCase()))].join(' og ');
+    raekker.push({ navn: `Fra ${hvorfra}`, begreber: andre, andet: true });
+  }
+  for (const r of raekker) {
+    g.append(el('div', { class: 'rh' + (r.andet ? ' andet' : ''), text: r.navn,
+      title: r.andet ? 'Forudsætninger fra et andet emne, som dette emne bygger på' : null }));
     KATEGORIER.forEach((k, i) => {
-      const celle = el('div', { class: 'celle' + (i ? ' skille' : '') });
-      for (const b of BEGREBER.filter((x) => x.klynge === kl.id && x.kat === k.id)) {
+      const celle = el('div', { class: 'celle' + (i ? ' skille' : '') + (r.andet ? ' andet' : '') });
+      for (const b of r.begreber.filter((x) => x.kat === k.id)) {
         const c = el('button', {
           type: 'button', class: 'chip', 'data-kat': b.kat, 'data-id': b.id,
           onclick: () => vaelg(tilstand.valgt === b.id ? null : b.id),
@@ -111,8 +136,9 @@ function tegnLinjer() {
     p.setAttribute('class', klasse);
     svg.append(p);
   };
-  for (const id of B[v].kraever) streg(id, 'l-for');
-  for (const id of bygger(v).kraever) streg(id, 'l-efter');
+  // Begreber fra andre emner står kun i gitteret, hvis dette emne bygger på dem.
+  for (const id of B[v].kraever) if (chips[id]) streg(id, 'l-for');
+  for (const id of bygger(v).kraever) if (chips[id]) streg(id, 'l-efter');
 }
 
 // ---------- detaljepanel ----------
@@ -140,7 +166,7 @@ function tegnDetalje() {
   d.setAttribute('data-kat', b.kat);
   d.append(
     el('button', { type: 'button', class: 'luk', onclick: () => vaelg(null), text: 'Luk' }),
-    el('p', { class: 'kat', text: KAT[b.kat].navn }),
+    el('p', { class: 'kat', text: KAT[b.kat].navn + (iEmnet(v) ? '' : ` · ${EMNE[b.emne].navn}`) }),
     el('h2', { text: b.navn }),
     el('p', { text: b.kort }),
   );
@@ -177,10 +203,13 @@ function tegnDetalje() {
 function tegnOversigt(d) {
   d.removeAttribute('data-kat');
   const navn = (id) => B[id].navn;
-  const hubs = BEGREBER.map((b) => [b.id, efterkommere(b.id).size]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const egne = emnetsBegreber();
+  const hubs = egne.map((b) => [b.id, efterkommere(b.id).size]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const nKl = KLYNGER.filter((k) => k.emne === tilstand.emne).length;
+  const andre = fraAndre().length;
   d.append(
     el('h2', { text: 'Klik på et begreb' }),
-    el('p', { text: `${BEGREBER.length} begreber i ${KLYNGER.length} delemner. Rækkerne er delemner, kolonnerne slags viden, ordnet som en forklaringskæde: fysik → proces → system → mønster → fænomen → mennesket.` }),
+    el('p', { text: `${egne.length} begreber i ${nKl} delemner. Rækkerne er delemner, kolonnerne slags viden, ordnet som en forklaringskæde: fysik → proces → system → mønster → fænomen → mennesket.` + (andre ? ` Nederst ${andre} forudsætninger fra andre emner.` : '') }),
     el('h3', { text: 'Flest bygger på' }),
     el('ul', { class: 'bogliste stat' }, hubs.map(([id, n]) => el('li', {}, el('button', {
       type: 'button', class: 'mini', 'data-kat': B[id].kat, onclick: () => vaelg(id, true),
@@ -189,8 +218,9 @@ function tegnOversigt(d) {
   );
   const ul = el('ul', { class: 'bogliste' });
   for (const bog of BOEGER.filter((x) => !x.ulaest)) {
-    const a = ANALYSER[bog.id];
-    ul.append(el('li', {}, el('b', { text: bog.kort + ' ' }), a.aldrig.map(navn).join(', ') || 'intet'));
+    const her = new Set(emnetsAfsnit(bog));
+    const aldrig = [...new Set(ANALYSER[bog.id].huller.filter((h) => h.type === 'aldrig' && her.has(h.afsnit)).map((h) => h.mangler))];
+    ul.append(el('li', {}, el('b', { text: bog.kort + ' ' }), aldrig.map(navn).join(', ') || 'intet'));
   }
   d.append(ul);
 }
@@ -201,17 +231,24 @@ function tegnBoeger() {
   ud.replaceChildren();
   for (const bog of BOEGER) {
     const a = ANALYSER[bog.id];
+    const afsnit = emnetsAfsnit(bog);
+    if (!afsnit.length) continue;
+    const her = new Set(afsnit);
+    const info = bog.emner?.[tilstand.emne] ?? {};
     const hoved = el('header', {},
       el('h2', { text: bog.titel }),
-      el('p', { class: 'udg', text: `${bog.udgave} · ${bog.omfang}` }),
-      el('p', { class: 'bnote', text: bog.note }));
+      el('p', { class: 'udg', text: `${bog.udgave} · ${info.omfang ?? ''}` }),
+      el('p', { class: 'bnote', text: info.note ?? '' }));
     if (a) {
-      const n = (t) => a.huller.filter((h) => h.type === t).length;
-      const fejl = bog.afsnit.reduce((s, x) => s + (x.fejl?.length ?? 0), 0);
-      hoved.append(el('p', { class: 'tal', text: `${a.daekket.length} af ${BEGREBER.length} begreber · ↷ ${n('senere')} · ↪ ${n('opslag')} · ⚠ ${a.aldrig.length} forklares ikke · ✎ ${fejl} fejl` }));
+      const huller = a.huller.filter((h) => her.has(h.afsnit));
+      const n = (t) => huller.filter((h) => h.type === t).length;
+      const aldrig = new Set(huller.filter((h) => h.type === 'aldrig').map((h) => h.mangler)).size;
+      const daekket = emnetsBegreber().filter((b) => a.foerst[b.id]).length;
+      const fejl = afsnit.reduce((s, x) => s + (x.fejl?.length ?? 0), 0);
+      hoved.append(el('p', { class: 'tal', text: `${daekket} af ${emnetsBegreber().length} begreber · ↷ ${n('senere')} · ↪ ${n('opslag')} · ⚠ ${aldrig} forklares ikke · ✎ ${fejl} fejl` }));
     }
     const ol = el('ol');
-    for (const x of bog.afsnit) {
+    for (const x of afsnit) {
       const li = el('li', { class: 'afsnit' },
         el('p', {}, x.s || x.nr ? el('span', { class: 's', text: x.s ? sted(x) : x.nr }) : null,
           el('span', { class: 'at', text: x.titel }),
@@ -238,7 +275,7 @@ function tegnBoeger() {
 
 // ---------- fejl ----------
 function tegnFejl() {
-  const rows = alleFejl().map((f) => el('tr', {},
+  const rows = alleFejl().filter((f) => f.afsnit.emne === tilstand.emne).map((f) => el('tr', {},
     el('td', { text: f.bog.kort }),
     el('td', { class: 's', text: f.s ? `s. ${f.s}` : `afsn. ${f.afsnit.nr}` }),
     el('td', { text: f.afsnit.titel }),
@@ -251,6 +288,7 @@ function tegnFejl() {
 
 // ---------- styring ----------
 function vaelg(id, rul = false) {
+  if (id && !chips[id]) { skiftEmne(B[id].emne, false); rul = true; }
   tilstand.valgt = id;
   opdaterGitter();
   tegnDetalje();
@@ -276,7 +314,25 @@ function skiftVis(vis) {
   requestAnimationFrame(tegnLinjer);
 }
 
+function skiftEmne(emne, nulstil = true) {
+  tilstand.emne = emne;
+  if (nulstil) tilstand.valgt = null;
+  const navn = EMNE[emne].navn;
+  $('titel').textContent = `Stofkort: ${navn.toLowerCase()}`;
+  document.title = `Stofkort: ${navn.toLowerCase()} — smbi.dk`;
+  for (const b of document.querySelectorAll('.emnevalg button')) b.setAttribute('aria-pressed', b.dataset.emne === emne ? 'true' : 'false');
+  tegnGitter();
+  tegnBoeger();
+  tegnFejl();
+  if (nulstil) { opdaterGitter(); tegnDetalje(); tilAdresse(); }
+}
+
 function opsaet() {
+  const valg = document.querySelector('.emnevalg');
+  for (const e of EMNER) {
+    valg.append(el('button', { type: 'button', 'data-emne': e.id, 'aria-pressed': 'false',
+      onclick: () => { if (tilstand.emne !== e.id) skiftEmne(e.id); } }, e.navn));
+  }
   const faner = [...document.querySelectorAll('.faner button')];
   for (const b of faner) {
     b.addEventListener('click', () => skiftVis(b.dataset.vis));
@@ -297,10 +353,8 @@ function opsaet() {
 }
 
 fraAdresse();
-tegnGitter();
 opsaet();
-tegnBoeger();
-tegnFejl();
+skiftEmne(tilstand.emne, false);
 skiftVis(tilstand.vis);
 opdaterGitter();
 tegnDetalje();

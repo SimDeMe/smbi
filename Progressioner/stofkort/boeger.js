@@ -1,5 +1,8 @@
-// Stofkort for klimatologi: hvad bøgerne indfører, afsnit for afsnit.
+// Stofkort: hvad bøgerne indfører, afsnit for afsnit.
 //
+// Afsnittene står i bogens rækkefølge på tværs af emnerne, så analysen kan se,
+// om hydrologien bruger noget, klimakapitlet har forklaret (eller omvendt).
+// emne   'klima' (standard) eller 'hydro'
 // indf   begreber, afsnittet forklarer
 // bruger begreber, afsnittet bruger uden at forklare dem
 // del    'emne' eller 'disciplin' (Vores verden er bygget, så man går fra
@@ -7,8 +10,8 @@
 // fejl   faglige fejl og forældede tal, med sidetal
 //
 // Kodet af Claude fra bøgernes tekst, december 2026. Naturgeografi C er læst
-// i den søgbare pdf; Vores verden er OCR-læst. NaturgeografiGrundbogen C
-// kræver login og er kun med som indholdsfortegnelse.
+// i den søgbare pdf; Vores verden er OCR-læst; NaturgeografiGrundbogen C er
+// læst i iBogen.
 
 export const BOEGER = [
   {
@@ -16,9 +19,13 @@ export const BOEGER = [
     kort: 'NGC',
     titel: 'Naturgeografi C',
     udgave: 'Praxis, 4. udgave (læreplanen 2017)',
-    omfang: 'Kapitel 4 Klimatologi, s. 81–118',
-    ikke: 'forklares ikke i kapitlet',
-    note: 'Klimatologien står samlet i ét kapitel, der går fra atmosfæren og strålingen over vind og nedbør til klimazoner og klimaændringer.',
+    ikke: 'forklares ikke i kap. 4–5',
+    emner: {
+      klima: { omfang: 'Kapitel 4 Klimatologi, s. 81–118',
+        note: 'Klimatologien står samlet i ét kapitel, der går fra atmosfæren og strålingen over vind og nedbør til klimazoner og klimaændringer.' },
+      hydro: { omfang: 'Kapitel 5 Hydrologi, s. 119–135',
+        note: 'Kapitlet kommer lige efter klimatologien og bygger på den: nedbørsdannelsen «er beskrevet i kapitlet om klimatologi». Det går fra kredsløbet og vandbalancen over jordvand og grundvand til forvaltning i Danmark og vandmangel i verden.' },
+    },
     afsnit: [
       { id: 'ngc.1', titel: 'Indledning: klima og vejr', s: [81, 81],
         indf: ['r.klimavejr'], bruger: ['f.jordbane'] },
@@ -84,6 +91,50 @@ export const BOEGER = [
           { s: 116, tekst: 'Aksehældningens cyklus på 41.000 år kaldes «nutation». Den hedder obliquitet; nutation er en lille vippen med en periode på 18,6 år. Vinklen med banens plan varierer ca. 65,5–67,9°, ikke op til 68,5°.' },
           { s: 115, tekst: '«Temperaturen i stenalderen var 2,5 °C højere end i dag» gælder højst lokalt om sommeren; globalt var den holocæne varmetid ikke varmere end i dag.' },
         ] },
+      { id: 'ngc.h1', emne: 'hydro', titel: 'Indledning: vandet på Jorden', s: [119, 119],
+        indf: ['r.vandfordeling'], bruger: ['m.drikkevand'],
+        note: 'Verdensmål 6 og de 20 %, der mangler rent drikkevand, nævnes i indledningen og uddybes s. 132–135.' },
+      { id: 'ngc.h2', emne: 'hydro', titel: 'Den hydrologiske cyklus', s: [119, 120],
+        indf: ['s.vandkredsloeb', 'r.opholdstid'] },
+      { id: 'ngc.h3', emne: 'hydro', titel: 'Vandbalancen, oplandet og vandskel', s: [120, 121],
+        indf: ['s.vandbalance', 's.opland', 'p.grundvandsstroem'],
+        note: 'Ligningen kommer før leddene: bogen skriver selv, at fordampning og afstrømning «bliver taget op senere».' },
+      { id: 'ngc.h4', emne: 'hydro', titel: 'Afstrømning og infiltration', s: [121, 122],
+        indf: ['r.nedboerdk', 'p.afstroemning', 'f.poroesitet', 'fn.sandler', 'p.infiltration'],
+        note: 'Nedbørens fordeling i Danmark gives som tal og kort, uden forklaring.' },
+      { id: 'ngc.h5', emne: 'hydro', titel: 'Boks: Vandets tilstandsformer', s: [122, 122],
+        indf: ['f.faseskift'],
+        note: 'Fordampningsvarme og varmekapacitet står her, ét kapitel efter at klimakapitlet har brugt dem.' },
+      { id: 'ngc.h6', emne: 'hydro', titel: 'Fordampning', s: [122, 124],
+        indf: ['p.fordampning', 'p.potaktfordamp'] },
+      { id: 'ngc.h7', emne: 'hydro', titel: 'Jordvandet og grundvandet', s: [124, 124],
+        indf: ['s.jordvand', 'p.plantevand', 's.magasiner'],
+        note: 'Primære og sekundære magasiner nævnes, men kun de primære forklares. Boks om vandets potentiale.' },
+      { id: 'ngc.h8', emne: 'hydro', titel: 'Regionale og globale forskelle i vandbalancen', s: [124, 126],
+        indf: ['r.vandbalanceregional', 'rp.vandbalancediagram', 'r.grundvandsalder', 'c.libyen', 'p.saltvandsintrusion'] },
+      { id: 'ngc.h9', emne: 'hydro', titel: 'Vandforvaltning i Danmark: grundvandsindvinding', s: [126, 127],
+        indf: ['m.indvinding'] },
+      { id: 'ngc.h10', emne: 'hydro', titel: 'Forurening af grundvandet', s: [127, 128],
+        indf: ['m.forureningstyper', 'm.nitrat'],
+        note: 'Flade- og punktkilder nævnes; linjeforurening er ikke med.' },
+      { id: 'ngc.h11', emne: 'hydro', titel: 'Grundvandsressourcen og overudnyttelse', s: [128, 130],
+        indf: ['m.vandmiljoplaner', 'm.klimavand', 'm.udnyttelig', 'c.danmarkvand', 'rp.vandmodel'],
+        fejl: [
+          { s: 128, tekst: '«EU\'s nye vandrammedirektiv»: direktivet er fra 2000.', forældet: true },
+          { s: 128, tekst: 'Teksten henviser til figur 5.15 for udviklingen i oppumpet vand; det er figur 5.14. Figur 5.15 er kortet over udnyttelsesgraden.' },
+        ] },
+      { id: 'ngc.h12', emne: 'hydro', titel: 'Eutrofiering og Østersøen', s: [130, 132],
+        indf: ['p.eutrofiering', 'c.oestersoeen'] },
+      { id: 'ngc.h13', emne: 'hydro', titel: 'Global vandforsyning og områder med vandmangel', s: [132, 134],
+        indf: ['m.drikkevand', 'r.vandmangel', 'm.kunstvanding'],
+        note: 'Sahel bruges som eksempel med ITK og negativ vandbalance, begge forklaret tidligere.',
+        fejl: [
+          { s: 133, tekst: 'Figurteksten venter på «den næste klimanormal for 1991–2021». Normalen er 1991–2020, og den er offentliggjort (WMO 2021).', forældet: true },
+          { s: 133, tekst: '«Verdens befolkning ... mere end 7 mia. i dag»: over 8 mia. siden 2022.', forældet: true },
+        ] },
+      { id: 'ngc.h14', emne: 'hydro', titel: 'Teknologi og konflikter om vand', s: [134, 135],
+        indf: ['m.vandteknologi', 'm.vandkonflikt'],
+        note: 'Afsaltning, Lifestraw, Jordanfloden og Eufrat–Tigris.' },
     ],
   },
   {
@@ -92,8 +143,12 @@ export const BOEGER = [
     titel: 'Naturgeografi – vores verden',
     udgave: 'Geografforlaget, 1. udgave 2011 (læreplanen 2010)',
     ikke: 'findes ikke i de læste sider',
-    omfang: 'Emneafsnittet om klimaændringer s. 14–35 og fagdisciplinen «Hvad er vejr og klima?» s. 240–263, plus enkelte sider andre steder',
-    note: 'Bogen er bygget til at starte i et emneafsnit og slå op i fagdisciplinen efter behov. Klimaændringer ligger forrest; forklaringen af stråling, vind og nedbør ligger bagerst. Tallene er fra 2007–2011.',
+    emner: {
+      klima: { omfang: 'Emneafsnittet om klimaændringer s. 14–35 og fagdisciplinen «Hvad er vejr og klima?» s. 240–263, plus enkelte sider andre steder',
+        note: 'Bogen er bygget til at starte i et emneafsnit og slå op i fagdisciplinen efter behov. Klimaændringer ligger forrest; forklaringen af stråling, vind og nedbør ligger bagerst. Tallene er fra 2007–2011.' },
+      hydro: { omfang: 'Emneafsnittet «Jordanfloden – vand i et brændpunkt» s. 139–155, fagdisciplinen «Vand er ikke bare vand» s. 266–277, plus s. 177–179 og 235–236',
+        note: 'Emneafsnittet om Jordanfloden bruger kredsløbet, oplandet og fordampningen, som fagdisciplinen bagest forklarer. Fagdisciplinen er bogens grundigste stykke hydrologi; drikkevandsforsyning og indvinding er ikke med. Tallene er fra 2007–2011.' },
+    },
     afsnit: [
       { id: 'vv.e1', del: 'emne', titel: 'Den globale opvarmning', s: [14, 17],
         indf: ['rp.tidsserie'], bruger: ['r.klimavejr'] },
@@ -122,13 +177,41 @@ export const BOEGER = [
         indf: ['fn.varmeoe'] },
       { id: 'vv.x2', del: 'emne', titel: 'Regnskoves betydning for klimaet', s: [103, 104],
         bruger: ['s.kulstof'] },
+      { id: 'vv.j1', emne: 'hydro', del: 'emne', titel: 'Jordanfloden: vandkonflikt og nyere historie', s: [139, 141],
+        indf: ['m.vandkonflikt'], bruger: ['r.vandmangel'] },
+      { id: 'vv.j2', emne: 'hydro', del: 'emne', titel: 'Naturgivne forhold: Det Døde Hav, flodløbet og klimaet', s: [142, 145],
+        indf: ['fn.afloebsloes', 'c.jordan'],
+        bruger: ['p.fordampning', 's.vahl', 'c.middelhav', 'p.sky'],
+        note: 'Flodens fald, erosion og aflejring (fluvialmorfologi) og Jordandalens geologi fylder meget. Klimaet forklares med Vahls zoner og middelhavsklima, og regnfremkaldelse med sølvjodid som kondensationskerner.',
+        fejl: [
+          { s: 142, tekst: 'Det Døde Hav «ligger 400 meter under havets overflade». I dag ligger overfladen ca. 435 m under havniveau og synker ca. 1 m om året.', forældet: true },
+          { s: 144, tekst: 'Jordandalen beskrives som en del af Den Østafrikanske Gravsænkning ved en konstruktiv pladerand. Den ligger på Dødehavsforkastningen, en transformforkastning mellem den arabiske og den afrikanske plade; Det Døde Hav er et bassin, der åbner sig langs den.' },
+        ] },
+      { id: 'vv.j3', emne: 'hydro', del: 'emne', titel: 'Flodens hydrologiske kredsløb og klimaændringer', s: [147, 148],
+        indf: ['s.opland', 'm.klimavand'], bruger: ['s.vandbalance'],
+        fejl: [
+          { s: 148, tekst: 'Fremskrivningen for området (1,6–1,8 °C og 4–8 % mindre nedbør i 2100) er fra IPCC 2007. IPCC 2021 venter mere opvarmning i de høje udledningsscenarier og et tørrere Middelhavsområde.', forældet: true },
+        ] },
+      { id: 'vv.j4', emne: 'hydro', del: 'emne', titel: 'Samfundsgivne forhold: befolkning, vandadgang, kunstvanding og afsaltning', s: [148, 155],
+        indf: ['m.kunstvanding', 'm.drikkevand', 'm.vandteknologi'], bruger: ['p.saltvandsintrusion'],
+        fejl: [
+          { s: 153, tekst: 'Israels afsaltning «230 mio. m³ i 2010». I dag er det over 600 mio. m³ om året, størstedelen af landets drikkevand.', forældet: true },
+        ] },
       { id: 'vv.x3', del: 'emne', titel: 'Vinden (emnet om vindmøller)', s: [159, 161],
         indf: ['m.vindenergi'], bruger: ['p.vind'] },
+      { id: 'vv.l1', emne: 'hydro', del: 'emne', titel: 'Udvaskning af kvælstof og pesticider (emnet Dansk landbrug)', s: [177, 179],
+        indf: ['m.nitrat', 'm.vandmiljoplaner'], bruger: ['p.eutrofiering'],
+        note: 'Algevækst og iltsvind nævnes i én sætning.',
+        fejl: [
+          { s: 179, tekst: 'Tallene slutter i 2008 med Grøn Vækst som det nyeste. Siden er landbrugspakken (2016) og vandområdeplanerne kommet til.', forældet: true },
+        ] },
       { id: 'vv.g1', del: 'disciplin', titel: 'Hvordan opstår istider? (geomorfologi)', s: [216, 216],
         indf: ['s.milankovic', 'fn.istider'],
         fejl: [
           { s: 216, tekst: 'Istider forklares med «en mindre energitilførsel til jorden». Milanković-cyklerne ændrer især fordelingen af indstrålingen på årstider og breddegrader, ikke den samlede mængde.' },
         ] },
+      { id: 'vv.g2', emne: 'hydro', del: 'disciplin', titel: 'Den danske jordbund (geomorfologi)', s: [235, 236],
+        indf: ['fn.sandler'] },
       { id: 'vv.d1', del: 'disciplin', titel: 'Hvad er vejr og klima? Atmosfæren', s: [240, 241],
         indf: ['r.klimavejr', 's.atmosfaere', 'fn.ozon', 'f.straaling', 'f.absorption', 'p.drivhus', 's.straalingsbalance', 'rp.straalingsdiagram'] },
       { id: 'vv.d2', del: 'disciplin', titel: 'Temperatur', s: [241, 245],
@@ -151,6 +234,30 @@ export const BOEGER = [
         indf: ['s.vahl', 'r.klimazoner', 'fn.plantebaelter', 'fn.permafrost', 'm.landbrug', 'c.middelhav'] },
       { id: 'vv.d8', del: 'disciplin', titel: 'Det dynamiske vejr og klima', s: [262, 263],
         bruger: ['m.drivhusgas'], note: 'Henviser tilbage til emneafsnittet om klimaændringer.' },
+      { id: 'vv.h1', emne: 'hydro', del: 'disciplin', titel: 'Vand er ikke bare vand: vandets kredsløb og fordampning', s: [266, 267],
+        indf: ['r.vandfordeling', 's.vandkredsloeb', 'p.fordampning', 'p.potaktfordamp', 'rp.vandbalancediagram'] },
+      { id: 'vv.h2', emne: 'hydro', del: 'disciplin', titel: 'Nedbør, porøsitet og permeabilitet', s: [267, 269],
+        indf: ['r.nedboerdk', 'f.poroesitet', 'p.infiltration'], bruger: ['rp.klimadiagram'],
+        fejl: [
+          { s: 269, tekst: 'Groft, velsorteret sand har «sjældent en porøsitet over 20 %». Sand har typisk 25–45 %; det er permeabiliteten, ikke porøsiteten, der adskiller sand fra ler.' },
+        ] },
+      { id: 'vv.h3', emne: 'hydro', del: 'disciplin', titel: 'Vand i jorden og grundvandsmagasiner', s: [269, 271],
+        indf: ['s.jordvand', 'p.grundvandsstroem', 's.opland', 's.magasiner'] },
+      { id: 'vv.h4', emne: 'hydro', del: 'disciplin', titel: 'Overjordisk afstrømning og vandbalanceligningen', s: [271, 273],
+        indf: ['p.afstroemning', 's.vandbalance'] },
+      { id: 'vv.h5', emne: 'hydro', del: 'disciplin', titel: 'Vandressourcer: vandmangel og forurening', s: [273, 274],
+        indf: ['r.vandmangel', 'm.forureningstyper', 'm.saarbarhed'] },
+      { id: 'vv.h6', emne: 'hydro', del: 'disciplin', titel: 'Trusler: klimaændringer og overforbrug', s: [275, 276],
+        indf: ['p.saltvandsintrusion', 'm.klimavand', 'm.udnyttelig'],
+        note: 'Overforbrug og okker beskrives, men ikke hvordan grundvandet indvindes.',
+        fejl: [
+          { s: 275, tekst: 'Havstigning på «18–59 cm» frem mod 2100 er IPCC 2007. IPCC 2021: ca. 0,3–1,0 m.', forældet: true },
+        ] },
+      { id: 'vv.h7', emne: 'hydro', del: 'disciplin', titel: 'Administration af vandressourcer', s: [277, 277],
+        indf: ['m.virtueltvand', 'm.lar'],
+        fejl: [
+          { s: 277, tekst: '«Ca. 40 % af verdens fødevareproduktion sker med kunstvanding fra grundvandsmagasiner.» Ca. 40 % kommer fra kunstvandede marker, men kun omkring 40 % af kunstvandingen er grundvand.' },
+        ] },
       { id: 'vv.d9', del: 'disciplin', titel: 'Kulstofkredsløbet (energi)', s: [283, 284],
         indf: ['s.kulstof'] },
     ],
@@ -160,9 +267,13 @@ export const BOEGER = [
     kort: 'iBog',
     titel: 'NaturgeografiGrundbogen C',
     udgave: 'Systime, iBog (læst december 2026)',
-    omfang: 'Afsnit 2.1, kapitel 3 og kapitel 5',
     ikke: 'forklares ikke i de læste afsnit',
-    note: 'Klimaændringerne (kap. 2–3) kommer før strålingens fordeling, vinden og nedbøren (kap. 5). Bogen har ingen sidetal; afsnittene står i bogens rækkefølge.',
+    emner: {
+      klima: { omfang: 'Afsnit 2.1, kapitel 3 og kapitel 5',
+        note: 'Klimaændringerne (kap. 2–3) kommer før strålingens fordeling, vinden og nedbøren (kap. 5). Bogen har ingen sidetal; afsnittene står i bogens rækkefølge.' },
+      hydro: { omfang: 'Kapitel 4 Vandressourcer, afsnit 4.1–4.7',
+        note: 'Vandkapitlet ligger mellem klimaændringerne (kap. 3) og vejret (kap. 5), så nedbørsdannelse, luftfugtighed og vindsystemerne bruges, før bogen forklarer dem. Til gengæld har den mest om drikkevand, forurening og klimatilpasning.' },
+    },
     afsnit: [
       { id: 'ib.2.1', nr: '2.1', titel: 'Klimaet varierer – årsager',
         indf: ['r.tidsskala', 'rp.proxy', 'rp.tidsserie', 'fn.istider', 's.milankovic', 'fn.vulkanvinter'],
@@ -220,6 +331,45 @@ export const BOEGER = [
           { tekst: '«Klimaændringerne øger hyppigheden af El Niño» (også 5.3). IPCC 2021 finder ingen sikker ændring i, hvor ofte El Niño kommer.' },
           { tekst: '«Den internationale klimabistand er ikke gennemført»: ifølge OECD blev de 100 mia. US$ nået i 2022, og i 2024 blev et nyt mål på 300 mia. US$ om året i 2035 vedtaget.', forældet: true },
         ] },
+      { id: 'ib.4.1', emne: 'hydro', nr: '4.1', titel: 'Vandressourcer og vandmangel',
+        indf: ['r.vandmangel', 'm.kunstvanding', 'm.klimavand', 's.vandbalance'],
+        bruger: ['r.trykbaelter'],
+        note: 'Nedbørens fordeling forklares med «det globale tryk- og vindsystem», som først kommer i 5.3. Vandbalanceligningen står før kredsløbet (4.2).',
+        fejl: [
+          { tekst: 'ΔR forklares som «ændring i grundvandsressourcen ved fx indvinding». ΔR er ændringen i den mængde vand, der er lagret i jorden og grundvandet; indvinding er en af årsagerne, ikke selve leddet.' },
+        ] },
+      { id: 'ib.4.2', emne: 'hydro', nr: '4.2', titel: 'Vandet i naturen',
+        indf: ['r.nedboerdk', 's.vandkredsloeb', 'f.luftfugt', 'p.fordampning', 'p.afstroemning', 'f.poroesitet', 'p.infiltration', 's.jordvand', 'p.grundvandsstroem'],
+        bruger: ['p.sky'],
+        note: 'Kondensation og nedbør beskrives kort; sky- og nedbørsdannelsen forklares i 5.6. Fordampningens energiforbrug kommer også først i 5.6.',
+        fejl: [
+          { tekst: 'Skydråberne «forbliver svævende, indtil deres vægt overstiger luftens massefylde». Vægt og massefylde kan ikke sammenlignes; dråberne falder, når de er vokset så store, at faldhastigheden overstiger opvindene.' },
+          { tekst: 'Vanddampen «stiger til vejrs», fordi den er lettere end luften. Vanddampen blandes i luften; det er opvarmet, fugtig luft, der stiger op (konvektion).' },
+        ] },
+      { id: 'ib.4.3', emne: 'hydro', nr: '4.3', titel: 'Grundvandsdannelse og drikkevand',
+        indf: ['r.grundvandsalder', 'fn.sandler', 'f.ionbinding', 's.magasiner', 'm.saarbarhed', 'm.vandbehandling', 'm.vandteknologi', 'm.drikkevand'],
+        fejl: [
+          { tekst: 'Der måles mindre nitrat under lerjord, fordi leret «binder næringsstofkationerne». Nitrat er en anion og bindes ikke af ler. Forskellen skyldes langsommere nedsivning og iltfrie lag, hvor nitraten omdannes til frit kvælstof (denitrifikation).' },
+          { tekst: 'Aluminium kaldes et letopløseligt næringsstof. Aluminium er ikke et plantenæringsstof; i sur jord er det giftigt for rødderne.' },
+        ] },
+      { id: 'ib.4.4', emne: 'hydro', nr: '4.4', titel: 'Bæredygtighed og forureningstyper',
+        indf: ['p.saltvandsintrusion', 'c.danmarkvand', 'm.udnyttelig', 'rp.vandmodel', 'm.lar', 'm.forureningstyper'],
+        note: 'Hvordan grundvandet indvindes, forklares ikke.',
+        fejl: [
+          { tekst: 'Forurenet vand i vandløbene «vil med tiden føres ned til grundvandsreservoiret». I Danmark strømmer grundvandet som regel ud i vandløbene, ikke omvendt; vandløb er sjældent en vej ned til grundvandet.' },
+        ] },
+      { id: 'ib.4.5', emne: 'hydro', nr: '4.5', titel: 'Beskyttelse og udnyttelse af vandressourcen',
+        indf: ['m.virtueltvand', 'm.vandmiljoplaner', 'p.eutrofiering', 'm.nitrat'],
+        fejl: [
+          { tekst: '«Nitrit er ikke vandopløseligt, så det vil ikke forekomme i grundvandet.» Nitrit er letopløseligt; der er lidt af det, fordi det hurtigt omdannes videre til nitrat eller frit kvælstof.' },
+          { tekst: 'Vådområder genskabes, «da det vil sænke fosforudledningen». De genskabes først og fremmest for at fjerne kvælstof; genskabte vådområder kan tværtimod frigive fosfor de første år.' },
+        ] },
+      { id: 'ib.4.6', emne: 'hydro', nr: '4.6', titel: 'Håndtering af overfladevand',
+        indf: ['fn.skybrud'],
+        note: 'Klimasikrede vandløb, lommeparker, kloakseparering og regnvandsbassiner.' },
+      { id: 'ib.4.7', emne: 'hydro', nr: '4.7', titel: 'Oversvømmelse af lavtliggende områder',
+        indf: ['rp.hoejdemodel'],
+        note: 'Varsling, klimatilpasningsplaner og beredskabets mobile dæmninger.' },
       { id: 'ib.5.1', nr: '5.1', titel: 'Årstidsvariation',
         indf: ['f.jordbane', 'r.aarstider', 'r.solhoejde', 'r.itk', 'r.lokalt'],
         note: 'Årstider og solhøjde forklares her, længe efter at kap. 2 og 3 har brugt dem om Milanković og klimazonerne.',

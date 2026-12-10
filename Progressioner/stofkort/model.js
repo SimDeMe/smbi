@@ -1,8 +1,11 @@
 // Stofkort: beregninger uden DOM, så de kan testes med node.
-import { BEGREBER, KATEGORIER, KLYNGER } from './begreber.js';
+import { BEGREBER, KATEGORIER, KLYNGER, EMNER } from './begreber.js';
 import { BOEGER } from './boeger.js';
 
-export { BEGREBER, KATEGORIER, KLYNGER, BOEGER };
+// Afsnit uden emne hører til klimatologien (det første emne, der blev kodet).
+for (const bog of BOEGER) for (const a of bog.afsnit) a.emne ??= 'klima';
+
+export { BEGREBER, KATEGORIER, KLYNGER, EMNER, BOEGER };
 
 export const B = Object.fromEntries(BEGREBER.map((b) => [b.id, b]));
 

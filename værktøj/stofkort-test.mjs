@@ -8,7 +8,7 @@
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
-  BEGREBER, KATEGORIER, KLYNGER, BOEGER, B, ANALYSER, forfaedre, analyserBog,
+  BEGREBER, KATEGORIER, KLYNGER, EMNER, BOEGER, B, ANALYSER, forfaedre, analyserBog,
 } from '../Progressioner/stofkort/model.js';
 
 const rod = fileURLToPath(new URL('..', import.meta.url));
@@ -19,6 +19,10 @@ const ids = BEGREBER.map((b) => b.id);
 tjek(new Set(ids).size === ids.length, 'begrebernes id\'er er entydige');
 const kat = new Set(KATEGORIER.map((k) => k.id));
 const kl = new Set(KLYNGER.map((k) => k.id));
+const em = new Set(EMNER.map((e) => e.id));
+tjek(new Set(KLYNGER.map((k) => k.id)).size === KLYNGER.length, 'klyngernes id\'er er entydige');
+for (const k of KLYNGER) tjek(em.has(k.emne), `klyngen ${k.id}: emnet ${k.emne}`);
+for (const e of EMNER) tjek(KLYNGER.some((k) => k.emne === e.id), `emnet ${e.id} har klynger`);
 
 for (const b of BEGREBER) {
   tjek(kat.has(b.kat), `${b.id}: kategorien ${b.kat}`);
@@ -42,9 +46,11 @@ for (const bog of BOEGER) {
     for (const r of [...(a.indf ?? []), ...(a.bruger ?? [])]) tjek(!!B[r], `${a.id}: begrebet ${r} findes`);
     tjek(!(a.indf ?? []).some((r) => (a.bruger ?? []).includes(r)), `${a.id}: samme begreb indført og brugt`);
     if (a.s) tjek(a.s[0] <= a.s[1], `${a.id}: sidetal ${a.s}`);
+    tjek(em.has(a.emne), `${a.id}: emnet ${a.emne}`);
     for (const f of a.fejl ?? []) tjek(!a.s || (f.s >= a.s[0] && f.s <= a.s[1]), `${a.id}: fejlen s. ${f.s} ligger i afsnittet`);
   }
   tjek(bog.afsnit.every((a) => a.s || a.nr), `${bog.id}: hvert afsnit har sidetal eller nummer`);
+  for (const e of new Set(bog.afsnit.map((a) => a.emne))) tjek(!!bog.emner?.[e]?.omfang, `${bog.id}: har omfang og note for ${e}`);
   if (bog.afsnit.every((a) => a.s)) {
     const s = bog.afsnit.map((a) => a.s[0]);
     tjek(s.every((x, i) => i === 0 || x >= s[i - 1]), `${bog.id}: afsnittene står i siderækkefølge`);
@@ -64,6 +70,17 @@ const ib = ANALYSER.ibog;
 tjek(ib.huller.some((h) => h.mangler === 'r.aarstider' && h.begreber.includes('s.milankovic') && h.type === 'senere'), 'iBog: Milanković før årstiderne');
 tjek(ib.aldrig.includes('f.varmekap'), 'iBog: varmekapacitet forklares ikke');
 tjek(!!ib.foerst['rp.klimadiagram'], 'iBog: hydrotermfiguren forklares');
+
+// Hvert begreb er forklaret i mindst én bog
+for (const b of BEGREBER) tjek(BOEGER.some((bog) => ANALYSER[bog.id]?.foerst[b.id]), `${b.id}: forklares i mindst én bog`);
+
+// Kendte huller på tværs af emnerne
+tjek(ngc.huller.some((h) => h.afsnit.id === 'ngc.6' && h.mangler === 'f.faseskift' && h.type === 'senere'), 'NGC: fordampningsvarmen kommer først i hydrologikapitlet');
+tjek(ngc.huller.some((h) => h.mangler === 'p.fordampning' && h.begreber.includes('s.vandbalance') && h.type === 'senere'), 'NGC: vandbalancen før fordampningen');
+tjek(vv.huller.some((h) => h.afsnit.id === 'vv.j2' && h.mangler === 'p.sky' && h.type === 'opslag'), 'VV: Jordanfloden slår skydannelsen op i klimadisciplinen');
+tjek(vv.aldrig.includes('m.indvinding'), 'VV: grundvandsindvinding forklares ikke');
+tjek(ib.huller.some((h) => h.afsnit.id === 'ib.4.2' && h.mangler === 'f.faseskift' && h.type === 'senere'), 'iBog: vandkapitlet før fordampningsvarmen (5.6)');
+tjek(ib.huller.some((h) => h.mangler === 's.vandkredsloeb' && h.begreber.includes('s.vandbalance')), 'iBog: vandbalancen før kredsløbet');
 
 // Analysen selv
 {
