@@ -104,6 +104,14 @@ tjek(vv.huller.some((h) => h.afsnit.id === 'vv.o2' && h.mangler === 'f.poroesite
 tjek(ib.huller.some((h) => h.afsnit.id === 'ib.7.4' && h.mangler === 'p.migration' && h.type === 'senere'), 'iBog: indvindingen før olien er dannet og vandret');
 tjek(ib.huller.some((h) => h.mangler === 's.energikilder' && h.type === 'aldrig'), 'iBog: fornybare og ikke-fornybare kilder forklares ikke');
 
+// Kendte huller i produktion, befolkning og bæredygtighed
+tjek(ngc.huller.some((h) => h.afsnit.id === 'ngc.p2' && h.mangler === 'r.befvaekst' && h.type === 'senere'), 'NGC: Boserup før befolkningsvæksten');
+tjek(ngc.aldrig.includes('p.globalisering') && !ngc.foerst['r.urbanisering'], 'NGC: globaliseringen forklares ikke, og byerne er ikke med');
+tjek(vv.huller.some((h) => h.afsnit.id === 'vv.a3' && h.mangler === 'rp.noegletal' && h.type === 'opslag'), 'VV: Afrikaemnet slår de demografiske nøgletal op i fagdisciplinen');
+tjek(!vv.foerst['m.verdensmaal'], 'VV: verdensmålene er ikke med');
+tjek(ib.huller.some((h) => h.afsnit.id === 'ib.6.3' && h.mangler === 's.befligning' && h.type === 'senere'), 'iBog: dødsraten bruges før befolkningsbegreberne i 6.8');
+tjek(ib.huller.some((h) => h.afsnit.id === 'ib.6.8' && h.mangler === 'rp.bnp' && h.type === 'aldrig'), 'iBog: indkomstgrupper uden forklaring af BNI');
+
 // Analysen selv
 {
   const bog = { afsnit: [
