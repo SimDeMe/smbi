@@ -1,7 +1,7 @@
 // Stofkort: visningen.
 import {
   BEGREBER, KATEGORIER, KLYNGER, BOEGER, B, ANALYSER,
-  bygger, forfaedre, efterkommere, iBoegerne, alleFejl, sider,
+  bygger, forfaedre, efterkommere, iBoegerne, alleFejl, sted,
 } from './model.js';
 
 const $ = (id) => document.getElementById(id);
@@ -27,7 +27,7 @@ function fraAdresse() {
   const b = p.get('b');
   tilstand.valgt = b && B[b] ? b : null;
   tilstand.vis = ['kort', 'boeger', 'fejl'].includes(p.get('vis')) ? p.get('vis') : 'kort';
-  tilstand.bog = ['ngc', 'vv'].includes(p.get('bog')) ? p.get('bog') : '';
+  tilstand.bog = ['ngc', 'vv', 'ibog'].includes(p.get('bog')) ? p.get('bog') : '';
 }
 function tilAdresse() {
   const p = new URLSearchParams();
@@ -80,7 +80,7 @@ function opdaterGitter() {
     c.classList.remove('ude');
     if (analyse) {
       const f = analyse.foerst[id];
-      if (f) c.append(el('span', { class: 'sd', text: sider(f.afsnit.s) }));
+      if (f) c.append(el('span', { class: 'sd', text: sted(f.afsnit) }));
       else c.classList.add('ude');
     }
   }
@@ -125,8 +125,8 @@ function hulTekst(h, bog) {
   const navn = B[h.mangler].navn;
   const hvem = h.begreber.length ? ` (${h.begreber.map((x) => B[x].navn).join(', ')})` : '';
   if (h.type === 'aldrig') return `${navn} ${bog.ikke ?? 'forklares ikke'}${hvem}`;
-  if (h.type === 'opslag') return `${navn} slås op ${sider(h.hvor.s)}${hvem}`;
-  return `${navn} forklares først ${sider(h.hvor.s)}${hvem}`;
+  if (h.type === 'opslag') return `${navn} slås op ${sted(h.hvor)}${hvem}`;
+  return `${navn} forklares først ${sted(h.hvor)}${hvem}`;
 }
 
 function tegnDetalje() {
@@ -159,9 +159,9 @@ function tegnDetalje() {
   const ul = el('ul', { class: 'bogliste' });
   for (const { bog, afsnit, brugt, huller } of iBoegerne(v)) {
     const li = el('li', {}, el('b', { text: bog.kort + ' ' }));
-    if (afsnit) li.append(`${sider(afsnit.s)}, «${afsnit.titel}»`);
+    if (afsnit) li.append(`${sted(afsnit)}, «${afsnit.titel}»`);
     else li.append(bog.ikke ?? 'forklares ikke');
-    if (brugt.length) li.append(el('span', { class: 'lille', text: ` · bruges uden forklaring ${brugt.map((a) => sider(a.s)).join(', ')}` }));
+    if (brugt.length) li.append(el('span', { class: 'lille', text: ` · bruges uden forklaring ${brugt.map(sted).join(', ')}` }));
     for (const h of huller.filter((x) => x.begreber.includes(v))) {
       li.append(el('span', { class: `hul ${h.type}`, text: hulTekst(h, bog) }));
     }
@@ -213,7 +213,7 @@ function tegnBoeger() {
     const ol = el('ol');
     for (const x of bog.afsnit) {
       const li = el('li', { class: 'afsnit' },
-        el('p', {}, x.s ? el('span', { class: 's', text: sider(x.s) }) : null,
+        el('p', {}, x.s || x.nr ? el('span', { class: 's', text: x.s ? sted(x) : x.nr }) : null,
           el('span', { class: 'at', text: x.titel }),
           x.del ? el('span', { class: 'del', text: x.del }) : null));
       if (!bog.ulaest) {
@@ -240,7 +240,7 @@ function tegnBoeger() {
 function tegnFejl() {
   const rows = alleFejl().map((f) => el('tr', {},
     el('td', { text: f.bog.kort }),
-    el('td', { class: 's', text: `s. ${f.s}` }),
+    el('td', { class: 's', text: f.s ? `s. ${f.s}` : `afsn. ${f.afsnit.nr}` }),
     el('td', { text: f.afsnit.titel }),
     el('td', {}, el('span', { class: 'type ' + (f.forældet ? 'foraeldet' : 'fejl'), text: f.forældet ? 'forældet' : 'fejl' })),
     el('td', { text: f.tekst })));

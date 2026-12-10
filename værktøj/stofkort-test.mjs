@@ -44,7 +44,8 @@ for (const bog of BOEGER) {
     if (a.s) tjek(a.s[0] <= a.s[1], `${a.id}: sidetal ${a.s}`);
     for (const f of a.fejl ?? []) tjek(!a.s || (f.s >= a.s[0] && f.s <= a.s[1]), `${a.id}: fejlen s. ${f.s} ligger i afsnittet`);
   }
-  if (!bog.ulaest) {
+  tjek(bog.afsnit.every((a) => a.s || a.nr), `${bog.id}: hvert afsnit har sidetal eller nummer`);
+  if (bog.afsnit.every((a) => a.s)) {
     const s = bog.afsnit.map((a) => a.s[0]);
     tjek(s.every((x, i) => i === 0 || x >= s[i - 1]), `${bog.id}: afsnittene står i siderækkefølge`);
   }
@@ -58,6 +59,11 @@ tjek(ngc.aldrig.includes('s.kulstof'), 'NGC: kulstofkredsløbet forklares ikke')
 tjek(ngc.aldrig.includes('rp.klimadiagram'), 'NGC: klimadiagrammet forklares ikke');
 const vv = ANALYSER.vv;
 tjek(vv.huller.some((h) => h.mangler === 'p.drivhus' && h.type === 'opslag'), 'VV: emneafsnittet slår drivhuseffekten op i fagdisciplinen');
+
+const ib = ANALYSER.ibog;
+tjek(ib.huller.some((h) => h.mangler === 'r.aarstider' && h.begreber.includes('s.milankovic') && h.type === 'senere'), 'iBog: Milanković før årstiderne');
+tjek(ib.aldrig.includes('f.varmekap'), 'iBog: varmekapacitet forklares ikke');
+tjek(!!ib.foerst['rp.klimadiagram'], 'iBog: hydrotermfiguren forklares');
 
 // Analysen selv
 {

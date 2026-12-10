@@ -40,6 +40,8 @@ export function dybde(id) {
 }
 
 export const sider = (s) => (!s ? '' : s[0] === s[1] ? `s. ${s[0]}` : `s. ${s[0]}–${s[1]}`);
+// Sidetal, eller afsnitsnummer for bøger uden sider (iBogen).
+export const sted = (a) => (!a ? '' : a.s ? sider(a.s) : a.nr ? `afsn. ${a.nr}` : '');
 
 // Gennemgå en bog i rækkefølge og find forudsætninger, der mangler, når
 // et begreb indføres eller bruges.
