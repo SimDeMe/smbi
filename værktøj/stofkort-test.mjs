@@ -82,6 +82,14 @@ tjek(vv.aldrig.includes('m.indvinding'), 'VV: grundvandsindvinding forklares ikk
 tjek(ib.huller.some((h) => h.afsnit.id === 'ib.4.2' && h.mangler === 'f.faseskift' && h.type === 'senere'), 'iBog: vandkapitlet før fordampningsvarmen (5.6)');
 tjek(ib.huller.some((h) => h.mangler === 's.vandkredsloeb' && h.begreber.includes('s.vandbalance')), 'iBog: vandbalancen før kredsløbet');
 
+// Kendte huller i geomorfologien
+tjek(ngc.huller.some((h) => h.afsnit.id === 'ngc.g2' && h.mangler === 'p.erosion' && h.type === 'senere'), 'NGC: det geologiske kredsløb (kap. 3) før erosionen (kap. 6)');
+tjek(ngc.aldrig.includes('p.aeolisk'), 'NGC: klitterne uden vindens transport');
+tjek(vv.huller.some((h) => h.afsnit.id === 'vv.j2g' && h.mangler === 'p.maeander' && h.type === 'opslag'), 'VV: Jordanfloden slår mæandrene op i fagdisciplinen');
+tjek(vv.aldrig.includes('p.kystparallel'), 'VV: den kystparallelle transport forklares ikke');
+tjek(ib.aldrig.includes('p.gletsjer'), 'iBog: gletsjerne forklares ikke');
+tjek(ib.huller.some((h) => h.afsnit.id === 'ib.2.5' && h.mangler === 'fn.havstigning' && h.type === 'senere'), 'iBog: kysten før havstigningen (3.1)');
+
 // Analysen selv
 {
   const bog = { afsnit: [
