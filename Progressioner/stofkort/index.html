@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stofkort: klimatologi — smbi.dk</title>
+<meta name="description" content="Lærerværktøj: hvordan klimastoffet i naturgeografi C hænger sammen, og hvordan grundbøgerne bygger det op.">
+<!-- Lærerside: ligger på sitet, men linkes kun fra /Progressioner/ og står ikke i sitemap.xml -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF9EE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/atlas/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="/forside.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="geo stofkort-side">
+<header class="top" id="site-top">
+  <div class="rainbow"></div>
+  <div class="top-bar">
+    <div class="top-in">
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <nav class="top-nav">
+        <a href="/Progressioner/">Progressioner</a>
+        <a href="/geografi.html">Naturgeografi</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="stofkort">
+  <div class="hoved">
+    <p class="overlinje">Naturgeografi C · stofanalyse</p>
+    <h1>Stofkort: klimatologi</h1>
+    <p class="intro">Klimastoffets begreber bundet sammen af forudsætninger. Klik på et begreb for at se
+      kæden og hvor bøgerne forklarer det.</p>
+  </div>
+
+  <div class="faner" role="tablist" aria-label="Visning">
+    <button role="tab" id="fane-kort" aria-controls="vis-kort" data-vis="kort">Sammenhænge</button>
+    <button role="tab" id="fane-boeger" aria-controls="vis-boeger" data-vis="boeger">Bøgerne</button>
+    <button role="tab" id="fane-fejl" aria-controls="vis-fejl" data-vis="fejl">Fejl og forældet</button>
+  </div>
+
+  <section id="vis-kort" role="tabpanel" aria-labelledby="fane-kort" class="vis-kort">
+    <div class="kortlinje">
+      <fieldset class="bogvalg">
+        <legend>Vis dækning i</legend>
+        <label><input type="radio" name="bog" value="" checked> ingen bog</label>
+        <label><input type="radio" name="bog" value="ngc"> Naturgeografi C</label>
+        <label><input type="radio" name="bog" value="vv"> Vores verden</label>
+      </fieldset>
+      <p class="tegn" aria-hidden="true">
+        <span class="t-for"></span> forudsætning
+        <span class="t-efter"></span> bygger videre
+        <span class="t-linje"></span> direkte forbindelse
+      </p>
+    </div>
+    <div class="kort-og-detalje">
+      <div class="gitter-ramme" id="gitter-ramme">
+        <svg class="linjer" id="linjer" aria-hidden="true"></svg>
+        <div class="gitter" id="gitter"></div>
+      </div>
+      <aside class="detalje" id="detalje" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="vis-boeger" role="tabpanel" aria-labelledby="fane-boeger" class="vis-boeger" hidden>
+    <p class="vejl">Hvert afsnit i rækkefølge med de begreber, det indfører. Under dem står de
+      forudsætninger, der mangler på det sted i bogen:
+      <span class="hul senere">forklares først senere</span>
+      <span class="hul opslag">slås op i fagdisciplinen</span>
+      <span class="hul aldrig">forklares ikke</span>. Stiplede begreber bruges uden at blive forklaret.</p>
+    <div class="boeger" id="boeger"></div>
+  </section>
+
+  <section id="vis-fejl" role="tabpanel" aria-labelledby="fane-fejl" class="vis-fejl" hidden>
+    <p class="vejl">Faglige fejl og forældede tal, fundet under gennemlæsningen. Sammenlign med
+      IPCC's 6. hovedrapport (2021–2023), før de bruges i undervisningen.</p>
+    <div id="fejl"></div>
+  </section>
+
+  <details class="metode">
+    <summary>Sådan er kortet lavet</summary>
+    <div class="metode-tekst">
+      <p>Hvert afsnit i bøgernes klimastof er læst og kodet: hvilke begreber det forklarer, og
+        hvilke det bruger uden at forklare. Begreberne er delt i otte kategorier, og hvert begreb
+        har sine direkte forudsætninger (<em>kræver</em>) og nogle, der er godt at have.
+        Hele forudsætningskæden regnes ud af siden.</p>
+      <dl id="kategori-liste"></dl>
+      <p><strong>Huller</strong> findes automatisk: når et afsnit indfører et begreb, tjekkes det,
+        om begrebets forudsætninger er forklaret tidligere i bogen. <em>Vores verden</em> er bygget
+        til at gå fra et emneafsnit til fagdisciplinen bagest i bogen, så der hedder det et opslag.</p>
+      <p><strong>Kilder.</strong> <em>Naturgeografi C</em>, Praxis, 4. udg., kap. 4 (s. 81–118), læst i
+        den søgbare pdf. <em>Naturgeografi – vores verden</em>, Geografforlaget 2011, s. 14–35, 94–104,
+        159–161, 216, 240–263 og 283–284, læst med tekstgenkendelse. <em>NaturgeografiGrundbogen C</em>
+        (Systime) kræver login og er kun med som indholdsfortegnelse.</p>
+      <p><strong>Forbehold.</strong> Kodningen og forudsætningerne er Claudes faglige vurdering
+        (december 2026) og bør gennemgås. Data står i <code>begreber.js</code> og
+        <code>boeger.js</code>.</p>
+    </div>
+  </details>
+</main>
+
+<script type="module" src="kort.js"></script>
+</body>
+</html>
