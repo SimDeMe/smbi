@@ -97,6 +97,13 @@ tjek(vv.huller.some((h) => h.afsnit.id === 'vv.t0' && h.mangler === 'fn.jsboelge
 tjek(!vv.foerst['rp.magnetstriber'], 'VV: de magnetiske striber er ikke med');
 tjek(ib.huller.some((h) => h.afsnit.id === 'ib.1.1' && h.mangler === 's.pladetektonik' && h.type === 'senere'), 'iBog: superkontinenterne før pladetektonikken');
 
+// Kendte huller i energien
+tjek(ngc.huller.some((h) => h.afsnit.id === 'ngc.e5' && h.mangler === 's.elsystem' && h.type === 'aldrig'), 'NGC: lagring uden forklaring af elnettet');
+tjek(!ngc.foerst['m.biomasse'] && !ngc.foerst['p.geotermi'], 'NGC: biomasse og geotermi er ikke med');
+tjek(vv.huller.some((h) => h.afsnit.id === 'vv.o2' && h.mangler === 'f.poroesitet' && h.type === 'opslag'), 'VV: olieemnet slår porøsiteten op i fagdisciplinen');
+tjek(ib.huller.some((h) => h.afsnit.id === 'ib.7.4' && h.mangler === 'p.migration' && h.type === 'senere'), 'iBog: indvindingen før olien er dannet og vandret');
+tjek(ib.huller.some((h) => h.mangler === 's.energikilder' && h.type === 'aldrig'), 'iBog: fornybare og ikke-fornybare kilder forklares ikke');
+
 // Analysen selv
 {
   const bog = { afsnit: [

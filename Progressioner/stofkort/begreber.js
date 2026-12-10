@@ -1,6 +1,6 @@
 // Stofkort: begreberne og deres forudsætninger.
 //
-// Stoffet er delt i emner (klimatologi, hydrologi, geomorfologi, pladetektonik), og hvert emne i klynger
+// Stoffet er delt i emner (klimatologi, hydrologi, geomorfologi, pladetektonik, energi), og hvert emne i klynger
 // (delemner). Hvert begreb har en kategori (hvilken slags viden det er) og en
 // klynge. Forudsætninger må gerne ligge i et andet emne. «kraever» er forudsætninger, som
 // forklaringen mister fodfæste uden; «godt» er forudsætninger, der gør det
@@ -23,6 +23,7 @@ export const EMNER = [
   { id: 'hydro', navn: 'Hydrologi' },
   { id: 'geomorf', navn: 'Geomorfologi' },
   { id: 'tekt', navn: 'Pladetektonik' },
+  { id: 'energi', navn: 'Energi' },
 ];
 
 export const KLYNGER = [
@@ -51,6 +52,13 @@ export const KLYNGER = [
   { id: 'pgraense', emne: 'tekt', navn: 'Pladegrænser og bjergkæder' },
   { id: 'skaelv', emne: 'tekt', navn: 'Jordskælv og tsunamier' },
   { id: 'vulkan', emne: 'tekt', navn: 'Vulkanisme' },
+  { id: 'eforbrug', emne: 'energi', navn: 'Energi, enheder og forbrug' },
+  { id: 'ekulstof', emne: 'energi', navn: 'Kulstofkredsløbet og forureningen' },
+  { id: 'efossil', emne: 'energi', navn: 'Kul, olie og gas' },
+  { id: 'eolie', emne: 'energi', navn: 'Efterforskning, reserver og marked' },
+  { id: 'evedvar', emne: 'energi', navn: 'Sol, vind og vand' },
+  { id: 'evarme', emne: 'energi', navn: 'Biomasse, jordens varme og varmeforsyning' },
+  { id: 'eomstil', emne: 'energi', navn: 'Kernekraft og den grønne omstilling' },
 ];
 
 const S = {
@@ -88,6 +96,11 @@ const S = {
   lokaliseringOev: ['Øvelse: lokalisering af jordskælv', '/Øvelser/Geografi/lokalisering-af-jordskaelv/lokalisering-af-jordskaelv.html'],
   tsunamiOev: ['Øvelse: tsunamibølgers hastighed', '/Øvelser/Geografi/tsunamiboelgers-hastighed/tsunamiboelgers-hastighed.html'],
   hawaiiOev: ['Øvelse: Hawaii og Stillehavspladens hastighed', '/Øvelser/Geografi/hawaii-og-stillehavspladens-hastighed/hawaii-og-stillehavspladens-hastighed.html'],
+  reserve: ['Reserve og ressource', '/geografi/raastoffer.html'],
+  reserveOev: ['Øvelse: reserve og ressource', '/Øvelser/Geografi/reserve-og-ressource/reserve-og-ressource.html'],
+  migrationOev: ['Øvelse: oliens migration', '/Øvelser/Geografi/oliens-migration/oliens-migration.html'],
+  solfangerOev: ['Øvelse: solfangerforsøg', '/Øvelser/Geografi/solfangerforsoeg/solfangerforsoeg.html'],
+  vindsolOev: ['Øvelse: vindmøller og solceller', '/Øvelser/Geografi/vindmoeller-og-solceller/vindmoeller-og-solceller.html'],
 };
 
 // [id, kategori, klynge, navn, kort forklaring, kræver, godt at have, smbi-links]
@@ -186,9 +199,6 @@ const RAA = [
   ['rp.vejrkort', 'repr', 'tryk', 'Vejrkort med isobarer og fronter',
     'Isobarer viser tryk som højdekurver viser terræn; tætte isobarer betyder kraftig vind.',
     ['f.tryk'], ['fn.fronter']],
-  ['m.vindenergi', 'menneske', 'tryk', 'Vind som energiressource',
-    'Vindens energi stiger med hastigheden i tredje potens; ruhed og vindretning styrer placeringen.',
-    ['p.vind'], ['r.vindbaelter']],
 
   // Fugt, skyer og nedbør
   ['f.faseskift', 'fysik', 'fugt', 'Fordampning, fortætning og latent varme',
@@ -297,8 +307,6 @@ const RAA = [
     'Kort regntid, der afhænger af, hvor langt mod nord ITK når.', ['r.itk'], []],
 
   // Klimaændringer
-  ['s.kulstof', 'system', 'aendr', 'Kulstofkredsløbet',
-    'Kulstof flyttes mellem atmosfære, biosfære, hav og bjergarter – hurtigt og langsomt.', [], [], [S.kulstof]],
   ['m.drivhusgas', 'menneske', 'aendr', 'Den menneskeskabte drivhuseffekt',
     'Fossile brændsler og skovrydning øger CO₂ og andre drivhusgasser, så modstrålingen vokser.',
     ['p.drivhus'], ['s.kulstof']],
@@ -751,6 +759,155 @@ const RAA = [
   ['m.vulkanrisiko', 'menneske', 'vulkan', 'Livet ved vulkanerne',
     'Vulkansk aske forvitrer til frugtbar jord, så mange bor tæt ved vulkaner (Java, Napoli). Udbrud kan ofte varsles ud fra småskælv, hævning af jorden og gasudslip.',
     ['p.vulkanudbrud'], ['fn.eksplosiv', 'p.forvitring']],
+
+  // Energi, enheder og forbrug
+  ['f.energiformer', 'fysik', 'eforbrug', 'Energiformer og energibevarelse',
+    'Energi forsvinder ikke, men skifter form: kemisk, potentiel, kinetisk, elektrisk, stråling og varme. «Forbrugt» energi er blevet til spredt varme, der ikke kan bruges igen.',
+    [], []],
+  ['f.energienheder', 'fysik', 'eforbrug', 'Joule, watt, kWh og brændværdi',
+    'Energi måles i joule, effekt i watt (J pr. sekund). 1 kWh = 3,6 MJ. Olieækvivalenter og brændværdier gør forskellige brændsler sammenlignelige.',
+    ['f.energiformer'], []],
+  ['s.energikilder', 'system', 'eforbrug', 'Fornybare og ikke-fornybare energikilder',
+    'Kul, olie, gas og uran dannes ikke i et tempo, vi kan bruge. Sol, vind, vand, biomasse og jordvarme fornyes; de fleste får energien fra Solen.',
+    ['f.energiformer'], []],
+  ['rp.energistatistik', 'repr', 'eforbrug', 'Kurver og diagrammer over energiforbruget',
+    'Forbrug over tid fordelt på kilder og lande, i joule eller olieækvivalenter, samlet eller pr. indbygger.',
+    ['f.energienheder', 's.energikilder'], []],
+  ['r.energiforbrug', 'rumtid', 'eforbrug', 'Energiforbrugets vækst og skæve fordeling',
+    'Forbruget er mangedoblet siden 1950 og vokser mest i Asien. Pr. indbygger bruger de rige lande langt mere end de fattige.',
+    [], ['rp.energistatistik']],
+  ['m.energiudvikling', 'menneske', 'eforbrug', 'Energi og samfundsudvikling',
+    'Industrialisering kræver meget energi, og forbrug og BNP følges ad. Rige samfund kan få mere ud af hver enhed. Olierigdom giver ikke altid udvikling.',
+    ['r.energiforbrug'], []],
+
+  // Kulstofkredsløbet og forureningen
+  ['f.fotosyntese', 'fysik', 'ekulstof', 'Fotosyntese og respiration',
+    'Planter binder CO₂ og vand til sukker ved hjælp af sollys. Respiration og nedbrydning frigiver CO₂ igen; uden ilt dannes metan.',
+    [], []],
+  ['s.kulstof', 'system', 'ekulstof', 'Kulstofkredsløbet',
+    'Kulstof flyttes mellem atmosfære, biosfære, hav og bjergarter. Fossile brændsler flytter hurtigt kulstof, der har været gemt i millioner af år.',
+    [], ['f.fotosyntese'], [S.kulstof]],
+  ['r.kulstoflagre', 'rumtid', 'ekulstof', 'Kulstoflagrene og det hurtige og langsomme kredsløb',
+    'Næsten alt kulstof ligger i bjergarterne; havet rummer langt mere end atmosfæren. Planter og hav udveksler på år til århundreder, bjergarterne på millioner af år.',
+    ['s.kulstof'], [], [S.kulstof]],
+  ['rp.co2kurve', 'repr', 'ekulstof', 'CO₂-kurven fra Mauna Loa',
+    'CO₂ i atmosfæren siden 1958: en stigende kurve med en årlig takket variation, fordi planterne på den nordlige halvkugle optager CO₂ om sommeren.',
+    [], ['s.kulstof', 'f.fotosyntese']],
+  ['m.luftforurening', 'menneske', 'ekulstof', 'Luftforurening og sur nedbør',
+    'Forbrænding giver svovldioxid, kvælstofoxider, partikler og tungmetaller, mest fra kul og brænde. Røgrensning fjerner meget af det, men ikke CO₂.',
+    [], []],
+
+  // Kul, olie og gas
+  ['p.kuldannelse', 'proces', 'efossil', 'Kuldannelse og indkulning',
+    'Plantemateriale i iltfattige sumpe bliver til tørv, og under tryk og varme til brunkul, stenkul og antracit med stadig mere kulstof.',
+    [], ['r.geotid', 'f.fotosyntese']],
+  ['p.oliedannelse', 'proces', 'efossil', 'Olie- og gasdannelse',
+    'Rester af mest plankton og alger aflejres på iltfattig havbund (kildebjergarten). Når den begraves og varmes op, dannes olie ved ca. 60–150 °C (mest 90–120) og gas ved højere temperaturer.',
+    ['p.aflejring'], ['f.indrevarme', 'r.geotid']],
+  ['p.migration', 'proces', 'efossil', 'Migration, reservoir- og seglbjergart',
+    'Olie og gas er lettere end porevandet og siver opad. De samles i en porøs reservoirbjergart, når en tæt seglbjergart standser dem.',
+    ['p.oliedannelse', 'f.densitet', 'f.poroesitet'], [], [S.migrationOev]],
+  ['fn.oliefaelder', 'faenomen', 'efossil', 'Oliefælder',
+    'Buler (fx over saltstrukturer), forkastninger og skift i lagenes tæthed holder på olie og gas. Gassen ligger øverst, så olie og nederst vand.',
+    ['p.migration'], []],
+  ['r.energifordeling', 'rumtid', 'efossil', 'Hvor olien, gassen og kullet findes',
+    'Olie og gas er samlet i få områder, ikke mindst Mellemøsten; kul er mere jævnt fordelt. Producenter og forbrugere bor sjældent samme sted.',
+    [], []],
+  ['c.nordsoeen', 'case', 'efossil', 'Olie og gas i Nordsøen',
+    'Kildebjergart fra Jura, reservoir i skrivekridt, saltstrukturer som fælder. Produktionen toppede i 2004 og skal være ophørt i 2050.',
+    ['fn.oliefaelder'], ['r.geotid']],
+
+  // Efterforskning, reserver og marked
+  ['rp.seismik', 'repr', 'eolie', 'Seismik og geofysiske undersøgelser',
+    'Lydbølger sendes ned og reflekteres af lagene, så fælder kan tegnes i 2D og 3D. Tyngde- og magnetmålinger giver et første overblik.',
+    ['fn.oliefaelder'], []],
+  ['m.olieindvinding', 'menneske', 'eolie', 'Boring og indvindingsgrad',
+    'Kun en del af olien kan hentes op. Vandrette boringer, vandindsprøjtning, frakturering og CO₂ øger andelen, især i tæt kalk.',
+    ['p.migration'], []],
+  ['p.raffinering', 'proces', 'eolie', 'Raffinering',
+    'Råolien destilleres, så fraktionerne skilles efter kogepunkt: gas, benzin, flybrændstof, diesel, tunge olier og bitumen.',
+    [], []],
+  ['s.reserver', 'system', 'eolie', 'Ressourcer og reserver',
+    'Ressourcen er alt, der findes; reserven er den kendte del, der kan betale sig at indvinde. Pris, teknologi og nye fund flytter grænsen.',
+    [], [], [S.reserve, S.reserveOev]],
+  ['rp.rpforhold', 'repr', 'eolie', 'R/P-forholdet og peak oil',
+    'Reserve divideret med årsproduktion giver «år tilbage», men tallet ændrer sig hele tiden. Hubberts klokkekurve viser, at produktionen topper, før olien slipper op.',
+    ['s.reserver'], []],
+  ['m.oliepris', 'menneske', 'eolie', 'Oliepris og forsyningssikkerhed',
+    'Udbud og efterspørgsel styrer prisen; krige, OPEC og sanktioner giver spring. Afhængighed af import er en politisk sårbarhed.',
+    [], ['r.energifordeling', 's.reserver']],
+
+  // Sol, vind og vand
+  ['m.solvarme', 'menneske', 'evedvar', 'Solfangere og solvarme',
+    'Sorte flader opvarmer en væske, der afgiver varmen til brugsvand eller fjernvarme.',
+    ['f.energiformer'], ['f.absorption'], [S.solfangerOev]],
+  ['p.solcelle', 'proces', 'evedvar', 'Solcellen: fra lys til strøm',
+    'Lysets fotoner løfter elektroner fri i silicium. Det indbyggede felt mellem p- og n-laget sender dem én vej, så der løber jævnstrøm.',
+    ['f.energiformer'], [], [S.vindsolOev]],
+  ['r.solpotentiale', 'rumtid', 'evedvar', 'Hvor og hvornår solenergien er stor',
+    'Solhøjde, dagslængde og skydække afgør udbyttet. Størst er indstrålingen i de subtropiske ørkener; i Danmark er den lille om vinteren.',
+    ['r.solhoejde'], ['r.aarstider']],
+  ['m.vindenergi', 'menneske', 'evedvar', 'Vind som energiressource',
+    'Vindens energi stiger med hastigheden i tredje potens. Terrænets ruhed og højden over jorden afgør, hvor meget der er at hente.',
+    ['p.vind'], ['r.vindbaelter']],
+  ['p.vindmoelle', 'proces', 'evedvar', 'Vindmøllen og dens effektkurve',
+    'Vingerne omsætter vindens bevægelse til rotation og strøm. Udbyttet vokser med rotorarealet; højst ca. 59 % af vindens energi kan udtages (Betz).',
+    ['m.vindenergi', 'f.energiformer'], ['f.energienheder'], [S.vindsolOev]],
+  ['m.vindplan', 'menneske', 'evedvar', 'Placering af vindmøller',
+    'Hensynet til naboer, støj, landskab og dyreliv afvejes mod vindressourcen. På havet er vinden bedre, men fundamenter og vedligehold dyrere.',
+    ['m.vindenergi'], []],
+  ['p.vandkraft', 'proces', 'evedvar', 'Vandkraft',
+    'Opdæmmet vands potentielle energi driver turbiner. Effekten afhænger af faldhøjde og vandføring.',
+    ['f.energiformer'], ['f.vandfoering', 's.vandkredsloeb']],
+  ['m.daemninger', 'menneske', 'evedvar', 'Dæmningernes følger',
+    'Reservoirer oversvømmer land, flytter mennesker, standser fisk og sediment og afgiver metan. Til gengæld kan de lagre energi og dæmpe oversvømmelser.',
+    ['p.vandkraft'], ['p.aflejring']],
+  ['c.trekloefter', 'case', 'evedvar', 'De Tre Slugter i Yangtze',
+    'Verdens største vandkraftværk (22,5 GW). Over en million mennesker blev tvangsflyttet.',
+    ['p.vandkraft'], ['m.daemninger']],
+  ['p.havenergi', 'proces', 'evedvar', 'Bølge- og tidevandsenergi',
+    'Bølger og tidevandsstrømme kan drive generatorer. Tidevandskraft findes i enkelte store anlæg; bølgekraft er stadig på forsøgsstadiet.',
+    ['f.energiformer'], ['p.boelger', 'fn.vandstand']],
+
+  // Biomasse, jordens varme og varmeforsyning
+  ['m.biomasse', 'menneske', 'evarme', 'Biomasse og CO₂-neutralitet',
+    'Træ og halm afgiver den CO₂, planten har optaget. Det er kun neutralt, hvis der vokser lige så meget op igen, og det tager tid; dyrkning og transport tæller med.',
+    ['f.fotosyntese'], ['s.kulstof']],
+  ['p.biobraendsel', 'proces', 'evarme', 'Biogas og bioethanol',
+    'Bakterier nedbryder gylle og affald uden ilt til biogas (metan og CO₂). Gæring af sukker og stivelse giver ethanol.',
+    ['f.fotosyntese'], ['m.biomasse']],
+  ['p.geotermi', 'proces', 'evarme', 'Geotermisk energi',
+    'Temperaturen stiger ca. 3 °C pr. 100 m. Varmt vand pumpes op fra porøse lag, afgiver varmen og pumpes ned igen; i vulkanske områder kan damp drive turbiner.',
+    ['f.indrevarme'], ['f.poroesitet']],
+  ['p.varmepumpe', 'proces', 'evarme', 'Varmepumpe og jordvarme',
+    'Et kølemiddel fordamper og optager varme fra jord eller luft, komprimeres og afgiver den ved højere temperatur. Én del strøm giver flere dele varme.',
+    ['f.faseskift'], []],
+  ['s.fjernvarme', 'system', 'evarme', 'Fjernvarme og kraftvarme',
+    'Kraftvarmeværker udnytter spildvarmen fra elproduktionen til opvarmning gennem rør i byerne. Også solvarme, geotermi og overskudsvarme kobles på.',
+    [], ['f.energiformer']],
+
+  // Kernekraft og den grønne omstilling
+  ['p.kernekraft', 'proces', 'eomstil', 'Kernespaltning og kernekraftværket',
+    'Neutroner spalter urankerner i en styret kædereaktion. Varmen laver damp, der driver turbiner. Driften udleder ikke CO₂.',
+    ['f.energiformer'], []],
+  ['m.kernerisiko', 'menneske', 'eomstil', 'Affald, ulykker og sikkerhed',
+    'Brugt brændsel er farligt i tusinder af år. Tjernobyl og Fukushima viste ulykkesrisikoen; berigelse af uran har også en militær side.',
+    ['p.kernekraft'], []],
+  ['s.elsystem', 'system', 'eomstil', 'Elnettet og den svingende produktion',
+    'Produktion og forbrug skal passe hele tiden. Vind og sol følger vejret, så der må handles over grænserne, reguleres og lagres.',
+    [], ['m.vindenergi']],
+  ['m.lagring', 'menneske', 'eomstil', 'Energilagring og Power-to-X',
+    'Batterier, varmelagre, vandreservoirer og brint fra elektrolyse kan gemme overskudsstrøm. Hver omdannelse koster noget af energien.',
+    ['s.elsystem', 'f.energiformer'], []],
+  ['m.eltransport', 'menneske', 'eomstil', 'Elbiler og brændstoffer til transport',
+    'Transporten kører mest på olie. Elbiler bruger energien effektivt; skibe og fly kræver brændstoffer fra biomasse eller brint.',
+    [], ['m.lagring', 'p.biobraendsel']],
+  ['m.groenomstilling', 'menneske', 'eomstil', 'Den grønne omstilling',
+    'Fossile brændsler erstattes af fornybar energi, elektrificering og besparelser. Det kræver teknologi, penge, råstoffer og politiske valg.',
+    ['s.energikilder'], ['m.drivhusgas', 'm.politik']],
+  ['c.danmarkenergi', 'case', 'eomstil', 'Danmarks energiforsyning',
+    'Fra importeret olie i 1970\'erne over selvforsyning med Nordsøens olie og gas til vind, biomasse og biogas.',
+    ['s.energikilder'], ['m.oliepris']],
 ];
 
 const EMNE_AF = Object.fromEntries(KLYNGER.map((k) => [k.id, k.emne]));

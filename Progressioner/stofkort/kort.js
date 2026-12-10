@@ -209,7 +209,7 @@ function tegnOversigt(d) {
   const andre = fraAndre().length;
   d.append(
     el('h2', { text: 'Klik på et begreb' }),
-    el('p', { text: `${egne.length} begreber i ${nKl} delemner. Rækkerne er delemner, kolonnerne slags viden, ordnet som en forklaringskæde: fysik → proces → system → mønster → fænomen → mennesket.` + (andre ? ` Nederst ${andre} forudsætninger fra andre emner.` : '') }),
+    el('p', { text: `${egne.length} begreber i ${nKl} delemner. Rækkerne er delemner, kolonnerne slags viden, ordnet som en forklaringskæde: fysik → proces → system → mønster → fænomen → mennesket.` + (andre ? ` Nederst ${andre} ${andre === 1 ? 'forudsætning' : 'forudsætninger'} fra andre emner.` : '') }),
     el('h3', { text: 'Flest bygger på' }),
     el('ul', { class: 'bogliste stat' }, hubs.map(([id, n]) => el('li', {}, el('button', {
       type: 'button', class: 'mini', 'data-kat': B[id].kat, onclick: () => vaelg(id, true),
