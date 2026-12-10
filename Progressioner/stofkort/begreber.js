@@ -769,6 +769,18 @@ const RAA = [
   ['m.vulkanrisiko', 'menneske', 'vulkan', 'Livet ved vulkanerne',
     'Vulkansk aske forvitrer til frugtbar jord, så mange bor tæt ved vulkaner (Java, Napoli). Udbrud kan ofte varsles ud fra småskælv, hævning af jorden og gasudslip.',
     ['p.vulkanudbrud'], ['fn.eksplosiv', 'p.forvitring']],
+  ['p.malm', 'proces', 'vulkan', 'Malm fra varmt grundvand ved vulkaner',
+    'Magmaet opvarmer grundvandet, som opløser metaller i bjergarterne. Når opløsningen afkøles eller ændrer kemi, udfældes de i sprækker og kan danne malm med fx guld og kobber.',
+    ['p.vulkanudbrud'], ['f.mineraler', 'p.subduktion']],
+  ['c.vesuv', 'case', 'vulkan', 'Vesuv og Pompeji',
+    'Udbruddet i år 79 begravede Pompeji under pimpsten og aske. I dag bor mange i Napoli og omegn tæt ved den samme vulkan.',
+    ['fn.eksplosiv'], ['fn.vulkantyper', 'm.vulkanrisiko']],
+  ['c.dkvulkaner', 'case', 'vulkan', 'Spor af vulkaner i Danmark',
+    'Gamle lavaer dybt i undergrunden og askelag i moleret på Mors og Fur fra dengang, Nordatlanten åbnede sig for ca. 55 mio. år siden.',
+    ['r.geotid'], ['p.konstruktiv', 'p.hotspot']],
+  ['c.dinosaurer', 'case', 'vulkan', 'Dinosaurernes uddøen: nedslag eller vulkaner',
+    'For 66 mio. år siden ramte en asteroide Yucatán, mens der var enorm vulkanisme i Indien. De fleste forskere regner nedslaget for hovedårsagen.',
+    ['r.geotid'], ['fn.vulkanvinter']],
 
   // Energi, enheder og forbrug
   ['f.energiformer', 'fysik', 'eforbrug', 'Energiformer og energibevarelse',

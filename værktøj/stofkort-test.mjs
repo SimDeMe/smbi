@@ -95,6 +95,7 @@ tjek(ngc.huller.some((h) => h.afsnit.id === 'ngc.t2' && h.mangler === 's.aktuali
 tjek(!ngc.foerst['fn.tsunami'], 'NGC: tsunamier er ikke med');
 tjek(vv.huller.some((h) => h.afsnit.id === 'vv.t0' && h.mangler === 'fn.jsboelger' && h.type === 'senere'), 'VV: Jordens opbygning før jordskælvsbølgerne');
 tjek(!vv.foerst['rp.magnetstriber'], 'VV: de magnetiske striber er ikke med');
+tjek(vv.huller.some((h) => h.afsnit.id === 'vv.v1' && h.mangler === 's.pladetektonik' && h.type === 'opslag'), 'VV: vulkanemnet slår pladetektonikken op i fagdisciplinen');
 tjek(ib.huller.some((h) => h.afsnit.id === 'ib.1.1' && h.mangler === 's.pladetektonik' && h.type === 'senere'), 'iBog: superkontinenterne før pladetektonikken');
 
 // Kendte huller i energien
