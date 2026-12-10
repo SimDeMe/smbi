@@ -61,7 +61,7 @@ function tegnGitter() {
   g.replaceChildren();
   chips = {};
   g.append(el('div', { class: 'kh tom', text: '' }));
-  KATEGORIER.forEach((k, i) => g.append(el('div', { class: 'kh' + (i ? ' skille' : ''), 'data-kat': k.id, title: k.kort, text: k.navn })));
+  KATEGORIER.forEach((k) => g.append(el('div', { class: 'kh', 'data-kat': k.id, title: k.kort, text: k.navn })));
   const andre = fraAndre();
   const raekker = KLYNGER.filter((kl) => kl.emne === tilstand.emne)
     .map((kl) => ({ navn: kl.navn, begreber: BEGREBER.filter((x) => x.klynge === kl.id) }));
@@ -72,8 +72,8 @@ function tegnGitter() {
   for (const r of raekker) {
     g.append(el('div', { class: 'rh' + (r.andet ? ' andet' : ''), text: r.navn,
       title: r.andet ? 'Forudsætninger fra et andet emne, som dette emne bygger på' : null }));
-    KATEGORIER.forEach((k, i) => {
-      const celle = el('div', { class: 'celle' + (i ? ' skille' : '') + (r.andet ? ' andet' : '') });
+    KATEGORIER.forEach((k) => {
+      const celle = el('div', { class: 'celle' + (r.andet ? ' andet' : '') });
       for (const b of r.begreber.filter((x) => x.kat === k.id)) {
         const c = el('button', {
           type: 'button', class: 'chip', 'data-kat': b.kat, 'data-id': b.id,

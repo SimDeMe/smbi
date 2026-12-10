@@ -53,7 +53,8 @@ body.stofkort-side .top{position:static}
 .gitter .rh{font:700 .78rem/1.2 var(--display);padding:6px 6px;background:var(--paper);border-right:1.5px solid var(--ink)}
 .gitter .celle{padding:4px 3px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .gitter .rh,.gitter .celle{border-bottom:1px solid #DDD6C6}
-.gitter .skille{border-left:1px dashed #C9C1AF}
+/* Kolonnestreger uden egen klasse: annonceblokkere skjuler bl.a. «.skille» */
+.gitter .kh+.kh+.kh,.gitter .celle+.celle{border-left:1px dashed #C9C1AF}
 .gitter .rh.andet{font-style:italic;color:var(--slate);border-top:2px solid var(--ink)}
 .gitter .celle.andet{background:var(--paper);border-top:2px solid var(--ink)}
 
