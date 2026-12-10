@@ -17,6 +17,11 @@
 .arv .al{font-family:var(--display);font-style:italic;font-weight:700}
 .arv strong .al{font-weight:inherit}
 .arv .btn-mini.geno .al,.t-traek .al{font-style:normal;font-weight:inherit}
+.arv .quiz h2 .al,.arv .q-knap .al{font-weight:inherit}
+
+/* quizzens figurer: lidt lavere end i Enzymer, så forklaringen og Næste kan ses i 1280 × 577 */
+.arv #q-figur{height:clamp(110px, calc(100svh - 470px), 210px)}
+.arv #q-figur .etik{font-family:var(--display);font-weight:600;font-size:18px;fill:var(--slate)}
 
 /* tekst i figurerne */
 .arv svg .allel{font-family:var(--display);font-weight:800;font-size:17px;fill:var(--ink)}

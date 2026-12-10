@@ -71,11 +71,11 @@ princippet sidder, før der kommer flere gener på. (Bekræftet af ejeren
 
 ### C-simuleringen: faner
 
-Alle fem faner har samme form: figuren til venstre, en kort tekst med titel
+De fem første faner har samme form: figuren til venstre, en kort tekst med titel
 til højre og en trinlinje med Forrige og Næste i bunden (`trinramme.js` for de
 fire sidste). Opgaverne står som trin undervejs; de har et gult mærke i
 trinlinjen og får ✓, når de er løst. Et forkert svar giver en forklaring, ikke
-bare «forkert». Sidste trin i en fane fører videre til den næste.
+bare «forkert». Sidste trin i en fane fører videre til den næste, og fra blodtyperne til quizzen.
 
 | Fane | Indhold | Status |
 |---|---|---|
@@ -85,7 +85,7 @@ bare «forkert». Sidste trin i en fane fører videre til den næste.
 | Stamtavler | otte trin: sådan læses en stamtavle, de tre arvegange med et lille eksempel på hver, og seks opfundne familier som opgaver: find arvegangen (dominant, recessiv eller X-bunden recessiv) og træk genotyperne hen på personerne med «?» (eller klik genotype og person) | bygget |
 | Blodtyper | ti trin: antigenerne på de røde blodlegemer (A, B, AB, 0), de tre alleler I<sup>A</sup>, I<sup>B</sup> og i (genet koder for et enzym; enzymet fra i virker ikke), codominant og recessiv (eleven prøver alle seks genotyper); opgaver: blodtypen for hver genotype, I<sup>A</sup>i × I<sup>B</sup>i (alle fire typer), kan to med type A få et barn med type 0 (og med hvilken sandsynlighed), AB × 0 (kun A eller B); rhesus som et andet gen (D/d); aflæsning af en spotplade med anti-A, anti-B og anti-D som i øvelsen [Blodtypebestemmelse](../../Øvelser/Biologi/blodtypebestemmelse/blodtypebestemmelse.html) (opgave); til sidst «Prøv selv» med forældrenes genotyper | bygget |
 | Arv og miljø | tvillinger, og at generne sjældent afgør det alene | mangler |
-| Quiz | spørgsmål til alle faner | mangler |
+| Quiz | 16 spørgsmål, tre eller fire pr. fane, fire af dem med figur (krydsningsskema, to stamtavler, en blodtypeprøve); de forkerte svar er typiske misforståelser (dominant = almindelig, 3:1 = præcis ét af fire børn, codominans = blanding); forklaring efter hvert svar og et resultat pr. fane med link tilbage. Motoren deles med Enzymer (`../faelles/quiz.js`) | bygget |
 
 **Stamtavler: forudsætninger.** Familierne er opfundet, men egenskaberne er
 virkelige: albinisme, cystisk fibrose, rødgrøn farveblindhed, hæmofili A og

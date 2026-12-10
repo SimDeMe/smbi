@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arvelighed — smbi.dk</title>
-<meta name="description" content="Hvordan nedarves egenskaber? Følg allelerne fra forældre til barn, udfyld krydsningsskemaet, find arvegangen i stamtavler, og se, hvordan blodtyperne nedarves. Biologi C.">
+<meta name="description" content="Hvordan nedarves egenskaber? Følg allelerne fra forældre til barn, udfyld krydsningsskemaet, find arvegangen i stamtavler, se, hvordan blodtyperne nedarves, og test dig selv i en quiz. Biologi C.">
 <link rel="canonical" href="https://smbi.dk/biologi/arvelighed.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="smbi.dk">
@@ -80,6 +80,7 @@
         <button type="button" class="btn-mini" data-del="skema" aria-pressed="false">Krydsningsskema</button>
         <button type="button" class="btn-mini" data-del="stamtavler" aria-pressed="false">Stamtavler</button>
         <button type="button" class="btn-mini" data-del="blodtyper" aria-pressed="false">Blodtyper</button>
+        <button type="button" class="btn-mini" data-del="quiz" aria-pressed="false">Quiz</button>
       </div>
     </div>
 
@@ -164,6 +165,22 @@
       <div class="forloeb trinform blod" id="del-blodtyper" hidden>
         <div class="tr-figur b-figur">
           <svg id="b-fig" viewBox="0 0 640 300" role="img"></svg>
+        </div>
+      </div>
+
+      <div class="quiz" id="del-quiz" hidden>
+        <div class="q-top"><span id="q-nr"></span><ol id="q-prikker" aria-hidden="true"></ol></div>
+        <div id="q-spil">
+          <h2 id="q-spm" tabindex="-1"></h2>
+          <svg id="q-figur" role="img" hidden></svg>
+          <div class="q-svar" id="q-svar" role="group" aria-labelledby="q-spm"></div>
+          <p id="q-forklaring" aria-live="polite"></p>
+          <div class="styring"><button type="button" class="btn-mini stor" id="q-naeste">Næste ›</button></div>
+        </div>
+        <div id="q-slut" hidden>
+          <h2 id="q-point" tabindex="-1"></h2>
+          <ul id="q-emner"></ul>
+          <div class="styring"><button type="button" class="btn-mini stor" id="q-forfra">Prøv igen</button></div>
         </div>
       </div>
     </div>

@@ -1,7 +1,8 @@
-// Niveauvalg og faner. Alle fem faner er trin for trin, og trinnet står efter
-// # i adressen, så en lærer kan linke direkte til fx #niveau=c&s=4 (fjerde trin
-// af begreberne) eller #niveau=c&del=stamtavler&s=3. «Prøv selv» i
-// nedarvningen og krydsningsskemaet husker egenskab og forældre (e=, m=, f=),
+// Niveauvalg og faner. De fem første faner er trin for trin, og den sjette er en
+// quiz over dem alle (#niveau=c&del=quiz). Trinnet står efter # i adressen, så
+// en lærer kan linke direkte til fx #niveau=c&s=4 (fjerde trin af begreberne)
+// eller #niveau=c&del=stamtavler&s=3. «Prøv selv» i nedarvningen og
+// krydsningsskemaet husker egenskab og forældre (e=, m=, f=),
 // fx #niveau=c&del=skema&s=8&e=farvesyn&m=Aa&f=aY. Ældre links uden s= virker
 // stadig: e=, m= og f= åbner «Prøv selv», o= en familie i stamtavlerne. I
 // blodtyperne er m= og f= forældrenes genotyper i «Prøv selv», fx
@@ -12,6 +13,7 @@ import { startSkema } from './skema.js';
 import { startStamtavler } from './stamtavler.js';
 import { startBegreber } from './begreber.js';
 import { startBlodtyper } from './blodtyper.js';
+import { startQuiz } from './quiz.js';
 
 const el = id => document.getElementById(id);
 
@@ -24,7 +26,7 @@ if (window.top !== window.self){
 
 const laes = () => new URLSearchParams(location.hash.slice(1));
 const skriv = p => history.replaceState(null, '', '#' + p);
-const DELE = ['begreber', 'forloeb', 'skema', 'stamtavler', 'blodtyper'];
+const DELE = ['begreber', 'forloeb', 'skema', 'stamtavler', 'blodtyper', 'quiz'];
 
 /* trinnet står som s= (1, 2, ...); det første trin skrives ikke */
 function skrivTrin(i){
@@ -56,7 +58,8 @@ const begreber = startBegreber({ naarTrin: skrivTrin, videre: tilFane('forloeb')
 const forloeb = startForloeb({ skrivTrin, skrivKryds, videre: tilFane('skema') });
 const skema = startSkema({ skrivTrin, skrivKryds, videre: tilFane('stamtavler') });
 const stamtavler = startStamtavler({ skrivTrin, videre: tilFane('blodtyper') });
-const blodtyper = startBlodtyper({ skrivTrin, skrivForaeldre });
+const blodtyper = startBlodtyper({ skrivTrin, skrivForaeldre, videre: { tekst: 'Quiz ›', gaa: tilFane('quiz') } });
+const quiz = startQuiz();
 
 /* Fanen: begreberne er den første. Ældre links til nedarvningen havde ingen
    del=, men en egenskab eller forældre (e=, m=, f=). */
@@ -81,6 +84,7 @@ function visNiveau(){
   if (del === 'skema') skema.vis(p);
   if (del === 'stamtavler') stamtavler.vis(p);
   if (del === 'blodtyper') blodtyper.vis(p);
+  if (del === 'quiz') quiz.vis('c');
 }
 
 // en fane starter ved det første trin; del= skrives kun, når det er nødvendigt
