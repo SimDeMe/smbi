@@ -1,6 +1,6 @@
 // Stofkort: begreberne og deres forudsætninger.
 //
-// Stoffet er delt i emner (klimatologi, hydrologi, geomorfologi), og hvert emne i klynger
+// Stoffet er delt i emner (klimatologi, hydrologi, geomorfologi, pladetektonik), og hvert emne i klynger
 // (delemner). Hvert begreb har en kategori (hvilken slags viden det er) og en
 // klynge. Forudsætninger må gerne ligge i et andet emne. «kraever» er forudsætninger, som
 // forklaringen mister fodfæste uden; «godt» er forudsætninger, der gør det
@@ -22,6 +22,7 @@ export const EMNER = [
   { id: 'klima', navn: 'Klimatologi' },
   { id: 'hydro', navn: 'Hydrologi' },
   { id: 'geomorf', navn: 'Geomorfologi' },
+  { id: 'tekt', navn: 'Pladetektonik' },
 ];
 
 export const KLYNGER = [
@@ -45,6 +46,11 @@ export const KLYNGER = [
   { id: 'fluvial', emne: 'geomorf', navn: 'Vandløbenes landskaber' },
   { id: 'kyst', emne: 'geomorf', navn: 'Kystlandskabet' },
   { id: 'mland', emne: 'geomorf', navn: 'Jordbund, råstoffer og menneskets landskab' },
+  { id: 'jindre', emne: 'tekt', navn: 'Jordens indre' },
+  { id: 'pteori', emne: 'tekt', navn: 'Fra kontinentaldrift til pladetektonik' },
+  { id: 'pgraense', emne: 'tekt', navn: 'Pladegrænser og bjergkæder' },
+  { id: 'skaelv', emne: 'tekt', navn: 'Jordskælv og tsunamier' },
+  { id: 'vulkan', emne: 'tekt', navn: 'Vulkanisme' },
 ];
 
 const S = {
@@ -70,6 +76,18 @@ const S = {
   boelger: ['Konstruktive og destruktive bølger', '/geografi/boelger.html'],
   tidevand: ['Tidevand', '/geografi/Tidevand.html'],
   kystopmaaling: ['Øvelse: digital opmåling af kystlinjen ved Røjle Klint', '/Øvelser/Geografi/digital-kystopmaaling-rojle/digital-kystopmaaling-rojle.html'],
+  jordensindre: ['Jordens indre', '/geografi/byg-jordens-indre.html'],
+  magnetisk: ['Magnetisk nord', '/geografi/magnetiskNord.html'],
+  pladegraenser: ['Pladegrænser: når pladerne mødes', '/geografi/pladegraenser.html'],
+  island: ['Under Island (atlas)', '/atlas/island/kort.html'],
+  jordskaelv: ['Jordskælv (atlas)', '/atlas/jordskaelvsboelger-b/'],
+  densitetOev: ['Øvelse: bjergarternes densitet', '/Øvelser/Geografi/bjergarters-densitet/bjergarters-densitet.html'],
+  konvektionOev: ['Øvelse: konvektionskammer', '/Øvelser/Geografi/konvektionskammer/konvektionskammer.html'],
+  viskositetOev: ['Øvelse: lavas viskositet', '/Øvelser/Geografi/lavas-viskositet/lavas-viskositet.html'],
+  slinkyOev: ['Øvelse: P- og S-bølger i en slinky', '/Øvelser/Geografi/p-og-s-boelger-i-slinky/p-og-s-boelger-i-slinky.html'],
+  lokaliseringOev: ['Øvelse: lokalisering af jordskælv', '/Øvelser/Geografi/lokalisering-af-jordskaelv/lokalisering-af-jordskaelv.html'],
+  tsunamiOev: ['Øvelse: tsunamibølgers hastighed', '/Øvelser/Geografi/tsunamiboelgers-hastighed/tsunamiboelgers-hastighed.html'],
+  hawaiiOev: ['Øvelse: Hawaii og Stillehavspladens hastighed', '/Øvelser/Geografi/hawaii-og-stillehavspladens-hastighed/hawaii-og-stillehavspladens-hastighed.html'],
 };
 
 // [id, kategori, klynge, navn, kort forklaring, kræver, godt at have, smbi-links]
@@ -618,6 +636,121 @@ const RAA = [
   ['m.landvinding', 'menneske', 'mland', 'Landvinding og naturgenopretning',
     'Fjorde og søer er tørlagt, som Lammefjorden, og enge drænet. I dag genskabes søer, moser og vådområder.',
     [], ['m.vandloebsregulering']],
+  // ---------- Pladetektonik ----------
+  // Jordens indre
+  ['f.jordlag', 'fysik', 'jindre', 'Kerne, kappe og skorpe',
+    'Jorden er lagdelt efter densitet: en kerne af jern og nikkel (den ydre flydende, den indre fast), en kappe af silikatbjergarter og en tynd skorpe. Grænsen mellem kerne og kappe ligger ca. 2.900 km nede.',
+    [], ['f.densitet'], [S.jordensindre]],
+  ['s.litosfaere', 'system', 'jindre', 'Lithosfære og asthenosfære',
+    'Lithosfæren er skorpen og den øverste, stive del af kappen, ca. 100 km tyk. Under den er asthenosfæren varm og plastisk, men fast – kun en lille del er smeltet. Lithosfærepladerne glider oven på den.',
+    ['f.jordlag'], [], [S.jordensindre]],
+  ['f.skorpetyper', 'fysik', 'jindre', 'Oceanbundsskorpe og kontinentalskorpe',
+    'Oceanbunden er ca. 7 km basalt og gabbro (ca. 3,0 g/cm³) og højst ca. 200 mio. år gammel. Kontinentalskorpen er 30–70 km, mest granitisk (ca. 2,7 g/cm³) og op til 4 mia. år gammel.',
+    ['f.jordlag'], ['p.bjergartsdannelse'], [S.densitetOev]],
+  ['f.indrevarme', 'fysik', 'jindre', 'Jordens indre varme',
+    'Restvarme fra Jordens dannelse og varme fra radioaktivt henfald af uran, thorium og kalium. Varmen strømmer langsomt ud gennem kappen og driver vulkanisme og pladebevægelser.',
+    [], ['f.temperatur']],
+  ['f.magnetfelt', 'fysik', 'jindre', 'Jordens magnetfelt',
+    'Strømme af flydende jern i den ydre kerne skaber magnetfeltet. De magnetiske poler vandrer, og feltet har skiftet retning mange gange.',
+    ['f.jordlag'], [], [S.magnetisk]],
+  ['rp.skyggezoner', 'repr', 'jindre', 'Jordskælvsbølgernes vej gennem Jorden',
+    'S-bølger kan ikke gå gennem væske, så de har en skyggezone bag kernen: den ydre kerne er flydende. P-bølgerne afbøjes; Inge Lehmann sluttede i 1936 af dem, at der er en fast indre kerne.',
+    ['fn.jsboelger', 'f.jordlag'], [], [S.jordskaelv]],
+
+  // Fra kontinentaldrift til pladetektonik
+  ['fn.kontinentaldrift', 'faenomen', 'pteori', 'Wegeners kontinentaldrift',
+    'I 1912 pegede Wegener på kysternes pasform, ens fossiler og bjergarter og ca. 300 mio. år gamle skurestriber på de sydlige kontinenter: de havde været samlet i Pangæa. Han kunne ikke forklare, hvad der flyttede dem.',
+    [], ['s.aktualisme', 'r.geotid']],
+  ['p.havbundsspredning', 'proces', 'pteori', 'Havbundsspredning',
+    'Ved de midtoceaniske rygge dannes ny havbund, som føres til begge sider. Havbunden bliver ældre og dybere væk fra ryggen; den ældste er ca. 200 mio. år.',
+    ['f.skorpetyper'], ['fn.kontinentaldrift']],
+  ['rp.magnetstriber', 'repr', 'pteori', 'Magnetiske striber i havbunden',
+    'Basalten magnetiseres efter Jordens magnetfelt, når den køler af. Da feltet skifter retning, får havbunden symmetriske striber på hver side af ryggen – beviset for havbundsspredningen (Vine og Matthews 1963).',
+    ['p.havbundsspredning', 'f.magnetfelt'], [], [S.magnetisk]],
+  ['s.pladetektonik', 'system', 'pteori', 'Den pladetektoniske model',
+    'Lithosfæren er delt i 7–8 store og mange små plader med både kontinent og havbund, der bevæger sig nogle cm om året. Jordskælv, vulkaner og bjergkæder samles langs grænserne.',
+    ['s.litosfaere', 'p.havbundsspredning'], ['fn.kontinentaldrift'], [S.pladegraenser]],
+  ['p.drivkraft', 'proces', 'pteori', 'Pladernes drivkraft',
+    'Kappen konvekterer langsomt i fast form. Den største kraft er trækket fra den kolde, tunge plade, der synker i subduktionszonen; skubbet fra ryggene hjælper til.',
+    ['s.pladetektonik', 'f.indrevarme'], ['p.konvektion', 'f.densitet'], [S.konvektionOev]],
+  ['rp.gps', 'repr', 'pteori', 'Måling af pladebevægelser',
+    'GPS-stationer måler pladernes bevægelse direkte, få cm om året. Havbundens alder og kæder af hotspotvulkaner viser den over millioner af år.',
+    ['s.pladetektonik'], ['p.hotspot'], [S.hawaiiOev]],
+  ['r.superkontinent', 'rumtid', 'pteori', 'Kontinenternes vandring og superkontinenterne',
+    'Kontinenterne samles og spredes over hundreder af millioner år: Rodinia for ca. 1 mia. år siden, Pangæa for ca. 300–200 mio. år siden.',
+    ['s.pladetektonik', 'r.geotid'], ['fn.kontinentaldrift']],
+
+  // Pladegrænser og bjergkæder
+  ['p.konstruktiv', 'proces', 'pgraense', 'Konstruktive pladegrænser',
+    'Pladerne trækkes fra hinanden, og kappen stiger op og smelter delvist. Der dannes ny basaltisk havbund ved de midtoceaniske rygge og riftdale på land som i Østafrika. Jordskælvene er overfladenære og moderate.',
+    ['s.pladetektonik'], ['p.havbundsspredning'], [S.pladegraenser, S.island]],
+  ['p.subduktion', 'proces', 'pgraense', 'Destruktive pladegrænser og subduktion',
+    'Den tungeste plade, altid havbund, synker ned i kappen. Der dannes dybhavsgrav, jordskælv helt ned til ca. 700 km og en bue af vulkaner: bjergkæde med vulkaner mod et kontinent (Andes), øbue mod havbund (Japan).',
+    ['s.pladetektonik', 'f.skorpetyper'], ['f.densitet'], [S.pladegraenser]],
+  ['p.kollision', 'proces', 'pgraense', 'Kontinentkollision og foldebjerge',
+    'Mødes to kontinenter, synker ingen af dem. Skorpen presses sammen, foldes og bliver tyk som i Himalaya og Alperne; havbundens sedimenter ender tusinder af meter oppe.',
+    ['p.subduktion'], ['p.bjergartsdannelse'], [S.pladegraenser]],
+  ['p.bevarende', 'proces', 'pgraense', 'Bevarende pladegrænser',
+    'Pladerne glider forbi hinanden langs en forkastning. Der dannes ingen magma og ingen vulkaner, men kraftige, overfladenære jordskælv (San Andreas, Haiti).',
+    ['s.pladetektonik'], [], [S.pladegraenser]],
+  ['r.bjergalder', 'rumtid', 'pgraense', 'Unge og gamle bjergkæder',
+    'Bjergkæder er dannet i bestemte perioder: den kaledonske, den hercyniske og den alpine foldning. Erosionen slider dem ned, og isostasien løfter efterhånden dybbjergarter som Bornholms granit til overfladen.',
+    ['p.kollision', 'r.geotid'], ['p.erosion', 'p.isostasi']],
+  ['rp.pladekort', 'repr', 'pgraense', 'Kort over plader, jordskælv og vulkaner',
+    'Verdenskort over jordskælvenes dybde, vulkanerne og havbundens alder afslører, hvor pladegrænserne går, og hvilken type de er. Profiler viser rygge, grave og bjergkæder.',
+    ['s.pladetektonik'], [], [S.pladegraenser]],
+  ['c.island', 'case', 'pgraense', 'Island: ryg og hotspot',
+    'Island ligger på Den Midtatlantiske Ryg over et hotspot. Riftzonen udvider sig ca. 2 cm om året, med spaltevulkaner og skjoldvulkaner.',
+    ['p.konstruktiv', 'p.hotspot'], [], [S.island]],
+
+  // Jordskælv og tsunamier
+  ['p.jordskaelv', 'proces', 'skaelv', 'Jordskælv: hypocenter og epicenter',
+    'Spændinger bygges op, når pladerne går i hak, og udløses i et brud langs en forkastning. Hypocentret er bruddets sted i dybet; epicentret ligger lodret over det på overfladen.',
+    ['s.pladetektonik'], [], [S.jordskaelv]],
+  ['fn.jsboelger', 'faenomen', 'skaelv', 'P-, S- og overfladebølger',
+    'P-bølger er trykbølger og hurtigst. S-bølger svinger på tværs og går ikke gennem væske. Overfladebølgerne kommer sidst og gør mest skade.',
+    ['p.jordskaelv'], [], [S.slinkyOev, S.jordskaelv]],
+  ['rp.seismogram', 'repr', 'skaelv', 'Seismogram og lokalisering',
+    'Tiden mellem P- og S-bølgens ankomst giver afstanden til skælvet. Med afstanden fra tre stationer findes epicentret.',
+    ['fn.jsboelger'], [], [S.lokaliseringOev]],
+  ['f.magnitude', 'fysik', 'skaelv', 'Magnitude og intensitet',
+    'Magnituden er skælvets størrelse: et trin op er 10 gange større udsving og ca. 32 gange mere energi. I dag bruges momentmagnitude, fordi Richterskalaen ikke kan skelne de største skælv. Intensiteten er virkningen et bestemt sted.',
+    ['p.jordskaelv'], ['rp.seismogram']],
+  ['r.skaelvdybde', 'rumtid', 'skaelv', 'Jordskælvenes dybde og udbredelse',
+    'Overfladenære skælv findes ved alle pladegrænser. Dybe skælv, ned til ca. 700 km, findes kun i subduktionszonerne, hvor de tegner den synkende plade.',
+    ['p.jordskaelv', 'p.subduktion'], ['p.konstruktiv', 'p.bevarende'], [S.jordskaelv]],
+  ['fn.tsunami', 'faenomen', 'skaelv', 'Tsunamier',
+    'Et skælv, et skred eller et udbrud løfter hele vandsøjlen. På dybt vand er bølgen lav og hurtig (op mod 800 km/t); mod kysten bremses den og rejser sig. Bølgerne kommer i serier.',
+    ['p.jordskaelv'], ['p.subduktion', 'p.boelger'], [S.tsunamiOev]],
+  ['m.jsrisiko', 'menneske', 'skaelv', 'Jordskælvsrisiko og forebyggelse',
+    'Jordskælv kan ikke forudsiges. Byggeri, der tåler rystelser, tsunamivarsling og beredskab redder liv; i fattige lande dør flere, fordi husene ikke er sikret.',
+    ['p.jordskaelv'], ['f.magnitude', 'fn.tsunami']],
+  ['c.ringoffire', 'case', 'skaelv', 'Ildringen om Stillehavet',
+    'Subduktionszoner hele vejen rundt om Stillehavet med de fleste af verdens aktive vulkaner og de største jordskælv og tsunamier.',
+    ['p.subduktion'], ['r.skaelvdybde']],
+
+  // Vulkanisme
+  ['p.magmadannelse', 'proces', 'vulkan', 'Magmadannelse: hvor og hvorfor kappen smelter',
+    'Kappen smelter kun få steder. Ved ryggene og over hotspots smelter den, fordi trykket falder, når den stiger op. I subduktionszonerne sænker vand fra den synkende plade smeltepunktet i kappen over den.',
+    ['s.litosfaere', 'f.indrevarme'], ['p.konstruktiv', 'p.subduktion']],
+  ['p.vulkanudbrud', 'proces', 'vulkan', 'Magmakammer og udbrud',
+    'Magma er lettere end omgivelserne og stiger op til et magmakammer i skorpen. Når trykket falder, frigives gassen som bobler, der driver magmaet op; på overfladen hedder det lava.',
+    ['p.magmadannelse'], ['f.densitet']],
+  ['f.viskositet', 'fysik', 'vulkan', 'Magmaets viskositet og gas',
+    'Meget kisel (SiO₂) og lav temperatur gør magmaet sejt, så gassen ikke kan slippe ud. Basaltisk magma er varmt og tyndtflydende, og gassen slipper roligt ud.',
+    ['p.vulkanudbrud'], ['f.mineraler'], [S.viskositetOev]],
+  ['fn.vulkantyper', 'faenomen', 'vulkan', 'Skjold-, strato- og spaltevulkaner',
+    'Tyndtflydende basalt giver flade skjoldvulkaner og spaltevulkaner ved ryggene og over hotspots. Sejt magma giver stejle, lagdelte stratovulkaner ved subduktionszonerne.',
+    ['f.viskositet'], ['p.konstruktiv', 'p.subduktion']],
+  ['fn.eksplosiv', 'faenomen', 'vulkan', 'Eksplosive udbrud og caldera',
+    'Gasrigt, sejt magma sprænges til aske og pimpsten. Pyroklastiske strømme af gas og aske farer ned ad siderne; tømmes magmakammeret, falder toppen sammen til en caldera. Supervulkaner kaster over 1.000 km³ ud.',
+    ['f.viskositet'], ['fn.vulkantyper']],
+  ['p.hotspot', 'proces', 'vulkan', 'Hotspots',
+    'Søjler af varmt kappemateriale står stille, mens pladen glider hen over. Der dannes en kæde af vulkaner, der bliver ældre jo længere fra hotspottet, som Hawaii.',
+    ['s.pladetektonik', 'p.magmadannelse'], [], [S.hawaiiOev]],
+  ['m.vulkanrisiko', 'menneske', 'vulkan', 'Livet ved vulkanerne',
+    'Vulkansk aske forvitrer til frugtbar jord, så mange bor tæt ved vulkaner (Java, Napoli). Udbrud kan ofte varsles ud fra småskælv, hævning af jorden og gasudslip.',
+    ['p.vulkanudbrud'], ['fn.eksplosiv', 'p.forvitring']],
 ];
 
 const EMNE_AF = Object.fromEntries(KLYNGER.map((k) => [k.id, k.emne]));

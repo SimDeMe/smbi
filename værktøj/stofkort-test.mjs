@@ -90,6 +90,13 @@ tjek(vv.aldrig.includes('p.kystparallel'), 'VV: den kystparallelle transport for
 tjek(ib.aldrig.includes('p.gletsjer'), 'iBog: gletsjerne forklares ikke');
 tjek(ib.huller.some((h) => h.afsnit.id === 'ib.2.5' && h.mangler === 'fn.havstigning' && h.type === 'senere'), 'iBog: kysten før havstigningen (3.1)');
 
+// Kendte huller i pladetektonikken
+tjek(ngc.huller.some((h) => h.afsnit.id === 'ngc.t2' && h.mangler === 's.aktualisme' && h.type === 'senere'), 'NGC: Wegener bruger det aktualistiske princip før kapitel 6');
+tjek(!ngc.foerst['fn.tsunami'], 'NGC: tsunamier er ikke med');
+tjek(vv.huller.some((h) => h.afsnit.id === 'vv.t0' && h.mangler === 'fn.jsboelger' && h.type === 'senere'), 'VV: Jordens opbygning før jordskælvsbølgerne');
+tjek(!vv.foerst['rp.magnetstriber'], 'VV: de magnetiske striber er ikke med');
+tjek(ib.huller.some((h) => h.afsnit.id === 'ib.1.1' && h.mangler === 's.pladetektonik' && h.type === 'senere'), 'iBog: superkontinenterne før pladetektonikken');
+
 // Analysen selv
 {
   const bog = { afsnit: [
