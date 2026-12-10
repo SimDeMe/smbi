@@ -12,6 +12,11 @@
 .btn-mini.geno{font-size:.9rem;min-width:2.9em;padding:3px 8px}
 .arv .btn-mini:disabled{opacity:.4;cursor:default;transform:none;box-shadow:2px 2px 0 var(--ink)}
 .btn-mini.geno sup,.koenscelle sup,.s-tabel sup,.tekst sup,.s-andele sup{font-size:.68em;line-height:0}
+/* alleler i tekst: kursiv som i genetisk nomenklatur, halvfed for at kunne læses (fx «fra i»).
+   På genotypeknapperne gør den fede skrift allerede allelerne tydelige, så de står lodret. */
+.arv .al{font-family:var(--display);font-style:italic;font-weight:700}
+.arv strong .al{font-weight:inherit}
+.arv .btn-mini.geno .al,.t-traek .al{font-style:normal;font-weight:inherit}
 
 /* tekst i figurerne */
 .arv svg .allel{font-family:var(--display);font-weight:800;font-size:17px;fill:var(--ink)}

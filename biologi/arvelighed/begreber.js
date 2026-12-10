@@ -29,14 +29,14 @@ const TRIN = [
   { kort: 'Par', titel: 'Kromosompar',
     tekst: () => 'Mennesker er <strong>diploide</strong>: kromosomerne findes i <strong>par</strong>, 23 par i alt. I hvert par kommer det ene kromosom fra mor og det andet fra far.' },
   { kort: 'Alleler', titel: 'Alleler',
-    tekst: () => 'De to kromosomer i et par har de samme gener på de samme steder. Men et gen kan findes i flere udgaver, <strong>alleler</strong>. Allelen A giver tyrosinase, der virker. Allelen a giver tyrosinase, der ikke virker.' },
+    tekst: () => 'De to kromosomer i et par har de samme gener på de samme steder. Men et gen kan findes i flere udgaver, <strong>alleler</strong>. Allelen <i class="al">A</i> giver tyrosinase, der virker. Allelen <i class="al">a</i> giver tyrosinase, der ikke virker.' },
   { kort: 'Genotype', titel: 'Genotype',
     tekst: () => 'Du har altså to alleler af genet, én fra hver forælder. Tilsammen er de din <strong>genotype</strong>. To ens alleler kaldes <strong>homozygot</strong>, to forskellige <strong>heterozygot</strong>. Skift allelerne.' },
   { kort: 'Fænotype', titel: 'Fænotype',
     tekst: () => 'Generne er opskrifter på proteiner, og proteinerne former kroppen. Det, man kan se eller måle, er <strong>fænotypen</strong>: her, om kroppen kan danne farvestoffet melanin.' },
   { kort: 'Dominant', titel: 'Dominant og recessiv',
     tekst: s => s.alle
-      ? 'Aa danner pigment ligesom AA: ét A er nok. A er <strong>dominant</strong>. a er <strong>recessiv</strong>: den viser sig kun, når der ikke er et A. En person med Aa er rask, men <strong>bærer</strong> af a.'
+      ? '<i class="al">Aa</i> danner pigment ligesom <i class="al">AA</i>: ét <i class="al">A</i> er nok. <i class="al">A</i> er <strong>dominant</strong>. <i class="al">a</i> er <strong>recessiv</strong>: den viser sig kun, når der ikke er et <i class="al">A</i>. En person med <i class="al">Aa</i> er rask, men <strong>bærer</strong> af <i class="al">a</i>.'
       : 'Prøv alle tre genotyper med knapperne eller kortene. Hvilke giver albinisme, og hvilke gør ikke?' },
   { kort: 'Overblik', titel: 'Overblik',
     tekst: () => 'Sådan hænger begreberne sammen. Men hvilke alleler får et barn, når to forældre får børn? Det viser næste fane.' }

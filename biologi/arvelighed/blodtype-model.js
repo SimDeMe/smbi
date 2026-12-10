@@ -39,8 +39,8 @@ export function fordeling(mor, far){
 
 export const genotyperFor = type => GENOTYPER.filter(g => blodtype(g) === type);
 
-/* som html og som ord til en skærmlæser */
+/* som html og som ord til en skærmlæser; alleler står i kursiv (class al) */
 export const allelHTML = a => a === 'A' || a === 'B' ? `I<sup>${a}</sup>` : a;
-export const genoHTML = g => [...g].map(allelHTML).join('');
+export const genoHTML = g => `<i class="al">${[...g].map(allelHTML).join('')}</i>`;
 const ORD = { A: 'I A', B: 'I B', i: 'lille i', D: 'stort D', d: 'lille d' };
 export const genoOrd = g => [...g].map(a => ORD[a]).join(', ');

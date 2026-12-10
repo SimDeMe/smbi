@@ -28,20 +28,20 @@ const PROEV = TRIN.length - 1;
 function omAfkommet(egenskab, barn){
   const f = faenotype(egenskab, barn);
   if (egenskab === 'blomst'){
-    return f.rec ? 'Uden et A bliver blomsterne hvide.'
-      : f.baerer ? 'Blomsterne bliver lilla, for A er dominant. Planten kan give a videre.'
+    return f.rec ? 'Uden et <i class="al">A</i> bliver blomsterne hvide.'
+      : f.baerer ? 'Blomsterne bliver lilla, for <i class="al">A</i> er dominant. Planten kan give <i class="al">a</i> videre.'
       : 'Blomsterne bliver lilla.';
   }
   if (egenskab === 'albinisme'){
-    return f.rec ? 'Uden et A dannes der intet melanin: albinisme.'
-      : f.baerer ? 'Barnet danner pigment, men er <strong>bærer</strong> af a.'
+    return f.rec ? 'Uden et <i class="al">A</i> dannes der intet melanin: albinisme.'
+      : f.baerer ? 'Barnet danner pigment, men er <strong>bærer</strong> af <i class="al">a</i>.'
       : 'Barnet danner pigment.';
   }
   if (f.koen === 'dreng'){
-    return f.rec ? 'Y giver en dreng. Hans eneste X har a, så han er rødgrøn farveblind.'
-      : 'Y giver en dreng. Hans X har A, så han har normalt farvesyn.';
+    return f.rec ? 'Y giver en dreng. Hans eneste X har <i class="al">a</i>, så han er rødgrøn farveblind.'
+      : 'Y giver en dreng. Hans X har <i class="al">A</i>, så han har normalt farvesyn.';
   }
-  return f.rec ? 'En pige med a på begge X: rødgrøn farveblind.'
+  return f.rec ? 'En pige med <i class="al">a</i> på begge X: rødgrøn farveblind.'
     : f.baerer ? 'En pige med normalt farvesyn, der er <strong>bærer</strong>.'
     : 'En pige med normalt farvesyn.';
 }
@@ -114,7 +114,7 @@ export function startForloeb({ skrivTrin, skrivKryds, videre }){
   }
   function figurTekst(){
     const e = EGENSKABER[s.egenskab];
-    const g = x => genoHTML(x, e.x).replace(/<\/?sup>/g, '');
+    const g = x => genoHTML(x, e.x).replace(/<[^>]+>/g, '');
     let tekst = `${e.morNavn}: ${g(s.mor)}, ${faenotype(s.egenskab, s.mor).navn}. ${e.farNavn}: ${g(s.far)}, ${faenotype(s.egenskab, s.far).navn}.`;
     if (maal >= 3 && s.valg) tekst += ` Afkom: ${g(barnAf(s))}, ${faenotype(s.egenskab, barnAf(s)).navn}.`;
     return tekst;
@@ -126,7 +126,7 @@ export function startForloeb({ skrivTrin, skrivKryds, videre }){
     const seg = raekke(boks, hvad === 'mor' ? e.morNavn : e.farNavn, hvad);
     for (const g of valg){
       knap(seg, genoHTML(g, e.x), { klasse: 'btn-mini geno', presset: g === valgt,
-        label: `${hvad === 'mor' ? e.morNavn : e.farNavn}: ${genoHTML(g, e.x).replace(/<\/?sup>/g, '')}`,
+        label: `${hvad === 'mor' ? e.morNavn : e.farNavn}: ${genoHTML(g, e.x).replace(/<[^>]+>/g, '')}`,
         klik: () => vaelg(g) });
     }
   }
@@ -150,7 +150,7 @@ export function startForloeb({ skrivTrin, skrivKryds, videre }){
     { // 1. forældrene
       start(){ s = { egenskab: 'albinisme', mor: 'Aa', far: 'Aa', valg: albino.valg }; animer(0); },
       side(){
-        ramme.tekst('Mor og far har ikke albinisme. Men begge er <strong>Aa</strong>: de er bærere af a. ' +
+        ramme.tekst('Mor og far har ikke albinisme. Men begge er <strong><i class="al">Aa</i></strong>: de er bærere af <i class="al">a</i>. ' +
           'Hver har to alleler af genet for tyrosinase, én på hvert kromosom i parret.');
       }
     },
@@ -158,7 +158,7 @@ export function startForloeb({ skrivTrin, skrivKryds, videre }){
       start(){ s = { egenskab: 'albinisme', mor: 'Aa', far: 'Aa', valg: albino.valg }; animer(1); },
       side(){
         ramme.tekst('Når der dannes ægceller og sædceller, får hver <strong>kønscelle</strong> kun det ene kromosom fra parret, ' +
-          'altså én allel. Fra Aa får halvdelen A og halvdelen a. Det er <strong>Mendels 1. lov</strong>.');
+          'altså én allel. Fra <i class="al">Aa</i> får halvdelen <i class="al">A</i> og halvdelen <i class="al">a</i>. Det er <strong>Mendels 1. lov</strong>.');
       }
     },
     { // 3. befrugtningen
@@ -206,7 +206,7 @@ export function startForloeb({ skrivTrin, skrivKryds, videre }){
         ramme.tekst('Et par uden albinisme får et barn med albinisme. Hvilke genotyper har forældrene? Vælg, og tryk på <strong>Tjek</strong>.');
         const k = ramme.kontrol();
         if (ramme.erLoest()){
-          ramme.svar('Rigtigt. Begge er bærere: Aa. Når begge giver a videre, bliver barnet aa. Det sker for hvert fjerde barn.', true);
+          ramme.svar('Rigtigt. Begge er bærere: <i class="al">Aa</i>. Når begge giver <i class="al">a</i> videre, bliver barnet <i class="al">aa</i>. Det sker for hvert fjerde barn.', true);
           return;
         }
         const valg = ['AA', 'Aa', 'aa'];
@@ -232,7 +232,7 @@ export function startForloeb({ skrivTrin, skrivKryds, videre }){
         ramme.tekst('Begge forældre har albinisme. Kan de få et barn, der danner pigment?');
         const k = ramme.kontrol();
         if (ramme.erLoest()){
-          ramme.svar('Rigtigt. Begge er aa og kan kun give a videre. Alle deres børn bliver aa og får albinisme.', true);
+          ramme.svar('Rigtigt. Begge er <i class="al">aa</i> og kan kun give <i class="al">a</i> videre. Alle deres børn bliver <i class="al">aa</i> og får albinisme.', true);
           knap(k.boks, 'Nyt barn', { klasse: 'btn-mini stor', klik: () => {
             begge.valg = { mor: lod(), far: lod() };
             s = { ...s, valg: begge.valg };
@@ -241,7 +241,7 @@ export function startForloeb({ skrivTrin, skrivKryds, videre }){
         } else {
           knap(k.boks, 'Ja', { klasse: 'btn-mini stor', nej: begge.forkert, klik: () => {
             begge.forkert = true;
-            ramme.svar('Se på allelerne. Begge forældre er aa, så hver kønscelle får a. Hvor skulle barnet få et A fra?', false);
+            ramme.svar('Se på allelerne. Begge forældre er <i class="al">aa</i>, så hver kønscelle får <i class="al">a</i>. Hvor skulle barnet få et <i class="al">A</i> fra?', false);
             side();
           } });
           knap(k.boks, 'Nej', { klasse: 'btn-mini stor', klik: () => {
@@ -262,7 +262,7 @@ export function startForloeb({ skrivTrin, skrivKryds, videre }){
       },
       side(){
         ramme.tekst('Rødgrøn farveblindhed er <strong>X-bunden</strong>. En kvinde har to X, en mand ét X og ét Y, ' +
-          'og Y har ikke genet. Mor er bærer (X<sup>A</sup>X<sup>a</sup>), far ser normalt.');
+          'og Y har ikke genet. Mor er bærer (X<sup><i class="al">A</i></sup>X<sup><i class="al">a</i></sup>), far ser normalt.');
         const k = ramme.kontrol();
         knap(k.boks, 'Nyt barn', { klasse: 'btn-mini stor', klik: nytX });
         k.faerdig();
@@ -288,15 +288,15 @@ export function startForloeb({ skrivTrin, skrivKryds, videre }){
         ramme.tekst('Mor er bærer, og far har normalt farvesyn. Hvem af deres børn kan blive farveblinde?');
         const k = ramme.kontrol();
         if (ramme.erLoest()){
-          ramme.svar('Rigtigt: kun sønner. En søn får sit eneste X fra mor, og halvdelen af hendes ægceller har X<sup>a</sup>. ' +
-            'En datter får også fars X med A. Hun ser normalt, men kan være bærer.', true);
+          ramme.svar('Rigtigt: kun sønner. En søn får sit eneste X fra mor, og halvdelen af hendes ægceller har X<sup><i class="al">a</i></sup>. ' +
+            'En datter får også fars X med <i class="al">A</i>. Hun ser normalt, men kan være bærer.', true);
           return;
         }
         const SVAR = {
           soenner: ['Kun sønner'],
-          doetre: ['Kun døtre', 'En datter får fars X, og det har A. Så har hun mindst ét A og ser normalt.'],
-          begge: ['Både sønner og døtre', 'En datter får fars X, og det har A. Så har hun mindst ét A og ser normalt.'],
-          ingen: ['Ingen', 'Mor er bærer. En søn, der får hendes X med a, har intet andet X med A.']
+          doetre: ['Kun døtre', 'En datter får fars X, og det har <i class="al">A</i>. Så har hun mindst ét <i class="al">A</i> og ser normalt.'],
+          begge: ['Både sønner og døtre', 'En datter får fars X, og det har <i class="al">A</i>. Så har hun mindst ét <i class="al">A</i> og ser normalt.'],
+          ingen: ['Ingen', 'Mor er bærer. En søn, der får hendes X med <i class="al">a</i>, har intet andet X med <i class="al">A</i>.']
         };
         const seg = k.boks.appendChild(document.createElement('div'));
         seg.className = 'tr-svarvalg';
@@ -352,11 +352,11 @@ export function startForloeb({ skrivTrin, skrivKryds, videre }){
     const navn = { mor: 'Mor', far: 'Far' };
     let tekst;
     if (mor === 'aa' || far === 'aa'){
-      tekst = mor === far ? 'Begge er aa og ville selv have albinisme. Men forældrene danner pigment.'
-        : `${navn[mor === 'aa' ? 'mor' : 'far']} er aa og ville selv have albinisme. Men forældrene danner pigment.`;
+      tekst = mor === far ? 'Begge er <i class="al">aa</i> og ville selv have albinisme. Men forældrene danner pigment.'
+        : `${navn[mor === 'aa' ? 'mor' : 'far']} er <i class="al">aa</i> og ville selv have albinisme. Men forældrene danner pigment.`;
     } else if (mor === 'AA' || far === 'AA'){
-      tekst = mor === far ? 'Begge er AA og kan kun give A videre. Så får barnet mindst ét A og danner pigment.'
-        : `${navn[mor === 'AA' ? 'mor' : 'far']} er AA og kan kun give A videre. Så får barnet mindst ét A og danner pigment.`;
+      tekst = mor === far ? 'Begge er <i class="al">AA</i> og kan kun give <i class="al">A</i> videre. Så får barnet mindst ét <i class="al">A</i> og danner pigment.'
+        : `${navn[mor === 'AA' ? 'mor' : 'far']} er <i class="al">AA</i> og kan kun give <i class="al">A</i> videre. Så får barnet mindst ét <i class="al">A</i> og danner pigment.`;
     }
     if (tekst){ ramme.svar(tekst + ' Prøv igen.', false); return; }
     ramme.loes();

@@ -20,16 +20,16 @@ const COL = 96, RAEKKE = 78, TOP = 30, HOEJDE = 232;
 
 const TRAEK = 'Træk den rigtige genotype hen på hver person med <strong>?</strong>.';
 const SPOERGSMAAL = {
-  dominant: `${TRAEK} A er den dominante allel og giver egenskaben.`,
-  recessiv: `${TRAEK} A er den normale allel, a den recessive.`,
-  xrec: `${TRAEK} X<sup>A</sup> er den normale allel, X<sup>a</sup> den recessive.`
+  dominant: `${TRAEK} <i class="al">A</i> er den dominante allel og giver egenskaben.`,
+  recessiv: `${TRAEK} <i class="al">A</i> er den normale allel, <i class="al">a</i> den recessive.`,
+  xrec: `${TRAEK} X<sup><i class="al">A</i></sup> er den normale allel, X<sup><i class="al">a</i></sup> den recessive.`
 };
 /* de genotyper, der ligger klar i sidefeltet */
 const ALLE = { dominant: ['AA', 'Aa', 'aa'], recessiv: ['AA', 'Aa', 'aa'], xrec: ['AA', 'Aa', 'aa', 'AY', 'aY'] };
 const SLUT = {
-  dominant: 'Ved dominant arv er der ingen bærere: har man ét A, ses egenskaben.',
-  recessiv: 'Prikkerne er bærere: raske personer med a. De kan give a videre til deres børn.',
-  xrec: 'Prikkerne er bærere: raske kvinder med X<sup>a</sup>. Hver af deres sønner har 50 % risiko.'
+  dominant: 'Ved dominant arv er der ingen bærere: har man ét <i class="al">A</i>, ses egenskaben.',
+  recessiv: 'Prikkerne er bærere: raske personer med <i class="al">a</i>. De kan give <i class="al">a</i> videre til deres børn.',
+  xrec: 'Prikkerne er bærere: raske kvinder med X<sup><i class="al">a</i></sup>. Hver af deres sønner har 50 % risiko.'
 };
 
 /* genotypen, så en skærmlæser kan sige den */
@@ -54,16 +54,16 @@ const INTRO = [
   { kort: 'Arvegange', titel: 'Tre arvegange' }
 ];
 const KENDETEGN = '<dl class="tr-kendetegn">' +
-  '<div style="--f:#FFB300"><dt>Dominant</dt><dd>Ét A er nok. Et barn med egenskaben har altid en forælder med den.</dd></div>' +
-  '<div style="--f:#9B4FC9"><dt>Recessiv</dt><dd>Der skal to a til. To forældre uden egenskaben kan få et barn med den. Så er de begge bærere.</dd></div>' +
+  '<div style="--f:#FFB300"><dt>Dominant</dt><dd>Ét <i class="al">A</i> er nok. Et barn med egenskaben har altid en forælder med den.</dd></div>' +
+  '<div style="--f:#9B4FC9"><dt>Recessiv</dt><dd>Der skal to <i class="al">a</i> til. To forældre uden egenskaben kan få et barn med den. Så er de begge bærere.</dd></div>' +
   '<div style="--f:#8FD0F2"><dt>X-bunden recessiv</dt><dd>Genet sidder på X. En mand har kun ét X og rammes oftere end en kvinde. En kvinde med egenskaben har en far med den.</dd></div>' +
   '</dl>';
 // tre små eksempler på trinnet om arvegangene: forældre og ét barn
 const EKSEMPLER = [
   { arv: 'dominant', far: [true, false], mor: [false, false], barn: [false, true, false],
-    tekst: 'Ét A er nok. Et barn med egenskaben har altid en forælder med den.' },
+    tekst: 'Ét <i class="al">A</i> er nok. Et barn med egenskaben har altid en forælder med den.' },
   { arv: 'recessiv', far: [false, true], mor: [false, true], barn: [false, true, false],
-    tekst: 'Der skal to a til. To forældre uden egenskaben kan få et barn med den. Så er de begge bærere (prik).' },
+    tekst: 'Der skal to <i class="al">a</i> til. To forældre uden egenskaben kan få et barn med den. Så er de begge bærere (prik).' },
   { arv: 'xrec', far: [false, false], mor: [false, true], barn: [true, true, false],
     tekst: 'Genet sidder på X. En mand har kun ét X og rammes oftere. En kvinde med egenskaben har en far med den.' }
 ];
@@ -241,25 +241,25 @@ export function startStamtavler({ skrivTrin, videre }){
   function grundTilEgenskab(p, g){
     const id = `<strong>${p.id}</strong>`;
     if (!genotypeValg(nu.arv, p).includes(g)){
-      return p.mand ? `${id} er en mand. Han har ét X og ét Y: X<sup>A</sup>Y eller X<sup>a</sup>Y.`
+      return p.mand ? `${id} er en mand. Han har ét X og ét Y: X<sup><i class="al">A</i></sup>Y eller X<sup><i class="al">a</i></sup>Y.`
         : `${id} er en kvinde. Hun har to X og intet Y.`;
     }
     if (tilladt(nu.arv, p, false).includes(g)) return null;
     if (nu.arv === 'dominant'){
-      return p.syg ? `${id} har egenskaben, og den er dominant. Så der er mindst ét A.`
-        : `${id} har ikke egenskaben. Ved dominant arv ville ét A give den, så der er ikke noget A.`;
+      return p.syg ? `${id} har egenskaben, og den er dominant. Så der er mindst ét <i class="al">A</i>.`
+        : `${id} har ikke egenskaben. Ved dominant arv ville ét <i class="al">A</i> give den, så der er ikke noget <i class="al">A</i>.`;
     }
     if (nu.arv === 'recessiv'){
-      return p.syg ? `${id} har egenskaben, og den er recessiv. Der skal to a til.`
-        : `${id} har ikke egenskaben, så der er mindst ét A. Med to a ville ${p.id} have den.`;
+      return p.syg ? `${id} har egenskaben, og den er recessiv. Der skal to <i class="al">a</i> til.`
+        : `${id} har ikke egenskaben, så der er mindst ét <i class="al">A</i>. Med to <i class="al">a</i> ville ${p.id} have den.`;
     }
-    const Xa = 'X<sup>a</sup>';
+    const Xa = 'X<sup><i class="al">a</i></sup>';
     if (p.mand){
-      return p.syg ? `${id} er en mand med egenskaben. Han har kun ét X, og det har a.`
-        : `${id} er en mand uden egenskaben. Han har kun ét X, og det har A.`;
+      return p.syg ? `${id} er en mand med egenskaben. Han har kun ét X, og det har <i class="al">a</i>.`
+        : `${id} er en mand uden egenskaben. Han har kun ét X, og det har <i class="al">A</i>.`;
     }
-    return p.syg ? `${id} er en kvinde med egenskaben, så begge hendes X har a: ${Xa} på begge.`
-      : `${id} er en kvinde uden egenskaben, så mindst ét af hendes X har A.`;
+    return p.syg ? `${id} er en kvinde med egenskaben, så begge hendes X har <i class="al">a</i>: ${Xa} på begge.`
+      : `${id} er en kvinde uden egenskaben, så mindst ét af hendes X har <i class="al">A</i>.`;
   }
 
   /* genotypen g sættes på personen id. fraKnap: personen var valgt, og genotypen
@@ -432,7 +432,7 @@ export function startStamtavler({ skrivTrin, videre }){
     const h = k.appendChild(document.createElement('h3'));
     h.textContent = ARV_NAVN[ex.arv];
     const p = k.appendChild(document.createElement('p'));
-    p.textContent = ex.tekst;
+    p.innerHTML = ex.tekst;
   }
 
   ramme.vedSkift(i => {

@@ -12,7 +12,7 @@ import { trinramme, knap, raekke } from './trinramme.js';
 const el = id => document.getElementById(id);
 const lod = () => Math.random() < 0.5 ? 0 : 1;
 const pct = v => Math.round(v * 100);
-const ren = html => html.replace(/<\/?sup>/g, '');
+const ren = html => html.replace(/<[^>]+>/g, '');
 
 const TRIN = [
   { kort: 'Skemaet', titel: 'Krydsningsskemaet' },
@@ -272,7 +272,7 @@ export function startSkema({ skrivTrin, skrivKryds, videre }){
       start(){ s = hoved; tilstand = 'lukket'; visGraf = false; visVentet = false; },
       side(){
         ramme.tekst('Et <strong>krydsningsskema</strong> viser alle måder, kønscellerne kan mødes på. ' +
-          'Her er forældrene fra nedarvningen: begge er Aa. Mors ægceller står ud for rækkerne, fars sædceller over kolonnerne. ' +
+          'Her er forældrene fra nedarvningen: begge er <i class="al">Aa</i>. Mors ægceller står ud for rækkerne, fars sædceller over kolonnerne. ' +
           'Hvert felt er et muligt barn.');
       }
     },
@@ -282,7 +282,7 @@ export function startSkema({ skrivTrin, skrivKryds, videre }){
         const k = ramme.kontrol();
         if (ramme.erLoest() || s.aabne.size === 4){
           ramme.tekst('Hvert felt får én allel fra ægcellen og én fra sædcellen.');
-          ramme.svar('Skemaet er udfyldt: 1 felt AA, 2 felter Aa og 1 felt aa.', true);
+          ramme.svar('Skemaet er udfyldt: 1 felt <i class="al">AA</i>, 2 felter <i class="al">Aa</i> og 1 felt <i class="al">aa</i>.', true);
           return;
         }
         ramme.tekst('Hvilken genotype får barnet i hvert felt? Vælg et felt med ?, og vælg genotypen herunder.');
@@ -298,12 +298,12 @@ export function startSkema({ skrivTrin, skrivKryds, videre }){
         if (hoved.spgLoest){
           visVentet = true;
           ramme.tekst('Alle fire felter er lige sandsynlige.');
-          ramme.svar('Rigtigt. Ét af fire felter er aa: 25 %. Forholdet mellem pigment og albinisme er <strong>3:1</strong>.', true);
+          ramme.svar('Rigtigt. Ét af fire felter er <i class="al">aa</i>: 25 %. Forholdet mellem pigment og albinisme er <strong>3:1</strong>.', true);
           return;
         }
         ramme.tekst('Alle fire felter er lige sandsynlige: hvert er 25 %. Hvor stor en del af børnene forventes at få albinisme?');
         procentKontrol(k, 25, p => p === 75
-          ? '75 % er dem, der danner pigment: AA og de to Aa.'
+          ? '75 % er dem, der danner pigment: <i class="al">AA</i> og de to <i class="al">Aa</i>.'
           : 'Hvert felt er 25 %. Hvor mange af felterne giver albinisme?');
         k.faerdig();
       }
@@ -351,18 +351,18 @@ export function startSkema({ skrivTrin, skrivKryds, videre }){
       side(){
         const k = ramme.kontrol();
         if (s.aabne.size < 4){
-          ramme.tekst('Mor er bærer: Aa. Far har albinisme: aa. Udfyld skemaet.');
+          ramme.tekst('Mor er bærer: <i class="al">Aa</i>. Far har albinisme: <i class="al">aa</i>. Udfyld skemaet.');
           naarFyldt = () => { tilstand = 'lukket'; visGraf = true; };
           udfyldKontrol(k);
         } else if (!s.spgLoest){
           ramme.tekst('Skemaet er udfyldt. Hvor stor en del af børnene forventes at få albinisme?');
           procentKontrol(k, 50, p => p === 25
-            ? 'Far kan kun give a. Hvor mange af felterne er aa?'
+            ? 'Far kan kun give <i class="al">a</i>. Hvor mange af felterne er <i class="al">aa</i>?'
             : 'Hvert felt er 25 %. Hvor mange af felterne giver albinisme?');
         } else {
           visVentet = true;
-          ramme.tekst('Mor er bærer: Aa. Far har albinisme: aa.');
-          ramme.svar('Rigtigt. To af fire felter er aa: 50 %. Forholdet mellem pigment og albinisme er <strong>1:1</strong>.', true);
+          ramme.tekst('Mor er bærer: <i class="al">Aa</i>. Far har albinisme: <i class="al">aa</i>.');
+          ramme.svar('Rigtigt. To af fire felter er <i class="al">aa</i>: 50 %. Forholdet mellem pigment og albinisme er <strong>1:1</strong>.', true);
         }
         k.faerdig();
       }
@@ -371,7 +371,7 @@ export function startSkema({ skrivTrin, skrivKryds, videre }){
       start(){ s = xsk; tilstand = s.aabne.size === 4 ? 'lukket' : 'udfyld'; visGraf = s.aabne.size === 4; visVentet = s.spgLoest; },
       side(){
         const k = ramme.kontrol();
-        const par = 'Mor er bærer (X<sup>A</sup>X<sup>a</sup>), og far har normalt farvesyn (X<sup>A</sup>Y).';
+        const par = 'Mor er bærer (X<sup><i class="al">A</i></sup>X<sup><i class="al">a</i></sup>), og far har normalt farvesyn (X<sup><i class="al">A</i></sup>Y).';
         if (s.aabne.size < 4){
           ramme.tekst(par + ' Udfyld skemaet. Husk: en sædcelle har enten X eller Y.');
           naarFyldt = () => { tilstand = 'lukket'; visGraf = true; };
@@ -384,7 +384,7 @@ export function startSkema({ skrivTrin, skrivKryds, videre }){
         } else {
           visVentet = true;
           ramme.tekst(par);
-          ramme.svar('Rigtigt. Sønnerne er de to felter med Y, og det ene er X<sup>a</sup>Y: 50 %. ' +
+          ramme.svar('Rigtigt. Sønnerne er de to felter med Y, og det ene er X<sup><i class="al">a</i></sup>Y: 50 %. ' +
             'Ingen af døtrene bliver farveblinde, men halvdelen er bærere.', true);
         }
         k.faerdig();

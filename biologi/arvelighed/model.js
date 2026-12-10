@@ -25,7 +25,7 @@ export const EGENSKABER = {
     morNavn: 'Mor-planten', farNavn: 'Far-planten',
     aeg: 'ægceller', saed: 'pollen', afkom: 'Frøet', ny: 'Nyt frø ›', antal: ['frø', 'frø'],
     faenotyper: { dom: 'lilla blomster', rec: 'hvide blomster' },
-    om: 'Haveært, som Mendel brugte. A giver et protein, der tænder for det lilla farvestof. Proteinet fra a virker ikke.'
+    om: 'Haveært, som Mendel brugte. <i class="al">A</i> giver et protein, der tænder for det lilla farvestof. Proteinet fra <i class="al">a</i> virker ikke.'
   },
   albinisme: {
     navn: 'Albinisme', x: false,
@@ -33,7 +33,7 @@ export const EGENSKABER = {
     morNavn: 'Mor', farNavn: 'Far',
     aeg: 'ægceller', saed: 'sædceller', afkom: 'Barnet', ny: 'Nyt barn ›', antal: ['barn', 'børn'],
     faenotyper: { dom: 'danner pigment', rec: 'albinisme' },
-    om: 'A giver <a href="enzymer.html#niveau=c">enzymet</a> tyrosinase, der skal til for at danne melanin. Én virksom allel er nok. Der findes også andre former for albinisme.'
+    om: '<i class="al">A</i> giver <a href="enzymer.html#niveau=c">enzymet</a> tyrosinase, der skal til for at danne melanin. Én virksom allel er nok. Der findes også andre former for albinisme.'
   },
   farvesyn: {
     navn: 'Farvesyn', x: true,
@@ -64,6 +64,6 @@ export function forventet(egenskab, mor, far){
   return andel;
 }
 
-/* genotypen som html; på X står allelen hævet */
-export const genoHTML = (g, x) => !x ? g
-  : [...g].map(a => a === 'Y' ? 'Y' : `X<sup>${a}</sup>`).join('');
+/* genotypen som html; alleler står i kursiv (class al), og på X står allelen hævet */
+export const genoHTML = (g, x) => !x ? `<i class="al">${g}</i>`
+  : [...g].map(a => a === 'Y' ? 'Y' : `X<sup><i class="al">${a}</i></sup>`).join('');

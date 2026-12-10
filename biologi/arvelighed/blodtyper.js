@@ -304,13 +304,13 @@ export function startBlodtyper({ skrivTrin, skrivForaeldre, videre }){
   /* hvorfor en blodtype ikke passer til en genotype */
   function hvorforIkke(g, t){
     const a = antigener(g), har = typeAnt(t);
-    if (t === 'AB' && !(a.A && a.B)) return 'Til AB skal der være både I<sup>A</sup> og I<sup>B</sup>.' +
-      (g === 'AA' || g === 'BB' ? ` Her er der kun I<sup>${g[0]}</sup>.` : g !== 'ii' ? ' i giver intet antigen.' : '');
-    if (t === '0') return 'Type 0 kræver to i: ingen af allelerne må give et antigen.';
-    if (har.includes('A') && !a.A) return 'Der er intet I<sup>A</sup>, så der er intet A-antigen.';
-    if (har.includes('B') && !a.B) return 'Der er intet I<sup>B</sup>, så der er intet B-antigen.';
-    if (a.A && a.B) return 'I<sup>A</sup> og I<sup>B</sup> er codominante: begge antigener ses.';
-    return 'i giver intet antigen, men den anden allel gør.';
+    if (t === 'AB' && !(a.A && a.B)) return 'Til AB skal der være både <i class="al">I<sup>A</sup></i> og <i class="al">I<sup>B</sup></i>.' +
+      (g === 'AA' || g === 'BB' ? ` Her er der kun I<sup>${g[0]}</sup>.` : g !== 'ii' ? ' <i class="al">i</i> giver intet antigen.' : '');
+    if (t === '0') return 'Type 0 kræver to <i class="al">i</i>: ingen af allelerne må give et antigen.';
+    if (har.includes('A') && !a.A) return 'Der er intet <i class="al">I<sup>A</sup></i>, så der er intet A-antigen.';
+    if (har.includes('B') && !a.B) return 'Der er intet <i class="al">I<sup>B</sup></i>, så der er intet B-antigen.';
+    if (a.A && a.B) return '<i class="al">I<sup>A</sup></i> og <i class="al">I<sup>B</sup></i> er codominante: begge antigener ses.';
+    return '<i class="al">i</i> giver intet antigen, men den anden allel gør.';
   }
 
   const TRINENE = [
@@ -326,10 +326,10 @@ export function startBlodtyper({ skrivTrin, skrivForaeldre, videre }){
     { // 2. tre alleler
       figur: () => sceneAlleler(svg),
       side(){
-        ramme.tekst('Blodtypen styres af ét gen med <strong>tre alleler</strong>: I<sup>A</sup>, I<sup>B</sup> og i. ' +
-          'Genet koder for et enzym, der sætter et antigen på blodlegemet. Enzymet fra i virker ikke. ' +
+        ramme.tekst('Blodtypen styres af ét gen med <strong>tre alleler</strong>: <i class="al">I<sup>A</sup></i>, <i class="al">I<sup>B</sup></i> og <i class="al">i</i>. ' +
+          'Genet koder for et enzym, der sætter et antigen på blodlegemet. Enzymet fra <i class="al">i</i> virker ikke. ' +
           'Hver person har kun to af de tre alleler: én fra mor og én fra far.');
-        ramme.ekstra().innerHTML = '<p class="model">I står for isoagglutinogen, et gammelt ord for antigenet på blodlegemet.</p>';
+        ramme.ekstra().innerHTML = '<p class="model"><i class="al">I</i> står for isoagglutinogen, et gammelt ord for antigenet på blodlegemet.</p>';
       }
     },
     { // 3. codominans og recessiv
@@ -343,12 +343,12 @@ export function startBlodtyper({ skrivTrin, skrivForaeldre, videre }){
         allelRaekke(k, 'far', ['A', 'B', 'i'], kombi);
         k.faerdig();
         const om = {
-          AB: 'Begge alleler ses: A- og B-antigen. I<sup>A</sup> og I<sup>B</sup> er <strong>codominante</strong>.',
-          AA: 'To I<sup>A</sup>: A-antigen, type A.',
-          BB: 'To I<sup>B</sup>: B-antigen, type B.',
-          Ai: 'Kun A-antigen, for i giver intet. i er <strong>recessiv</strong>: I<sup>A</sup>i har type A ligesom I<sup>A</sup>I<sup>A</sup>.',
-          Bi: 'Kun B-antigen, for i giver intet. i er <strong>recessiv</strong>: I<sup>B</sup>i har type B ligesom I<sup>B</sup>I<sup>B</sup>.',
-          ii: 'Ingen af allelerne giver et antigen: type 0. Der skal to i til.'
+          AB: 'Begge alleler ses: A- og B-antigen. <i class="al">I<sup>A</sup></i> og <i class="al">I<sup>B</sup></i> er <strong>codominante</strong>.',
+          AA: 'To <i class="al">I<sup>A</sup></i>: A-antigen, type A.',
+          BB: 'To <i class="al">I<sup>B</sup></i>: B-antigen, type B.',
+          Ai: 'Kun A-antigen, for <i class="al">i</i> giver intet. <i class="al">i</i> er <strong>recessiv</strong>: <i class="al">I<sup>A</sup>i</i> har type A ligesom <i class="al">I<sup>A</sup>I<sup>A</sup></i>.',
+          Bi: 'Kun B-antigen, for <i class="al">i</i> giver intet. <i class="al">i</i> er <strong>recessiv</strong>: <i class="al">I<sup>B</sup>i</i> har type B ligesom <i class="al">I<sup>B</sup>I<sup>B</sup></i>.',
+          ii: 'Ingen af allelerne giver et antigen: type 0. Der skal to <i class="al">i</i> til.'
         }[g];
         ramme.svar(`${genoHTML(g)}: ${om}`);
         ramme.ekstra().innerHTML = `<p class="tr-optael">Prøvet: ${kombi.set.size} af 6 genotyper.` +
@@ -361,8 +361,8 @@ export function startBlodtyper({ skrivTrin, skrivForaeldre, videre }){
         const k = ramme.kontrol();
         if (seks.loest.size === 6){
           ramme.tekst('Hvert kort har fået sin blodtype.');
-          ramme.svar('Seks genotyper giver fire blodtyper. Type A kan være I<sup>A</sup>I<sup>A</sup> eller I<sup>A</sup>i, ' +
-            'type B I<sup>B</sup>I<sup>B</sup> eller I<sup>B</sup>i. AB og 0 har kun én genotype hver.', true);
+          ramme.svar('Seks genotyper giver fire blodtyper. Type A kan være <i class="al">I<sup>A</sup>I<sup>A</sup></i> eller <i class="al">I<sup>A</sup>i</i>, ' +
+            'type B <i class="al">I<sup>B</sup>I<sup>B</sup></i> eller <i class="al">I<sup>B</sup>i</i>. AB og 0 har kun én genotype hver.', true);
           return;
         }
         if (seks.loest.has(seks.valgt)) seks.valgt = GENOTYPER.find(g => !seks.loest.has(g));
@@ -397,7 +397,7 @@ export function startBlodtyper({ skrivTrin, skrivForaeldre, videre }){
       figur: () => sceneSkema(svg, 'Ai', 'Bi', ramme.erLoest()),
       side(){
         const k = ramme.kontrol();
-        ramme.tekst('Mor har type A og er I<sup>A</sup>i. Far har type B og er I<sup>B</sup>i. ' +
+        ramme.tekst('Mor har type A og er <i class="al">I<sup>A</sup>i</i>. Far har type B og er <i class="al">I<sup>B</sup>i</i>. ' +
           (ramme.erLoest() ? '' : 'Hvor mange forskellige blodtyper kan deres børn få?'));
         if (ramme.erLoest()){
           ramme.svar('Rigtigt: alle fire, hver med 25&nbsp;%. To forældre med type A og B kan altså få et barn med type 0 ' +
@@ -409,8 +409,8 @@ export function startBlodtyper({ skrivTrin, skrivForaeldre, videre }){
           axb.forkert.add(n);
           ramme.svar({
             1: 'Felterne har fire forskellige genotyper. Hvilken blodtype giver hver?',
-            2: 'Ikke kun A og B. Se på feltet med I<sup>A</sup>I<sup>B</sup> og feltet med ii.',
-            3: 'Se på alle fire felter. Hvad giver I<sup>A</sup>I<sup>B</sup>, og hvad giver ii?'
+            2: 'Ikke kun A og B. Se på feltet med <i class="al">I<sup>A</sup>I<sup>B</sup></i> og feltet med <i class="al">ii</i>.',
+            3: 'Se på alle fire felter. Hvad giver <i class="al">I<sup>A</sup>I<sup>B</sup></i>, og hvad giver <i class="al">ii</i>?'
           }[n] + ' Prøv igen.', false);
           opdater();
         });
@@ -426,27 +426,27 @@ export function startBlodtyper({ skrivTrin, skrivForaeldre, videre }){
         const k = ramme.kontrol();
         if (axa.del === 1){
           ramme.tekst('Mor og far har begge type A. Kan de få et barn med type 0?');
-          svarvalg(k, [['ja', 'Ja, hvis begge er I<sup>A</sup>i'], ['en', 'Ja, hvis én af dem er I<sup>A</sup>i'], ['nej', 'Nej, aldrig']],
+          svarvalg(k, [['ja', 'Ja, hvis begge er <i class="al">I<sup>A</sup>i</i>'], ['en', 'Ja, hvis én af dem er <i class="al">I<sup>A</sup>i</i>'], ['nej', 'Nej, aldrig']],
             axa.forkert, id => {
               if (id === 'ja'){ axa.del = 2; ramme.svar(''); opdater(); return; }
               axa.forkert.add(id);
               ramme.svar(id === 'nej'
-                ? 'Type A kan være I<sup>A</sup>I<sup>A</sup> eller I<sup>A</sup>i. Type 0 er ii: barnet skal have et i fra hver.'
-                : 'Barnet får én allel fra hver forælder. Med kun ét i bliver det I<sup>A</sup>i: type A.', false);
+                ? 'Type A kan være <i class="al">I<sup>A</sup>I<sup>A</sup></i> eller <i class="al">I<sup>A</sup>i</i>. Type 0 er <i class="al">ii</i>: barnet skal have et <i class="al">i</i> fra hver.'
+                : 'Barnet får én allel fra hver forælder. Med kun ét <i class="al">i</i> bliver det <i class="al">I<sup>A</sup>i</i>: type A.', false);
               opdater();
             });
         } else if (!ramme.erLoest()){
-          ramme.tekst('Ja, hvis begge er I<sup>A</sup>i. Hvor stor er sandsynligheden så for, at et barn får type 0?');
+          ramme.tekst('Ja, hvis begge er <i class="al">I<sup>A</sup>i</i>. Hvor stor er sandsynligheden så for, at et barn får type 0?');
           svarvalg(k, PROCENTER.map(p => [p, `${p} %`]), axa.pct, p => {
             if (p === 25){ ramme.loes(); opdater(); return; }
             axa.pct.add(p);
-            ramme.svar((p === 50 ? '50 % er chancen for at få i fra én bestemt forælder. Barnet skal have i fra begge.'
-              : 'Hvor mange af de fire felter er ii?') + ' Prøv igen.', false);
+            ramme.svar((p === 50 ? '50 % er chancen for at få <i class="al">i</i> fra én bestemt forælder. Barnet skal have <i class="al">i</i> fra begge.'
+              : 'Hvor mange af de fire felter er <i class="al">ii</i>?') + ' Prøv igen.', false);
             opdater();
           });
         } else {
-          ramme.tekst('Mor og far har begge type A og er begge I<sup>A</sup>i.');
-          ramme.svar('Rigtigt. Ét af fire felter er ii: 25&nbsp;%. Begge forældre har i, men det ses ikke, for i er recessiv.', true);
+          ramme.tekst('Mor og far har begge type A og er begge <i class="al">I<sup>A</sup>i</i>.');
+          ramme.svar('Rigtigt. Ét af fire felter er <i class="al">ii</i>: 25&nbsp;%. Begge forældre har <i class="al">i</i>, men det ses ikke, for <i class="al">i</i> er recessiv.', true);
         }
         k.faerdig();
       }
@@ -458,10 +458,10 @@ export function startBlodtyper({ skrivTrin, skrivForaeldre, videre }){
       },
       side(){
         const k = ramme.kontrol();
-        ramme.tekst('Mor har type AB: I<sup>A</sup>I<sup>B</sup>. Far har type 0: ii. ' +
+        ramme.tekst('Mor har type AB: <i class="al">I<sup>A</sup>I<sup>B</sup></i>. Far har type 0: <i class="al">ii</i>. ' +
           (ramme.erLoest() ? '' : 'Hvilke blodtyper kan deres børn få?'));
         if (ramme.erLoest()){
-          ramme.svar('Rigtigt. Barnet får I<sup>A</sup> eller I<sup>B</sup> fra mor og i fra far: type A eller type B. ' +
+          ramme.svar('Rigtigt. Barnet får <i class="al">I<sup>A</sup></i> eller <i class="al">I<sup>B</sup></i> fra mor og <i class="al">i</i> fra far: type A eller type B. ' +
             'Ingen af børnene får samme blodtype som en af forældrene.', true);
           return;
         }
@@ -469,9 +469,9 @@ export function startBlodtyper({ skrivTrin, skrivForaeldre, videre }){
           if (id === 'ab'){ ramme.loes(); opdater(); return; }
           abx0.forkert.add(id);
           ramme.svar({
-            ab0: 'Barnet får kun én allel fra mor: I<sup>A</sup> eller I<sup>B</sup>. Fra far får det altid i.',
-            alle: 'Far har hverken I<sup>A</sup> eller I<sup>B</sup>, og mor har intet i.',
-            kunab: 'Til AB skal barnet have både I<sup>A</sup> og I<sup>B</sup>, men far har kun i.'
+            ab0: 'Barnet får kun én allel fra mor: <i class="al">I<sup>A</sup></i> eller <i class="al">I<sup>B</sup></i>. Fra far får det altid <i class="al">i</i>.',
+            alle: 'Far har hverken <i class="al">I<sup>A</sup></i> eller <i class="al">I<sup>B</sup></i>, og mor har intet <i class="al">i</i>.',
+            kunab: 'Til AB skal barnet have både <i class="al">I<sup>A</sup></i> og <i class="al">I<sup>B</sup></i>, men far har kun <i class="al">i</i>.'
           }[id] + ' Prøv igen.', false);
           opdater();
         });
@@ -482,14 +482,14 @@ export function startBlodtyper({ skrivTrin, skrivForaeldre, videre }){
       figur: () => sceneKombi(svg, rh.mor, rh.far, true),
       side(){
         ramme.tekst('Blodtypen har også et andet gen, <strong>rhesus</strong> (RhD), på et andet kromosom. ' +
-          'D giver D-antigenet og er dominant. d giver intet.');
+          '<i class="al">D</i> giver D-antigenet og er dominant. <i class="al">d</i> giver intet.');
         const k = ramme.kontrol();
         allelRaekke(k, 'mor', ['D', 'd'], rh);
         allelRaekke(k, 'far', ['D', 'd'], rh);
         k.faerdig();
         const g = samlet(rh.mor, rh.far);
-        ramme.svar(g === 'dd' ? 'dd: intet D-antigen. RhD-negativ. Der skal to d til.'
-          : `${g}: D-antigen. RhD-positiv${g === 'Dd' ? ', for D er dominant' : ''}.`);
+        ramme.svar(g === 'dd' ? '<i class="al">dd</i>: intet D-antigen. RhD-negativ. Der skal to <i class="al">d</i> til.'
+          : `${genoHTML(g)}: D-antigen. RhD-positiv${g === 'Dd' ? ', for <i class="al">D</i> er dominant' : ''}.`);
         ramme.ekstra().innerHTML = '<p class="model">Begge gener skrives i blodtypen, fx A+ eller 0−. ' +
           'Ca. 84&nbsp;% i Danmark er RhD-positive.</p>';
       }
