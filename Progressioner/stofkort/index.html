@@ -36,11 +36,17 @@
       <div class="emnevalg" role="group" aria-label="Emne"></div>
     </div>
     <p class="intro">Stoffets begreber bundet sammen af forudsætninger. Klik på et begreb for at se
-      kæden og hvor bøgerne forklarer det.</p>
+      kæden og hvor bøgerne forklarer det. Vælg et kernestofpunkt for at se, hvilke begreber læreplanen
+      dækker, og hvad de bygger på.</p>
+    <div class="kernevalg" role="group" aria-label="Kernestof i læreplanen">
+      <span class="kv-titel">Kernestof</span>
+    </div>
+    <p class="kerne-info" id="kerne-info" aria-live="polite" hidden></p>
   </div>
 
   <div class="faner" role="tablist" aria-label="Visning">
     <button role="tab" id="fane-kort" aria-controls="vis-kort" data-vis="kort">Sammenhænge</button>
+    <button role="tab" id="fane-kerne" aria-controls="vis-kerne" data-vis="kerne">Kernestoffet</button>
     <button role="tab" id="fane-boeger" aria-controls="vis-boeger" data-vis="boeger">Bøgerne</button>
     <button role="tab" id="fane-fejl" aria-controls="vis-fejl" data-vis="fejl">Fejl og forældet</button>
   </div>
@@ -67,6 +73,15 @@
       </div>
       <aside class="detalje" id="detalje" aria-live="polite"></aside>
     </div>
+  </section>
+
+  <section id="vis-kerne" role="tabpanel" aria-labelledby="fane-kerne" class="vis-kerne" hidden>
+    <p class="vejl">Læreplanens tolv kernestofpunkter (naturgeografi C, stx, august 2024, §2.2) med
+      de begreber, der hører til hvert punkt, og det, punktet bygger på uden for sig selv: andre
+      punkter, den fysik, geografien låner, og supplerende stof. Kernestoffet er bredt formuleret, så
+      næsten alt stof hører til et punkt; forskellen på det, faget skal, og det, det kan, ligger mest i
+      dybden. Klik på et punkt for at se det i kortet.</p>
+    <div id="kerne-tabel"></div>
   </section>
 
   <section id="vis-boeger" role="tabpanel" aria-labelledby="fane-boeger" class="vis-boeger" hidden>
@@ -97,6 +112,10 @@
       <p><strong>Huller</strong> findes automatisk: når et afsnit indfører et begreb, tjekkes det,
         om begrebets forudsætninger er forklaret tidligere i bogen – også i et andet kapitel. <em>Vores verden</em> er bygget
         til at gå fra et emneafsnit til fagdisciplinen bagest i bogen, så der hedder det et opslag.</p>
+      <p><strong>Kernestoffet</strong> er læreplanens tolv punkter. Hvert delemne har fået de punkter,
+        dets begreber hører under, og enkelte begreber er rettet for sig. Den fysik, geografien låner
+        (temperatur, tryk, densitet, Coriolis og lignende), er ikke selv kernestof, men forudsætning for
+        det. Befolkning, byer og udviklingsteori er ikke kernestof på C.</p>
       <p><strong>Kilder.</strong> <em>Naturgeografi C</em>, Praxis, 4. udg., kap. 2–7 (s. 21–51, 54–79, 81–167 og 169–189), læst i
         den søgbare pdf. <em>Naturgeografi – vores verden</em>, Geografforlaget 2011, s. 14–35, 37–59,
         61–79, 81–129, 131–137, 139–169, 171–185, 188–209, 212–237, 240–277, 280–293 og 295–325, læst med tekstgenkendelse.

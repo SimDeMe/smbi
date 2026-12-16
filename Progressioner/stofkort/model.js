@@ -1,11 +1,15 @@
 // Stofkort: beregninger uden DOM, så de kan testes med node.
 import { BEGREBER, KATEGORIER, KLYNGER, EMNER } from './begreber.js';
 import { BOEGER } from './boeger.js';
+import { KERNESTOF, OMRAADER, KERNE_KLYNGE, KERNE_BEGREB } from './kernestof.js';
 
 // Afsnit uden emne hører til klimatologien (det første emne, der blev kodet).
 for (const bog of BOEGER) for (const a of bog.afsnit) a.emne ??= 'klima';
 
-export { BEGREBER, KATEGORIER, KLYNGER, EMNER, BOEGER };
+export { BEGREBER, KATEGORIER, KLYNGER, EMNER, BOEGER, KERNESTOF, OMRAADER, KERNE_KLYNGE, KERNE_BEGREB };
+
+// Kernestofpunkterne for hvert begreb (b.k): enkeltvis rettet, ellers delemnets.
+for (const b of BEGREBER) b.k = KERNE_BEGREB[b.id] ?? KERNE_KLYNGE[b.klynge] ?? [];
 
 export const B = Object.fromEntries(BEGREBER.map((b) => [b.id, b]));
 
@@ -103,3 +107,26 @@ export function alleFejl() {
   for (const bog of BOEGER) for (const a of bog.afsnit) for (const f of a.fejl ?? []) ud.push({ bog, afsnit: a, ...f });
   return ud;
 }
+
+// ---------- kernestoffet ----------
+export const K = Object.fromEntries(KERNESTOF.map((k) => [k.id, k]));
+export const iKernestof = (kid) => BEGREBER.filter((b) => b.k.includes(kid)).map((b) => b.id);
+
+// Det, et kernestofpunkt bygger på: begreberne i punktet, de forudsætninger
+// uden for punktet, der skal på plads først, og hvilke andre punkter de
+// forudsætninger hører til.
+export function kernestofKaede(kid) {
+  const egne = new Set(iKernestof(kid));
+  const udenfor = new Set();
+  for (const id of egne) for (const f of forfaedre(id)) if (!egne.has(f)) udenfor.add(f);
+  const andre = {};
+  let ikkeKerne = 0;
+  for (const f of udenfor) {
+    if (!B[f].k.length) ikkeKerne++;
+    for (const k2 of B[f].k) (andre[k2] ??= []).push(f);
+  }
+  return { egne, udenfor, andre, ikkeKerne };
+}
+
+// Begreber, der ikke hører til noget kernestofpunkt.
+export const udenForKernestof = () => BEGREBER.filter((b) => !b.k.length).map((b) => b.id);

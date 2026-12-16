@@ -38,6 +38,8 @@ for (const u of UNDEREMNER) {
   tjek(eIds.has(u.emne), `${u.id}: emnet ${u.emne} findes`);
   for (const k of [...u.k, ...u.ks]) tjek(kIds.has(k), `${u.id}: kernestof ${k} findes`);
   tjek(!u.k.some((k) => u.ks.includes(k)), `${u.id}: samme kernestof både som hovedfokus og berørt`);
+  // Hovedfokus skal kunne ses i stofkortet: mindst ét af underemnets begreber hører til punktet
+  if (u.b.length) for (const k of u.k) tjek(u.b.some((id) => BEGREB[id]?.k?.includes(k)), `${u.id}: ${k} som hovedfokus, men intet af begreberne hører til ${k} i stofkortet`);
   for (const f of u.fysik) tjek(fIds.has(f), `${u.id}: fysikklods ${f} findes`);
   for (const r of [...u.kraever, ...u.godt]) {
     tjek(nr[r] !== undefined, `${u.id}: henvisningen ${r} findes`);

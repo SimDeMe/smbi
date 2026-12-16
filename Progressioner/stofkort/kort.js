@@ -1,7 +1,7 @@
 // Stofkort: visningen.
 import {
-  BEGREBER, KATEGORIER, KLYNGER, EMNER, BOEGER, B, ANALYSER,
-  bygger, forfaedre, efterkommere, iBoegerne, alleFejl, sted,
+  BEGREBER, KATEGORIER, KLYNGER, EMNER, BOEGER, B, ANALYSER, KERNESTOF, OMRAADER, K,
+  bygger, forfaedre, efterkommere, iBoegerne, alleFejl, sted, kernestofKaede,
 } from './model.js';
 
 const $ = (id) => document.getElementById(id);
@@ -14,13 +14,13 @@ function el(tag, attr = {}, ...born) {
     else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
     else e.setAttribute(k, v === true ? '' : v);
   }
-  for (const b of born.flat()) if (b != null && b !== false) e.append(b);
+  for (const b of born.flat(Infinity)) if (b != null && b !== false && b !== '') e.append(b);
   return e;
 }
 
 const KAT = Object.fromEntries(KATEGORIER.map((k) => [k.id, k]));
 const EMNE = Object.fromEntries(EMNER.map((e) => [e.id, e]));
-const tilstand = { valgt: null, vis: 'kort', bog: '', emne: EMNER[0].id };
+const tilstand = { valgt: null, vis: 'kort', bog: '', emne: EMNER[0].id, k: '' };
 
 const iEmnet = (id) => B[id].emne === tilstand.emne;
 const emnetsBegreber = () => BEGREBER.filter((b) => b.emne === tilstand.emne);
@@ -31,7 +31,8 @@ function fraAdresse() {
   const p = new URLSearchParams(location.hash.slice(1));
   const b = p.get('b');
   tilstand.valgt = b && B[b] ? b : null;
-  tilstand.vis = ['kort', 'boeger', 'fejl'].includes(p.get('vis')) ? p.get('vis') : 'kort';
+  tilstand.vis = ['kort', 'kerne', 'boeger', 'fejl'].includes(p.get('vis')) ? p.get('vis') : 'kort';
+  tilstand.k = K[p.get('k')] ? p.get('k') : '';
   tilstand.bog = ['ngc', 'vv', 'ibog'].includes(p.get('bog')) ? p.get('bog') : '';
   const e = p.get('emne');
   tilstand.emne = EMNE[e] ? e : tilstand.valgt ? B[tilstand.valgt].emne : EMNER[0].id;
@@ -42,6 +43,7 @@ function tilAdresse() {
   if (tilstand.vis !== 'kort') p.set('vis', tilstand.vis);
   if (tilstand.valgt) p.set('b', tilstand.valgt);
   if (tilstand.bog) p.set('bog', tilstand.bog);
+  if (tilstand.k) p.set('k', tilstand.k);
   const h = p.toString();
   history.replaceState(null, '', h ? `#${h}` : location.pathname);
 }
@@ -94,12 +96,16 @@ function opdaterGitter() {
   const dirFor = new Set(v ? B[v].kraever : []);
   const dirEfter = new Set(v ? bygger(v).kraever : []);
   const analyse = tilstand.bog ? ANALYSER[tilstand.bog] : null;
+  const kk = tilstand.k ? kernestofKaede(tilstand.k) : null;
   $('gitter').classList.toggle('har-valg', !!v);
+  $('gitter').classList.toggle('har-k', !!kk);
   for (const [id, c] of Object.entries(chips)) {
     c.classList.toggle('valgt', id === v);
     c.classList.toggle('for', forS.has(id));
     c.classList.toggle('efter', efterS.has(id));
     c.classList.toggle('direkte', dirFor.has(id) || dirEfter.has(id));
+    c.classList.toggle('kerne', !!kk && kk.egne.has(id));
+    c.classList.toggle('kerne-for', !!kk && kk.udenfor.has(id));
     c.setAttribute('aria-pressed', id === v ? 'true' : 'false');
     c.querySelector('.sd')?.remove();
     c.classList.remove('ude');
@@ -169,6 +175,11 @@ function tegnDetalje() {
     el('p', { class: 'kat', text: KAT[b.kat].navn + (iEmnet(v) ? '' : ` · ${EMNE[b.emne].navn}`) }),
     el('h2', { text: b.navn }),
     el('p', { text: b.kort }),
+    el('p', { class: 'kerne-mrk' }, b.k.length
+      ? ['Kernestof: ', b.k.flatMap((kid, i) => [i ? ', ' : null, el('button', {
+        type: 'button', class: 'klink', title: K[kid].tekst, onclick: () => vaelgK(kid), text: `${kid} ${K[kid].kort}`,
+      })])]
+      : b.kat === 'fysik' ? 'Ikke kernestof: fysik, som kernestoffet bygger på' : 'Ikke kernestof på C: supplerende stof'),
   );
   if (b.kraever.length) d.append(el('h3', { text: 'Kræver' }), el('ul', {}, b.kraever.map((x) => mini(x))));
   if (b.godt.length) d.append(el('h3', { text: 'Godt at have' }), el('ul', {}, b.godt.map((x) => mini(x))));
@@ -223,6 +234,77 @@ function tegnOversigt(d) {
     ul.append(el('li', {}, el('b', { text: bog.kort + ' ' }), aldrig.map(navn).join(', ') || 'intet'));
   }
   d.append(ul);
+}
+
+// ---------- kernestoffet ----------
+const kKnap = (kid, tekst = kid) => el('button', {
+  type: 'button', class: 'klink', title: K[kid].tekst, onclick: () => { vaelgK(kid); skiftVis('kort'); }, text: tekst,
+});
+
+function tegnKerneTabel() {
+  const rows = KERNESTOF.map((k) => {
+    const kk = kernestofKaede(k.id);
+    const egne = [...kk.egne];
+    const pr = EMNER.map((e) => [e, egne.filter((id) => B[id].emne === e.id).length]).filter(([, n]) => n);
+    const andre = Object.entries(kk.andre).filter(([kid]) => kid !== k.id)
+      .sort((a, b) => b[1].length - a[1].length);
+    const udenfor = [...kk.udenfor].filter((id) => !B[id].k.length);
+    const fys = udenfor.filter((id) => B[id].kat === 'fysik');
+    const supl = udenfor.filter((id) => B[id].kat !== 'fysik');
+    const cases = egne.filter((id) => B[id].kat === 'case');
+    return el('tr', {},
+      el('th', { scope: 'row' }, kKnap(k.id, k.id), el('span', { class: 'ktekst', text: k.tekst })),
+      el('td', { 'data-kol': 'Begreber' }, el('b', { text: `${egne.length}` }), el('span', { class: 'lille', text: ' ' + pr.map(([e, n]) => `${e.navn.toLowerCase()} ${n}`).join(' · ') })),
+      el('td', { 'data-kol': 'Bygger på andre punkter' }, andre.length ? andre.flatMap(([kid, ids], i) => [i ? ', ' : null,
+        el('span', { title: ids.map((id) => B[id].navn).join(', ') }, kKnap(kid), ` (${ids.length})`)]) : '–'),
+      el('td', { 'data-kol': 'Uden for kernestoffet', title: [...fys, ...supl].map((id) => B[id].navn).join(', ') },
+        fys.length ? `${fys.length} fysik` : '', fys.length && supl.length ? ' · ' : '', supl.length ? `${supl.length} supplerende` : '', !udenfor.length ? '–' : ''),
+      el('td', { class: 'lille', 'data-kol': 'Cases' }, cases.map((id) => B[id].navn).join(', ') || '–'));
+  });
+  const ikke = BEGREBER.filter((b) => !b.k.length);
+  const fys = ikke.filter((b) => b.kat === 'fysik');
+  const supl = ikke.filter((b) => b.kat !== 'fysik');
+  $('kerne-tabel').replaceChildren(
+    el('div', { class: 'tabel-ramme' }, el('table', { class: 'kernetabel' },
+      el('thead', {}, el('tr', {}, ['Kernestofpunkt', 'Begreber', 'Bygger på andre punkter', 'Bygger på stof uden for kernestoffet', 'Cases']
+        .map((t) => el('th', { scope: 'col', text: t })))),
+      el('tbody', {}, rows))),
+    el('h3', { text: `Ikke kernestof (${ikke.length})` }),
+    el('p', {}, el('b', { text: 'Fysik, som kernestoffet bygger på: ' }), fys.map((b) => b.navn).join(', ')),
+    el('p', {}, el('b', { text: 'Supplerende stof: ' }), supl.map((b) => b.navn).join(', ')));
+}
+
+function opdaterKerne() {
+  for (const b of document.querySelectorAll('.kernevalg button')) {
+    b.setAttribute('aria-pressed', (b.dataset.k ?? '') === tilstand.k ? 'true' : 'false');
+  }
+  const info = $('kerne-info');
+  for (const b of document.querySelectorAll('.emnevalg button')) {
+    b.querySelector('.n')?.remove();
+    if (!tilstand.k) continue;
+    const n = BEGREBER.filter((x) => x.emne === b.dataset.emne && x.k.includes(tilstand.k)).length;
+    if (n) b.append(el('span', { class: 'n', text: ` ${n}` }));
+  }
+  if (!tilstand.k) { info.hidden = true; return; }
+  const k = K[tilstand.k];
+  const kk = kernestofKaede(k.id);
+  const andre = Object.keys(kk.andre).filter((x) => x !== k.id);
+  const ikkeK = [...kk.udenfor].filter((id) => !B[id].k.length).length;
+  info.hidden = false;
+  info.replaceChildren(el('span', {},
+    el('b', { text: `${k.id} ` }), k.tekst, '. ',
+    `${kk.egne.size} begreber`,
+    kk.udenfor.size ? `, som bygger på ${kk.udenfor.size} begreber uden for punktet` : '',
+    andre.length ? [' (fra ', andre.flatMap((x, i) => [i ? ', ' : null, kKnap(x)]), ikkeK ? ` og ${ikkeK} uden for kernestoffet` : '', ')'] : ikkeK ? ` (${ikkeK} uden for kernestoffet)` : '',
+    '. ', el('span', { class: 'tegn-k' }, el('span', { class: 't-kerne' }), ' i punktet ', el('span', { class: 't-kerne-for' }), ' forudsætning'),
+  ));
+}
+
+function vaelgK(kid) {
+  tilstand.k = kid;
+  opdaterKerne();
+  opdaterGitter();
+  tilAdresse();
 }
 
 // ---------- bøgerne ----------
@@ -308,6 +390,7 @@ function skiftVis(vis) {
     b.tabIndex = til ? 0 : -1;
   }
   $('vis-kort').hidden = vis !== 'kort';
+  $('vis-kerne').hidden = vis !== 'kerne';
   $('vis-boeger').hidden = vis !== 'boeger';
   $('vis-fejl').hidden = vis !== 'fejl';
   tilAdresse();
@@ -322,6 +405,7 @@ function skiftEmne(emne, nulstil = true) {
   document.title = `Stofkort: ${navn.toLowerCase()} — smbi.dk`;
   for (const b of document.querySelectorAll('.emnevalg button')) b.setAttribute('aria-pressed', b.dataset.emne === emne ? 'true' : 'false');
   tegnGitter();
+  opdaterKerne();
   tegnBoeger();
   tegnFejl();
   if (nulstil) { opdaterGitter(); tegnDetalje(); tilAdresse(); }
@@ -333,6 +417,13 @@ function opsaet() {
     valg.append(el('button', { type: 'button', 'data-emne': e.id, 'aria-pressed': 'false',
       onclick: () => { if (tilstand.emne !== e.id) skiftEmne(e.id); } }, e.navn));
   }
+  const kv = document.querySelector('.kernevalg');
+  kv.append(el('button', { type: 'button', 'data-k': '', title: 'Vis alt stof', onclick: () => vaelgK('') }, 'Alt'));
+  for (const k of KERNESTOF) {
+    kv.append(el('button', { type: 'button', 'data-k': k.id, title: `${k.id} ${k.tekst} (${OMRAADER[k.omr]})`,
+      onclick: () => vaelgK(tilstand.k === k.id ? '' : k.id) }, k.id));
+  }
+  tegnKerneTabel();
   const faner = [...document.querySelectorAll('.faner button')];
   for (const b of faner) {
     b.addEventListener('click', () => skiftVis(b.dataset.vis));

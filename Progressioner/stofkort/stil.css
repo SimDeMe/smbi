@@ -12,6 +12,31 @@ body.stofkort-side .top{position:static}
 .emnevalg button+button{border-left:2px solid var(--ink)}
 .emnevalg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .emnevalg button:focus-visible{outline:3px solid var(--geo);outline-offset:-3px}
+.emnevalg .n{font:500 .74rem var(--mono);opacity:.75}
+
+/* Kernestof */
+.kernevalg{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.kv-titel{font:700 .85rem var(--display);margin-right:4px}
+.kernevalg button{font:600 .8rem var(--mono);padding:3px 8px;border:1.5px solid var(--ink);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+.kernevalg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.kernevalg button:focus-visible{outline:3px solid var(--geo);outline-offset:2px}
+.kerne-info{margin-top:6px;font-size:.9rem;max-width:110ch}
+.klink{font:inherit;color:#0A5F8F;background:none;border:none;padding:0;text-decoration:underline;cursor:pointer}
+.klink:focus-visible{outline:2px solid var(--geo);outline-offset:2px}
+.tegn-k{color:var(--slate);white-space:nowrap}
+.tegn-k span{display:inline-block;width:16px;height:11px;border-radius:3px;margin-left:6px;vertical-align:-1px}
+.t-kerne{background:color-mix(in srgb,var(--geo) 30%,#fff);border:1.5px solid var(--ink)}
+.t-kerne-for{border:1.5px dashed var(--ink);background:#fff}
+.kerne-mrk{font-size:.86rem;color:var(--slate);margin-top:4px}
+.vis-kerne .tabel-ramme{overflow-x:auto}
+.kernetabel{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--panel);border:2px solid var(--ink)}
+.kernetabel th,.kernetabel td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #DDD6C6}
+.kernetabel thead th{font-family:var(--display);background:var(--paper);border-bottom:2px solid var(--ink)}
+.kernetabel tbody th{font-weight:400;min-width:220px}
+.kernetabel .ktekst{display:block;margin-top:2px}
+.kernetabel .lille,.vis-kerne .lille{color:var(--slate);font-size:.82rem}
+.vis-kerne h3{font-family:var(--display);margin:18px 0 6px}
+.vis-kerne p{max-width:120ch;margin-bottom:6px;font-size:.9rem}
 
 /* Kategorifarver */
 .stofkort{
@@ -68,6 +93,9 @@ body.stofkort-side .top{position:static}
 .chip.direkte.efter{box-shadow:0 0 0 3px var(--efter)}
 .gitter.har-valg .chip:not(.valgt):not(.for):not(.efter){opacity:.32}
 .chip.ude{opacity:.28;border-style:dashed}
+.chip.kerne{background:color-mix(in srgb,var(--geo) 24%,#fff);font-weight:700}
+.chip.kerne-for{outline:1.5px dashed var(--ink);outline-offset:1px}
+.gitter.har-k:not(.har-valg) .chip:not(.kerne):not(.kerne-for){opacity:.25}
 .gitter.har-valg .chip.ude:not(.valgt):not(.for):not(.efter){opacity:.18}
 .chip .sd{display:block;font:500 .66rem var(--mono);color:var(--slate);margin-top:1px}
 .chip.valgt .sd{color:#ddd}
@@ -99,7 +127,7 @@ body.stofkort-side .top{position:static}
 .vejl .hul{display:inline-block;margin:0 6px 0 2px}
 
 /* Bøgerne */
-.vis-boeger .vejl,.vis-fejl .vejl{max-width:90ch;margin-bottom:10px;font-size:.93rem}
+.vis-boeger .vejl,.vis-fejl .vejl,.vis-kerne .vejl{max-width:90ch;margin-bottom:10px;font-size:.93rem}
 .boeger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .bog{background:var(--panel);border:2px solid var(--ink);border-radius:8px;box-shadow:var(--hard)}
 .bog>header{padding:10px 12px;border-bottom:2px solid var(--ink);background:var(--paper-2);border-radius:6px 6px 0 0}
@@ -150,3 +178,14 @@ body.stofkort-side .top{position:static}
   .stofkort{padding:14px 12px 40px}
 }
 @media (prefers-reduced-motion:reduce){.chip{transition:none}}
+
+/* Smal skærm: fanerne brydes, og kernestoftabellen stables punkt for punkt */
+@media (max-width:640px){
+  .faner{flex-wrap:wrap;border-bottom:none}
+  .faner button{border-bottom:2px solid var(--ink);border-radius:8px;margin-bottom:0}
+  .kernetabel thead{display:none}
+  .kernetabel,.kernetabel tbody,.kernetabel tr,.kernetabel th,.kernetabel td{display:block;width:auto}
+  .kernetabel tbody th{min-width:0;border-bottom:none;padding-top:10px}
+  .kernetabel tr{border-bottom:2px solid var(--ink)}
+  .kernetabel td[data-kol]::before{content:attr(data-kol);display:block;font:600 .78rem var(--display);color:var(--slate)}
+}

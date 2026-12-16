@@ -38,20 +38,8 @@
 //           (akt er en aktivitet, der ikke er empiri)
 //   loesning  underemnet kan bære et løsningsorienteret forløb (lp. 3.2)
 
-export const KERNESTOF = [
-  { id: 'K1', omr: 'A', kort: 'Jordens udvikling og pladetektonik', tekst: 'Jordens udvikling, herunder den pladetektoniske model, jordskælv og vulkaner' },
-  { id: 'K2', omr: 'A', kort: 'Geologiske kredsløb og ressourcer', tekst: 'Geologiske processer og kredsløb og menneskers anvendelse af ressourcer' },
-  { id: 'K3', omr: 'A', kort: 'Kulstofkredsløbet', tekst: 'Det globale kulstofkredsløb i geofaglige sammenhænge' },
-  { id: 'K4', omr: 'A', kort: 'Landskaber', tekst: 'Natur- og menneskeskabte landskabers dannelse, udvikling og betydning for produktion og samfund' },
-  { id: 'K5', omr: 'B', kort: 'Vindsystem, klimazoner og plantebælter', tekst: 'Det globale vindsystem og klimasystemet herunder klimazoner og plantebælter' },
-  { id: 'K6', omr: 'B', kort: 'Vandets kredsløb og grundvand', tekst: 'Vandets kredsløb, herunder grundvandsdannelse samt udnyttelse af vandressourcer' },
-  { id: 'K7', omr: 'B', kort: 'Klima, produktion og livsvilkår', tekst: 'Klimaets betydning for produktion og menneskers grundlæggende livsvilkår' },
-  { id: 'K8', omr: 'B', kort: 'Klimaændringer', tekst: 'Klimaændringer og samfundsudviklingens klimapåvirkning' },
-  { id: 'K9', omr: 'C', kort: 'Bæredygtig udvikling', tekst: 'Bæredygtig udvikling under forskellige natur- og samfundsforhold, herunder forbrugs- og produktionsmønstre' },
-  { id: 'K10', omr: 'C', kort: 'Teknologiudvikling', tekst: 'Teknologiudvikling under forskellige natur- og samfundsforhold' },
-  { id: 'K11', omr: 'C', kort: 'Energiressourcer', tekst: 'Jordens energiressourcer herunder energistrømme, energiteknologier og energiforbrug' },
-  { id: 'K12', omr: 'C', kort: 'FN’s verdensmål', tekst: 'FN’s Verdensmål for bæredygtig udvikling' },
-];
+// Kernestoffet står ét sted: i stofkortet.
+export { KERNESTOF } from '../stofkort/kernestof.js';
 
 export const OMRAADER = {
   '0': 'Fagets metoder',

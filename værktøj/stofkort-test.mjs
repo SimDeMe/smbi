@@ -9,6 +9,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   BEGREBER, KATEGORIER, KLYNGER, EMNER, BOEGER, B, ANALYSER, forfaedre, analyserBog,
+  KERNESTOF, KERNE_KLYNGE, KERNE_BEGREB, iKernestof, udenForKernestof,
 } from '../Progressioner/stofkort/model.js';
 
 const rod = fileURLToPath(new URL('..', import.meta.url));
@@ -123,6 +124,17 @@ tjek(ib.huller.some((h) => h.afsnit.id === 'ib.6.8' && h.mangler === 'rp.bnp' &&
   tjek(r.huller.some((h) => h.mangler === 'f.gaslov' && h.type === 'senere'), 'en forudsætning senere i bogen findes');
   tjek(r.aldrig.includes('f.faseskift'), 'en forudsætning, der mangler, findes');
 }
+
+
+// Kernestoffet: alle klynger er fordelt, alle punkter findes og har begreber.
+const kId = new Set(KERNESTOF.map((k) => k.id));
+tjek(KERNESTOF.length === 12, 'læreplanen har 12 kernestofpunkter');
+for (const k of KLYNGER) tjek(k.id in KERNE_KLYNGE, `klyngen ${k.id} har kernestof (eller [])`);
+for (const id of Object.keys(KERNE_KLYNGE)) tjek(kl.has(id), `kernestof for ukendt klynge ${id}`);
+for (const id of Object.keys(KERNE_BEGREB)) tjek(B[id], `kernestof for ukendt begreb ${id}`);
+for (const b of BEGREBER) for (const k of b.k) tjek(kId.has(k), `${b.id}: kernestof ${k} findes`);
+for (const k of KERNESTOF) tjek(iKernestof(k.id).length >= 3, `${k.id} har begreber`);
+tjek(udenForKernestof().length < 40, 'de fleste begreber hører til et kernestofpunkt');
 
 console.log(fejl ? `\n${fejl} fejl` : `Alt i orden (${BEGREBER.length} begreber, ${afsnitIds.length} afsnit)`);
 process.exit(fejl ? 1 : 0);
