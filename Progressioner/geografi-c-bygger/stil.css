@@ -100,6 +100,12 @@ tr.detaljer td{background:var(--paper-2);padding:10px 14px 14px 110px;border-bot
 .detalje .ref{color:var(--slate)}
 .detalje .ref.valgt{color:var(--ink);font-weight:600}
 .detalje a{color:#0A5F8F}
+.detalje .bogfejl{margin-top:4px}
+.detalje .bogfejl summary{cursor:pointer;color:#8A3B12;font-weight:600}
+.detalje .bogfejl summary:focus-visible{outline:3px solid var(--geo);outline-offset:2px}
+.detalje .bogfejl ul{margin:4px 0 2px 18px}
+.detalje .bogfejl li{margin-bottom:3px;max-width:95ch}
+.detalje .forael{font-family:var(--mono);font-size:.74rem;color:var(--slate)}
 
 /* ── Forklaring ──────────────────────────────────── */
 .forklaring{margin-top:34px;padding-top:16px;border-top:2px solid var(--ink);max-width:110ch}

@@ -1,6 +1,6 @@
 // Brugerfladen til Geografi C-byggeren.
 import { KERNESTOF, FYSIK, EMNER, UNDEREMNER, OMRAADER, SKABELONER, RAMMER } from './data.js';
-import { beregn, minimum, fmt, UE } from './model.js';
+import { beregn, minimum, fmt, UE, bogSider, bogAfsnit, bogFejl, BEGREB } from './model.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, attr = {}, ...born) => {
@@ -150,16 +150,38 @@ function detaljer(u, b) {
       el('dt', { text: 'Kræver' }), el('dd', {}, liste(u.kraever)),
       el('dt', { text: 'Godt at have' }), el('dd', {}, liste(u.godt)),
       el('dt', { text: 'Fysik' }), el('dd', { text: fys }),
-      el('dt', { text: 'Bøger' }), el('dd', {
-        text: [u.ngc.length ? `Naturgeografi C s. ${sidetal(u.ngc)}` : 'Naturgeografi C: intet afsnit',
-          u.vv.length ? `Vores verden s. ${sidetal(u.vv)}` : null].filter(Boolean).join(' · '),
-      }),
+      el('dt', { text: 'Bøger' }), el('dd', {}, boeger(u)),
+      el('dt', { text: 'Begreber' }), el('dd', {}, begreber(u)),
       el('dt', { text: 'Empiri' }), el('dd', {},
         u.empiri.length ? el('ul', {}, u.empiri.map(([t, type, url]) => el('li', {},
           url ? el('a', { href: url, text: t }) : t, ` (${typeNavn[type]})`))) : '–'),
       u.smbi.length ? [el('dt', { text: 'På smbi.dk' }), el('dd', {},
         u.smbi.flatMap(([t, url], i) => [i ? ' · ' : null, el('a', { href: url, text: t })]))] : null,
     ));
+}
+
+// Bøgerne: sider i de to trykte bøger, afsnit i iBogen og de fejl og
+// forældede tal, stofkortet har fundet i afsnittene.
+function boeger(u) {
+  const ngc = bogSider(u, 'ngc'), vv = bogSider(u, 'vv'), ib = bogAfsnit(u, 'ibog');
+  const linje = [ngc.length ? `Naturgeografi C s. ${sidetal(ngc)}` : 'Naturgeografi C: intet afsnit',
+    vv.length ? `Vores verden s. ${sidetal(vv)}` : null,
+    ib.length ? `iBogen afsn. ${ib.map((a) => a.nr).join(', ')}` : null].filter(Boolean).join(' · ');
+  const fejl = bogFejl(u);
+  if (!fejl.length) return linje;
+  const forael = fejl.filter((f) => f.forældet).length;
+  return [linje, el('details', { class: 'bogfejl' },
+    el('summary', { text: `${fejl.length} ${fejl.length === 1 ? 'rettelse' : 'rettelser'} i bøgerne${forael ? ` (${forael} ${forael === 1 ? 'forældet tal' : 'forældede tal'})` : ''}` }),
+    el('ul', {}, fejl.map((f) => el('li', {},
+      el('b', { text: `${f.bog.kort} ${f.s ? `s. ${f.s}` : f.afsnit.nr ? `afsn. ${f.afsnit.nr}` : ''}: ` }),
+      f.tekst, f.forældet ? el('span', { class: 'forael', text: ' forældet' }) : null))))];
+}
+
+// Stofkortets begreber, med link til begrebet i stofkortet.
+function begreber(u) {
+  if (!u.b.length) return '–';
+  return u.b.flatMap((id, i) => [i ? ', ' : null,
+    el('a', { href: `../stofkort/#b=${encodeURIComponent(id)}`, title: BEGREB[id].kort, text: BEGREB[id].navn })]);
 }
 
 function tegnKrop(b) {
@@ -206,7 +228,7 @@ function tegnKrop(b) {
           fejl ? el('span', { class: 'mangler', title: 'En forudsætning mangler eller kommer bagefter', text: ' ⚠' }) : null),
         celler,
         el('td', { class: 'c-mod', text: fmt(u.mod) }),
-        el('td', { class: 'c-s', text: u.ngc.length ? sidetal(u.ngc) : '–' }),
+        el('td', { class: 'c-s', text: bogSider(u, 'ngc').length ? sidetal(bogSider(u, 'ngc')) : '–' }),
       ));
       if (aaben) rows.push(el('tr', { class: 'detaljer' }, el('td', { colspan: kol.length + 5 }, detaljer(u, b))));
     }
@@ -258,7 +280,7 @@ function somTekst(b) {
         .map(([f]) => FYSIK.find((x) => x.id === f).navn.toLowerCase());
       const emp = u.empiri.filter(([, ty]) => ty !== 'akt').map(([n]) => n);
       linjer.push(`- **${u.titel}**${u.k.length ? ` (${u.k.join(', ')})` : ''}`
-        + (u.ngc.length ? ` · Naturgeografi C s. ${sidetal(u.ngc)}` : '')
+        + (bogSider(u, 'ngc').length ? ` · Naturgeografi C s. ${sidetal(bogSider(u, 'ngc'))}` : '')
         + (ind.length ? ` · fysik: ${ind.join(', ')}` : '')
         + (emp.length ? ` · empiri: ${emp.join('; ')}` : ''));
     }

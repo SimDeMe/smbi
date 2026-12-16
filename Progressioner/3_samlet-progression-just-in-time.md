@@ -2,11 +2,15 @@
 
 > **Rettet 9. december 2026** efter læreplanen fra august 2024, vejledningen fra juni 2024 og
 > grundbøgerne (se «Hvad C-niveauet kræver», «Forudsætninger, rettet» og «Bøgerne» nederst).
+> **Rettet igen 16. december 2026** efter [stofkortet](stofkort/): forudsætningerne er nu gået
+> igennem begreb for begreb, og iBogen er kommet med.
 > Hf er ikke gennemgået; titlen nævnte før også geografi C på hf.
 >
 > **Byggeren:** [`geografi-c-bygger/`](geografi-c-bygger/) er dette dokument som matrix. Her vælges
 > underemner og lægges i temaer, og siden viser kernestofdækning, forudsætninger, moduler og hvor
 > hver fysikklods skal indføres. Data og forudsætninger står i `geografi-c-bygger/data.js`.
+> Hvert underemne har sine begreber fra stofkortet, og en test holder byggerens forudsætninger,
+> sidetal og fysikklodser i takt med stofkortets.
 
 Dette dokument erstatter den fase-inddeling, hvor al fysik lå forrest. Grundprincippet her er **just-in-time**: en fysisk byggeklods introduceres først i det øjeblik, et geografisk emne har brug for den — aldrig før. Derfor er forløbet arrangeret, så det starter med det, man kan **se og røre** (landskab, sten, kyst) med minimal abstrakt fysik, og gradvist bevæger sig mod det, der kræver mest fysisk forståelse (atmosfærens cirkulation, vejr, klimaændringer).
 
@@ -16,7 +20,7 @@ Kernestoffets tre områder dækkes fuldt ud, men **koblet efter fysisk sværheds
 
 ## Hvad C-niveauet kræver
 
-Dokumentet beskriver **hele** progressionen: 20 trin, i byggeren delt i 43 underemner og ca. 67
+Dokumentet beskriver **hele** progressionen: 20 trin, i byggeren delt i 46 underemner og ca. 71
 moduler á 95 minutter. Naturgeografi C har 75 timer, svarende til ca. 47 moduler før prøver,
 repetition og aflysninger (vejl. s. 6). Et C-hold når altså kun et udvalg. Det, der *skal* med:
 
@@ -29,7 +33,7 @@ repetition og aflysninger (vejl. s. 6). Et C-hold når altså kun et udvalg. Det
   **et eller flere løsningsorienterede forløb** (lp. 3.2).
 
 Det mindste udvalg, der dækker alle 12 punkter og har feltarbejde og et løsningsorienteret forløb,
-er ca. 15 underemner og 25 moduler (byggerens skabelon «Det mindste, der opfylder læreplanen»).
+er ca. 17 underemner og 27 moduler (byggerens skabelon «Det mindste, der opfylder læreplanen»).
 Resten er plads til fordybelse, cases og supplerende stof.
 
 ---
@@ -48,9 +52,11 @@ Dette er hele pointen. Ingen fysik introduceres, før den bruges. Hver klods gen
 | Konvektion | Fase 2 (kappekonvektion) | Drivkraften bag pladebevægelser | Fase 3 (vind, havstrømme) |
 | Tryk (første, lette berøring) | Fase 2 (gasdrevne udbrud) | Trykfald frigiver gas i magma | Fase 3 (vind, fronter) |
 | Stråling, kort-/langbølget, albedo | Fase 3 (strålingsbalance) | Drivhuseffekt kan ikke forklares uden | Fase 4 |
+| Varmekapacitet (vand opvarmes langsomt) | Fase 3 (sø- og landbrise) | Land og hav opvarmes forskelligt | Fase 3 (monsun, kystklima) |
 | Latent varme | Fase 3 (skydannelse) | Kondensation frigiver energi | Fase 4 |
 | Adiabatisk afkøling (ekspansion → koldere) | Fase 3 (vejr/fronter) | Stigende luft afkøles → skyer og nedbør | Fase 3 (vand), Fase 4 |
-| Corioliskraften | Fase 3 (vindsystem) | Afbøjning skaber vindbælterne | Fase 3 (havstrømme) |
+| Corioliskraften | Fase 3 (vindsystem) | Afbøjning skaber vindbælterne | Fase 3 (havstrømme, fronter) |
+| Porøsitet og permeabilitet | Fase 3 (vandets kredsløb) | Infiltrationen afhænger af, om jorden er sand eller ler | Fase 3 (grundvand), Fase 5 (olie, geotermi) |
 | Feedback, termisk udvidelse af vand | Fase 4 (klimaændringer) | Selvforstærkende processer og havniveaustigning | — |
 | Energibevarelse, energistrømme (formaliseret) | Fase 5 (energiressourcer) | Al energi spores tilbage til kilder, eleverne nu kender | — |
 
@@ -58,7 +64,8 @@ Kortet gælder den fulde progression. Vælges kun nogle trin, flytter en klods t
 valgte trin, der bruger den. Byggerens fysikvisning viser det, og den advarer, når ét underemne
 skal indføre tre eller flere klodser på én gang. I den genskabte udgave af 2b's forløb 2025/26 sker
 det i «Termiske tryk og vind», hvor tryk, udvidelse, densitet og konvektion alle kom på én gang, fordi klimaforløbet lå
-før pladetektonik.
+før pladetektonik. Samme forløb har klimazonerne i første tema og nedbørstyperne i andet; zonerne
+bygger på nedbørstyperne (verdens nedbørsmønster), så byggeren melder fejl.
 
 Læg mærke til, at den tunge, abstrakte fysik (stråling, latent varme, adiabatik, Coriolis, feedback) alt sammen ligger i **Fase 3 og 4** — sent i forløbet. Fase 5 introducerer ingen ny svær fysik; den anvender kun det, eleverne allerede kan.
 
@@ -158,7 +165,8 @@ Læg mærke til, at den tunge, abstrakte fysik (stråling, latent varme, adiabat
 
 ### Trin 3.2: Det globale vindsystem
 *Kernestof: Det globale vindsystem. Bygger på 2.1-2.2 (konvektion) og 3.1 (energioverskud).*
-- **Ny fysik: Corioliskraften.** Tryk (fra 2.3) uddybes til at drive vind.
+- **Ny fysik: Corioliskraften og varmekapacitet.** Tryk (fra 2.3) uddybes til at drive vind. Varmekapaciteten indføres med søbrisen: vand opvarmes og afkøles langsommere end land.
+- **Rækkefølge:** sø- og landbrisen og kyst- og fastlandsklimaet klarer sig med termiske tryk. Monsunen kræver ITK's årstidsvandring og hører derfor til cirkulationen, ikke til brisen i stor skala.
 - **Fagbegreber**: Hadley-/Ferrel-/polarcelle, ITK, passatvinde, vestenvindsbælte, subtropiske højtryk, monsun, søbrise/landbrise.
 - **Simulering**: Byg vindsystemet op i lag — (1) uden rotation: én celle; (2) tilføj Coriolis: tre celler; (3) tilføj årstider: ITK vandrer. Eleven slår hvert lag til selv.
 - **Praktisk øvelse — Coriolis**: Tegn en lige streg fra centrum på en roterende papskive → stregen bliver buet. Tid: 10 min.
@@ -166,7 +174,7 @@ Læg mærke til, at den tunge, abstrakte fysik (stråling, latent varme, adiabat
 - **Dataøvelse**: Live vindkort (earth.nullschool.net) — find passater, vestenvinde og en monsun i rigtige data.
 
 ### Trin 3.3: Havstrømme
-*Kernestof: Klimasystemet. Bygger på 2.1 (densitet) og 3.2 (vind).*
+*Kernestof: Klimasystemet. Bygger på 2.1 (densitet) og 3.2 (vindbælterne). De vinddrevne overfladestrømme og El Niño kræver vindbælterne; kun den termohaline cirkulation klarer sig med densitet.*
 - **Ny fysik: ingen ny** — densitet udvides med saltholdighed som ekstra variabel.
 - **Fagbegreber**: vinddrevne overfladestrømme, termohalin cirkulation, dybvandsdannelse, Golfstrømmen/AMOC, upwelling, El Niño/La Niña (kvalitativt).
 - **Simulering**: Verdenskort med strømme; sliders for ferskvandstilførsel (issmeltning) og temperatur i Nordatlanten → svækket dybvandsdannelse. Kobl til aktuel AMOC-forskning.
@@ -185,8 +193,9 @@ Læg mærke til, at den tunge, abstrakte fysik (stråling, latent varme, adiabat
 - **Praktisk øvelse — Vejrlog**: Mål tryk, temperatur, vind og skydække i 1-2 uger (eller DMI-data) og forklar med front-modellen.
 
 ### Trin 3.5: Vandets kredsløb, grundvand og vandressourcer
-*Kernestof: Vandets kredsløb, herunder grundvandsdannelse og udnyttelse af vandressourcer. Bygger på fordampning (1.2/2.1) og nedbør (3.4).*
-- **Ny fysik: ingen ny** (permeabilitet/porøsitet er konkret; fordampning og nedbør nu forstået).
+*Kernestof: Vandets kredsløb, herunder grundvandsdannelse og udnyttelse af vandressourcer. Bygger på fordampning (1.2/2.1) og nedbør og luftfugtighed (3.4).*
+- **Ny fysik: porøsitet og permeabilitet** (konkret og målbart). Vandbalancen bygger på infiltration og afstrømning, som igen bygger på porøsiteten, så den indføres i kredsløbet, ikke først ved grundvandet.
+- **Vandmangel og vandkonflikter i verden** bygger desuden på verdens nedbørsmønster og hører derfor efter klimazonerne (3.6). I byggeren er det et eget underemne; den danske vandforvaltning kan stå alene.
 - **Fagbegreber**: fordampning, infiltration, overfladisk afstrømning, grundvandsspejl, grundvandsmagasin, permeabilitet, porøsitet, vandbalanceligningen, mættet/umættet zone, nitrat/pesticider, vandstress.
 - **Simulering 1**: Vandbalance-simulator — sliders for nedbør, temperatur (fordampning) og befæstelse (afstrømning) → hvad når grundvandet? Kobl til dansk drikkevand og globalt vandstress.
 - **Simulering 2**: Grundvandsdannelse i tværsnit — regn siver gennem lag med forskellig permeabilitet; tilføj boring og overfladeforurening.
@@ -194,9 +203,9 @@ Læg mærke til, at den tunge, abstrakte fysik (stråling, latent varme, adiabat
 - **Feltarbejde — Infiltration**: Nedstukket rør med vand på græs vs. sportsplads vs. bed → kobling til LAR/klimatilpasning.
 
 ### Trin 3.6: Klimazoner og plantebælter
-*Kernestof: Klimazoner og plantebælter. Syntese af 3.1-3.5.*
+*Kernestof: Klimazoner og plantebælter. Syntese af 3.1-3.4: kræver solhøjden (3.1), trykbælterne og ITK (3.2) og nedbørstyperne (3.4).*
 - **Ny fysik: ingen ny** — kortet opstår som *konsekvens* af det allerede lærte.
-- **Fagbegreber**: klimazone, plantebælte, hydrotermfigur, Köppens hovedtyper (A-E), fastlands-/kystklima, tundra, tajga, savanne, regnskov, ørken.
+- **Fagbegreber**: klimazone, plantebælte, hydrotermfigur, Martin Vahls klimainddeling (den, alle tre bøger bruger; Köppen kan nævnes), fastlands-/kystklima, tundra, tajga, savanne, regnskov, ørken.
 - **Simulering**: "Byg selv klimazonerne" — læg vindsystem + havstrømme + kontinenter oven på hinanden, og se zonekortet fremkomme; klik på en zone → hydrotermfigur.
 - **Praktisk øvelse — Hydrotermfigur-værksted**: Eleverne får klimadata for ukendte byer, tegner hydrotermfigurer og placerer byerne på kortet med begrundelse. Tid: 60 min.
 - **Dataøvelse**: Satellit (EO Browser, NDVI) — følg vegetationens årstidsvariation i forskellige plantebælter.
@@ -318,25 +327,67 @@ Metoder væves ind hele vejen.
 
 ## Forudsætninger, rettet
 
-Teksten ovenfor siger flere steder «bygger på». Gennemgået som forudsætninger, der skal være på
-plads, holder ikke alle, og nogle mangler. Byggeren skelner mellem *kræver* (forklaringen mister
-fodfæste uden) og *godt at have*.
+Teksten ovenfor siger flere steder «bygger på». Forudsætningerne er nu gået igennem begreb for
+begreb i [stofkortet](stofkort/), og byggeren henter dem derfra: hvert underemne har sine begreber,
+og kræver et af dem et begreb fra et andet underemne, skal det underemne komme før. Byggeren
+skelner mellem *kræver* (forklaringen mister fodfæste uden) og *godt at have*. En case (Vesuv,
+Jordanfloden) giver kun «godt at have», fordi den er et valgfrit eksempel.
 
+**Det, der stadig holder**
 - **Fase 1 og Fase 2 hænger kun løst sammen.** Fase 2 forklarer to ting, eleverne har set i
   Fase 1 (frostsprængning og landhævning), men intet i Fase 2 kræver Fase 1. Rækkefølgen er et
-  didaktisk valg (det synlige først), ikke en nødvendighed.
-- **Geologisk tid (1.1)** er godt at have før pladetektonikken: pladernes hastighed giver kun
-  mening over millioner af år (Hawaii-øvelsen).
+  didaktisk valg (det synlige først), ikke en nødvendighed. Undtagelsen er landhævningen, der
+  kræver istiden.
 - **Strålingsbalance (3.1)** bruger temperaturbegrebet fra partikelmodellen (2.1). Uden fysikmodulet
   indføres partikelmodellen i 3.1.
-- **Klimazoner (3.6)** *kræver* den globale cirkulation (3.2). Strålingsbalance, nedbør og
-  havstrømme er godt at have, men ikke nødvendige; zonerne kan forklares af cellerne og ITK.
-- **Havstrømme (3.3)** bygger på densitet; vinden (3.2) er godt at have, ikke et krav, hvis
-  forløbet handler om den termohaline cirkulation.
 - **Klimaændringer (Fase 4)** *kræver* drivhuseffekten (3.1); kulstofkredsløbet og havstrømmene
   er godt at have.
-- **Bæredygtighed og verdensmål (5.3–5.4)** kræver intet bestemt; de kan ligge først, som i 2b's
-  forløb «Klima og fødevarer».
+- **Bæredygtighed og verdensmål (5.3–5.4)** kræver intet fra resten af faget; de kan ligge først,
+  som i 2b's forløb «Klima og fødevarer». Verdensmålene kræver bæredygtighedsbegrebet.
+
+**Det, stofkortet har strammet** (før «godt at have» eller ikke nævnt, nu «kræver»)
+- **Geologisk tid (1.1)** før bjergarternes kredsløb og før pladetektonikken: superkontinenterne og
+  de unge og gamle bjergkæder giver kun mening over millioner af år.
+- **Bjergarterne** før forvitringen (kemisk forvitring angriber mineralerne), og **Jordens
+  opbygning** før pladetektonikken (litosfære og asthenosfære).
+- **Isostasien** kræver Jordens opbygning *og* istiden: eustasien bygger på, at der har været
+  istider.
+- **Vulkaner og jordskælv** før risikoafsnittet, ikke kun den pladetektoniske model.
+- **Strålingsbalancen** før den globale cirkulation: cellerne drives af overskuddet ved ækvator og
+  underskuddet ved polerne, og ITK's vandring kræver årstiderne. Atmosfærens lag hører til
+  strålingsbalancen, ikke til drivhuseffekten; alle tre bøger tager dem først.
+- **Havstrømmene** kræver vindbælterne (overfladestrømmene og El Niño). Se trin 3.3.
+- **Fronterne** kræver den globale cirkulation: polarfronten er grænsen mellem Ferrel- og
+  polarcellen.
+- **Vandets kredsløb** kræver luftfugtigheden fra 3.4 (fordampningen afhænger af den) og bygger
+  vandbalancen på infiltration og afstrømning.
+- **Klimazonerne (3.6)** kræver solhøjden (3.1), cirkulationen (3.2) *og* nedbørstyperne (3.4).
+  Før stod der, at kun cirkulationen var nødvendig. Plantebælterne følger nedbørsmønstret, og det
+  kan ikke forklares uden konvektions- og frontregn.
+- **Landbrug, naturgrundlag og fødevarer** kræver plantebælterne. *Naturgeografi C* har kapitlet
+  om mad og mennesker først i bogen, før klimakapitlet, og bruger plantebælterne, før de er forklaret.
+- **Klimatilpasning** kræver klimazonerne (konsekvenserne er forskellige fra region til region) og
+  vandets kredsløb (skybrud og LAR handler om afstrømning og nedsivning).
+- **Naturlige klimavariationer** kræver årstiderne og Jordens bane (Milanković).
+- **Solenergi** kræver solhøjden; **biomasse og geotermi** kræver kulstofkredsløbet og Jordens
+  indre varme. De er derfor et eget underemne i byggeren, adskilt fra sol, vind og vand.
+
+**Det, stofkortet har løsnet** (rettet i stofkortet, fordi det var for strengt)
+- At der har været istider, kræver ikke Milanković-cyklerne; de forklarer *hvorfor*. Istidslandskabet
+  kan derfor ligge før de naturlige klimavariationer.
+- Bølger og vindenergi bruger vinden som noget, eleverne kender; mekanismen (fra højtryk mod lavtryk)
+  er godt at have. Kysten kan derfor ligge i Fase 1.
+- Isostasien kræver litosfæren (skorpen flyder på kappen). Det stod i byggeren, men manglede i stofkortet.
+
+**Nye fysikklodser.** Stofkortet har to fysikbegreber, som byggeren manglede: *varmekapacitet*
+(brise, monsun, kyst- og fastlandsklima) og *porøsitet og permeabilitet* (infiltration, grundvand,
+oliens migration, geotermi). Begge er med i injektionskortet ovenfor.
+
+**Nyt i byggeren.** Tre underemner er kommet til, fordi stofkortet viste stof, der manglede et sted
+at være: *Vandmangel og vandkonflikter* (den globale del af vandforvaltningen), *Biomasse, jordvarme
+og varmeforsyning* og *Produktion, handel og globalisering* (forbrugs- og produktionsmønstrene i K9).
+Byer og urbanisering, udviklingsteorier og kolonitidens arv er i stofkortet, men ikke i byggeren;
+de er ikke kernestof på C.
 
 ## Bøgerne
 
@@ -344,15 +395,28 @@ fodfæste uden) og *godt at have*.
 |---|---|---|
 | *Naturgeografi C*, Praxis (Nørrekjær, Vinther og Ladegaard-Pedersen) | 4. udg., efter læreplanen 2017 | Grundbogen, 7 kapitler, s. 7–190. Sidetal pr. underemne i byggeren. |
 | *Naturgeografi – vores verden*, Geografforlaget (Mangelsen m.fl.) | 1. udg. 2011, efter læreplanen 2010 | Emneafsnit plus fagdiscipliner. Godt til cases (olie, regnskov, sult, vulkaner, Jordanfloden, vindmøller); tal og prognoser er forældede. |
-| NaturgeografiGrundbogen C (Systime, iBog) og GEOdetektiven | – | Enkelte emner; ikke kortlagt med sidetal. |
+| NaturgeografiGrundbogen C (Systime, iBog) | Læst december 2026 | Seks kapitler i byggeren, uden sidetal; afsnitsnumre pr. underemne. De nyeste tal af de tre (IPCC 2021). |
+| GEOdetektiven | – | Enkelte emner; ikke kortlagt. |
 
-Begge bøger ligger i SM-DRIVE under *Undervisningsmateriale Katalog/Bøger/*.
+De to trykte bøger ligger i SM-DRIVE under *Undervisningsmateriale Katalog/Bøger/*. Stofkortet
+har kodet alle tre afsnit for afsnit: hvilke begreber hvert afsnit forklarer, hvilke det bruger uden
+at forklare, og hvilke fejl og forældede tal det har. Byggeren viser fejlene under hvert underemne.
 
-**Huller i grundbogen.** *Naturgeografi C* har intet eget afsnit om kulstofkredsløbet (K3) og
-intet om fronter og lavtryk; *Vores verden* har begge (s. 283 og 254–255). FN's verdensmål
-(K12) er vinklen på hele bogen, men har heller intet afsnit.
+**Huller.** *Naturgeografi C* har intet eget afsnit om kulstofkredsløbet (K3), biomassen eller
+geotermien; *Vores verden* har kulstofkredsløbet (s. 283–284), og iBogen har det i afsnit 7.3.
+*Naturgeografi C* har fronter og lavtryk (s. 101–104) og verdensmålene (s. 28–30), selv om det
+før stod her, at de manglede. iBogen har hverken vandløbene, landskabet efter istiden eller
+vindens landskab, og gletsjere, erosion og forvitring bruges uden at blive forklaret.
 
-**Forældet eller unøjagtigt i grundbogen**
+**Bøgernes rækkefølge.** Ingen af bøgerne følger just-in-time-princippet. *Naturgeografi C*
+begynder med mad og mennesker og bruger plantebælterne og befolkningsvæksten, før de er forklaret.
+iBogen tager klimaændringerne (kap. 2–3) og vandressourcerne (kap. 4) før strålingen, vinden og
+nedbøren (kap. 5). *Vores verden* er bygget, så emneafsnittene slår op i fagdisciplinerne. Stofkortets
+fane «Bøgerne» viser hvert sted, en bog bruger noget, før den forklarer det.
+
+**Fejl og forældede tal.** Stofkortet har fundet 71 i *Naturgeografi C* (26 forældede tal), 66 i
+*Vores verden* (28) og 84 i iBogen (17). Den samlede liste står i stofkortets fane «Fejl og forældet». To
+eksempler fra grundbogen:
 - s. 114: «en temperaturstigning på mellem 1,4 °C og 5,8 °C i løbet af de næste 100 år» er
   IPCC's tal fra 2001. IPCC's 6. hovedrapport (2021) giver bedste skøn fra ca. 1,4 °C til 4,4 °C
   for 2081–2100 over niveauet i 1850–1900, afhængigt af scenariet.

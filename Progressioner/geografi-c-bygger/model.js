@@ -1,6 +1,7 @@
 // Beregningerne bag Geografi C-byggeren. Ingen DOM her, så de kan testes
 // med node (værktøj/geografi-c-bygger-test.mjs).
 import { KERNESTOF, FYSIK, UNDEREMNER, EMNER, RAMMER } from './data.js';
+import { BOEGER, B as BEGREB } from '../stofkort/model.js';
 
 export const UE = Object.fromEntries(UNDEREMNER.map((u, i) => [u.id, { ...u, nr: i }]));
 const EMNE = Object.fromEntries(EMNER.map((e) => [e.id, e]));
@@ -15,11 +16,63 @@ export function raekkefoelge(valg) {
     .sort((a, b) => a.tema - b.tema || a.u.nr - b.u.nr);
 }
 
-// Antal sider i Naturgeografi C, uden at tælle overlap mellem underemner dobbelt.
+// ── Bøgerne, hentet fra stofkortet ──────────────────────────────
+export { BOEGER, BEGREB };
+export const AFSNIT = {};
+for (const bog of BOEGER) for (const a of bog.afsnit) AFSNIT[a.id] = { ...a, bog };
+
+// Sideintervaller i én bog: stofkortets afsnit plus evt. ekstra sider.
+export function bogSider(u, bog) {
+  const iv = [...(u.sider?.[bog] ?? [])];
+  for (const id of u.afsnit) if (AFSNIT[id].bog.id === bog && AFSNIT[id].s) iv.push([...AFSNIT[id].s]);
+  iv.sort((x, y) => x[0] - y[0]);
+  const ud = [];
+  for (const [a, b] of iv) {
+    const sidst = ud.at(-1);
+    if (sidst && a <= sidst[1] + 1) sidst[1] = Math.max(sidst[1], b);
+    else ud.push([a, b]);
+  }
+  return ud;
+}
+// Afsnittene i én bog (til bøger uden sidetal, iBogen).
+export const bogAfsnit = (u, bog) => u.afsnit.map((id) => AFSNIT[id]).filter((a) => a.bog.id === bog);
+
+// Faglige fejl og forældede tal i underemnets afsnit.
+export function bogFejl(u) {
+  return u.afsnit.flatMap((id) => (AFSNIT[id].fejl ?? []).map((f) => ({ ...f, afsnit: AFSNIT[id], bog: AFSNIT[id].bog })));
+}
+
+// Antal sider i en bog (Naturgeografi C), uden at tælle overlap mellem underemner dobbelt.
 export function sider(liste, bog = 'ngc') {
   const s = new Set();
-  for (const u of liste) for (const [a, b] of u[bog] ?? []) for (let p = a; p <= b; p++) s.add(p);
+  for (const u of liste) for (const [a, b] of bogSider(u, bog)) for (let p = a; p <= b; p++) s.add(p);
   return s.size;
+}
+
+// ── Forudsætninger fra stofkortet ───────────────────────────────
+// Hvem «ejer» et begreb: et underemne eller en fysikklods ('F:id').
+export const HJEM = {};
+for (const f of FYSIK) for (const b of f.b) HJEM[b] = `F:${f.id}`;
+for (const u of UNDEREMNER) for (const b of u.b) HJEM[b] = u.id;
+
+// Det, stofkortet siger, et underemne bygger på: underemner, det kræver eller
+// har gavn af, og fysikklodser. Hver post har begrundelsen [begreb, forudsætning].
+// En case er et valgfrit eksempel og giver kun «godt at have».
+export function stofkortForudsaetninger(id) {
+  const ud = { kraever: {}, godt: {}, fysik: {}, fysikGodt: {} };
+  for (const b of UE[id].b) {
+    const kat = BEGREB[b].kat;
+    for (const [liste, haard] of [[BEGREB[b].kraever, kat !== 'case'], [BEGREB[b].godt, false]]) {
+      for (const r of liste) {
+        const h = HJEM[r];
+        if (!h || h === id) continue;
+        const fys = h.startsWith('F:');
+        const maal = fys ? (haard ? ud.fysik : ud.fysikGodt) : (haard ? ud.kraever : ud.godt);
+        (maal[fys ? h.slice(2) : h] ??= []).push([b, r]);
+      }
+    }
+  }
+  return ud;
 }
 
 const empiriTyper = ['lab', 'felt', 'data'];

@@ -7,14 +7,21 @@
 //     kernestof, skabeloner) peger på noget, der findes,
 //   - en forudsætning altid står før det, der bygger på den, i progressionen,
 //   - hvert kernestofpunkt har mindst ét underemne med det som hovedfokus,
-//   - sidetallene ligger inden for bøgerne,
+//   - underemnerne og fysikklodserne peger på begreber og afsnit i stofkortet,
+//     og hvert begreb hører hjemme ét sted,
+//   - forudsætningerne stemmer med stofkortets: kræver et begreb et begreb
+//     fra et andet underemne, står det underemne i «kræver» (direkte eller
+//     gennem et andet), og hvert «kræver» har en begrundelse i stofkortet,
+//   - fysikklodserne dækker de fysikbegreber, underemnets begreber kræver,
+//   - alle bøgernes afsnit og stofkortets begreber er brugt, bortset fra
+//     dem, der står på listen over stof uden for byggeren,
 //   - lokale links findes på disken,
 //   - hele progressionen og det beregnede minimum opfylder kravene, og
 //     minimum er klart mindre end de ca. 47 moduler.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { KERNESTOF, FYSIK, EMNER, UNDEREMNER, SKABELONER, RAMMER } from '../Progressioner/geografi-c-bygger/data.js';
-import { beregn, minimum, raekkefoelge, sider } from '../Progressioner/geografi-c-bygger/model.js';
+import { beregn, minimum, raekkefoelge, sider, AFSNIT, BEGREB, BOEGER, HJEM, UE, stofkortForudsaetninger } from '../Progressioner/geografi-c-bygger/model.js';
 
 const rod = fileURLToPath(new URL('..', import.meta.url));
 let fejl = 0;
@@ -36,14 +43,63 @@ for (const u of UNDEREMNER) {
     tjek(nr[r] !== undefined, `${u.id}: henvisningen ${r} findes`);
     tjek(nr[r] < nr[u.id], `${u.id}: ${r} står før i progressionen`);
   }
-  for (const [a, b] of u.ngc) tjek(a <= b && a >= 7 && b <= 190, `${u.id}: Naturgeografi C s. ${a}–${b}`);
-  for (const [a, b] of u.vv) tjek(a <= b && a >= 3 && b <= 325, `${u.id}: Vores verden s. ${a}–${b}`);
+  for (const b of u.b) tjek(BEGREB[b], `${u.id}: begrebet ${b} findes i stofkortet`);
+  for (const a of u.afsnit) tjek(AFSNIT[a], `${u.id}: afsnittet ${a} findes i stofkortet`);
+  for (const [a, b] of u.sider?.ngc ?? []) tjek(a <= b && a >= 7 && b <= 190, `${u.id}: Naturgeografi C s. ${a}–${b}`);
+  for (const [a, b] of u.sider?.vv ?? []) tjek(a <= b && a >= 3 && b <= 325, `${u.id}: Vores verden s. ${a}–${b}`);
   tjek(u.mod > 0 && u.mod <= 4, `${u.id}: skønnet ${u.mod} moduler`);
   for (const [, type] of u.empiri) tjek(['lab', 'felt', 'data', 'akt'].includes(type), `${u.id}: empiritypen ${type}`);
   const links = [...u.smbi.map(([, url]) => url), ...u.empiri.map(([, , url]) => url).filter(Boolean)];
   for (const url of links) {
     const sti = decodeURI(url.split(/[?#]/)[0]).replace(/^\//, '');
     tjek(existsSync(rod + sti) || existsSync(rod + sti + 'index.html'), `${u.id}: linket ${url} findes`);
+  }
+}
+
+// ── Stofkortet ──────────────────────────────────────────────────
+// Stof, stofkortet har, men byggeren ikke har et underemne til.
+const UDENFOR_BEGREBER = ['r.urbanisering', 's.bysystem', 'fn.slum', 'm.byplan', 'fn.varmeoe', 'r.kolonitid', 's.udvteori'];
+const UDENFOR_AFSNIT = ['vv.b2', 'vv.b3', 'vv.b4', 'vv.x1', 'vv.d8'];
+{
+  const set = {};
+  for (const f of FYSIK) for (const b of f.b) {
+    tjek(BEGREB[b], `fysikklodsen ${f.id}: begrebet ${b} findes i stofkortet`);
+    (set[b] ??= []).push(f.id);
+  }
+  for (const u of UNDEREMNER) for (const b of u.b) (set[b] ??= []).push(u.id);
+  for (const [b, hvor] of Object.entries(set)) tjek(hvor.length === 1, `begrebet ${b} hører kun hjemme ét sted (${hvor.join(', ')})`);
+  for (const id of Object.keys(BEGREB)) {
+    tjek(!!HJEM[id] !== UDENFOR_BEGREBER.includes(id),
+      HJEM[id] ? `${id} står på listen over stof uden for byggeren, men har et hjem` : `begrebet ${id} har intet underemne eller fysikklods`);
+  }
+  const brugt = new Set(UNDEREMNER.flatMap((u) => u.afsnit));
+  for (const bog of BOEGER) for (const a of bog.afsnit) {
+    tjek(brugt.has(a.id) !== UDENFOR_AFSNIT.includes(a.id),
+      brugt.has(a.id) ? `${a.id} står på listen over afsnit uden for byggeren, men er brugt` : `afsnittet ${a.id} (${a.titel}) er ikke knyttet til et underemne`);
+  }
+  // Et afsnit hører til underemnet, hvis det indfører noget af underemnets
+  // stof eller af dets fysik (fx erosionsafsnittet), eller hvis det slet ikke
+  // indfører noget, der har et hjem.
+  for (const u of UNDEREMNER) {
+    const mit = new Set([...u.b, ...u.fysik.flatMap((f) => FYSIK.find((x) => x.id === f).b)]);
+    for (const id of u.afsnit) {
+      const indf = (AFSNIT[id]?.indf ?? []).filter((b) => HJEM[b]);
+      tjek(!indf.length || indf.some((b) => mit.has(b)), `${u.id}: afsnittet ${id} indfører intet af underemnets stof`);
+    }
+  }
+  // Forudsætningerne
+  const lukning = (id, s = new Set()) => { for (const r of UE[id].kraever) if (!s.has(r)) { s.add(r); lukning(r, s); } return s; };
+  for (const u of UNDEREMNER) {
+    const sk = stofkortForudsaetninger(u.id);
+    const alle = lukning(u.id);
+    for (const [r, hvorfor] of Object.entries(sk.kraever)) {
+      tjek(alle.has(r), `${u.id} skal kræve ${r} (stofkortet: ${hvorfor.map(([a, b]) => `${a} kræver ${b}`).join(', ')})`);
+    }
+    const skAlle = new Set(Object.keys(sk.kraever).flatMap((r) => [r, ...lukning(r)]));
+    for (const r of u.kraever) tjek(skAlle.has(r), `${u.id} kræver ${r}, men stofkortet giver ingen begrundelse`);
+    for (const [f, hvorfor] of Object.entries(sk.fysik)) {
+      tjek(u.fysik.includes(f), `${u.id} skal bruge fysikklodsen ${f} (stofkortet: ${hvorfor.map(([a, b]) => `${a} kræver ${b}`).join(', ')})`);
+    }
   }
 }
 
@@ -88,7 +144,7 @@ for (const s of SKABELONER) {
   tjek(c.adv.some(([, a]) => a.includes('kommer efter')), 'en forudsætning i et senere tema giver en advarsel');
   const d = beregn({ 'kl.brise': 1 });
   tjek(d.adv.some(([, a]) => a.includes('ikke er valgt')), 'en manglende forudsætning giver en advarsel');
-  tjek(sider([{ ngc: [[10, 12]] }, { ngc: [[12, 13]] }]) === 4, 'overlappende sider tælles én gang');
+  tjek(sider([{ afsnit: [], sider: { ngc: [[10, 12]] } }, { afsnit: [], sider: { ngc: [[12, 13]] } }]) === 4, 'overlappende sider tælles én gang');
 }
 
 console.log(fejl ? `\n${fejl} fejl` : 'Alt i orden');
