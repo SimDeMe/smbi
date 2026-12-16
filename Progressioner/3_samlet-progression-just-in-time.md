@@ -12,6 +12,13 @@
 > Hvert underemne har sine begreber fra stofkortet, og en test holder byggerens forudsætninger,
 > sidetal og fysikklodser i takt med stofkortets.
 
+**Formål.** Dokumentet og byggeren er et overblik over, hvad naturgeografi C kan indeholde, hvad
+det skal indeholde for at opfylde læreplanen, hvilke begreber der bygger på hvilke, og hvilke cases
+man kan koble på. Rækkefølgen er en *idealprogression*. Det er ikke sikkert, at den kan gennemføres
+inden for rammerne, og tidligere forløb er ikke lagt efter den; de er bygget op efter tema,
+sværhedsgrad eller sammenhæng med det, holdet var i gang med. I byggeren er de med som eksempler på,
+hvor et temaforløb og idealprogressionen trækker i hver sin retning, ikke som noget, der skal rettes.
+
 Dette dokument erstatter den fase-inddeling, hvor al fysik lå forrest. Grundprincippet her er **just-in-time**: en fysisk byggeklods introduceres først i det øjeblik, et geografisk emne har brug for den — aldrig før. Derfor er forløbet arrangeret, så det starter med det, man kan **se og røre** (landskab, sten, kyst) med minimal abstrakt fysik, og gradvist bevæger sig mod det, der kræver mest fysisk forståelse (atmosfærens cirkulation, vejr, klimaændringer).
 
 De pædagogiske principper, visuelle konventioner og tekniske krav fra `simulerings-instruktioner.md` gælder uændret for alle simuleringer nedenfor (intuition før terminologi, ét koncept ad gangen, partikler som gennemgående metafor, rød=varm/blå=kold osv.).
@@ -61,11 +68,10 @@ Dette er hele pointen. Ingen fysik introduceres, før den bruges. Hver klods gen
 | Energibevarelse, energistrømme (formaliseret) | Fase 5 (energiressourcer) | Al energi spores tilbage til kilder, eleverne nu kender | — |
 
 Kortet gælder den fulde progression. Vælges kun nogle trin, flytter en klods til det første
-valgte trin, der bruger den. Byggerens fysikvisning viser det, og den advarer, når ét underemne
+valgte trin, der bruger den. Byggerens fysikvisning viser det, og den gør opmærksom på det, når ét underemne
 skal indføre tre eller flere klodser på én gang. I den genskabte udgave af 2b's forløb 2025/26 sker
 det i «Termiske tryk og vind», hvor tryk, udvidelse, densitet og konvektion alle kom på én gang, fordi klimaforløbet lå
-før pladetektonik. Samme forløb har klimazonerne i første tema og nedbørstyperne i andet; zonerne
-bygger på nedbørstyperne (verdens nedbørsmønster), så byggeren melder fejl.
+før pladetektonik.
 
 Læg mærke til, at den tunge, abstrakte fysik (stråling, latent varme, adiabatik, Coriolis, feedback) alt sammen ligger i **Fase 3 og 4** — sent i forløbet. Fase 5 introducerer ingen ny svær fysik; den anvender kun det, eleverne allerede kan.
 

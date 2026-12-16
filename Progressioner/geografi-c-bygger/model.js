@@ -106,12 +106,13 @@ export function beregn(valg) {
   const moduler = liste.reduce((s, u) => s + u.mod, 0);
   const antalSider = sider(liste);
 
-  // Advarsler: [type, tekst]. type er 'fejl' (bryder et krav) eller 'obs'.
+  // Advarsler: [type, tekst]. type er 'fejl' (læreplanens krav er ikke opfyldt)
+  // eller 'obs' (bemærkning, fx om progressionen). Rækkefølgen er et ideal, ikke et krav.
   const adv = [];
   for (const u of liste) {
     for (const r of u.kraever) {
-      if (pos[r] === undefined) adv.push(['fejl', `«${u.titel}» bygger på «${UE[r].titel}», som ikke er valgt.`]);
-      else if (pos[r] > pos[u.id]) adv.push(['fejl', `«${UE[r].titel}» kommer efter «${u.titel}», som bygger på det.`]);
+      if (pos[r] === undefined) adv.push(['obs', `«${u.titel}» bygger på «${UE[r].titel}», som ikke er med.`]);
+      else if (pos[r] > pos[u.id]) adv.push(['obs', `«${u.titel}» bygger på «${UE[r].titel}», som først kommer senere.`]);
     }
   }
   const nyePr = {};

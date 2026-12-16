@@ -151,7 +151,8 @@ function detaljer(u, b) {
       el('dt', { text: 'Godt at have' }), el('dd', {}, liste(u.godt)),
       el('dt', { text: 'Fysik' }), el('dd', { text: fys }),
       el('dt', { text: 'Bøger' }), el('dd', {}, boeger(u)),
-      el('dt', { text: 'Begreber' }), el('dd', {}, begreber(u)),
+      el('dt', { text: 'Begreber' }), el('dd', {}, begreber(u, false)),
+      u.b.some((id) => BEGREB[id].kat === 'case') ? [el('dt', { text: 'Cases' }), el('dd', {}, begreber(u, true))] : null,
       el('dt', { text: 'Empiri' }), el('dd', {},
         u.empiri.length ? el('ul', {}, u.empiri.map(([t, type, url]) => el('li', {},
           url ? el('a', { href: url, text: t }) : t, ` (${typeNavn[type]})`))) : '–'),
@@ -177,10 +178,11 @@ function boeger(u) {
       f.tekst, f.forældet ? el('span', { class: 'forael', text: ' forældet' }) : null))))];
 }
 
-// Stofkortets begreber, med link til begrebet i stofkortet.
-function begreber(u) {
-  if (!u.b.length) return '–';
-  return u.b.flatMap((id, i) => [i ? ', ' : null,
+// Stofkortets begreber eller cases, med link til begrebet i stofkortet.
+function begreber(u, cases) {
+  const ids = u.b.filter((id) => (BEGREB[id].kat === 'case') === cases);
+  if (!ids.length) return '–';
+  return ids.flatMap((id, i) => [i ? ', ' : null,
     el('a', { href: `../stofkort/#b=${encodeURIComponent(id)}`, title: BEGREB[id].kort, text: BEGREB[id].navn })]);
 }
 
@@ -225,7 +227,7 @@ function tegnKrop(b) {
             type: 'button', class: 'aabn', 'aria-expanded': aaben ? 'true' : 'false',
             onclick: () => { aaben ? tilstand.aaben.delete(u.id) : tilstand.aaben.add(u.id); opdater(); },
           }, u.titel),
-          fejl ? el('span', { class: 'mangler', title: 'En forudsætning mangler eller kommer bagefter', text: ' ⚠' }) : null),
+          fejl ? el('span', { class: 'mangler', title: 'Bygger på et underemne, der ikke er med eller først kommer senere', text: ' ⚠' }) : null),
         celler,
         el('td', { class: 'c-mod', text: fmt(u.mod) }),
         el('td', { class: 'c-s', text: bogSider(u, 'ngc').length ? sidetal(bogSider(u, 'ngc')) : '–' }),
@@ -262,8 +264,8 @@ function tegnStatus(b) {
 
   const fejl = b.adv.filter(([t]) => t === 'fejl').length;
   $('advarsler-titel').textContent = b.adv.length
-    ? `${fejl ? `${fejl} krav er ikke opfyldt` : 'Kravene er opfyldt'}${b.adv.length - fejl ? ` · ${b.adv.length - fejl} at være opmærksom på` : ''}`
-    : b.liste.length ? 'Kravene er opfyldt' : 'Vælg underemner for at komme i gang';
+    ? `${fejl ? `${fejl} af læreplanens krav er ikke opfyldt` : 'Læreplanens krav er opfyldt'}${b.adv.length - fejl ? ` · ${b.adv.length - fejl} ${b.adv.length - fejl === 1 ? 'bemærkning' : 'bemærkninger'}` : ''}`
+    : b.liste.length ? 'Læreplanens krav er opfyldt' : 'Vælg underemner for at komme i gang';
   $('advarsler').classList.toggle('ok', !b.adv.length && b.liste.length > 0);
   $('advarsler-liste').replaceChildren(...b.adv.map(([type, tekst]) => el('li', { class: type, text: tekst })));
 }
@@ -288,7 +290,7 @@ function somTekst(b) {
   }
   linjer.push(`I alt ca. ${fmt(b.moduler)} moduler og ${b.antalSider} sider i grundbogen.`, '');
   linjer.push('Kernestof: ' + KERNESTOF.map((k) => `${k.id} ${b.kStatus[k.id] === 'daekket' ? '✓' : b.kStatus[k.id] === 'beroert' ? '~' : '✗'}`).join(' · '));
-  if (b.adv.length) { linjer.push('', 'Advarsler:'); for (const [, a] of b.adv) linjer.push(`- ${a}`); }
+  if (b.adv.length) { linjer.push('', 'Krav og bemærkninger:'); for (const [, a] of b.adv) linjer.push(`- ${a}`); }
   return linjer.join('\n');
 }
 

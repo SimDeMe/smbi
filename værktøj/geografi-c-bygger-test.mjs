@@ -141,9 +141,9 @@ for (const s of SKABELONER) {
   const r = raekkefoelge({ 'kl.brise': 1, 'kl.tryk': 1 });
   tjek(r[0].u.id === 'kl.tryk', 'inden for et tema sorteres efter progressionen');
   const c = beregn({ 'kl.brise': 1, 'kl.tryk': 2 });
-  tjek(c.adv.some(([, a]) => a.includes('kommer efter')), 'en forudsætning i et senere tema giver en advarsel');
+  tjek(c.adv.some(([, a]) => a.includes('først kommer senere')), 'en forudsætning i et senere tema giver en bemærkning');
   const d = beregn({ 'kl.brise': 1 });
-  tjek(d.adv.some(([, a]) => a.includes('ikke er valgt')), 'en manglende forudsætning giver en advarsel');
+  tjek(d.adv.some(([, a]) => a.includes('som ikke er med')), 'en manglende forudsætning giver en bemærkning');
   tjek(sider([{ afsnit: [], sider: { ngc: [[10, 12]] } }, { afsnit: [], sider: { ngc: [[12, 13]] } }]) === 4, 'overlappende sider tælles én gang');
 }
 
