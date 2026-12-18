@@ -1,6 +1,6 @@
 # Stensamlingen — sådan tilføjes og rettes sten
 
-Siden er `geografi/stensamling.html`. Alt indhold ligger i én datafil pr.
+Siden er `geografi/stensamling/`. Alt indhold ligger i én datafil pr.
 hovedgruppe:
 
 | Fil | Gruppe | Kodebogstaver |
@@ -84,7 +84,7 @@ eller mangler, bliver bare ikke vist.
   // Tegning, indtil der er et foto: grundfarve først
   farver:['#2B2C2E','#3F4144','#1A1B1C'], tegning:'finkornet',
 
-  se:[{tekst:'Simulering: vulkanudbrud', href:'/geografi/vulkanudbrud.html'}],
+  se:[{tekst:'Simulering: vulkanudbrud', href:'/geografi/vulkanudbrud/'}],
   placering:'Geo-lab, skab 2, skuffe 3',
   billeder:[{fil:'MA-09-basalt-1.jpg', tekst:'Basalt fra Island', foto:'SM'}]
 }

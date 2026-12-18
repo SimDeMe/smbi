@@ -54,7 +54,7 @@ def afproev_pladelag(side, ud):
     expect(panel).to_be_hidden()
     links = side.locator('.modelkort a')
     assert sorted(links.evaluate_all('l => l.map(a => a.getAttribute("href"))')) == \
-        ['/geografi/pladegraenser.html', '/geografi/vulkanudbrud.html']
+        ['/geografi/pladegraenser/', '/geografi/vulkanudbrud/']
     side.get_by_role('button', name='Vis Island med pladegrænser', exact=True).click()
     expect(side.locator('#udforsker')).to_be_hidden()
     expect(side.locator('#globus')).to_be_focused()

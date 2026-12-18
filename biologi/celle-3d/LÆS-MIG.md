@@ -1,7 +1,7 @@
 # Fælles 3D-celler: dyrecellen, plantecellen og bakterien
 
-Dyrecellen bruges af `biologi/byg-cellen.html` og `biologi/celletransport/`,
-plantecellen og bakterien af `biologi/byg-cellen.html`. På Celletyperne i Byg cellen står
+Dyrecellen bruges af `biologi/byg-cellen/` og `biologi/celletransport/`,
+plantecellen og bakterien af `biologi/byg-cellen/`. På Celletyperne i Byg cellen står
 et billede af hver af de tre modeller (`foto()` i `model.js`).
 Modellerne er bygget i Blender og ligger i `dyrecelle.glb` og `plantecelle.glb`
 (meshopt-komprimeret glTF).
@@ -111,7 +111,7 @@ Start en lokal server på port 8777. Kør:
 
 - `node biologi/celle-3d/browser-test.mjs` – WebGL, drejning, pegepinde, lag og fallback.
 - `node biologi/celletransport/browser-test.mjs` – transportforløb og skærmstørrelser.
-- `node byg-motor/selvtest.mjs biologi/byg-cellen.html` – alle fagord og interaktioner.
+- `node byg-motor/selvtest.mjs biologi/byg-cellen/` – alle fagord og interaktioner.
 
 Eksterne analytics-kald kan give CORS-fejl på localhost. Ved lokal test må de
 blokeres i testbrowseren; bevar den offentlige sides analytics-snippet.

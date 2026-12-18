@@ -1,6 +1,6 @@
 # Byg hjertet og kredsløbet
 
-`biologi/byg-hjertet.html`: eleven sætter fagord på hjertet i snit, på det
+`biologi/byg-hjertet/`: eleven sætter fagord på hjertet i snit, på det
 dobbelte kredsløb og på alveolen med en lup ind på væggen mellem luft og blod.
 Siden bruger den fælles motor i `/byg-motor/` (se `byg-cellen/LÆS-MIG.md`).
 
@@ -69,7 +69,7 @@ Pointen er, at mætningen ikke ændrer sig inde i hjertet.
 | `fig-kredsloeb.js` | skemaet med lunger, hjerte og kroppens væv |
 | `fig-alveolen.js` | klasen af alveoler og luppen |
 
-Selvtest: `node byg-motor/selvtest.mjs biologi/byg-hjertet.html`.
+Selvtest: `node byg-motor/selvtest.mjs biologi/byg-hjertet/`.
 
 ## Tegningen
 

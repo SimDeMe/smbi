@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { LAG } from './model.js';
 
 const ud = new URL('../../værktøj/ud/', import.meta.url); mkdirSync(ud, {recursive:true});
-const url = `http://localhost:${process.env.PORT || 8777}/geografi/byg-globus.html`;
+const url = `http://localhost:${process.env.PORT || 8777}/geografi/byg-globus/`;
 const browser = await chromium.launch({headless:true});
 try {
   const page = await browser.newPage({viewport:{width:1366,height:625}}), fejl = [];

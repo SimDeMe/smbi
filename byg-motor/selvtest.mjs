@@ -1,7 +1,7 @@
 // Selvtest af en «Byg figuren»-side.
 //
-//   node byg-motor/selvtest.mjs biologi/byg-cellen.html
-//   node byg-motor/selvtest.mjs geografi/byg-figuren.html
+//   node byg-motor/selvtest.mjs biologi/byg-cellen/
+//   node byg-motor/selvtest.mjs geografi/byg-figuren/
 //
 // Sidens data ligger i mappen med samme navn som siden: <side>/figurer.js.
 //
@@ -21,7 +21,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const rod = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const sti = process.argv[2] || 'biologi/byg-cellen.html';
+const sti = process.argv[2] || 'biologi/byg-cellen/';
 const data = await import(path.join(rod, sti.replace(/\.html$/, ''), 'figurer.js'));
 const require = createRequire(import.meta.url);
 let chromium;

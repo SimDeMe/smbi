@@ -40,8 +40,8 @@ function nyGoogle({ ark: start } = {}) {
   return google;
 }
 
-const FAELLES = { skema: '2', noegle: 'geografi/Dugpunkt.html', titel: 'Dugpunkt', kilde: 'siden selv',
-  url: 'https://smbi.dk/geografi/Dugpunkt.html', skaerm: '1280×577', browser: 'test' };
+const FAELLES = { skema: '2', noegle: 'geografi/Dugpunkt/', titel: 'Dugpunkt', kilde: 'siden selv',
+  url: 'https://smbi.dk/geografi/Dugpunkt/', skaerm: '1280×577', browser: 'test' };
 
 // Eksisterende ark med gamle rækker: nye kolonner lægges til sidst, intet flyttes.
 {

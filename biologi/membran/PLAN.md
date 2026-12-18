@@ -1,6 +1,6 @@
 # Cellemembranen i 3D — plan
 
-Side: `biologi/membran.html`. Moduler: denne mappe.
+Side: `biologi/membran/`. Moduler: denne mappe.
 Designskabelon: `design_rules.md` (opdelingen i flere filer er beskrevet i
 afsnit 0, som blev skrevet sammen med denne side).
 
@@ -145,7 +145,7 @@ mønsteret: den holder forskellen ved lige i stedet for at udligne den — og
 det er præcis det, kanalens **Fast koncentration** i dag gør i hånden.
 
 ### Trin 11 — aquaporiner
-Vandkanal, og et link over til `biologi/osmose.html`, hvor konsekvensen for
+Vandkanal, og et link over til `biologi/osmose/`, hvor konsekvensen for
 hele cellen kan ses. Osmosesiden er 2D og har ikke aquaporiner — overvej et
 link den anden vej også.
 

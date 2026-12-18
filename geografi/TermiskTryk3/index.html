@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termiske tryksystemer — smbi.dk</title>
+<meta name="description" content="Interaktiv model af termiske tryksystemer: differentieret opvarmning giver trykflader, høj- og lavtryk og vind — land/hav-brise, sibirisk højtryk og monsun.">
+<!-- Deling, ikoner og kanonisk adresse -->
+<link rel="canonical" href="https://smbi.dk/geografi/TermiskTryk3/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="smbi.dk">
+<meta property="og:locale" content="da_DK">
+<meta property="og:url" content="https://smbi.dk/geografi/TermiskTryk3/">
+<meta property="og:title" content="Termiske tryksystemer">
+<meta property="og:description" content="Interaktiv model af termiske tryksystemer: differentieret opvarmning giver trykflader, høj- og lavtryk og vind — land/hav-brise, sibirisk højtryk og monsun.">
+<meta property="og:image" content="https://smbi.dk/img/og-geografi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="smbi.dk — naturgeografi: simuleringer, forsøg og opgaver">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF9EE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300..600&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────────────────
+   Termiske tryksystemer — sidens fælles design
+   ───────────────────────────────────────────────────────── */
+:root{
+  --paper:#FFF9EE;
+  --paper-2:#FFF3DC;
+  --panel:#FFFFFF;
+  --ink:#17211F;
+  --slate:#566B68;
+
+  --pink:#E8336D;
+  --blue:#0E86C8;
+  --lime:#5FB030;
+  --amber:#FFB300;
+  --grape:#7A4FD6;
+  --coral:#FF6A3D;
+  --teal:#0FA593;
+
+  --bio:var(--pink);
+  --geo:var(--blue);
+  --accent:var(--geo);
+
+  --display:'Archivo',system-ui,sans-serif;
+  --body:'Source Serif 4',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+
+  --wide:'wdth' 118;
+  --max:1180px;
+  --fig:420px;         /* figurens højdebudget — sættes af
+                        scriptet "Højdebudget" nederst */
+  --side:340px;        /* sidespalten med fanerne */
+
+  --hard:4px 4px 0 var(--ink);
+  --hard-lg:7px 7px 0 var(--ink);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--grape);outline-offset:3px;border-radius:4px}
+
+.enhed{text-transform:none}
+.mono{
+  font-family:var(--mono);font-size:0.68rem;font-weight:500;
+  letter-spacing:0.14em;text-transform:uppercase;
+}
+.sr{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+/* ── Topbjælke ─────────────────────────────────────────── */
+.rainbow{
+  height:7px;
+  background:linear-gradient(90deg,
+    var(--pink) 0 14.3%, var(--coral) 14.3% 28.6%, var(--amber) 28.6% 42.9%,
+    var(--lime) 42.9% 57.2%, var(--teal) 57.2% 71.5%, var(--blue) 71.5% 85.8%,
+    var(--grape) 85.8% 100%);
+}
+.top{position:sticky;top:0;z-index:60}
+.top-bar{
+  background:rgba(255,249,238,0.93);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--ink);
+}
+.top-in{
+  max-width:var(--max);margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;gap:16px;height:60px;
+}
+.brand{
+  font-family:var(--display);font-variation-settings:'wdth' 125;
+  font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;
+  text-decoration:none;display:flex;align-items:center;gap:8px;
+}
+.brand-mark{
+  width:25px;height:25px;border-radius:9px;border:2px solid var(--ink);
+  background:conic-gradient(var(--pink),var(--amber),var(--lime),var(--blue),var(--grape),var(--pink));
+  flex-shrink:0;
+}
+.brand em{font-family:var(--mono);font-size:0.72rem;font-weight:500;font-style:normal;color:var(--slate)}
+.top-nav{display:flex;gap:6px;margin-left:auto}
+.top-nav a{
+  font-family:var(--display);font-size:0.84rem;font-weight:600;
+  text-decoration:none;color:var(--ink);white-space:nowrap;
+  padding:7px 14px;border-radius:20px;border:2px solid transparent;
+  transition:background .15s,border-color .15s;
+}
+.top-nav a:hover{background:#C7E6F6;border-color:var(--ink)}
+
+/* ── Sidehoved ─────────────────────────────────────────── */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.head{padding:34px 0 22px;position:relative;overflow:hidden}
+.head::before{
+  content:'';position:absolute;width:380px;height:380px;border-radius:50%;
+  background:#9BE0F5;filter:blur(70px);opacity:.5;top:-200px;right:-120px;z-index:0;
+}
+.head-in{position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ink);color:#FFF6E0;padding:6px 14px;border-radius:20px;
+}
+.eyebrow .blink{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
+h1{
+  font-family:var(--display);font-variation-settings:var(--wide);font-weight:800;
+  font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.03;letter-spacing:-0.032em;
+  margin:16px 0 14px;
+}
+.hi{position:relative;display:inline-block;z-index:0;white-space:nowrap}
+.hi::before{
+  content:'';position:absolute;z-index:-1;left:-8px;right:-8px;top:12%;bottom:8%;
+  background:var(--hc,var(--amber));border-radius:6px;transform:rotate(-1.3deg);
+}
+.lead{font-size:1.06rem;color:#3E4E4C;max-width:60ch}
+
+/* ── Signaturpanelet ───────────────────────────────────── */
+.rig{
+  position:relative;
+  background:var(--panel);
+  border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;
+  box-shadow:var(--hard-lg);
+  margin-top:26px;
+}
+.rig-bar{height:9px;background:var(--accent)}
+.rig-head{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:11px 15px;border-bottom:2px solid var(--ink);
+  background:#E7F4FB;
+}
+.version{font-family:var(--mono);font-size:0.58rem;font-weight:500;
+  letter-spacing:0.08em;color:var(--slate)}
+.rig-live{display:flex;align-items:center;gap:7px}
+.rig-live .mono{color:var(--ink);font-weight:600}
+.dot{
+  width:9px;height:9px;border-radius:50%;background:var(--accent);
+  border:1.5px solid var(--ink);animation:pulse 2s ease-in-out infinite;
+}
+#btn-projektor{margin-left:auto}
+.btn-mini{
+  font-family:var(--display);font-size:0.72rem;font-weight:700;
+  background:#fff;border:2px solid var(--ink);color:var(--ink);
+  padding:4px 11px;border-radius:18px;cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);
+  transition:transform .12s,box-shadow .12s,background .16s,color .16s;
+}
+.btn-mini:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn-mini:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.btn-mini[aria-pressed="true"]{
+  background:var(--accent);color:#fff;
+  transform:translate(2px,2px);box-shadow:0 0 0 var(--ink);
+}
+
+/* ── Rækkeetiket ───────────────────────────────────────── */
+.rowlab{
+  font-family:var(--mono);font-size:0.6rem;font-weight:600;letter-spacing:0.13em;
+  text-transform:uppercase;color:#5A6C69;margin-bottom:7px;display:block;
+}
+
+/* ── Knapper ───────────────────────────────────────────── */
+.btn{
+  font-family:var(--display);font-size:0.82rem;font-weight:700;color:var(--ink);
+  background:#fff;border:2px solid var(--ink);border-radius:20px;
+  padding:6px 14px;cursor:pointer;box-shadow:var(--hard);
+  transition:transform .12s,box-shadow .12s,background .16s,color .16s;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn[aria-pressed="true"]{
+  background:var(--accent);color:#fff;
+  transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);
+}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:1px 1px 0 var(--ink);transform:none}
+.btn-sm{font-size:0.74rem;padding:5px 12px;box-shadow:2px 2px 0 var(--ink)}
+.btn-sm:hover{box-shadow:4px 4px 0 var(--ink)}
+.btn-sm:active,.btn-sm[aria-pressed="true"]{box-shadow:0 0 0 var(--ink)}
+.btn-sm:disabled:hover{transform:none;box-shadow:1px 1px 0 var(--ink)}
+
+/* ── Figurspalten: scenen og tidsrækken under den ──────── */
+.stage{
+  position:relative;padding:10px;
+  background:radial-gradient(circle at 1px 1px,#E6EDEB 1px,transparent 0) 0 0/16px 16px;
+}
+canvas{
+  display:block;width:100%;
+  border:2px solid var(--ink);border-radius:12px;background:var(--paper);
+}
+.tid{
+  border-top:2px solid var(--ink);background:var(--paper-2);
+  padding:9px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.tid input[type=range]{flex:1 1 120px;min-width:70px}
+@media (min-width:960px){.tid{flex-wrap:nowrap}}
+.knob-val{
+  font-family:var(--display);font-variation-settings:'wdth' 108;
+  font-weight:800;font-size:0.9rem;font-variant-numeric:tabular-nums;
+  background:#fff;border:2px solid var(--ink);border-radius:16px;padding:1px 10px;
+  white-space:nowrap;
+}
+#btn-play{min-width:5.6em}
+
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:10px;border:2px solid var(--ink);border-radius:9px;background:var(--track,#fff);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:22px;height:22px;margin-top:-8px;border-radius:50%;
+  border:2.5px solid var(--ink);background:var(--kc,var(--amber));
+  box-shadow:2px 2px 0 var(--ink);
+}
+input[type=range]::-moz-range-track{
+  height:10px;border:2px solid var(--ink);border-radius:9px;background:var(--track,#fff);
+}
+input[type=range]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;
+  border:2.5px solid var(--ink);background:var(--kc,var(--amber));box-shadow:2px 2px 0 var(--ink);
+}
+input[type=range]:disabled{opacity:.4;cursor:default}
+#sl-time{--track:linear-gradient(90deg,#2E4A6A,#9BE0F5 25%,#FFB300 50%,#9BE0F5 75%,#2E4A6A);--kc:var(--amber)}
+#sl-dt{--track:linear-gradient(90deg,#0E86C8,#FFFFFF,#FF6A3D);--kc:var(--coral)}
+
+/* ── Sidespalten: tre faner ────────────────────────────── */
+.side{border-top:2px solid var(--ink);background:var(--paper-2)}
+.side-in{display:flex;flex-direction:column}
+.tabs{display:flex;background:#fff}
+.tab{
+  flex:1;font-family:var(--display);font-size:0.8rem;font-weight:700;color:var(--ink);
+  background:#fff;border:none;border-bottom:2px solid var(--ink);
+  padding:9px 6px 8px;cursor:pointer;transition:background .16s;
+}
+.tab + .tab{border-left:2px solid var(--ink)}
+.tab:hover{background:#E7F4FB}
+.tab[aria-selected="true"]{
+  background:var(--paper-2);border-bottom-color:transparent;
+  box-shadow:inset 0 4px 0 var(--accent);
+}
+.tab:focus-visible{outline-offset:-4px}
+.fane{
+  flex:1;min-height:0;overflow:auto;
+  padding:12px 14px 13px;display:flex;flex-direction:column;gap:10px;
+}
+.fane[hidden]{display:none}
+
+/* Forklaring */
+.trin-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.trin-ind{
+  font-family:var(--mono);font-size:0.6rem;font-weight:600;letter-spacing:0.13em;
+  text-transform:uppercase;color:#5A6C69;margin-left:auto;
+}
+.trin-prikker{display:flex;gap:5px}
+.trin-prik{
+  width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);
+  background:#fff;font-family:var(--display);font-weight:800;font-size:0.74rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;
+  opacity:.45;transition:transform .12s,box-shadow .12s,background .16s,opacity .16s;
+}
+.trin-prik.naaet{opacity:1}
+.trin-prik:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--ink)}
+.trin-prik[aria-current="step"]{background:var(--amber);opacity:1;box-shadow:2px 2px 0 var(--ink)}
+.trin-tekst{display:none}
+.trin-tekst.on{display:block}
+.trin-tekst h3{
+  font-family:var(--display);font-variation-settings:'wdth' 108;font-weight:800;
+  font-size:1.02rem;line-height:1.2;letter-spacing:-0.01em;margin-bottom:6px;
+}
+.trin-tekst p{font-size:0.94rem;line-height:1.48;color:#2E3B39}
+.byg{margin-top:auto;padding-top:10px;border-top:2px dashed #C9C2B0}
+
+/* Case */
+.case-liste{display:flex;flex-direction:column;gap:8px}
+.case-liste .btn{text-align:left;width:100%}
+.case-desc{font-size:0.92rem;line-height:1.45;color:#3E4E4C}
+
+/* Indstillinger */
+.felt-valg{display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center}
+.field-lab{
+  font-family:var(--mono);font-size:0.55rem;font-weight:600;letter-spacing:0.1em;
+  text-transform:uppercase;color:#5A6C69;
+}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.knob-top{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.knob-top .rowlab{margin:0}
+.knob-top .knob-val{margin-left:auto;font-size:0.82rem}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.check{
+  display:inline-flex;align-items:center;gap:7px;font-size:0.86rem;line-height:1.3;color:#3E4E4C;cursor:pointer;
+}
+.check input{
+  width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex:none;
+}
+.blok + .blok{padding-top:9px;border-top:2px dashed #C9C2B0}
+.note{font-size:0.8rem;color:#5A6C69;margin-top:5px;line-height:1.35}
+
+/* ── Sidespalte fra 960 px ─────────────────────────────────
+   Skærmene er brede, ikke høje. Figuren og tidsrækken står til
+   venstre, fanerne til højre. Sidespalten er lagt absolut ind i sin
+   celle, så det er figuren, der bestemmer panelets højde; er en fane
+   længere, ruller den i sit eget felt. Hoved og panel deler én spalte,
+   der er præcis så bred som panelet, så kanterne flugter. */
+@media (min-width:960px){
+  .sim{display:grid;justify-content:center}
+  .sim > .head{width:0;min-width:100%}   /* spalten følger panelet, ikke titlen */
+  .rig-body{
+    display:grid;
+    grid-template-columns:
+      min(calc(var(--fig)*1.9 + 24px),
+          calc(var(--max) - 48px - var(--side) - 7px),
+          calc(100vw - 48px - var(--side) - 7px))
+      var(--side);
+  }
+  .rig-head{width:0;min-width:100%}       /* hovedet følger panelet, ikke omvendt */
+  .side{border-top:none;border-left:2px solid var(--ink);position:relative}
+  .side-in{position:absolute;inset:0}
+}
+
+/* ── Lave skærme ───────────────────────────────────────────
+   En laptop med faner og adresselinje har 580–700 px i højden.
+   Topbjælken bliver smal og klæber ikke, og sidehovedet lægger
+   indledningen ved siden af titlen, så panelet kan ses straks. */
+@media (max-height:820px){
+  .top{position:relative}
+  .top-in{height:46px}
+  .brand-mark{width:21px;height:21px;border-radius:8px}
+}
+@media (min-width:960px) and (max-height:820px){
+  .head{padding:12px 0 0}
+  .head::before{width:300px;height:300px;top:-190px;right:-60px}
+  .head-in{
+    display:grid;grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"eye lead" "h1 lead";column-gap:32px;align-items:end;
+  }
+  .eyebrow{grid-area:eye;justify-self:start}
+  h1{grid-area:h1;font-size:clamp(1.7rem,2.6vw,2.2rem);margin:10px 0 0}
+  .lead{grid-area:lead;font-size:0.94rem;line-height:1.45;max-width:46ch;justify-self:end}
+  .rig{margin-top:14px}
+  .rig-head{padding:8px 15px}
+}
+
+/* ── Bund ──────────────────────────────────────────────── */
+.foot{margin-top:34px;background:var(--ink);color:#FFF6E0;padding:26px 0 32px}
+.foot-in{
+  max-width:var(--max);margin:0 auto;padding:0 24px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;
+}
+.foot .brand{color:#FFF6E0}
+.foot .mono{color:#8FA29E;margin-top:5px}
+.foot-links{display:flex;gap:8px;flex-wrap:wrap}
+.foot-links a{
+  font-family:var(--display);font-size:0.82rem;font-weight:700;text-decoration:none;
+  border:2px solid #FFF6E0;border-radius:20px;padding:5px 13px;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.foot-links a:nth-child(1):hover{background:var(--blue);border-color:var(--blue)}
+.foot-links a:nth-child(2):hover{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.foot-links a:nth-child(3):hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+
+/* ── Projektortilstand ─────────────────────────────────── */
+body[data-projektor="1"] .top,
+body[data-projektor="1"] .head,
+body[data-projektor="1"] .foot{display:none}
+body[data-projektor="1"]{--max:100vw;--side:420px}
+body[data-projektor="1"] .wrap{max-width:none;padding:0 14px}
+body[data-projektor="1"] .rig{margin-top:14px;box-shadow:var(--hard)}
+body[data-projektor="1"] .rig-live .mono{font-size:0.9rem}
+body[data-projektor="1"] .tab{font-size:1rem}
+body[data-projektor="1"] .trin-tekst h3{font-size:1.25rem}
+body[data-projektor="1"] .trin-tekst p{font-size:1.12rem}
+body[data-projektor="1"] .case-desc{font-size:1.05rem}
+body[data-projektor="1"] .knob-val{font-size:1.05rem}
+
+/* ── Responsivt ────────────────────────────────────────── */
+@media (max-width:959px){
+  #btn-fuld{display:none}   /* fuld skærm er til laptops */
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap,.top-in,.foot-in{padding-left:16px;padding-right:16px}
+  .head{padding:24px 0 18px}
+  .rig{border-radius:14px;box-shadow:var(--hard)}
+  .stage{padding:8px}
+  .rig-live .mono{font-size:0.6rem}
+  .checks{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+@media print{
+  .top,.foot,.btn-mini,.tid,.tabs,.trin-nav,.byg{display:none!important}
+  .rig{box-shadow:none;break-inside:avoid}
+  .side-in{position:static!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Termiske tryksystemer",
+      "url": "https://smbi.dk/geografi/TermiskTryk3/",
+      "inLanguage": "da-DK",
+      "description": "Interaktiv model af termiske tryksystemer: differentieret opvarmning giver trykflader, høj- og lavtryk og vind — land/hav-brise, sibirisk højtryk og monsun.",
+      "learningResourceType": "interaktiv simulering",
+      "educationalLevel": "Gymnasialt niveau (stx, hf)",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "name": "Simon Messell"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "smbi.dk",
+        "url": "https://smbi.dk/"
+      },
+      "image": "https://smbi.dk/img/og-geografi.png",
+      "isPartOf": {
+        "@id": "https://smbi.dk/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Termiske tryksystemer og vind"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://smbi.dk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Naturgeografi",
+          "item": "https://smbi.dk/geografi.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Termiske tryksystemer",
+          "item": "https://smbi.dk/geografi/TermiskTryk3/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top" id="site-top">
+  <div class="rainbow"></div>
+  <div class="top-bar">
+    <div class="top-in">
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <nav class="top-nav">
+        <a href="/geografi.html">Naturgeografi</a>
+        <a href="/">Forside</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap sim">
+  <div class="head">
+    <div class="head-in">
+      <span class="eyebrow mono"><span class="blink"></span>Naturgeografi · tryk &amp; vind</span>
+      <h1>Termiske <span class="hi" style="--hc:#C7E6F6">tryksystemer</span></h1>
+      <p class="lead">Solen varmer land og hav forskelligt. Følg kæden fra varm luftsøjle over trykflader og høj- og lavtryk til vind ved jorden — samme mekanisme bag havbrisen, det sibiriske højtryk og monsunen.</p>
+    </div>
+  </div>
+
+    <section class="rig">
+      <div class="rig-bar"></div>
+
+      <div class="rig-head">
+        <span class="version" title="Simuleringens version">v2.0</span>
+        <span class="rig-live"><span class="dot"></span><span class="mono" id="live-txt">Lillebælt · land/hav-brise · kl. 13:00</span></span>
+        <button type="button" class="btn-mini" id="btn-projektor" aria-pressed="false"
+                title="Skjul sidens krom og forstør teksten">Projektor</button>
+        <button type="button" class="btn-mini" id="btn-fuld" aria-pressed="false" hidden
+                title="Skjul browserens faner og adresselinje, så figuren får mere plads">⤢ Fuld skærm</button>
+      </div>
+
+      <div class="rig-body">
+        <div class="fig-col">
+          <div class="stage" id="stage">
+            <canvas id="stage-canvas" role="img"
+                    aria-label="Vertikalt snit gennem atmosfæren fra jorden til 3 km over to felter side om side, fx land og hav. Figuren viser trykflader, høj- og lavtryk og cirkulationspile. Temperatur og tryk ved jorden står i jordstriben, trykket i 1,5 km over hvert felt, og vindhastigheden ved pilen langs jorden."></canvas>
+          </div>
+
+          <div class="tid">
+            <button type="button" class="btn btn-sm" id="btn-play" aria-pressed="true">⏸ Pause</button>
+            <label class="sr" for="sl-time">Tid på døgnet</label>
+            <input type="range" id="sl-time" min="0" max="24" step="0.25" value="13">
+            <span class="knob-val" id="clock">kl. 13:00</span>
+            <button type="button" class="btn btn-sm" id="btn-day">☀ Dag</button>
+            <button type="button" class="btn btn-sm" id="btn-night">☾ Nat</button>
+            <button type="button" class="btn btn-sm" id="btn-speed" title="Simulationshastighed">1×</button>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="side-in">
+            <div class="tabs" role="tablist" aria-label="Sidespalte">
+              <button type="button" class="tab" role="tab" id="tab-forklaring" data-fane="forklaring" aria-controls="fane-forklaring" aria-selected="true">Forklaring</button>
+              <button type="button" class="tab" role="tab" id="tab-case" data-fane="case" aria-controls="fane-case" aria-selected="false" tabindex="-1">Case</button>
+              <button type="button" class="tab" role="tab" id="tab-indst" data-fane="indst" aria-controls="fane-indst" aria-selected="false" tabindex="-1">Indstillinger</button>
+            </div>
+
+            <div class="fane" role="tabpanel" id="fane-forklaring" aria-labelledby="tab-forklaring">
+              <div class="trin-nav">
+                <button type="button" class="btn btn-sm" id="btn-prev" aria-label="Forrige trin">◀</button>
+                <div class="trin-prikker" role="group" aria-label="Vælg trin">
+                  <button type="button" class="trin-prik" data-step="1" aria-label="Trin 1: Forskellig opvarmning">1</button>
+                  <button type="button" class="trin-prik" data-step="2" aria-label="Trin 2: Luften udvider sig">2</button>
+                  <button type="button" class="trin-prik" data-step="3" aria-label="Trin 3: Trykket i højden">3</button>
+                  <button type="button" class="trin-prik" data-step="4" aria-label="Trin 4: Trykket ved jorden">4</button>
+                  <button type="button" class="trin-prik" data-step="5" aria-label="Trin 5: Vind ved jorden">5</button>
+                  <button type="button" class="trin-prik" data-step="6" aria-label="Trin 6: Cirkulationscellen">6</button>
+                </div>
+                <button type="button" class="btn btn-sm" id="btn-next" aria-label="Næste trin">▶</button>
+                <span class="trin-ind" id="trin-ind">Trin 1 af 6</span>
+              </div>
+
+              <div class="trin-tekster" aria-live="polite">
+                <div class="trin-tekst" data-step="1"><h3>Forskellig opvarmning</h3><p>Solen opvarmer overfladerne forskelligt: land bliver hurtigt varmt, mens havet kun ændrer sig lidt, fordi vand har stor varmekapacitet.</p></div>
+                <div class="trin-tekst" data-step="2"><h3>Luften udvider sig</h3><p>Den varme luft udvider sig, så luftsøjlen over det varme felt bliver tykkere, og trykfladerne løftes i højden. Nede ved jorden er trykket endnu uændret.</p></div>
+                <div class="trin-tekst" data-step="3"><h3>Trykket i højden</h3><p>I højden ligger trykfladerne nu højest over det varme felt. Deroppe er trykket derfor højest over det varme (H) og lavest over det kolde (L), og luften strømmer fra varmt mod koldt.</p></div>
+                <div class="trin-tekst" data-step="4"><h3>Trykket ved jorden</h3><p>Den luft, der strømmer væk i højden, mangler nu i søjlen over det varme felt. Søjlen vejer mindre, og trykket ved jorden falder: et termisk lavtryk (L). Over det kolde felt lægges der ekstra luft oveni, så trykket ved jorden stiger: et termisk højtryk (H).</p></div>
+                <div class="trin-tekst" data-step="5"><h3>Vind ved jorden</h3><p>Ved jorden blæser vinden fra højtrykket over det kolde felt mod lavtrykket over det varme felt. Jo større temperaturforskel, desto stærkere vind.</p></div>
+                <div class="trin-tekst" data-step="6"><h3>Cirkulationscellen</h3><p>Luften stiger op over det varme felt og synker ned over det kolde. Dermed er kredsløbet sluttet: en lukket cirkulationscelle.</p></div>
+              </div>
+
+              <label class="check byg"><input type="checkbox" id="chk-byg"> Byg figuren op trin for trin</label>
+            </div>
+
+            <div class="fane" role="tabpanel" id="fane-case" aria-labelledby="tab-case" hidden>
+              <div class="case-liste" id="case-btns" role="group" aria-label="Case">
+                <button type="button" class="btn btn-sm" data-case="lillebaelt" aria-pressed="true">Land/hav-brise · Lillebælt</button>
+                <button type="button" class="btn btn-sm" data-case="sibirien" aria-pressed="false">Sibirisk vinterhøjtryk</button>
+                <button type="button" class="btn btn-sm" data-case="monsun" aria-pressed="false">Sommermonsun · Indien</button>
+                <button type="button" class="btn btn-sm" data-case="monsunvinter" aria-pressed="false">Vintermonsun · Indien</button>
+              </div>
+              <p class="case-desc" id="case-desc"></p>
+              <div><button type="button" class="btn btn-sm" id="btn-reset">↺ Nulstil case</button></div>
+              <p class="note">Konceptuel model: tallene viser mekanismen, ikke målte værdier, og jordens rotation (Coriolis) er udeladt.</p>
+            </div>
+
+            <div class="fane" role="tabpanel" id="fane-indst" aria-labelledby="tab-indst" hidden>
+              <div class="blok">
+                <span class="rowlab">Overflader</span>
+                <div class="felt-valg">
+                  <span class="field-lab" id="lab-surf-l">Venstre</span>
+                  <div class="seg" role="group" aria-labelledby="lab-surf-l">
+                    <button type="button" class="btn btn-sm" data-side="l" data-surf="land">Land</button>
+                    <button type="button" class="btn btn-sm" data-side="l" data-surf="hav">Hav</button>
+                    <button type="button" class="btn btn-sm" data-side="l" data-surf="sne">Sne/is</button>
+                  </div>
+                  <span class="field-lab" id="lab-surf-r">Højre</span>
+                  <div class="seg" role="group" aria-labelledby="lab-surf-r">
+                    <button type="button" class="btn btn-sm" data-side="r" data-surf="land">Land</button>
+                    <button type="button" class="btn btn-sm" data-side="r" data-surf="hav">Hav</button>
+                    <button type="button" class="btn btn-sm" data-side="r" data-surf="sne">Sne/is</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="blok">
+                <span class="knob-top"><label class="rowlab" for="sl-dt">ΔT sættes direkte</label><span class="knob-val" id="lbl-dt">+6,0 °C</span></span>
+                <input type="range" id="sl-dt" min="-15" max="15" step="0.5" value="6" disabled>
+                <label class="check"><input type="checkbox" id="chk-expert"> Lås temperaturforskellen, og styr den med skyderen</label>
+              </div>
+
+              <div class="blok">
+                <span class="rowlab">Lag i figuren</span>
+                <div class="checks">
+                  <label class="check"><input type="checkbox" id="lay-isobar" checked> Trykflader</label>
+                  <label class="check"><input type="checkbox" id="lay-ref" checked> Reference (stiplet)</label>
+                  <label class="check"><input type="checkbox" id="lay-hl" checked> H/L-mærker</label>
+                  <label class="check"><input type="checkbox" id="lay-arrows" checked> Vindpile</label>
+                  <label class="check"><input type="checkbox" id="lay-parcels" checked> Luftpakker</label>
+                  <label class="check"><input type="checkbox" id="lay-tracer"> Følg én luftpakke</label>
+                </div>
+                <p class="note">Luftpakkerne er farvet efter temperatur: koral er varm, blå er kold.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aflæsningerne står i lærredet og ændrer sig for hver optegning.
+         I stedet opsummeres de her, når modellen har stået stille et øjeblik. -->
+    <p class="sr" id="sr-status" aria-live="polite"></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <div class="mono">Termiske tryksystemer</div>
+    </div>
+    <nav class="foot-links">
+      <a href="/geografi.html">Naturgeografi</a>
+      <a href="/">Alle simuleringer</a>
+      <a href="/contact.html">Kontakt</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* skjul side-krom, når siden vises i en iframe */
+(function(){try{if(window.top!==window.self){
+  document.getElementById('site-top').style.display='none';
+  document.querySelector('.foot').style.display='none';
+  document.querySelector('.head').style.display='none';
+}}catch(x){}})();
+</script>
+
+<script type="module" src="side.js"></script>
+
+<!-- ── Højdebudget ──────────────────────────────────────
+     Skærmene er brede og lave: en laptop med faner og adresselinje har
+     580–700 px i højden. Figuren får derfor den højde, der er tilbage,
+     når panelets øvrige dele er trukket fra, så hele apparatet kan ses
+     på én gang.
+
+     Bred skærm (sidespalte): pladsen regnes fra panelets top, som det
+     står, når siden åbner, til skærmens bund — så eleven ser det hele
+     uden at rulle. Fanerne står ved siden af figuren og tæller ikke med;
+     de ruller selv, hvis de er længere. Budgettet giver aldrig op.
+
+     Smal skærm (alt under hinanden): her er rulning det normale.
+     Figuren gøres kun mindre, hvis panelet så kan passe, når man har
+     rullet ned til det — ellers beholder den sin fulde størrelse.   -->
+<script>
+(function(){
+  const rig = document.querySelector('.rig');
+  const fig = document.querySelector('#stage-canvas');
+  if(!rig || !fig) return;
+  const bjaelke = document.querySelector('.top');
+  const bred = matchMedia('(min-width:960px)');
+  const MIN = 230, MAKS = 560, LUFT = 14;
+  const MIN_SMAL = 300;          /* på telefonen bliver snittet ulæseligt lavere end det */
+  let sidst = 0, panel = 0, ventende = false;
+
+  function saet(h){
+    if(h === sidst) return;
+    sidst = h;
+    rig.style.setProperty('--fig', h + 'px');
+    /* Lærredet sætter selv sin størrelse og skal måle om. */
+    if(window.tilpasFigur) window.tilpasFigur();
+  }
+  const hoejde = function(el){ return el ? el.getBoundingClientRect().height : 0; };
+
+  function maal(){
+    const klaeber = bjaelke && getComputedStyle(bjaelke).position === 'sticky'
+                  ? hoejde(bjaelke) : 0;
+    if(bred.matches){
+      /* Start fra den mindste figur, så resten af panelet kan måles. */
+      saet(MIN);
+      const krom = hoejde(rig) - hoejde(fig);
+      const top = rig.getBoundingClientRect().top + scrollY;   /* når siden åbner */
+      const rum = innerHeight - Math.max(top, klaeber) - LUFT;
+      saet(Math.max(MIN, Math.min(MAKS, Math.round(rum - krom))));
+    } else {
+      saet(MAKS);
+      const rum = innerHeight - klaeber - LUFT;
+      const h = Math.round(rum - (hoejde(rig) - hoejde(fig)));
+      if(h < MAKS){
+        saet(Math.max(MIN_SMAL, h));
+        if(hoejde(rig) > rum + 24) saet(MAKS);
+      }
+    }
+    panel = hoejde(rig);
+  }
+
+  function planlaeg(){
+    if(ventende) return;
+    ventende = true;
+    requestAnimationFrame(function(){ ventende = false; maal(); });
+  }
+
+  /* Modulet bag lærredet indlæses efter dette script; først når det har
+     sat window.tilpasFigur, kan figuren måles rigtigt. */
+  addEventListener('load', planlaeg);
+  addEventListener('resize', planlaeg);
+  if(document.fonts) document.fonts.ready.then(planlaeg);
+  new ResizeObserver(function(){
+    if(Math.abs(hoejde(rig) - panel) > 1) planlaeg();
+  }).observe(rig);
+})();
+</script>
+<script src="/feedback.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f49c99760bf64175af7710d1eb47b1ea"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

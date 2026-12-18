@@ -222,7 +222,7 @@ export default {
     return [
       ['Divergent · pladerne glider fra hinanden'],
       ['Fx Midtatlanterhavsryggen og Island'],
-      ['Vulkaner: basaltisk magma', '../vulkanudbrud.html#type=skjold', 'Se skjoldvulkanen']
+      ['Vulkaner: basaltisk magma', '../vulkanudbrud/#type=skjold', 'Se skjoldvulkanen']
     ];
   },
 

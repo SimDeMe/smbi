@@ -1,6 +1,6 @@
 # Byg kulstofkredsløbet – puljer og processer
 
-`geografi/byg-kulstof.html` er **alfa**. Lærebogsfiguren er udvidet opad med et åbent himmelfelt. Opgaven bruger samme fælles motor og komponenter som vandets
+`geografi/byg-kulstof/` er **alfa**. Lærebogsfiguren er udvidet opad med et åbent himmelfelt. Opgaven bruger samme fælles motor og komponenter som vandets
 kredsløb: ordbakke, gule svarfelter, træk/klik/tastatur, Indsend svar,
 hints, grønne låste navne og Næste lag.
 

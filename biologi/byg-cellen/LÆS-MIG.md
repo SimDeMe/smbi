@@ -1,6 +1,6 @@
 # Byg cellen
 
-`biologi/byg-cellen.html`: eleven sætter fagord på dyrecellen, plantecellen og
+`biologi/byg-cellen/`: eleven sætter fagord på dyrecellen, plantecellen og
 bakterien og inde i mitokondrien og kloroplasten. Figuren bygges lag for lag. Lagets dele står grå, de senere lag er
 skjult, og en del får farve, når ordet sidder rigtigt. På 3D-dyrecellen,
 3D-plantecellen og 3D-bakterien har delene deres farver fra starten. På Celletyperne
@@ -123,7 +123,7 @@ Her ligger kun figurerne og ordlisten.
 | `/byg-motor/rejse.js` | rejse-lag: træk noget (fx et blodlegeme) gennem den færdige figur ad den rigtige vej |
 | `/byg-motor/side.js` | fanerne, Svær udgave, fokus, links, tastatur og konfetti |
 | `/byg-motor/tegn.js` | tegnehjælp: bløde kurver, mitokondrier, kloroplaster, ribosomer, bølger, cyklus-pile |
-| `/byg-motor/selvtest.mjs` | `node byg-motor/selvtest.mjs biologi/byg-cellen.html` |
+| `/byg-motor/selvtest.mjs` | `node byg-motor/selvtest.mjs biologi/byg-cellen/` |
 
 ## En figur
 
@@ -186,12 +186,12 @@ selve pointen, og hvor en typisk forveksling kan stå som ord i overskud.
 
 | Figur | Lag | Ord i overskud / naboer |
 |:--|:--|:--|
-| Pladegrænserne | divergent, konvergent, transform → midtoceanisk ryg, dybhavsgrav, subduktion, vulkanbue | nabo: `geografi/pladegraenser.html` |
+| Pladegrænserne | divergent, konvergent, transform → midtoceanisk ryg, dybhavsgrav, subduktion, vulkanbue | nabo: `geografi/pladegraenser/` |
 | Istidslandskabet i Danmark | is og smeltevand → randmoræne, moræneflade, hedeslette, tunneldal, dødishul, bakkeø | |
 | Bjergartskredsløbet | de tre bjergartsgrupper → processerne på pilene (forvitring, erosion, aflejring, diagenese, metamorfose, smeltning) | nabo: `geografi/stensamling` |
 | Lavtrykket og fronterne | varmfront, koldfront, varm sektor, okklusion → skytyper og nedbør langs snittet | nabo: `geografi/luftmasser` |
 | Den globale cirkulation | Hadley-, Ferrel- og polarcelle → ITCZ, subtropisk højtryk, passat, vestenvind, polarfront | |
-| Orografisk nedbør | luv, læ, regnskygge, kondensationsniveau, føhn | nabo: `geografi/Stigningsregn.html` |
+| Orografisk nedbør | luv, læ, regnskygge, kondensationsniveau, føhn | nabo: `geografi/Stigningsregn/` |
 | Grundvandet | umættet zone, grundvandsspejl, magasin, lerlag, boring, kilde → nitratens vej | |
 | Jordbundsprofilen | horisonterne → podsol over for brunjord | |
 
@@ -201,7 +201,7 @@ selve pointen, og hvor en typisk forveksling kan stå som ord i overskud.
 
 Lavet: mitokondrien og kloroplasten er faner i Byg cellen. Motoren er flyttet til `/byg-motor/`, og ord på pile er prøvet af i
 vandets kredsløb (pladsen sidder på pilen, og `omr` er pilen som streg).
-Jordens indre er lavet som egen side i geografi, `geografi/byg-jordens-indre.html`.
+Jordens indre er lavet som egen side i geografi, `geografi/byg-jordens-indre/`.
 
 DNA og nukleotidet er lavet i [Byg DNA og proteinsyntesen](../byg-dna.html)
 sammen med transkription, RNA-bearbejdning, translation og mutation.

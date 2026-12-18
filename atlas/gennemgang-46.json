@@ -70,7 +70,7 @@
   },
   "funktionsgennemgang": [
     {
-      "sti": "geografi/Aarstider.html",
+      "sti": "geografi/Aarstider/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -85,7 +85,7 @@
       }
     },
     {
-      "sti": "geografi/Dugpunkt.html",
+      "sti": "geografi/Dugpunkt/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -101,7 +101,7 @@
       }
     },
     {
-      "sti": "geografi/Stigningsregn.html",
+      "sti": "geografi/Stigningsregn/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -139,7 +139,7 @@
       ]
     },
     {
-      "sti": "geografi/TermiskTryk3.html",
+      "sti": "geografi/TermiskTryk3/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -157,7 +157,7 @@
       ]
     },
     {
-      "sti": "geografi/Tidevand.html",
+      "sti": "geografi/Tidevand/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -173,7 +173,7 @@
       }
     },
     {
-      "sti": "geografi/boelger.html",
+      "sti": "geografi/boelger/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -188,7 +188,7 @@
       }
     },
     {
-      "sti": "geografi/drivhuseffekten.html",
+      "sti": "geografi/drivhuseffekten/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -203,7 +203,7 @@
       }
     },
     {
-      "sti": "geografi/drivhuseffektenSimpel.html",
+      "sti": "geografi/drivhuseffektenSimpel/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -218,7 +218,7 @@
       }
     },
     {
-      "sti": "geografi/groenlandspumpen.html",
+      "sti": "geografi/groenlandspumpen/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -234,7 +234,7 @@
       }
     },
     {
-      "sti": "geografi/kompas.html",
+      "sti": "geografi/kompas/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -248,7 +248,7 @@
       "udvalgt_aflaesning": "RIGTIGTRigtigt — gradskiven viser 60°. Men du går ikke i den retning endnu: kursepilen peger stadig mod nord. Det retter du i næste opgave."
     },
     {
-      "sti": "geografi/magnetiskNord.html",
+      "sti": "geografi/magnetiskNord/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -264,7 +264,7 @@
       }
     },
     {
-      "sti": "geografi/pladegraenser.html",
+      "sti": "geografi/pladegraenser/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -289,7 +289,7 @@
       }
     },
     {
-      "sti": "geografi/poroesitetPermeabilitet.html",
+      "sti": "geografi/poroesitetPermeabilitet/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -304,7 +304,7 @@
       }
     },
     {
-      "sti": "geografi/raastoffer.html",
+      "sti": "geografi/raastoffer/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -321,7 +321,7 @@
       }
     },
     {
-      "sti": "geografi/stensamling.html",
+      "sti": "geografi/stensamling/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],
@@ -339,7 +339,7 @@
       }
     },
     {
-      "sti": "geografi/vulkanudbrud.html",
+      "sti": "geografi/vulkanudbrud/",
       "http": 200,
       "javascriptfejl": [],
       "konsolfejl_ved_indlaesning": [],

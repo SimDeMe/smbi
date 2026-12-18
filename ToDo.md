@@ -19,7 +19,7 @@ spørgsmål til afleveringen tog en stor del af næste modul).
 
 ## Biologi: Fordøjelsessystemet — simulering (ny)
 
-`biologi/fordoejelse.html` (alfa, 20/11 2026): Blender-model bygget af
+`biologi/fordoejelse/` (alfa, 20/11 2026): Blender-model bygget af
 `biologi/fordoejelse/blender/fordoejelse.py`, se `biologi/fordoejelse/LÆS-MIG.md`.
 
 - [x] **Opbygning og funktion.** 3D-model af hele fordøjelseskanalen (mund,
@@ -57,9 +57,9 @@ det nye i et trin tegnes frem i den rækkefølge, det sker, når man går ét tr
 frem. Figurens færdige billeder og modellen skal være uændrede, og med
 reduceret bevægelse vises trinnene færdige.
 
-- `geografi/pladegraenser.html` — glid mellem grænsetyperne, så det ses, at det
+- `geografi/pladegraenser/` — glid mellem grænsetyperne, så det ses, at det
   er samme plader med en anden bevægelsesretning.
-- `geografi/TermiskTryk3.html` (v2.0) — har allerede bløde overgange, når
+- `geografi/TermiskTryk3/` (v2.0) — har allerede bløde overgange, når
   figuren bygges op trin for trin i Forklaring-fanen; se om rækkefølgen inden
   for hvert trin kan vise årsagskæden
   (opvarmning → luften udvider sig → trykket falder → vinden blæser).
@@ -129,8 +129,8 @@ figur og de primære kontroller** kunne bruges samtidig uden at scrolle. Hele
 panelet behøver ikke kunne ses; grafer, forklaring og sekundære
 indstillinger må ligge i faner, fold-ud-paneler eller længere nede, og
 panelet låses ikke til det længste trins højde. Vælg layout efter modellen
-— `geografi/Stigningsregn.html`, `geografi/TermiskTryk3.html` (v2.0, faner i
-sidespalten) og `geografi/raastoffer.html` er eksempler, ikke skabeloner.
+— `geografi/Stigningsregn/`, `geografi/TermiskTryk3/` (v2.0, faner i
+sidespalten) og `geografi/raastoffer/` er eksempler, ikke skabeloner.
 Modellen bevares; kør `node værktøj/pladstjek.mjs <side>` før og efter og kig
 på skærmbillederne (også `…_rullet.png`). Udpeger værktøjet forkert figur
 eller kontrol, så sæt `data-pladstjek="figur"`/`"kontrol"` på siden.
@@ -144,46 +144,46 @@ værre ved start, men en fokustilstand alene løser det ikke.
 
 Mest:
 
-- [ ] `biologi/enzymkinetik.html` — 706 px
-- [ ] `biologi/enzymhastighed.html` — 381 px
-- [ ] `geografi/Aarstider.html` — 370 px
-- [ ] `geografi/magnetiskNord.html` — 347 px
-- [ ] `biologi/oelbrygning.html` — 330 px (11 kontroller under figuren)
-- [ ] `geografi/vulkanudbrud.html` — 320 px (trinknapperne under figuren)
-- [ ] `geografi/Tidevand.html` — 298 px (three.js → `window.tilpasFigur`)
-- [ ] `biologi/fotosyntese.html` — 290 px
+- [ ] `biologi/enzymkinetik/` — 706 px
+- [ ] `biologi/enzymhastighed/` — 381 px
+- [ ] `geografi/Aarstider/` — 370 px
+- [ ] `geografi/magnetiskNord/` — 347 px
+- [ ] `biologi/oelbrygning/` — 330 px (11 kontroller under figuren)
+- [ ] `geografi/vulkanudbrud/` — 320 px (trinknapperne under figuren)
+- [ ] `geografi/Tidevand/` — 298 px (three.js → `window.tilpasFigur`)
+- [ ] `biologi/fotosyntese/` — 290 px
 - [ ] `biologi/KvindensCyklus/FinalSim.html` — 285 px
-- [ ] `geografi/pladegraenser.html` — 274 px
-- [ ] `geografi/poroesitetPermeabilitet.html` — 270 px
-- [ ] `biologi/DNA_Simulering.html` — 268 px (figuren alene er 660 px høj)
-- [ ] `biologi/osmose.html` — 238 px
+- [ ] `geografi/pladegraenser/` — 274 px
+- [ ] `geografi/poroesitetPermeabilitet/` — 270 px
+- [ ] `biologi/DNA_Simulering/` — 268 px (figuren alene er 660 px høj)
+- [ ] `biologi/osmose/` — 238 px
 
 Mindre:
 
 - [ ] `biologi/bio-blocks/index.html` — 230 px (byggestenene står *over*
   byggebordet, som alene er 620 px højt)
-- [ ] `biologi/transkription.html` — 190 px
-- [ ] `geografi/drivhuseffekten.html` — 174 px
-- [ ] `biologi/membran.html` — 138 px (three.js; figuren er selv betjeningen,
+- [ ] `biologi/transkription/` — 190 px
+- [ ] `geografi/drivhuseffekten/` — 174 px
+- [ ] `biologi/membran/` — 138 px (three.js; figuren er selv betjeningen,
   men skyderne for koncentration ligger under)
-- [ ] `geografi/Dugpunkt.html` — 108 px
-- [ ] `geografi/drivhuseffektenSimpel.html` — 91 px (trinvis; trinknapperne
+- [ ] `geografi/Dugpunkt/` — 108 px
+- [ ] `geografi/drivhuseffektenSimpel/` — 91 px (trinvis; trinknapperne
   under figuren, og svg'en har tom luft over og under tegningen)
-- [ ] `geografi/boelger.html` — 42 px
+- [ ] `geografi/boelger/` — 42 px
 
 Kan ses samtidig efter rulning ved 1366×625, men ikke ved 1280×577:
 
-- [ ] `geografi/kompas.html` — 121 px ved 1280×577 (figuren bliver større,
+- [ ] `geografi/kompas/` — 121 px ved 1280×577 (figuren bliver større,
   når layoutet skifter under 1366 px)
-- [ ] `biologi/gaerbobler.html` — 71 px ved 1280×577
-- [ ] `biologi/membran2d.html` — 62 px ved 1280×577
+- [ ] `biologi/gaerbobler/` — 71 px ved 1280×577
+- [ ] `biologi/membran2d/` — 62 px ved 1280×577
 
-I orden: `geografi/Stigningsregn.html`, `geografi/TermiskTryk3.html`,
-`geografi/raastoffer.html` og `biologi/gaerbobler2/index.html` (straks på
-alle tre laptopstørrelser); `geografi/groenlandspumpen.html` (efter rul).
+I orden: `geografi/Stigningsregn/`, `geografi/TermiskTryk3/`,
+`geografi/raastoffer/` og `biologi/gaerbobler2/index.html` (straks på
+alle tre laptopstørrelser); `geografi/groenlandspumpen/` (efter rul).
 Ingen side ruller vandret på telefon (390×750).
 
-Ikke simuleringer: `geografi/stensamling.html` og
+Ikke simuleringer: `geografi/stensamling/` og
 `geografi/stensamling/beskaer.html` — en samling og et værktøj; pladstjek
 finder ingen figur og melder dem ikke som problem.
 

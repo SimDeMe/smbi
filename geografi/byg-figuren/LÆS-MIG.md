@@ -1,8 +1,8 @@
 # Byg figuren (naturgeografi)
 
-`geografi/byg-figuren.html` (overskrift «Byg vandets kredsløb»): eleven sætter
+`geografi/byg-figuren/` (overskrift «Byg vandets kredsløb»): eleven sætter
 fagord på en figur, der bygges lag for lag. Siden har kun vandets kredsløb.
-Jordens indre har sin egen side, `geografi/byg-jordens-indre.html` (se
+Jordens indre har sin egen side, `geografi/byg-jordens-indre/` (se
 `geografi/byg-jordens-indre/LÆS-MIG.md`); gamle links til `byg-figuren.html#jord`
 sendes videre dertil. Motoren er den samme som i «Byg
 cellen» og ligger i `/byg-motor/`; hvordan den virker, og hvordan en figur er
@@ -22,9 +22,9 @@ idélisten i `biologi/byg-cellen/LÆS-MIG.md`.
 2. **Ordene** er dem fra arbejdsarket «Vandets kredsløb» i ng C (Vand og jord,
    modul 3) og Naturgeografi C s. 119–124. Forlæg for snittet: figur 14.1 i
    Vores Verden.
-3. **Naboerne.** `geografi/Dugpunkt.html` ejer kondensationen og skydannelsen,
-   `geografi/Stigningsregn.html` den orografiske nedbør, og porøsitet og
-   permeabilitet har `geografi/poroesitetPermeabilitet.html`. Her står kun en sætning om hver.
+3. **Naboerne.** `geografi/Dugpunkt/` ejer kondensationen og skydannelsen,
+   `geografi/Stigningsregn/` den orografiske nedbør, og porøsitet og
+   permeabilitet har `geografi/poroesitetPermeabilitet/`. Her står kun en sætning om hver.
 
 | Lag | Fagord |
 |:--|:--|

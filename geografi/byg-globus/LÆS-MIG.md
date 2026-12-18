@@ -1,6 +1,6 @@
 # Byg en globus
 
-`geografi/byg-globus.html` øver geografisk orientering ved at sætte fagord
+`geografi/byg-globus/` øver geografisk orientering ved at sætte fagord
 på en drejelig globus. Eleven skal forbinde et navn med en geografisk
 placering og kunne bruge gradnettet til at finde nye punkter.
 

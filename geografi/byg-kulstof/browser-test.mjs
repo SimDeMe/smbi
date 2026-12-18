@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {LAG,FORBINDELSER,STEDER} from './model.js';
 import {KULSTOFFIGUR} from './puljer.js';
 const ud=new URL('../../værktøj/ud/',import.meta.url);mkdirSync(ud,{recursive:true});
-const url=`http://localhost:${process.env.PORT||8777}/geografi/byg-kulstof.html`;
+const url=`http://localhost:${process.env.PORT||8777}/geografi/byg-kulstof/`;
 const indeks=id=>KULSTOFFIGUR.pladser.findIndex(p=>p.ord===id);
 const felt=(p,id)=>p.locator(`#figur .plads[data-i="${indeks(id)}"]`);
 async function saet(p,id,maal=id){await p.locator(`#bakke [data-ord="${id}"]`).click();await felt(p,maal).focus();await p.keyboard.press('Enter');}

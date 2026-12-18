@@ -33,7 +33,7 @@ export const EGENSKABER = {
     morNavn: 'Mor', farNavn: 'Far',
     aeg: 'ægceller', saed: 'sædceller', afkom: 'Barnet', ny: 'Nyt barn ›', antal: ['barn', 'børn'],
     faenotyper: { dom: 'danner pigment', rec: 'albinisme' },
-    om: '<i class="al">A</i> giver <a href="enzymer.html#niveau=c">enzymet</a> tyrosinase, der skal til for at danne melanin. Én virksom allel er nok. Der findes også andre former for albinisme.'
+    om: '<i class="al">A</i> giver <a href="../enzymer/#niveau=c">enzymet</a> tyrosinase, der skal til for at danne melanin. Én virksom allel er nok. Der findes også andre former for albinisme.'
   },
   farvesyn: {
     navn: 'Farvesyn', x: true,

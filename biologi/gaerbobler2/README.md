@@ -3,7 +3,7 @@
 En udgave af gærbobleforsøget bygget som kemiformler.dk's superanimationer:
 et laboratoriebord, hvor eleven selv udfører forsøget, kan lave fejl og til
 sidst ser forsøget som en tegneserie. Den står ved siden af
-`biologi/gaerbobler.html` og ændrer ikke den.
+`biologi/gaerbobler/` og ændrer ikke den.
 
 Åbn **`index.html`**. Mappen har ingen afhængigheder og ingen moduler, så den
 virker også direkte fra harddisken (`file://`). Læreren SM-Simon ligger i

@@ -1,6 +1,6 @@
 // Pladstjek: kan eleverne se figuren og bruge kontrollerne på deres skærm?
 //
-//   node værktøj/pladstjek.mjs geografi/Stigningsregn.html [flere sider …]
+//   node værktøj/pladstjek.mjs geografi/Stigningsregn/ [flere sider …]
 //   node værktøj/pladstjek.mjs --alle          alle sider under geografi/ og biologi/
 //
 // Åbner hver side i de vinduesstørrelser, elever faktisk har — skærmen
@@ -66,7 +66,7 @@ if (sider.includes('--alle')) {
   }
   sider.sort();
 }
-if (!sider.length) { console.log('Angiv en eller flere sider, fx geografi/Stigningsregn.html, eller --alle'); process.exit(1); }
+if (!sider.length) { console.log('Angiv en eller flere sider, fx geografi/Stigningsregn/, eller --alle'); process.exit(1); }
 
 const optaget = () => new Promise(r => {
   const s = net.connect(PORT, '127.0.0.1', () => { s.end(); r(true); });

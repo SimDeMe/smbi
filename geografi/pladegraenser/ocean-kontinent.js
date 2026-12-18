@@ -15,6 +15,6 @@ export default lavSubduktion({
   fakta: [
     ['Konvergent · pladerne bevæger sig mod hinanden'],
     ['Fx Andesbjergene og Cascades'],
-    ['Vulkaner: andesitisk magma', '../vulkanudbrud.html#type=strato&trin=1', 'Se stratovulkanen']
+    ['Vulkaner: andesitisk magma', '../vulkanudbrud/#type=strato&trin=1', 'Se stratovulkanen']
   ]
 });

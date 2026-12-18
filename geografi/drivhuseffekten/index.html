@@ -1,0 +1,2537 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drivhuseffekten trin for trin — udvidet — smbi.dk</title>
+<meta name="description" content="Udvidet interaktiv figur til naturgeografi C: drivhuseffektens otte trin med energibudget i W/m², skydere for CO₂ og albedo, termometer, balanceindikator og opgaver med facit.">
+<!-- Deling, ikoner og kanonisk adresse -->
+<link rel="canonical" href="https://smbi.dk/geografi/drivhuseffekten/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="smbi.dk">
+<meta property="og:locale" content="da_DK">
+<meta property="og:url" content="https://smbi.dk/geografi/drivhuseffekten/">
+<meta property="og:title" content="Drivhuseffekten trin for trin — udvidet">
+<meta property="og:description" content="Udvidet interaktiv figur til naturgeografi C: drivhuseffektens otte trin med energibudget i W/m², skydere for CO₂ og albedo, termometer, balanceindikator og opgaver med facit.">
+<meta property="og:image" content="https://smbi.dk/img/og-geografi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="smbi.dk — naturgeografi: simuleringer, forsøg og opgaver">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF9EE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300..600&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────────────────
+   Drivhuseffekten (udvidet) — design efter smbi.dk's forside
+   Sidens krom (topbjælke, sidehoved, signaturpanel, bund) er det samme
+   som på forsiden og de øvrige simuleringer. Figurens egne dele beholder
+   dh-præfikset, så de ikke kolliderer med sidens klasser.
+
+   Modellen bag figuren er uændret fra den gamle udgave — kun rammen er ny.
+   ───────────────────────────────────────────────────────── */
+:root{
+  --paper:#FFF9EE;
+  --paper-2:#FFF3DC;
+  --panel:#FFFFFF;
+  --ink:#17211F;
+  --slate:#566B68;
+
+  --pink:#E8336D;
+  --blue:#0E86C8;
+  --lime:#5FB030;
+  --amber:#FFB300;
+  --grape:#7A4FD6;
+  --coral:#FF6A3D;
+  --teal:#0FA593;
+
+  --geo:var(--blue);
+  --accent:var(--geo);
+
+  --display:'Archivo',system-ui,sans-serif;
+  --body:'Source Serif 4',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+
+  --wide:'wdth' 118;
+  --max:1180px;
+
+  --hard:4px 4px 0 var(--ink);
+  --hard-lg:7px 7px 0 var(--ink);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+ul,ol{padding-left:1.2em}
+:focus-visible{outline:3px solid var(--grape);outline-offset:3px;border-radius:4px}
+
+.mono{
+  font-family:var(--mono);font-size:0.68rem;font-weight:500;
+  letter-spacing:0.14em;text-transform:uppercase;
+}
+.sr{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+/* ── Topbjælke ─────────────────────────────────────────── */
+.rainbow{
+  height:7px;
+  background:linear-gradient(90deg,
+    var(--pink) 0 14.3%, var(--coral) 14.3% 28.6%, var(--amber) 28.6% 42.9%,
+    var(--lime) 42.9% 57.2%, var(--teal) 57.2% 71.5%, var(--blue) 71.5% 85.8%,
+    var(--grape) 85.8% 100%);
+}
+.top{position:sticky;top:0;z-index:60}
+.top-bar{
+  background:rgba(255,249,238,0.93);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--ink);
+}
+.top-in{
+  max-width:var(--max);margin:0 auto;padding:0 32px;
+  display:flex;align-items:center;gap:16px;height:60px;
+}
+.brand{
+  font-family:var(--display);font-variation-settings:'wdth' 125;
+  font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;
+  text-decoration:none;display:flex;align-items:center;gap:8px;
+}
+.brand-mark{
+  width:25px;height:25px;border-radius:9px;border:2px solid var(--ink);
+  background:conic-gradient(var(--pink),var(--amber),var(--lime),var(--blue),var(--grape),var(--pink));
+  flex-shrink:0;
+}
+.brand em{font-family:var(--mono);font-size:0.72rem;font-weight:500;font-style:normal;color:var(--slate)}
+.top-nav{display:flex;gap:6px;margin-left:auto}
+.top-nav a{
+  font-family:var(--display);font-size:0.84rem;font-weight:600;
+  text-decoration:none;color:var(--ink);white-space:nowrap;
+  padding:7px 14px;border-radius:20px;border:2px solid transparent;
+  transition:background .15s,border-color .15s;
+}
+.top-nav a:hover{background:#C7E6F6;border-color:var(--ink)}
+
+/* ── Sidehoved ─────────────────────────────────────────── */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.head{padding:34px 0 22px;position:relative;overflow:hidden}
+.head::before{
+  content:'';position:absolute;width:380px;height:380px;border-radius:50%;
+  background:#9BE0F5;filter:blur(70px);opacity:.5;top:-200px;right:-120px;z-index:0;
+}
+.head-in{position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ink);color:#FFF6E0;padding:6px 14px;border-radius:20px;
+}
+.eyebrow .blink{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
+h1{
+  font-family:var(--display);font-variation-settings:var(--wide);font-weight:800;
+  font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.03;letter-spacing:-0.032em;
+  margin:16px 0 14px;
+}
+.hi{position:relative;display:inline-block;z-index:0;white-space:nowrap}
+.hi::before{
+  content:'';position:absolute;z-index:-1;left:-8px;right:-8px;top:12%;bottom:8%;
+  background:var(--hc,var(--amber));border-radius:6px;transform:rotate(-1.3deg);
+}
+.lead{font-size:1.06rem;color:#3E4E4C;max-width:60ch}
+
+/* ── Signaturpanel ─────────────────────────────────────── */
+.rig{
+  position:relative;
+  background:var(--panel);
+  border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;
+  box-shadow:var(--hard-lg);
+  margin-top:26px;
+}
+.rig-bar{height:9px;background:var(--accent)}
+.rig-head{
+  display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;
+  padding:11px 15px;border-bottom:2px solid var(--ink);
+  background:#E7F4FB;
+}
+/* Versionsnummer — tælles op, hver gang simuleringen rettes */
+.version{
+  font-family:var(--mono);font-size:0.58rem;font-weight:500;
+  letter-spacing:0.08em;color:var(--slate);
+}
+.rig-live{display:flex;align-items:center;gap:7px}
+.rig-live .mono{color:var(--ink);font-weight:600}
+.dot{
+  width:9px;height:9px;border-radius:50%;background:var(--accent);
+  border:1.5px solid var(--ink);animation:pulse 2s ease-in-out infinite;
+}
+
+/* Tilstandsvælger: gennemgang / udforsk / opgaver */
+.rig-tilstande{
+  display:flex;background:#fff;border:2px solid var(--ink);border-radius:20px;
+  padding:2px;box-shadow:2px 2px 0 var(--ink);
+}
+.rig-tilstande button{
+  font-family:var(--display);font-size:0.76rem;font-weight:700;
+  border:0;background:transparent;border-radius:16px;
+  padding:4px 13px;cursor:pointer;white-space:nowrap;
+  transition:background .15s,color .15s;
+}
+.rig-tilstande button:hover:not([aria-pressed="true"]){background:#C7E6F6}
+.rig-tilstande button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.rig-tools{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+.btn-mini{
+  font-family:var(--display);font-size:0.74rem;font-weight:700;color:var(--ink);
+  text-decoration:none;white-space:nowrap;
+  background:#fff;border:2px solid var(--ink);border-radius:18px;
+  padding:5px 13px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);
+  transition:transform .12s,box-shadow .12s,background .15s;
+}
+.btn-mini:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink);background:var(--amber)}
+.btn-mini:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.btn-mini[aria-pressed="true"]{background:var(--amber)}
+
+/* ── To spalter: figur + forklaring ────────────────────── */
+.rig-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.95fr);align-items:stretch}
+
+/* Venstre spalte: figuren øverst, instrumenterne under. Instrumenterne aflæser
+   figuren, så de hører til på samme side af panelet. */
+.stage-col{display:flex;flex-direction:column;border-right:2px solid var(--ink);min-width:0}
+.stage{
+  padding:10px 10px 8px;flex:1;
+  background:radial-gradient(circle at 1px 1px,#E6EDEB 1px,transparent 0) 0 0/16px 16px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.dh-scene-indre{position:relative}
+.dh-scene{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:12px;background:#17211F}
+.dh-scene-rul{
+  display:none;padding:6px 2px 0;
+  font-family:var(--mono);font-size:0.58rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate);
+}
+
+/* ── Forklaringsspalten ────────────────────────────────── */
+.side{
+  background:var(--paper-2);
+  padding:18px 20px;
+  display:flex;flex-direction:column;gap:12px;
+  min-width:0;
+}
+.side-tael{
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  font-family:var(--mono);font-size:0.6rem;font-weight:600;letter-spacing:0.12em;
+  text-transform:uppercase;color:#fff;background:var(--accent);
+  border:2px solid var(--ink);border-radius:14px;padding:3px 11px;
+}
+.side-titel{
+  font-family:var(--display);font-variation-settings:'wdth' 112;font-weight:800;
+  font-size:1.38rem;line-height:1.12;letter-spacing:-0.02em;margin-top:9px;
+}
+.side-kort{
+  font-family:var(--display);font-size:0.96rem;font-weight:700;line-height:1.35;
+  background:#fff;border:2px solid var(--ink);border-radius:12px;
+  box-shadow:3px 3px 0 var(--ink);padding:10px 13px;
+}
+.side-tekst{font-size:0.95rem}
+.side-tekst b{font-weight:600;background:#C7E6F6;box-shadow:0 0 0 2px #C7E6F6;border-radius:2px}
+
+.paspaa{
+  font-size:0.88rem;padding:11px 13px;border-radius:12px;
+  background:#FFE9DC;border:2px solid var(--ink);
+}
+.paspaa::before{
+  content:"Pas på";display:block;
+  font-family:var(--mono);font-size:0.58rem;font-weight:600;letter-spacing:0.12em;
+  text-transform:uppercase;color:#A8442A;margin-bottom:3px;
+}
+.paspaa b{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+
+/* Sløjfediagram (trin 8 og udforsk) */
+.sloejfe{border:2px dashed var(--ink);border-radius:12px;padding:8px;background:#fff}
+.sloejfe svg{display:block;width:100%;height:auto}
+
+/* Rammen har fast højde, så de korte trin har plads til overs. Den plads
+   samles ét sted: læreværktøjerne (stop op, knapper, prikker) hænger i
+   bunden, og luften lægger sig mellem elevens tekst og dem. */
+.stopop{
+  font-size:0.88rem;border:2px dashed var(--ink);border-radius:12px;padding:9px 13px;background:#fff;
+  margin-top:auto;
+}
+.stopop summary{
+  cursor:pointer;list-style:none;
+  font-family:var(--display);font-size:0.85rem;font-weight:700;
+}
+.stopop summary::-webkit-details-marker{display:none}
+.stopop summary::before{content:"▸ ";color:var(--accent)}
+.stopop[open] summary::before{content:"▾ "}
+.stopop-krop{margin-top:7px}
+
+/* ── Knapper ───────────────────────────────────────────── */
+.btn{
+  font-family:var(--display);font-size:0.86rem;font-weight:700;
+  border:2px solid var(--ink);border-radius:24px;padding:7px 16px;
+  background:#fff;color:var(--ink);cursor:pointer;box-shadow:var(--hard);
+  transition:transform .12s,box-shadow .12s,background .15s;
+}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:2px 2px 0 var(--ink)}
+.btn-primaer{background:var(--accent);color:#fff}
+
+.nav{display:flex;gap:9px;align-items:center;padding-top:8px}
+.nav .btn-primaer{margin-left:auto}
+
+.prikker{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.prikker button{
+  width:27px;height:27px;border-radius:50%;cursor:pointer;padding:0;
+  border:2px solid var(--ink);background:#fff;
+  font-family:var(--display);font-size:0.74rem;font-weight:800;color:var(--ink);
+  transition:background .15s;
+}
+.prikker button:hover{background:#C7E6F6}
+.prikker button[aria-current="step"]{background:var(--ink);color:var(--paper)}
+
+/* ── Instrumenter ──────────────────────────────────────── */
+.gauges{
+  border-top:2px solid var(--ink);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+}
+.gauge{padding:15px 18px 13px;min-width:0}
+.gauge + .gauge{border-left:2px solid var(--ink)}
+/* Instrumenterne kommer først undervejs i gennemgangen. Pladsen står
+   reserveret fra trin 1, så figuren ikke rykker, når de dukker op — derfor
+   visibility frem for figurens egen display:none. Selve instrumentfeltet
+   bliver stående som en tom, slukket rude; kun indholdet skjules. */
+.dh-el.gauge[data-vis="skjult"]{display:block}
+.dh-el.gauge[data-vis="skjult"] > *{visibility:hidden}
+/* Fremhævning som ring frem for farvelag, så instrumentets egen tone består */
+.gauge[data-vis="fremhaevet"]{box-shadow:inset 0 0 0 3px var(--amber)}
+.gauge-navn{
+  font-family:var(--mono);font-size:0.6rem;font-weight:600;letter-spacing:0.12em;
+  text-transform:uppercase;color:#5A6C69;
+}
+
+/* Termometer */
+.g-termo{background:#FFF1EC}
+.termo-hoved{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.termo-vaerdi{
+  font-family:var(--display);font-variation-settings:'wdth' 110;
+  font-weight:800;font-size:1.5rem;letter-spacing:-0.02em;margin-left:auto;
+}
+.termo-bar{
+  position:relative;height:17px;margin-top:30px;border-radius:999px;
+  border:2px solid var(--ink);
+  background:linear-gradient(90deg,#0E86C8 0%,#9BE0F5 28%,#FFF3DC 52%,var(--amber) 76%,var(--coral) 100%);
+}
+.punkt{
+  position:absolute;top:50%;width:19px;height:19px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);
+}
+.punkt-maalt{background:#fff;border:3px dashed var(--ink)}
+.punkt-maalt b{
+  position:absolute;left:50%;top:1.4em;transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--display);font-size:0.7rem;font-weight:800;
+}
+.gab{
+  position:absolute;top:-15px;height:13px;
+  border:2.5px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0;
+}
+.gab b{
+  position:absolute;left:50%;top:-1.9em;transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--mono);font-size:0.58rem;font-weight:600;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--ink);
+  background:var(--amber);border:2px solid var(--ink);border-radius:12px;padding:2px 9px;
+}
+.skala{
+  display:flex;justify-content:space-between;margin-top:26px;
+  font-family:var(--mono);font-size:0.57rem;font-weight:600;letter-spacing:.08em;color:#5A6C69;
+}
+
+/* Balanceindikator */
+.g-balance{background:#E7F4FB;font-size:0.88rem}
+.balance-linje{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+.balance-tal{font-family:var(--mono);font-size:0.72rem;font-weight:600;letter-spacing:.04em}
+.chip{
+  display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;
+  font-family:var(--display);font-size:0.74rem;font-weight:800;
+  border:2px solid var(--ink);border-radius:20px;padding:2px 11px;
+}
+.chip[data-status="ok"]{background:#D6EFC4}
+.chip[data-status="ude"]{background:#FFD9C9}
+.balance-note{margin-top:4px;font-size:0.84rem;color:#A8442A;font-weight:600}
+.balance-note:empty{display:none}
+.balance-titel{
+  font-family:var(--mono);font-size:0.6rem;font-weight:600;letter-spacing:0.12em;
+  text-transform:uppercase;color:#5A6C69;margin-top:8px;
+}
+
+/* ── Skydere ───────────────────────────────────────────── */
+.knobs{
+  border-top:2px solid var(--ink);background:var(--paper-2);
+  padding:15px 18px 16px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 26px;
+  align-items:start;
+}
+.knob{min-width:0}
+.knob[data-laast="1"]{opacity:.45}
+.knob[data-fremhaev="1"]{
+  box-shadow:0 0 0 3px var(--amber),0 0 0 5px var(--ink);
+  border-radius:12px;padding:8px 10px;margin:-8px -10px;
+}
+.knob-hoved{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.knob-navn{font-family:var(--display);font-size:0.9rem;font-weight:700}
+.knob-vaerdi{
+  margin-left:auto;font-family:var(--display);font-variation-settings:'wdth' 110;
+  font-weight:800;font-size:1.05rem;
+}
+.knob-laas{
+  font-family:var(--mono);font-size:0.55rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate);
+}
+.knob-note{font-size:0.82rem;color:#3E4E4C}
+
+input[type=range]{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:26px;background:transparent;cursor:pointer;margin:4px 0 0;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:10px;border-radius:6px;border:2px solid var(--ink);background:var(--track,#C7E6F6);
+}
+input[type=range]::-moz-range-track{
+  height:10px;border-radius:6px;border:2px solid var(--ink);background:var(--track,#C7E6F6);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:22px;height:22px;margin-top:-8px;border-radius:50%;
+  background:var(--kc,var(--accent));border:2.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);
+}
+input[type=range]::-moz-range-thumb{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--kc,var(--accent));border:2.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);
+}
+input[type=range]:disabled{cursor:not-allowed}
+
+.maerker{position:relative;height:1.5em;margin-top:2px}
+.maerker button{
+  position:absolute;top:0;transform:translateX(-50%);
+  border:0;background:transparent;padding:3px .25em 0;cursor:pointer;
+  font-family:var(--mono);font-size:0.57rem;font-weight:600;letter-spacing:.06em;
+  color:var(--slate);white-space:nowrap;
+}
+.maerker button::before{
+  content:"";position:absolute;left:50%;top:-3px;width:2px;height:5px;background:var(--ink);
+}
+.maerker button:hover{color:var(--ink);text-decoration:underline}
+.maerke-tekst{
+  font-family:var(--mono);font-size:0.55rem;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--slate);
+}
+.knobs-bund{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap}
+
+/* ── Opgaver ───────────────────────────────────────────── */
+.dh-saet-valg{display:flex;gap:6px;flex-wrap:wrap}
+.dh-saet-valg button{
+  font-family:var(--display);font-size:0.76rem;font-weight:700;
+  border:2px solid var(--ink);border-radius:18px;background:#fff;
+  padding:4px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);
+}
+.dh-saet-valg button:hover:not([aria-pressed="true"]){background:#C7E6F6}
+.dh-saet-valg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.dh-status{
+  font-family:var(--mono);font-size:0.58rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate);
+}
+.dh-status-bar{
+  height:10px;border-radius:999px;border:2px solid var(--ink);background:#fff;
+  overflow:hidden;margin-top:4px;
+}
+.dh-status-bar i{display:block;height:100%;background:var(--lime)}
+.dh-opg-nr{
+  font-family:var(--mono);font-size:0.58rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--slate);
+}
+.dh-opg-spm{
+  font-family:var(--display);font-variation-settings:'wdth' 112;font-weight:800;
+  font-size:1.1rem;line-height:1.2;letter-spacing:-0.015em;margin-top:4px;
+}
+.dh-svar{display:flex;flex-direction:column;gap:7px}
+.dh-svar label{
+  display:flex;gap:9px;align-items:flex-start;
+  border:2px solid var(--ink);border-radius:12px;padding:.5em .7em;
+  cursor:pointer;font-size:0.93rem;background:#fff;box-shadow:2px 2px 0 var(--ink);
+}
+.dh-svar label:hover{background:#C7E6F6}
+.dh-svar label[data-mark="rigtigt"]{background:#D6EFC4}
+.dh-svar label[data-mark="forkert"]{background:#FFD9C9}
+.dh-svar input{margin-top:.3em;width:1.05em;height:1.05em;flex:none;accent-color:var(--ink)}
+textarea,input[type=number],input[type=text]{
+  font:inherit;width:100%;border:2px solid var(--ink);border-radius:12px;
+  padding:.45em .6em;background:#fff;color:inherit;
+}
+textarea{min-height:6.5em;resize:vertical}
+input[type=number]{max-width:9em}
+.dh-feedback{
+  border:2px solid var(--ink);border-radius:12px;padding:.6em .8em;font-size:0.88rem;
+}
+.dh-feedback[data-ok="1"]{background:#D6EFC4}
+.dh-feedback[data-ok="0"]{background:#FFD9C9}
+.dh-feedback[data-ok="åben"]{background:#E2D6F8}
+.dh-feedback b{display:block;font-family:var(--display);font-weight:800}
+.dh-opg-knapper{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.dh-opg-knapper .btn{font-size:0.8rem;padding:6px 13px}
+.dh-opsamling ul{margin-top:.4em}
+.dh-opsamling li{margin-bottom:.25em}
+
+/* Trækopgave */
+.dh-drop-lag{position:absolute;inset:0;pointer-events:none}
+.dh-drop{
+  position:absolute;transform:translate(-50%,-50%);
+  width:8.2em;pointer-events:auto;line-height:1.15;
+  border:2px dashed var(--ink);background:rgba(255,249,238,.95);
+  border-radius:10px;padding:.3em;cursor:pointer;text-align:center;color:var(--ink);
+  font-family:var(--display);font-size:0.68rem;font-weight:700;
+}
+.dh-drop[data-mark="rigtigt"]{border-style:solid;background:#D6EFC4}
+.dh-drop[data-mark="forkert"]{border-style:solid;background:#FFD9C9}
+.dh-braet{display:flex;gap:6px;flex-wrap:wrap}
+.dh-brik{
+  border:2px solid var(--ink);background:#fff;border-radius:18px;
+  padding:4px 12px;cursor:grab;box-shadow:2px 2px 0 var(--ink);
+  font-family:var(--display);font-size:0.76rem;font-weight:700;
+}
+.dh-brik[aria-pressed="true"]{background:var(--amber)}
+.dh-brik[data-brugt="1"]{opacity:.35;cursor:default}
+
+/* ── Signaturforklaring i foden ────────────────────────── */
+.facts{
+  border-top:2px solid var(--ink);background:var(--paper);
+  padding:12px 15px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;
+}
+.fact{
+  display:inline-flex;align-items:center;gap:9px;
+  background:#fff;border:2px solid var(--ink);border-radius:22px;padding:5px 13px;
+  font-family:var(--mono);font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+}
+.fact svg{flex:none}
+.fact-txt{
+  font-family:var(--body);font-size:0.86rem;font-weight:400;letter-spacing:0;
+  text-transform:none;color:var(--slate);
+}
+
+/* ── Dialog ────────────────────────────────────────────── */
+dialog{
+  border:2.5px solid var(--ink);border-radius:18px;padding:0;margin:auto;
+  max-width:660px;width:calc(100% - 32px);max-height:85vh;overflow:auto;
+  background:var(--paper);color:var(--ink);box-shadow:var(--hard-lg);
+}
+dialog::backdrop{background:rgba(23,33,31,.6)}
+.dialog-krop{padding:22px 24px 6px;font-size:0.95rem}
+.dialog-krop h2{
+  font-family:var(--display);font-variation-settings:var(--wide);font-weight:800;
+  font-size:1.5rem;letter-spacing:-0.025em;margin-bottom:.5em;
+}
+.dialog-krop h3{
+  font-family:var(--display);font-weight:800;font-size:1.05rem;margin:1em 0 .2em;
+}
+.dialog-krop p,.dialog-krop ul{margin-bottom:.75em}
+.dialog-krop b{font-weight:600;background:#C7E6F6;box-shadow:0 0 0 2px #C7E6F6;border-radius:2px}
+.dialog-krop table{border-collapse:collapse;font-size:0.88rem;margin-bottom:.8em}
+.dialog-krop td{border:2px solid var(--ink);padding:.25em .7em;text-align:left}
+.dialog-fod{padding:0 24px 22px}
+
+/* ── Bund ──────────────────────────────────────────────── */
+.foot{margin-top:34px;background:var(--ink);color:#FFF6E0;padding:26px 0 32px}
+.foot-in{
+  max-width:var(--max);margin:0 auto;padding:0 32px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;
+}
+.foot .brand{color:#FFF6E0}
+.foot .mono{color:#8FA29E;margin-top:5px}
+.foot-links{display:flex;gap:8px;flex-wrap:wrap}
+.foot-links a{
+  font-family:var(--display);font-size:0.82rem;font-weight:700;text-decoration:none;
+  border:2px solid #FFF6E0;border-radius:20px;padding:5px 13px;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.foot-links a:nth-child(1):hover{background:var(--blue);border-color:var(--blue)}
+.foot-links a:nth-child(2):hover{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.foot-links a:nth-child(3):hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+
+/* ── SVG-scenen ────────────────────────────────────────── */
+.dh-scene text{font-family:var(--display)}
+/* Ingen CSS-overgang på figurens dele: bevægelsen kommer fra koreografien */
+.dh-el[data-vis="skjult"]{display:none}
+.dh-el[data-vis="tonet"]{opacity:.26}
+.dh-el[data-vis="fremhaevet"] .dh-glans{filter:drop-shadow(0 0 8px rgba(255,179,0,.9))}
+/* Halo bag mærkaterne, så de kan læses uanset hvor på baggrunden de ligger */
+.dh-label{
+  font-size:14px;font-weight:800;letter-spacing:-.01em;
+  paint-order:stroke;stroke-width:5px;stroke-linejoin:round;
+}
+.dh-zone{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:12px;font-weight:600;letter-spacing:.16em;
+}
+
+/* ── Tilstande: udforsk og opgaver ─────────────────────── */
+body:not([data-mode="explore"]) #dhUdforskKnap{display:none}
+body[data-mode="explore"] #dhTaelChip,
+body[data-mode="explore"] .side-kort,
+body[data-mode="explore"] #dhTrinTekst,
+body[data-mode="explore"] #dhPasPaa,
+body[data-mode="explore"] #dhStopOp,
+body[data-mode="explore"] #dhForklaring .nav,
+body[data-mode="explore"] .prikker{display:none}
+
+/* ── Projektortilstand: alt krom væk, teksten op i størrelse ─ */
+body[data-projektor="1"] .top,
+body[data-projektor="1"] .head,
+body[data-projektor="1"] .foot,
+body[data-projektor="1"] .paspaa{display:none}
+body[data-projektor="1"] .wrap{max-width:none;padding:0 14px}
+body[data-projektor="1"] .rig{margin-top:14px;box-shadow:var(--hard)}
+body[data-projektor="1"] .side-titel{font-size:2rem}
+body[data-projektor="1"] .side-kort{font-size:1.35rem}
+body[data-projektor="1"] #dhTrinTekst{display:none}
+body[data-projektor="1"] .stopop{font-size:1.15rem}
+body[data-projektor="1"] .stopop summary{font-size:1.1rem}
+body[data-projektor="1"] .btn{font-size:1.05rem;padding:9px 20px}
+body[data-projektor="1"] .prikker button{width:35px;height:35px;font-size:0.95rem}
+body[data-projektor="1"] .dh-label{font-size:19px}
+body[data-projektor="1"] .dh-zone{font-size:15px}
+body[data-projektor="1"] .termo-vaerdi{font-size:2rem}
+body[data-projektor="1"] .knob-navn{font-size:1.1rem}
+body[data-projektor="1"] .knob-vaerdi{font-size:1.3rem}
+body[data-projektor="1"] .balance-tal{font-size:0.9rem}
+body[data-projektor="1"] .chip{font-size:0.95rem}
+body[data-projektor="1"] .fact{font-size:0.74rem}
+
+/* ── Responsivt ────────────────────────────────────────── */
+@media (max-width:960px){
+  .rig-body{grid-template-columns:minmax(0,1fr)}
+  .stage-col{border-right:none;border-bottom:2px solid var(--ink)}
+  .gauges{grid-template-columns:minmax(0,1fr)}
+  .gauge + .gauge{border-left:none;border-top:2px solid var(--ink)}
+  /* én spalte: højden er ikke låst, så pladsen skal heller ikke reserveres */
+  .dh-el.gauge[data-vis="skjult"]{display:none}
+  .knobs{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  /* På telefon ville figurens tekster blive ulæselige, hvis SVG'en blev
+     presset ned i skærmbredden. Den beholder sin mindstebredde og får sin
+     egen vandrette rulning — siden som helhed ruller stadig kun lodret. */
+  .dh-scene-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .dh-scene-indre{min-width:640px}
+  .dh-scene-rul{display:block}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap,.top-in,.foot-in{padding-left:16px;padding-right:16px}
+  .head{padding:24px 0 18px}
+  .rig{border-radius:14px;box-shadow:var(--hard)}
+  .side{padding:15px}
+  .side-titel{font-size:1.2rem}
+  .side-kort{font-size:0.9rem}
+  .gauge,.knobs{padding:14px 15px}
+  .rig-head{gap:8px}
+  .btn-mini{font-size:0.68rem;padding:4px 10px}
+  .rig-tilstande button{font-size:0.7rem;padding:4px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* ── Print ─────────────────────────────────────────────── */
+/* Uden data-print: det aktuelle billede på ét A4.
+   Med data-print: opgavearket i stedet for figuren. */
+.dh-print{display:none}
+@media print{
+  .top,.foot,.head,.rig-tools,.rig-tilstande,.nav,.prikker,
+  .knobs-bund,.dh-scene-rul,.dh-opg-knapper{display:none!important}
+  .dh-el.gauge[data-vis="skjult"]{display:none}   /* reserveret plads skal ikke koste papir */
+  .rig-body{min-height:0!important}
+  body{background:#fff}
+  .rig{box-shadow:none;border-width:1.5px;break-inside:avoid}
+  body[data-print] .rig{display:none}
+  body[data-print] .dh-print{
+    display:block;font-family:var(--body);color:#000;
+  }
+  .dh-print h1{font-family:var(--display);font-weight:800;font-size:20pt;margin-bottom:2mm}
+  .dh-print h2{font-family:var(--display);font-weight:800;font-size:14pt;margin:6mm 0 2mm;break-after:avoid}
+  .dh-print .dh-p-opg{margin-bottom:6mm;break-inside:avoid;font-size:11pt}
+  .dh-print .dh-p-spm{font-weight:700}
+  .dh-print .dh-p-valg{margin:1mm 0 0 6mm}
+  .dh-print .dh-p-linjer{border-bottom:1px solid #999;height:7mm;margin-top:2mm}
+  .dh-print .dh-p-facit{margin-top:1.5mm;padding:1.5mm 3mm;border-left:3px solid #666;font-size:10pt}
+  body[data-print="uden"] .dh-p-facit{display:none}
+  body[data-print="med"] .dh-p-linjer{display:none}
+  @page{margin:15mm}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Drivhuseffekten trin for trin — udvidet",
+      "url": "https://smbi.dk/geografi/drivhuseffekten/",
+      "inLanguage": "da-DK",
+      "description": "Udvidet interaktiv figur til naturgeografi C: drivhuseffektens otte trin med energibudget i W/m², skydere for CO₂ og albedo, termometer, balanceindikator og opgaver med facit.",
+      "learningResourceType": "interaktiv simulering",
+      "educationalLevel": "Gymnasialt niveau (stx, hf)",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "name": "Simon Messell"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "smbi.dk",
+        "url": "https://smbi.dk/"
+      },
+      "image": "https://smbi.dk/img/og-geografi.png",
+      "isPartOf": {
+        "@id": "https://smbi.dk/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Drivhuseffekten og energibudgettet"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Forside",
+          "item": "https://smbi.dk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Naturgeografi",
+          "item": "https://smbi.dk/geografi.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Drivhuseffekten trin for trin — udvidet",
+          "item": "https://smbi.dk/geografi/drivhuseffekten/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-mode="teach">
+
+<header class="top" id="site-top">
+  <div class="rainbow"></div>
+  <div class="top-bar">
+    <div class="top-in">
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <nav class="top-nav">
+        <a href="/geografi.html">Naturgeografi</a>
+        <a href="/">Forside</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap head">
+    <div class="head-in">
+      <span class="eyebrow mono"><span class="blink"></span>Naturgeografi · klima &amp; energibalance</span>
+      <h1>Drivhuseffekten <span class="hi" style="--hc:#C7E6F6">med tal på</span></h1>
+      <p class="lead">Otte trin fra sollys til selvforstærkende tilbagekobling — med energibudgettet i watt pr. kvadratmeter. Skru på CO₂ og albedo, og se temperaturen finde en ny balance. Opgaverne kan printes med eller uden facit.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="rig">
+      <div class="rig-bar"></div>
+
+      <div class="rig-head">
+        <span class="version" title="Simuleringens version">v2.0</span>
+        <span class="rig-live"><span class="dot"></span><span class="mono" id="dhTael">Trin 1 af 8</span></span>
+
+        <div class="rig-tilstande" role="group" aria-label="Vælg tilstand">
+          <button type="button" data-tilstand="teach" aria-pressed="true">Gennemgang</button>
+          <button type="button" data-tilstand="explore" aria-pressed="false">Udforsk</button>
+          <button type="button" data-tilstand="quiz" aria-pressed="false">Opgaver</button>
+        </div>
+
+        <div class="rig-tools">
+          <button type="button" class="btn-mini" id="dhAfspil" title="Tegn trinnet forfra">↻ Afspil trin</button>
+          <button type="button" class="btn-mini" id="dhProjektor" aria-pressed="false" title="Forstør al tekst til projektor">Projektor</button>
+          <button type="button" class="btn-mini" id="dhOmModellen">Om modellen</button>
+          <a class="btn-mini" href="../drivhuseffektenSimpel/">Forenklet version →</a>
+        </div>
+      </div>
+
+      <div class="rig-body">
+        <!-- ══ Venstre: figuren og instrumenterne ═════════════════════════ -->
+        <div class="stage-col">
+        <div class="stage">
+          <div class="dh-scene-wrap">
+           <div class="dh-scene-indre">
+            <svg class="dh-scene" id="dhSvg" viewBox="0 0 840 480" role="group"
+                 aria-labelledby="dhSvgTitel" aria-describedby="dhSvgBesk" preserveAspectRatio="xMidYMid meet">
+              <title id="dhSvgTitel">Drivhuseffekten: energistrømme mellem Solen, atmosfæren og jordoverfladen</title>
+              <desc id="dhSvgBesk">Figuren viser kortbølget stråling fra Solen ind mod Jorden, hvor en del kastes tilbage, og langbølget varmestråling fra jordoverfladen, som drivhusgasserne optager og sender ud igen i alle retninger. Pilenes tykkelse svarer til energimængden i watt pr. kvadratmeter.</desc>
+
+              <defs>
+                <linearGradient id="dhHimmel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%"   stop-color="#17211F"/>
+                  <stop offset="26%"  stop-color="#1B2E3F"/>
+                  <stop offset="60%"  stop-color="#2F6F9E"/>
+                  <stop offset="100%" stop-color="#C7E6F6"/>
+                </linearGradient>
+                <linearGradient id="dhJord" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%"   stop-color="#4C8F3C"/>
+                  <stop offset="100%" stop-color="#28502A"/>
+                </linearGradient>
+                <linearGradient id="dhAtmFyld" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%"   stop-color="#C7E6F6" stop-opacity=".14"/>
+                  <stop offset="100%" stop-color="#C7E6F6" stop-opacity=".40"/>
+                </linearGradient>
+                <radialGradient id="dhSolGlow">
+                  <stop offset="0%"   stop-color="#FFE9A8"/>
+                  <stop offset="55%"  stop-color="#FFB300"/>
+                  <stop offset="100%" stop-color="#FFB300" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Baggrund -->
+              <rect x="0" y="0" width="840" height="404" fill="url(#dhHimmel)"/>
+              <rect x="0" y="404" width="840" height="76" fill="url(#dhJord)"/>
+
+              <!-- Zonelabels -->
+              <g class="dh-el" data-el="rummet">
+                <text class="dh-zone" x="820" y="26" text-anchor="end" fill="#C7E6F6">RUMMET</text>
+                <g fill="#FFF9EE" opacity=".55">
+                  <circle cx="300" cy="22" r="1.6"/><circle cx="378" cy="46" r="1.2"/>
+                  <circle cx="452" cy="18" r="1.4"/><circle cx="530" cy="40" r="1.1"/>
+                  <circle cx="612" cy="20" r="1.5"/><circle cx="700" cy="52" r="1.2"/>
+                  <circle cx="248" cy="58" r="1.1"/><circle cx="770" cy="30" r="1.3"/>
+                </g>
+              </g>
+
+              <!-- Toppen af atmosfæren -->
+              <g class="dh-el" data-el="toa">
+                <line x1="20" y1="150" x2="820" y2="150" stroke="#C7E6F6" stroke-width="2" stroke-dasharray="9 8" opacity=".75"/>
+                <text class="dh-zone" x="470" y="172" text-anchor="middle" fill="#C7E6F6" font-size="11">TOPPEN AF ATMOSFÆREN</text>
+              </g>
+
+              <!-- Solen -->
+              <g class="dh-el" data-el="sol" role="img" aria-label="Solen">
+                <title>Solen</title>
+                <circle cx="62" cy="52" r="60" fill="url(#dhSolGlow)" opacity=".55"/>
+                <circle class="dh-glans" cx="62" cy="52" r="30" fill="#FFB300" stroke="#17211F" stroke-width="2.5"/>
+                <text class="dh-label" x="62" y="114" text-anchor="middle" fill="#FFF9EE" stroke="#17211F">Solen</text>
+              </g>
+
+              <!-- Atmosfærelaget -->
+              <g class="dh-el" data-el="atmosfaere" role="img" aria-label="Atmosfærelaget med drivhusgasser">
+                <title>Atmosfærelaget med drivhusgasserne CO₂, H₂O og CH₄</title>
+                <rect class="dh-glans" x="24" y="214" width="792" height="104" rx="16"
+                      fill="url(#dhAtmFyld)" stroke="#C7E6F6" stroke-width="2.5" stroke-dasharray="14 7"/>
+                <g font-size="13" font-weight="800" fill="#17211F">
+                  <g><circle cx="272" cy="292" r="18" fill="#C7E6F6" stroke="#17211F" stroke-width="2"/><text x="272" y="297" text-anchor="middle">H₂O</text></g>
+                  <g><circle cx="482" cy="244" r="18" fill="#C7E6F6" stroke="#17211F" stroke-width="2"/><text x="482" y="249" text-anchor="middle">O₃</text></g>
+                  <g><circle cx="668" cy="244" r="18" fill="#C7E6F6" stroke="#17211F" stroke-width="2"/><text x="668" y="249" text-anchor="middle">CH₄</text></g>
+                  <g><circle cx="700" cy="296" r="18" fill="#C7E6F6" stroke="#17211F" stroke-width="2"/><text x="700" y="301" text-anchor="middle">N₂O</text></g>
+                </g>
+              </g>
+
+              <!-- Genudsendelse i alle retninger -->
+              <g class="dh-el" data-el="genudsendelse" role="img" aria-label="Drivhusgassen sender varmestrålingen ud igen i alle retninger">
+                <title>En drivhusgas sender varmestrålingen ud igen i alle retninger</title>
+                <g class="dh-glans">
+                  <g id="dhGenud" stroke="#FF6A3D" stroke-width="3.5" stroke-dasharray="5 4" stroke-linecap="round" fill="none"></g>
+                  <circle cx="556" cy="266" r="21" fill="#FFF9EE" stroke="#17211F" stroke-width="2.5"/>
+                  <text x="556" y="271" text-anchor="middle" font-size="13" font-weight="800" fill="#17211F">CO₂</text>
+                </g>
+              </g>
+
+              <!-- Jordoverfladen -->
+              <g class="dh-el" data-el="overflade" role="img" aria-label="Jordoverfladen">
+                <title>Jordoverfladen</title>
+                <rect class="dh-glans" x="0" y="398" width="840" height="10" fill="#5FB030"/>
+                <text class="dh-zone" x="420" y="452" text-anchor="middle" fill="#FFF9EE">JORDOVERFLADEN</text>
+              </g>
+
+              <!-- Is og sne (skrumper ved lav albedo) -->
+              <g class="dh-el" data-el="is" role="img" aria-label="Is og sne">
+                <title>Is og sne — lyse overflader med høj albedo</title>
+                <path id="dhIsVenstre" class="dh-glans" d="" fill="#FFF9EE" stroke="#17211F" stroke-width="2.5"/>
+                <path id="dhIsHoejre"  class="dh-glans" d="" fill="#FFF9EE" stroke="#17211F" stroke-width="2.5"/>
+              </g>
+
+              <!-- Pile: udfyldes af JS -->
+              <g class="dh-el" data-el="pilInd"></g>
+              <g class="dh-el" data-el="pilReflekteret"></g>
+              <g class="dh-el" data-el="pilAbsAtm"></g>
+              <g class="dh-el" data-el="pilAbsorberet"></g>
+              <g class="dh-el" data-el="pilJordUdRum"></g>
+              <g class="dh-el" data-el="pilOverfladeUd"></g>
+              <g class="dh-el" data-el="pilKonvektion"></g>
+              <g class="dh-el" data-el="pilTilbagestraaling"></g>
+              <g class="dh-el" data-el="pilRummet"></g>
+            </svg>
+
+            <!-- Overlay til trækopgaven -->
+            <div class="dh-drop-lag" id="dhDropLag" hidden></div>
+           </div>
+          </div>
+          <p class="dh-scene-rul">← Træk figuren til siden for at se det hele →</p>
+        </div>
+
+        <!-- Instrumenter: aflæser figuren, står derfor på samme side -->
+        <div class="gauges">
+          <div class="gauge g-termo dh-el" data-el="termometer">
+            <div class="termo-hoved">
+              <span class="gauge-navn">Temperatur ved overfladen</span>
+              <span class="termo-vaerdi" id="dhTempVaerdi" aria-live="polite">–</span>
+            </div>
+            <div class="termo-bar" id="dhTermoBar">
+              <div class="gab" id="dhGab" hidden><b id="dhGabTekst">33 °C mangler</b></div>
+              <div class="punkt punkt-maalt" id="dhSpoegelse" hidden><b>målt +15 °C</b></div>
+              <div class="punkt" id="dhMaerke"></div>
+            </div>
+            <div class="skala" id="dhSkala"><span>−30 °C</span><span>0 °C</span><span>+40 °C</span></div>
+          </div>
+
+          <div class="gauge g-balance dh-el" data-el="balanceIndikator">
+            <span class="gauge-navn">Balance i toppen af atmosfæren</span>
+            <div class="balance-linje">
+              <span class="balance-tal" id="dhBalanceTekst">ind 340 = ud 100 + 240</span>
+              <span class="chip" id="dhBalanceChip" data-status="ok">✓ balance</span>
+            </div>
+            <div class="balance-note" id="dhBalanceNote" aria-live="polite"></div>
+            <div class="balance-titel">Ved overfladen</div>
+            <div class="balance-linje"><span class="balance-tal" id="dhOverfladeBalance">–</span></div>
+          </div>
+        </div>
+        </div>
+
+        <!-- ══ Højre: forklaring ══════════════════════════════════════════ -->
+        <section class="side" id="dhForklaring" aria-live="polite">
+          <div>
+            <span class="side-tael" id="dhTaelChip">Trin 1 af 8</span>
+            <h2 class="side-titel" id="dhTrinTitel">Sollyset rammer Jorden</h2>
+          </div>
+          <p class="side-kort" id="dhTrinKort"></p>
+          <div class="side-tekst" id="dhTrinTekst"></div>
+          <div id="dhPasPaa"></div>
+          <div id="dhSloejfeBoks"></div>
+
+          <details class="stopop" id="dhStopOp">
+            <summary>Stop op — spørgsmål til klassen</summary>
+            <div class="stopop-krop" id="dhStopOpTekst"></div>
+          </details>
+
+          <div class="nav">
+            <button type="button" class="btn" id="dhForrige">◀ Forrige</button>
+            <button type="button" class="btn btn-primaer" id="dhNaeste">Næste ▶</button>
+          </div>
+          <div class="prikker" id="dhPrikker" role="group" aria-label="Gå til trin"></div>
+        </section>
+
+        <!-- ══ Højre: opgaver ═════════════════════════════════════════════ -->
+        <section class="side" id="dhQuiz" hidden></section>
+      </div>
+
+      <!-- ══ Skydere ════════════════════════════════════════════════════ -->
+      <div class="knobs">
+        <div class="knob" id="dhCo2Boks" style="--track:linear-gradient(90deg,#C7E6F6,#FF6A3D);--kc:#FF6A3D">
+          <div class="knob-hoved">
+            <label class="knob-navn" for="dhCo2">CO₂ i atmosfæren</label>
+            <span class="knob-laas" id="dhCo2Laas" hidden>Låst indtil trin 7</span>
+            <span class="knob-vaerdi" id="dhCo2Vaerdi">280 ppm</span>
+          </div>
+          <input type="range" id="dhCo2" min="280" max="1120" step="10" value="280" aria-describedby="dhCo2Note">
+          <div class="maerker" id="dhCo2Maerker"></div>
+          <div class="knob-note" id="dhCo2Note">CO₂ fylder kun 0,028 % af luften · ΔT = 0,0 °C</div>
+        </div>
+
+        <div class="knob" id="dhAlbedoBoks" style="--track:linear-gradient(90deg,#28502A,#FFF9EE);--kc:#FFB300">
+          <div class="knob-hoved">
+            <label class="knob-navn" for="dhAlbedo">Albedo — hvor meget lys kastes tilbage</label>
+            <span class="knob-laas" id="dhAlbedoLaas" hidden>Låst indtil trin 8</span>
+            <span class="knob-vaerdi" id="dhAlbedoVaerdi">0,30</span>
+          </div>
+          <input type="range" id="dhAlbedo" min="0.10" max="0.50" step="0.01" value="0.30" aria-describedby="dhAlbedoNote">
+          <div class="maerker" id="dhAlbedoMaerker"></div>
+          <div class="knob-note" id="dhAlbedoNote">30 % af sollyset kastes tilbage af skyer, is, sne og lyse overflader.</div>
+        </div>
+
+        <div class="knobs-bund">
+          <button type="button" class="btn" id="dhNulstil">Nulstil skyderne</button>
+        </div>
+      </div>
+
+      <!-- Signaturforklaring: farve OG stregtype, så forskellen også kan ses i
+           sort-hvid print og af farveblinde. -->
+      <div class="facts">
+        <span class="fact">
+          <svg width="42" height="12" aria-hidden="true"><line x1="1" y1="6" x2="41" y2="6" stroke="#FFB300" stroke-width="8" stroke-linecap="butt"/></svg>
+          Kortbølget — sollys
+        </span>
+        <span class="fact">
+          <svg width="42" height="12" aria-hidden="true"><line x1="1" y1="6" x2="41" y2="6" stroke="#FF6A3D" stroke-width="8" stroke-dasharray="10 6" stroke-linecap="butt"/></svg>
+          Langbølget — varme
+        </span>
+        <span class="fact">
+          <svg width="42" height="12" aria-hidden="true"><line x1="1" y1="6" x2="41" y2="6" stroke="#0E86C8" stroke-width="8" stroke-dasharray="3 4" stroke-linecap="butt"/></svg>
+          Fordampning og varm luft
+        </span>
+        <span class="fact-txt">Pilens tykkelse viser, hvor meget energi der er tale om.</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a href="/" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <div class="mono">Drivhuseffekten trin for trin · udvidet</div>
+    </div>
+    <nav class="foot-links">
+      <a href="/geografi.html">Naturgeografi</a>
+      <a href="/">Alle simuleringer</a>
+      <a href="/contact.html">Kontakt</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="dhDialog">
+  <div class="dialog-krop" id="dhDialogKrop"></div>
+  <div class="dialog-fod"><button type="button" class="btn btn-primaer" id="dhDialogLuk">Luk</button></div>
+</dialog>
+
+<p class="sr" aria-live="polite" id="dhSrStatus"></p>
+
+<!-- Printversion af opgavearket (bygges af JS) -->
+<div class="dh-print" id="dhPrint"></div>
+
+<script>
+/* skjul side-krom, når siden vises i en iframe */
+(function(){try{if(window.top!==window.self){
+  document.getElementById('site-top').style.display='none';
+  document.querySelector('.foot').style.display='none';
+  document.querySelector('.head').style.display='none';
+}}catch(x){}})();
+</script>
+
+<script>
+(function () {
+"use strict";
+
+/* ==========================================================================
+   1. DATA — alt indhold ligger her, så tekster kan rettes uden at røre logikken
+   ========================================================================== */
+
+const DATA = {
+  meta: { titel: "Drivhuseffekten trin for trin", version: "2.0", sprog: "da" },
+
+  constants: {
+    solarkonstant: 1361,        // W/m²
+    sigma: 5.67e-8,             // W/(m²·K⁴)
+    albedoNu: 0.30,
+    co2Foerindustrielt: 280,    // ppm
+    co2Nu: 430,                 // ppm — opdateres årligt
+    lambda: 0.8,                // K/(W/m²)
+    naturligDrivhuseffekt: 33.5,// K — vises som "ca. 33 °C"
+    dFkoef: 5.35,               // ΔF = 5,35 · ln(C/280)
+    // Referencebudget (afrundede Trenberth-værdier), W/m²
+    indstraaling: 340,
+    reflekteretRef: 100,
+    udstraalingRef: 390,        // overfladens udstråling ved 15 °C
+    konvektion: 100
+  },
+
+  trin: [
+    {
+      id: 1,
+      overskrift: "Sollyset rammer Jorden",
+      kort: "Der kommer 340 W ind. 100 kastes tilbage. 240 optages.",
+      tekst: "Solen sender <b>kortbølget</b> stråling mod Jorden — det, vi kan se som lys. Fordelt over hele kloden og hele døgnet er det ca. 340 W pr. kvadratmeter. Ca. 30 % kastes direkte tilbage af skyer, is, sne og lyse overflader. Det tal kalder vi Jordens <b>albedo</b>. Resten — ca. 240 W pr. kvadratmeter — bliver optaget og varmer Jorden op.",
+      stopOp: "Hvad tror I, der sker med albedoen, hvis der bliver mindre is på Jorden?",
+      synlige: ["rummet", "toa", "sol", "pilInd", "pilReflekteret", "pilAbsorberet", "overflade", "is"],
+      fremhaev: ["pilInd"],
+      temp: "ingen",
+      budget: "te",
+      kontroller: { co2: "laast", albedo: "laast" },
+      // Sollyset kommer ind, en del kastes tilbage, resten når ned og varmer
+      koreografi: [
+        { el: "pilInd",         fra: 0,    til: 0.8 },
+        { el: "pilReflekteret", fra: 0.75, til: 1.4 },
+        { el: "pilAbsorberet",  fra: 0.75, til: 1.6 },
+        { el: "overflade",      fra: 1.5,  til: 2.5, type: "puls" }
+      ]
+    },
+    {
+      id: 2,
+      overskrift: "Jorden sender varme ud igen",
+      kort: "Der skal ud lige så meget, som der kommer ind: 240 = 240.",
+      tekst: "Alt, der er varmt, udsender stråling. Jordoverfladen er meget koldere end Solen, så den udsender <b>langbølget</b> stråling — varmestråling, som vores øjne ikke kan se. Hvis Jorden ikke skal blive varmere og varmere, skal der komme lige så meget energi ud, som der kommer ind: 240 ud mod 240 ind. Det kaldes <b>strålingsbalance</b>.",
+      stopOp: "Hvad ville der ske, hvis der kom mere ind, end der gik ud?",
+      synlige: ["rummet", "toa", "sol", "pilInd", "pilReflekteret", "pilAbsorberet", "overflade", "is", "pilJordUdRum", "balanceIndikator"],
+      fremhaev: ["pilJordUdRum", "balanceIndikator"],
+      temp: "ingen",
+      budget: "te",
+      kontroller: { co2: "laast", albedo: "laast" },
+      // Varmen går hele vejen ud, og så kan regnskabet gøres op
+      koreografi: [
+        { el: "pilJordUdRum",     fra: 0,   til: 1.3 },
+        { el: "balanceIndikator", fra: 1.2, til: 1.7 }
+      ]
+    },
+    {
+      id: 3,
+      overskrift: "Gåden: −18 °C",
+      kort: "Regnestykket giver −18 °C. Vi måler +15 °C. Der mangler 33 grader.",
+      tekst: "Regner man på det, giver den balance en overfladetemperatur på ca. <b>−18 °C</b>. Så koldt er der heldigvis ikke. Den målte middeltemperatur på Jorden er ca. <b>+15 °C</b>. Der mangler altså 33 grader i regnestykket. Forklaringen er atmosfæren.",
+      stopOp: "15 °C er et gennemsnit for hele kloden. Hvor på Jorden passer det tal godt — og hvor passer det slet ikke?",
+      synlige: ["rummet", "toa", "sol", "pilInd", "pilReflekteret", "pilAbsorberet", "overflade", "is", "pilJordUdRum", "balanceIndikator", "termometer"],
+      fremhaev: ["termometer"],
+      temp: "te",
+      budget: "te",
+      gab: true,
+      kontroller: { co2: "laast", albedo: "laast" },
+      koreografi: [
+        { el: "termometer", fra: 0, til: 0.5 }
+      ]
+    },
+    {
+      id: 4,
+      overskrift: "Drivhusgasserne slipper lyset ind, men bremser varmen",
+      kort: "Sollyset slipper igennem. Varmestrålingen bliver optaget.",
+      tekst: "Atmosfæren er næsten gennemsigtig for sollys — det kortbølgede slipper igennem. Men de langbølgede varmestråler bliver <b>optaget</b> af nogle bestemte gasser: vanddamp (H₂O), kuldioxid (CO₂), metan (CH₄), lattergas (N₂O) og ozon (O₃). Det er dem, vi kalder <b>drivhusgasser</b>. Kvælstof og ilt, som fylder 99 % af atmosfæren, gør det ikke.",
+      stopOp: "Hvorfor er det ikke nok at kende luftens temperatur for at vide, hvor kraftig drivhuseffekten er?",
+      pasPaa: "<b>Ozonhullet er ikke drivhuseffekten.</b> Ozonlaget beskytter os mod UV-stråling. Drivhuseffekten handler om varmestråling. Det er to forskellige ting.",
+      synlige: ["rummet", "toa", "sol", "pilInd", "pilReflekteret", "pilAbsAtm", "pilAbsorberet", "overflade", "is", "atmosfaere", "pilOverfladeUd", "termometer"],
+      skjul: ["balanceIndikator", "pilJordUdRum"],
+      fremhaev: ["atmosfaere", "pilOverfladeUd"],
+      temp: "te",
+      budget: "te",
+      gab: true,
+      kontroller: { co2: "laast", albedo: "laast" },
+      // Atmosfæren kommer til: lyset slipper (mest) igennem, varmen stopper i den
+      koreografi: [
+        { el: "atmosfaere",     fra: 0,   til: 0.6 },
+        { el: "pilAbsAtm",      fra: 0.5, til: 1.0 },
+        { el: "pilOverfladeUd", fra: 0.9, til: 1.6 }
+      ]
+    },
+    {
+      id: 5,
+      overskrift: "Varmen sendes tilbage",
+      kort: "Overfladen får varme to steder fra: 160 fra Solen og 330 fra atmosfæren.",
+      tekst: "Når en drivhusgas har optaget varmestråling, sender den den ud igen — i <b>alle retninger</b>, også nedad. Overfladen modtager altså varme to steder fra: fra Solen (160) og fra atmosfæren (330). Det er den <b>tilbagestråling</b>, der er selve drivhuseffekten.",
+      stopOp: "Der kommer 330 ned fra atmosfæren og kun 160 fra Solen. Hvordan kan atmosfæren sende mere ned, end Solen gør?",
+      pasPaa: "<b>Drivhusgasserne holder ikke på varmen som et låg.</b> De optager strålingen og sender den ud igen i alle retninger — opad, nedad og til siderne. Det er kun den del, der sendes nedad, som varmer overfladen.",
+      synlige: ["rummet", "toa", "sol", "pilInd", "pilReflekteret", "pilAbsAtm", "pilAbsorberet", "overflade", "is", "atmosfaere", "pilOverfladeUd", "pilTilbagestraaling", "pilKonvektion", "genudsendelse", "termometer"],
+      skjul: ["balanceIndikator", "pilJordUdRum"],
+      fremhaev: ["pilTilbagestraaling", "genudsendelse"],
+      temp: "te",
+      budget: "model",
+      gab: true,
+      kontroller: { co2: "laast", albedo: "laast" },
+      // CO₂ sender ud i alle retninger — først derefter kommer tilbagestrålingen ned
+      koreografi: [
+        { el: "genudsendelse",       fra: 0,   til: 1.1 },
+        { el: "pilTilbagestraaling", fra: 1.0, til: 1.7 },
+        { el: "pilKonvektion",       fra: 1.7, til: 2.3 }
+      ]
+    },
+    {
+      id: 6,
+      overskrift: "Ny balance: +15 °C",
+      kort: "160 + 330 ind = 390 + 100 ud. Overfladen lander på +15 °C.",
+      tekst: "Nu passer regnestykket. Ved overfladen: ind 160 + 330 = 490. Ud 390 som stråling + 100 som fordampning og opstigende varm luft = 490. Og øverst i atmosfæren går der stadig 240 ud, ligesom der kommer 240 ind. Resultatet er en overflade på ca. <b>+15 °C</b>. Drivhuseffekten er altså helt naturlig — uden den var Jorden en frossen planet.",
+      stopOp: "Hvorfor er det forkert at sige, at drivhuseffekten er \"farlig\"?",
+      pasPaa: "<b>Drivhuseffekten er ikke i sig selv et problem.</b> Uden den ville middeltemperaturen være −18 °C. Problemet er, at vi forstærker den.",
+      synlige: ["rummet", "toa", "sol", "pilInd", "pilReflekteret", "pilAbsAtm", "pilAbsorberet", "overflade", "is", "atmosfaere", "pilOverfladeUd", "pilTilbagestraaling", "pilKonvektion", "genudsendelse", "pilRummet", "termometer", "balanceIndikator"],
+      skjul: ["pilJordUdRum"],
+      fremhaev: ["balanceIndikator", "termometer"],
+      temp: "model",
+      budget: "model",
+      kontroller: { co2: "laast", albedo: "laast" },
+      koreografi: [
+        { el: "pilRummet",        fra: 0,   til: 0.8 },
+        { el: "balanceIndikator", fra: 0.7, til: 1.2 }
+      ]
+    },
+    {
+      id: 7,
+      overskrift: "Vi skruer op",
+      kort: "Mere CO₂ → mindre går ud → temperaturen stiger, til der igen er balance.",
+      tekst: "Siden industrialiseringen er CO₂ i atmosfæren steget fra ca. 280 ppm til ca. 430 ppm (2026). Flere drivhusgasser betyder, at mere af varmestrålingen bliver bremset. Så går der et stykke tid mindre ud, end der kommer ind — balancen brydes — og temperaturen stiger, indtil der igen er balance. <b>Prøv selv:</b> træk i CO₂-skyderen.",
+      stopOp: "Hvad sker der med temperaturen, hvis vi holder CO₂ konstant på 560 ppm? Stiger den for evigt?",
+      pasPaa: "<b>CO₂ fylder meget lidt</b> — kun ca. 0,04 % af luften — og er alligevel afgørende. Det er ikke mængden, men gassens evne til at optage varmestråling, der tæller.",
+      synlige: ["rummet", "toa", "sol", "pilInd", "pilReflekteret", "pilAbsAtm", "pilAbsorberet", "overflade", "is", "atmosfaere", "pilOverfladeUd", "pilTilbagestraaling", "pilKonvektion", "genudsendelse", "pilRummet", "termometer", "balanceIndikator"],
+      skjul: ["pilJordUdRum"],
+      fremhaev: ["balanceIndikator"],
+      temp: "model",
+      budget: "model",
+      kontroller: { co2: "aktiv", albedo: "laast" }
+    },
+    {
+      id: 8,
+      overskrift: "Og så begynder det at forstærke sig selv",
+      kort: "Varmere → mindre is → lavere albedo → mere sollys optages → endnu varmere.",
+      tekst: "Bliver det varmere, smelter is og sne. Mørkt hav og mørk jord kommer frem, albedoen falder, og Jorden optager endnu mere sollys. Det gør det endnu varmere. Sådan en sløjfe kalder vi en <b>selvforstærkende tilbagekobling</b> — og den er grunden til, at Arktis opvarmes ca. 3–4 gange hurtigere end resten af kloden (<b>polar forstærkning</b>).",
+      stopOp: "Sløjfen virker også den anden vej: bliver det koldere, kommer der mere is. Hvad sker der så med albedoen og temperaturen?",
+      synlige: ["rummet", "toa", "sol", "pilInd", "pilReflekteret", "pilAbsAtm", "pilAbsorberet", "overflade", "is", "atmosfaere", "pilOverfladeUd", "pilTilbagestraaling", "pilKonvektion", "genudsendelse", "pilRummet", "termometer", "balanceIndikator"],
+      skjul: ["pilJordUdRum"],
+      fremhaev: ["is"],
+      sloejfe: true,
+      temp: "model",
+      budget: "model",
+      kontroller: { co2: "aktiv", albedo: "aktiv" }
+    }
+  ],
+
+  opgaver: [
+    {
+      id: "A1", saet: "A", type: "mc", begreb: "kortbølget og langbølget stråling",
+      spoergsmaal: "Hvilken slags stråling kommer fra Solen?",
+      svar: [
+        { tekst: "Kortbølget stråling", rigtigt: true },
+        { tekst: "Langbølget varmestråling", rigtigt: false },
+        { tekst: "Radiobølger", rigtigt: false },
+        { tekst: "Kun UV-stråling", rigtigt: false }
+      ],
+      feedback: "Solen er meget varm, og varme ting udsender kortbølget stråling. Jorden er kold og udsender langbølget.",
+      visTrin: 1
+    },
+    {
+      id: "A2", saet: "A", type: "mc", begreb: "kortbølget og langbølget stråling",
+      spoergsmaal: "Hvilken slags stråling udsender jordoverfladen?",
+      svar: [
+        { tekst: "Langbølget varmestråling", rigtigt: true },
+        { tekst: "Kortbølget lys", rigtigt: false },
+        { tekst: "Røntgenstråling", rigtigt: false },
+        { tekst: "Ingen — Jorden udsender ikke stråling", rigtigt: false }
+      ],
+      feedback: "Alt, der er varmt, udsender stråling. Jorden er meget koldere end Solen, så dens stråling er langbølget og usynlig for øjet.",
+      visTrin: 2
+    },
+    {
+      id: "A3", saet: "A", type: "mc-multi", begreb: "drivhusgasser",
+      spoergsmaal: "Hvilke af disse er drivhusgasser? Markér dem alle.",
+      svar: [
+        { tekst: "Kuldioxid (CO₂)", rigtigt: true },
+        { tekst: "Vanddamp (H₂O)", rigtigt: true },
+        { tekst: "Metan (CH₄)", rigtigt: true },
+        { tekst: "Ilt (O₂)", rigtigt: false },
+        { tekst: "Kvælstof (N₂)", rigtigt: false }
+      ],
+      feedback: "Ilt og kvælstof fylder 99 % af atmosfæren, men optager ikke varmestråling. Det gør CO₂, vanddamp og metan.",
+      visTrin: 4
+    },
+    {
+      id: "A4", saet: "A", type: "drag", begreb: "energibalancen i figuren",
+      spoergsmaal: "Placér de fem pile korrekt i figuren.",
+      brikker: [
+        { id: "d-ind",   tekst: "indstråling (340)" },
+        { id: "d-refl",  tekst: "reflekteret (100)" },
+        { id: "d-ud",    tekst: "overfladens udstråling (390)" },
+        { id: "d-tilb",  tekst: "tilbagestråling (330)" },
+        { id: "d-rum",   tekst: "udstråling til rummet (240)" }
+      ],
+      zoner: [
+        { id: "d-ind",  x: 12.6, y: 37 },
+        { id: "d-refl", x: 27.0, y: 20 },
+        { id: "d-rum",  x: 87.0, y: 31 },
+        { id: "d-ud",   x: 51.2, y: 76 },
+        { id: "d-tilb", x: 73.8, y: 76 }
+      ],
+      feedback: "De gule pile er kortbølget stråling fra Solen. De røde, stiplede er langbølget varmestråling.",
+      visTrin: 6
+    },
+    {
+      id: "A5", saet: "A", type: "mc", begreb: "albedo",
+      spoergsmaal: "Hvad betyder albedo?",
+      svar: [
+        { tekst: "Hvor stor en del af sollyset, en overflade kaster tilbage", rigtigt: true },
+        { tekst: "Hvor meget varme en overflade udsender", rigtigt: false },
+        { tekst: "Hvor tyk atmosfæren er", rigtigt: false },
+        { tekst: "Hvor meget CO₂ der er i luften", rigtigt: false }
+      ],
+      feedback: "Lyse overflader som is og sne har høj albedo. Mørkt hav har lav albedo og optager derfor mere.",
+      visTrin: 1
+    },
+    {
+      id: "B6", saet: "B", type: "numeric", begreb: "energibalancen i figuren",
+      spoergsmaal: "Der kommer 340 W/m² ind, og 100 W/m² kastes tilbage. Hvor meget optager Jorden?",
+      enhed: "W/m²", svar: 240, tolerance: 5,
+      feedback: "340 − 100 = 240 W/m². Det er den energi, der skal ud igen, hvis temperaturen skal være konstant.",
+      visTrin: 1
+    },
+    {
+      id: "B7", saet: "B", type: "numeric", begreb: "energibalancen ved overfladen",
+      spoergsmaal: "Overfladen modtager 160 fra Solen og 330 fra atmosfæren. Den sender 390 ud som stråling. Hvor meget må så forsvinde som fordampning og varm luft, for at det går op?",
+      enhed: "W/m²", svar: 100, tolerance: 5,
+      feedback: "160 + 330 = 490 ind. 490 − 390 = 100 W/m², som forsvinder med fordampning og opstigende varm luft.",
+      visTrin: 6
+    },
+    {
+      id: "B8", saet: "B", type: "predict", begreb: "CO₂ og temperatur",
+      spoergsmaal: "Du skruer CO₂ op fra 430 til 560 ppm. Hvad sker der med temperaturen?",
+      valg: ["Stiger", "Falder", "Uændret"], rigtigt: "Stiger",
+      proev: { co2Fra: 430, co2Til: 560 },
+      feedback: "Mere CO₂ bremser mere af varmestrålingen. Der går mindre ud, end der kommer ind, og temperaturen stiger, indtil balancen er genoprettet — her ca. 1,1 °C.",
+      visTrin: 7
+    },
+    {
+      id: "B9", saet: "B", type: "predict", begreb: "albedo",
+      spoergsmaal: "Du sætter albedoen ned fra 0,30 til 0,25. Hvad sker der med temperaturen?",
+      valg: ["Stiger", "Falder", "Uændret"], rigtigt: "Stiger",
+      proev: { albedoFra: 0.30, albedoTil: 0.25 },
+      feedback: "Lavere albedo = mindre lys kastes tilbage = mere optages = varmere.",
+      visTrin: 8
+    },
+    {
+      id: "B10", saet: "B", type: "mc", begreb: "strålingsbalance",
+      spoergsmaal: "Hvorfor bliver Jorden ved med at være ca. 15 °C i stedet for at blive varmere og varmere?",
+      svar: [
+        { tekst: "Fordi der indstiller sig en balance, hvor der går lige så meget energi ud, som der kommer ind", rigtigt: true },
+        { tekst: "Fordi Solen holder op med at sende stråling om natten", rigtigt: false },
+        { tekst: "Fordi atmosfæren kun kan optage en bestemt mængde varme og så er den fuld", rigtigt: false },
+        { tekst: "Fordi CO₂ falder ned igen efter et stykke tid", rigtigt: false }
+      ],
+      feedback: "Jo varmere overfladen bliver, jo mere stråling sender den ud. Derfor indstiller temperaturen sig, hvor ud = ind.",
+      visTrin: 6
+    },
+    {
+      id: "C11", saet: "C", type: "open", begreb: "den naturlige drivhuseffekt",
+      spoergsmaal: "Forklar med figuren, hvorfor Jorden ville være ca. 33 °C koldere uden atmosfære.",
+      modelsvar: "Uden atmosfære slipper al langbølget stråling direkte ud i rummet. Balancen mellem 240 W/m² ind og 240 W/m² ud giver en overflade på −18 °C. Med atmosfære optager drivhusgasserne en del af den langbølgede stråling og sender den ud igen i alle retninger, også nedad. Overfladen får derfor både solindstråling og tilbagestråling, og temperaturen indstiller sig først i balance ved ca. +15 °C.",
+      visTrin: 6
+    },
+    {
+      id: "C12", saet: "C", type: "open", begreb: "naturlig vs. forstærket drivhuseffekt",
+      spoergsmaal: "En klassekammerat siger: \"Drivhuseffekten er noget skidt, vi skal af med den.\" Hvad vil du svare?",
+      modelsvar: "Den naturlige drivhuseffekt gør Jorden beboelig — uden den var middeltemperaturen −18 °C. Problemet er ikke drivhuseffekten i sig selv, men at vi forstærker den ved at udlede CO₂ og andre drivhusgasser, så temperaturen stiger hurtigere, end natur og samfund kan nå at tilpasse sig.",
+      visTrin: 6
+    },
+    {
+      id: "C13", saet: "C", type: "open", begreb: "polar forstærkning og tilbagekobling",
+      spoergsmaal: "Forklar, hvorfor Arktis opvarmes hurtigere end resten af kloden. Brug ordene albedo og tilbagekobling.",
+      modelsvar: "Når det bliver varmere, smelter havis og sne. Under isen er hav og jord mørkere, så albedoen falder, og der optages mere sollys. Det giver yderligere opvarmning og endnu mindre is. Sløjfen forstærker sig selv (positiv tilbagekobling) og virker kraftigst der, hvor der er is at miste — altså i Arktis. Det kaldes polar forstærkning.",
+      visTrin: 8
+    },
+    {
+      id: "C14", saet: "C", type: "open", begreb: "årsagskæden fra CO₂ til højere temperatur",
+      spoergsmaal: "Brug figuren til at forklare hele kæden fra en stigning i CO₂ til en ny, højere middeltemperatur.",
+      modelsvar: "Mere CO₂ betyder, at en større del af overfladens langbølgede udstråling bliver optaget i atmosfæren og sendt ud igen i alle retninger. Tilbagestrålingen mod overfladen vokser, og der går et stykke tid mindre energi ud i toppen af atmosfæren, end der kommer ind — strålingsbalancen er brudt. Overfladen varmes op, og fordi en varmere overflade udsender mere stråling, vokser den udgående stråling, indtil ud igen er lig ind. Temperaturen står så stille på et nyt, højere niveau.",
+      visTrin: 7
+    }
+  ]
+};
+
+const K = DATA.constants;
+const NØGLE = "smbi.drivhus.v1";
+
+/* ==========================================================================
+   2. Fysikmotoren (vises ikke for eleverne) — uændret fra den gamle udgave
+   ========================================================================== */
+
+// Effektiv temperatur, K:  Te = ((1 - a)·S / 4 / σ)^0,25
+function te(a) { return Math.pow((1 - a) * K.solarkonstant / 4 / K.sigma, 0.25); }
+
+// Strålingspåvirkning fra CO₂, W/m²:  ΔF = 5,35 · ln(C / 280)
+function dF(c) { return K.dFkoef * Math.log(c / K.co2Foerindustrielt); }
+
+// Temperaturændring fra CO₂, K:  ΔT = λ · ΔF
+function dT(c) { return K.lambda * dF(c); }
+
+// Overfladetemperatur, K:  Ts = Te + 33,5 + ΔT
+function ts(a, c) { return te(a) + K.naturligDrivhuseffekt + dT(c); }
+
+const tilC = kelvin => kelvin - 273.15;
+
+/**
+ * Energibudgettet i W/m². Alle tal er afledt af de samme størrelser, så
+ * regnestykkerne i figuren altid går op:
+ *   ind = reflekteret + absorberet   og   solIndOverflade + tilbage = udstråling + konvektion
+ * Ved albedo 0,30 og 280 ppm rammer de præcis referencetallene 340/100/240/80/160/390/330/100.
+ */
+// σT⁴ ved referencetilstanden (a = 0,30 · 280 ppm) — bruges til at forankre de
+// viste tal på referencebudgettet, så 390/330/100/160 rammer præcist.
+const U_REF = K.sigma * Math.pow(te(K.albedoNu) + K.naturligDrivhuseffekt, 4);
+
+function energi(albedo, tempK, ubalance, medAtmosfaere, udenDrivhus) {
+  const ind = K.indstraaling;
+  const refl = Math.round(K.reflekteretRef * albedo / K.albedoNu);
+  const abs = ind - refl;
+  const solAtm = medAtmosfaere ? Math.round(abs / 3) : 0;
+  const solOverflade = abs - solAtm;
+  const udRum = Math.round(abs - ubalance);
+  // Så længe drivhuseffekten ikke er sat i spil (trin 1–4), står overfladen i
+  // ligevægt uden atmosfære: den udsender præcis det, den optager — 240 ind = 240 ud.
+  // Derefter er overfladens udstråling σT⁴, som ved 15 °C giver 390.
+  const u = udenDrivhus
+    ? udRum
+    : Math.round(K.sigma * Math.pow(tempK, 4) * K.udstraalingRef / U_REF);
+  const konv = medAtmosfaere ? K.konvektion : 0;
+  const tilbage = medAtmosfaere ? u + konv - solOverflade : 0;
+  return { ind, refl, abs, solAtm, solOverflade, u, konv, tilbage, udRum };
+}
+
+/* ==========================================================================
+   3. Tilstand
+   ========================================================================== */
+
+const state = {
+  mode: "teach",
+  trin: 1,
+  co2: K.co2Foerindustrielt,
+  albedo: K.albedoNu,
+  projektor: false,
+  visTempK: ts(K.albedoNu, K.co2Foerindustrielt),
+  maalTempK: ts(K.albedoNu, K.co2Foerindustrielt),
+  animId: null,
+  quiz: { saet: "alle", idx: 0, svar: {}, vist: null }
+};
+
+const app = document.body;
+const $ = id => document.getElementById(id);
+const svg = $("dhSvg");
+const reduceret = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function trinData(n) { return DATA.trin[Math.min(Math.max(n, 1), DATA.trin.length) - 1]; }
+
+/* ==========================================================================
+   4. Scene — pile bygges i JS, så tykkelsen kan skalere med energimængden
+   ========================================================================== */
+
+// Pilenes tykkelse skalerer med energimængden (selvstændigt læringspunkt).
+function tykkelse(w) { return Math.max(4, Math.min(24, 2.5 + w / 21)); }
+
+const SVGNS = "http://www.w3.org/2000/svg";
+function lav(tag, attr) {
+  const el = document.createElementNS(SVGNS, tag);
+  for (const k in attr) el.setAttribute(k, attr[k]);
+  return el;
+}
+
+const KORT = "#FFB300", LANG = "#FF6A3D", KONV = "#0E86C8", REFL = "#FFE1A0";
+const BLAEK = "#17211F";
+
+/**
+ * Tegner en lodret pil med blækkant (så den står lige så skarpt på den mørke
+ * himmel som på den lyse jord), skaft (fuldt optrukket = kortbølget, stiplet =
+ * langbølget) og spids. Kanten er stiplet efter samme mønster som skaftet,
+ * så de stiplede pile får blækrand om hver enkelt streg.
+ */
+function tegnPil(gruppe, o) {
+  gruppe.textContent = "";
+  const w = tykkelse(o.vaerdi);
+  const ned = o.y2 > o.y1;
+  const hw = Math.max(8, Math.min(18, w * 1.05));
+  const len = Math.max(15, Math.min(26, w * 1.35));
+  // o.p < 1: koreografien tegner pilen frem, og spidsen sidder forrest
+  const p = o.p === undefined ? 1 : o.p;
+  const spids = p < 1 ? o.y1 + (o.y2 - o.y1) * glat(p) : o.y2;
+  const basis = ned ? spids - len : spids + len;
+  const skaftSlut = ned ? basis + 1.5 : basis - 1.5;
+
+  const kant = lav("line", {
+    x1: o.x, y1: o.y1, x2: o.x, y2: skaftSlut,
+    stroke: BLAEK, "stroke-width": w + 4, "stroke-linecap": "butt"
+  });
+  if (o.stiplet) kant.setAttribute("stroke-dasharray", "13 8");
+  gruppe.appendChild(kant);
+
+  const skaft = lav("line", {
+    x1: o.x, y1: o.y1, x2: o.x, y2: skaftSlut,
+    stroke: o.farve, "stroke-width": w, "stroke-linecap": "butt"
+  });
+  skaft.setAttribute("class", "dh-glans");
+  if (o.stiplet) skaft.setAttribute("stroke-dasharray", "13 8");
+  gruppe.appendChild(skaft);
+
+  const pilespids = lav("polygon", {
+    points: `${o.x - hw},${basis} ${o.x + hw},${basis} ${o.x},${spids}`,
+    fill: o.farve, stroke: BLAEK, "stroke-width": "2.5", "stroke-linejoin": "round"
+  });
+  pilespids.setAttribute("class", "dh-glans");
+  gruppe.appendChild(pilespids);
+
+  // Label — skjules i trækopgaven, hvor tallene ellers ville afsløre facit
+  if (!skjulPileTekst) {
+    const midt = (o.y1 + o.y2) / 2;
+    const venstre = o.labelSide === "venstre";
+    const lx = venstre ? o.x - hw - 9 : o.x + hw + 9;
+    const linjer = [].concat(o.navn || []);
+    const t = lav("text", {
+      x: lx, y: midt - linjer.length * 6, "text-anchor": venstre ? "end" : "start",
+      fill: o.farve, stroke: BLAEK, class: "dh-label"
+    });
+    const l1 = lav("tspan", { x: lx, dy: "0" });
+    l1.textContent = o.vaerdi + " W/m²";
+    t.appendChild(l1);
+    linjer.forEach(linje => {
+      const l = lav("tspan", { x: lx, dy: "1.15em", "font-weight": "700", "font-size": "12.5" });
+      l.textContent = linje;
+      t.appendChild(l);
+    });
+    gruppe.appendChild(t);
+    if (p < 1) t.setAttribute("opacity", String(klem((p - 0.75) / 0.25)));
+  }
+  if (p < 1) [kant, skaft, pilespids].forEach(d => d.setAttribute("opacity", String(klem(p / 0.12))));
+
+  const titel = lav("title", {});
+  titel.textContent = `Pil: ${o.aria}, ${o.vaerdi} watt pr. kvadratmeter`;
+  gruppe.insertBefore(titel, gruppe.firstChild);
+  gruppe.setAttribute("role", "img");
+  gruppe.setAttribute("aria-label", `${o.aria}, ${o.vaerdi} watt pr. kvadratmeter`);
+}
+
+let sidsteSignatur = "";
+const pilMaal = {};   // hver pils fulde mål fra seneste optegning
+const pilGruppe = navn => svg.querySelector(`[data-el="${navn}"]`);
+let skjulPileTekst = false;
+
+function tegnScene(e, medAtm) {
+  // Is og sne — skrumper visuelt ved lav albedo
+  const f = (state.albedo - 0.10) / 0.40;            // 0 ved a=0,10 · 1 ved a=0,50
+  const b = 40 + f * 210;                            // bredde i px
+  const h = 12 + f * 26;                             // højde i px
+  $("dhIsVenstre").setAttribute("d",
+    `M0,398 L0,${398 - h} Q${b * 0.45},${398 - h - 10} ${b},398 Z`);
+  $("dhIsHoejre").setAttribute("d",
+    `M840,398 L840,${398 - h} Q${840 - b * 0.45},${398 - h - 10} ${840 - b},398 Z`);
+
+  // Pilene tegnes kun om, når et af de viste tal faktisk har ændret sig
+  const sig = [e.ind, e.refl, e.solAtm, e.solOverflade, e.u, e.konv, e.tilbage, e.udRum, medAtm, skjulPileTekst].join("|");
+  if (sig === sidsteSignatur) return;
+  sidsteSignatur = sig;
+
+  const pil = (navn, o) => { pilMaal[navn] = o; tegnPil(pilGruppe(navn), o); };
+
+  pil("pilInd", {
+    x: 106, y1: 88, y2: 198, vaerdi: e.ind, farve: KORT,
+    navn: "indstråling", aria: "indstråling fra Solen", labelSide: "hoejre"
+  });
+  pil("pilReflekteret", {
+    x: 226, y1: 196, y2: 86, vaerdi: e.refl, farve: REFL,
+    navn: "reflekteret", aria: "sollys der kastes tilbage til rummet", labelSide: "hoejre"
+  });
+  pil("pilAbsorberet", {
+    x: 106, y1: 202, y2: 396, vaerdi: e.solOverflade, farve: KORT,
+    navn: ["optages ved", "overfladen"], aria: "sollys der optages ved jordoverfladen", labelSide: "hoejre"
+  });
+  pil("pilAbsAtm", {
+    x: 330, y1: 202, y2: 268, vaerdi: e.solAtm, farve: KORT,
+    navn: ["optages i luften"], aria: "sollys der optages i atmosfæren", labelSide: "hoejre"
+  });
+  pil("pilJordUdRum", {
+    x: 430, y1: 394, y2: 84, vaerdi: e.u, farve: LANG, stiplet: true,
+    navn: ["varmestråling ud"], aria: "langbølget varmestråling fra overfladen ud i rummet", labelSide: "hoejre"
+  });
+  pil("pilOverfladeUd", {
+    x: 430, y1: 394, y2: 324, vaerdi: e.u, farve: LANG, stiplet: true,
+    navn: ["overfladens", "udstråling"], aria: "langbølget udstråling fra jordoverfladen", labelSide: "venstre"
+  });
+  pil("pilKonvektion", {
+    x: 300, y1: 394, y2: 324, vaerdi: e.konv || K.konvektion, farve: KONV,
+    navn: ["fordampning", "og varm luft"], aria: "fordampning og opstigende varm luft", labelSide: "venstre"
+  });
+  pil("pilTilbagestraaling", {
+    x: 620, y1: 322, y2: 394, vaerdi: e.tilbage, farve: LANG, stiplet: true,
+    navn: "tilbagestråling", aria: "tilbagestråling fra atmosfæren mod jordoverfladen", labelSide: "hoejre"
+  });
+  pil("pilRummet", {
+    x: 760, y1: 206, y2: 86, vaerdi: e.udRum, farve: LANG, stiplet: true,
+    navn: "ud i rummet", aria: "langbølget udstråling til rummet", labelSide: "venstre"
+  });
+
+}
+
+// Genudsendelse i alle retninger (modvirker "låg"-fejlopfattelsen). Tegnes én gang.
+// q (0–1) lader strålerne vokse ud fra molekylet; q = 0 tegner ingen.
+function tegnGenudsendelse(q = 1) {
+  const g = $("dhGenud");
+  g.textContent = "";
+  if (q <= 0) return;
+  const rr = 26 + 28 * q;
+  [-90, -35, 0, 35, 90, 125, 180, -125].forEach(grader => {
+    const r = grader * Math.PI / 180;
+    const x1 = 556 + Math.cos(r) * 26, y1 = 266 + Math.sin(r) * 26;
+    const x2 = 556 + Math.cos(r) * rr, y2 = 266 + Math.sin(r) * rr;
+    g.appendChild(lav("line", { x1, y1, x2, y2 }));
+    const vr = r + Math.PI, s = 7;
+    g.appendChild(lav("path", {
+      d: `M${x2 + Math.cos(vr + 0.45) * s},${y2 + Math.sin(vr + 0.45) * s} L${x2},${y2} L${x2 + Math.cos(vr - 0.45) * s},${y2 + Math.sin(vr - 0.45) * s}`
+    }));
+  });
+}
+
+/* ==========================================================================
+   5. Synlighed — synlige/fremhaev styrer visningen deklarativt
+   ========================================================================== */
+
+const ALLE_EL = ["rummet", "toa", "sol", "atmosfaere", "overflade", "is", "genudsendelse",
+  "pilInd", "pilReflekteret", "pilAbsAtm", "pilAbsorberet", "pilJordUdRum",
+  "pilOverfladeUd", "pilKonvektion", "pilTilbagestraaling", "pilRummet",
+  "termometer", "balanceIndikator"];
+
+function elementer() {
+  const ud = {};
+  ALLE_EL.forEach(n => {
+    const node = document.querySelector(`.dh-el[data-el="${n}"]`);
+    if (node) ud[n] = node;
+  });
+  return ud;
+}
+
+function saetSynlighed(synlige, fremhaev, tidligere, skjul) {
+  const els = elementer();
+  ALLE_EL.forEach(navn => {
+    const node = els[navn];
+    if (!node) return;
+    let v;
+    if (fremhaev.indexOf(navn) >= 0) v = "fremhaevet";
+    else if (synlige.indexOf(navn) >= 0) v = "vist";
+    else if (skjul.indexOf(navn) >= 0) v = "skjult";
+    else if (tidligere.indexOf(navn) >= 0) v = "tonet";   // tones ned frem for at forsvinde
+    else v = "skjult";
+    if (node.getAttribute("data-vis") !== v) node.setAttribute("data-vis", v);
+  });
+}
+
+/* ==========================================================================
+   6. Temperaturanimation (1,5 s — selve pointen i trin 7)
+   ========================================================================== */
+
+function saetMaal(kelvin, animer) {
+  state.maalTempK = kelvin;
+  if (state.animId) { cancelAnimationFrame(state.animId); state.animId = null; }
+  if (!animer || reduceret || Math.abs(kelvin - state.visTempK) < 0.02) {
+    state.visTempK = kelvin;
+    render();
+    return;
+  }
+  const fra = state.visTempK, til = kelvin, t0 = performance.now(), varighed = 1500;
+  function trin(nu) {
+    const p = Math.min(1, (nu - t0) / varighed);
+    const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;   // ease-in-out
+    state.visTempK = fra + (til - fra) * e;
+    render();
+    if (p < 1) state.animId = requestAnimationFrame(trin);
+    else { state.animId = null; state.visTempK = til; render(); }
+  }
+  state.animId = requestAnimationFrame(trin);
+}
+
+function maalTemperatur() {
+  const t = state.mode === "teach" ? trinData(state.trin).temp : "model";
+  if (t === "te" || t === "ingen") return te(state.albedo);
+  return ts(state.albedo, state.co2);
+}
+
+/* ==========================================================================
+   6b. Koreografi — det nye i et trin tegnes i årsagsrækkefølge
+   --------------------------------------------------------------------------
+   Lægges oven på den færdige tegning efter hver render(), så modellen og
+   tallene er præcis de samme som uden. Går man ét trin frem, tegnes pilene
+   frem i den rækkefølge, energien bevæger sig; alle andre skift viser
+   trinnet færdigt. Med reduceret bevægelse springes den helt over.
+   ========================================================================== */
+
+const klem = x => Math.min(1, Math.max(0, x));
+const glat = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const udad = p => 1 - Math.pow(1 - p, 3);
+let koreo = null;       // { trin, t0 } mens et trin tegnes
+let koreoRaf = 0;
+
+function bland(a, b, p) {
+  const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
+  const k = s => Math.round(((x >> s) & 255) * (1 - p) + ((y >> s) & 255) * p);
+  return `rgb(${k(16)},${k(8)},${k(0)})`;
+}
+
+function koreoSlut(n) {
+  return (trinData(n).koreografi || []).reduce((m, c) => Math.max(m, c.til), 0);
+}
+
+function afspilTrin(n) {
+  stopKoreografi();
+  if (reduceret || state.mode !== "teach" || !trinData(n).koreografi) return;
+  koreo = { trin: n, t0: performance.now() };
+  const slut = koreoSlut(n);
+  koreoRaf = requestAnimationFrame(function ramme() {
+    if (!koreo) return;
+    const faerdig = (performance.now() - koreo.t0) / 1000 >= slut;
+    if (faerdig) koreo = null;
+    render();
+    if (!faerdig) koreoRaf = requestAnimationFrame(ramme);
+  });
+}
+
+function stopKoreografi() {
+  cancelAnimationFrame(koreoRaf);
+  koreo = null;
+  ryd();
+}
+
+// Det færdige billede: fulde pile, alle stråler, ingen puls eller indtoning
+function ryd() {
+  tegnGenudsendelse(1);
+  svg.querySelectorAll('[data-el="genudsendelse"] circle, [data-el="genudsendelse"] text')
+    .forEach(k => k.removeAttribute("opacity"));
+  svg.querySelector('[data-el="overflade"] .dh-glans').setAttribute("fill", "#5FB030");
+  ALLE_EL.forEach(n => {
+    const node = document.querySelector(`.dh-el[data-el="${n}"]`);
+    if (node) node.style.opacity = "";
+  });
+  if (sidsteSignatur.startsWith("koreo")) sidsteSignatur = "";
+}
+
+function anvendKoreografi() {
+  if (!koreo || koreo.trin !== state.trin || state.mode !== "teach") return;
+  const t = (performance.now() - koreo.t0) / 1000;
+  let delvisPil = false;
+  (trinData(koreo.trin).koreografi || []).forEach(c => {
+    const p = klem((t - c.fra) / (c.til - c.fra));
+    if (c.type === "puls") {
+      svg.querySelector('[data-el="overflade"] .dh-glans')
+        .setAttribute("fill", bland("#5FB030", "#FFB300", 0.8 * Math.sin(Math.PI * p)));
+    } else if (pilMaal[c.el]) {
+      if (p < 1) { tegnPil(pilGruppe(c.el), Object.assign({}, pilMaal[c.el], { p })); delvisPil = true; }
+    } else if (c.el === "genudsendelse") {
+      svg.querySelectorAll('[data-el="genudsendelse"] circle, [data-el="genudsendelse"] text')
+        .forEach(k => k.setAttribute("opacity", String(klem(p / 0.25))));
+      tegnGenudsendelse(udad(klem((p - 0.25) / 0.75)));
+    } else {
+      const node = document.querySelector(`.dh-el[data-el="${c.el}"]`);
+      if (node) node.style.opacity = p < 1 ? String(p) : "";
+    }
+  });
+  // En delvist tegnet pil skal tegnes fuldt igen ved næste render
+  if (delvisPil) sidsteSignatur = "koreo";
+}
+
+/* ==========================================================================
+   7. Render
+   ========================================================================== */
+
+function fmt(x, d) {
+  return (Math.abs(x) < 0.05 && d === 1 ? 0 : x).toFixed(d).replace(".", ",");
+}
+function fmtTemp(c) {
+  const v = fmt(Math.abs(c) < 0.05 ? 0 : c, 1);
+  return (c > 0.05 ? "+" : c < -0.05 ? "−" : "") + v.replace("-", "") + " °C";
+}
+
+function render() {
+  const t = state.mode === "teach" ? trinData(state.trin) : null;
+
+  // ── Hvilke elementer er med? ──
+  let synlige, fremhaev, tidligere, skjul, budgetType, tempType;
+  if (state.mode === "teach") {
+    synlige = t.synlige;
+    fremhaev = t.fremhaev;
+    skjul = t.skjul || [];
+    tidligere = [];
+    for (let i = 0; i < state.trin - 1; i++) tidligere = tidligere.concat(DATA.trin[i].synlige);
+    budgetType = t.budget;
+    tempType = t.temp;
+  } else {
+    const vt = (state.mode === "quiz" && state.quiz.vist) ? trinData(state.quiz.vist) : DATA.trin[DATA.trin.length - 1];
+    synlige = vt.synlige;
+    fremhaev = (state.mode === "quiz" && state.quiz.vist) ? vt.fremhaev : [];
+    skjul = vt.skjul || [];
+    tidligere = [];
+    budgetType = vt.budget;
+    tempType = vt.temp;
+  }
+  const medAtm = synlige.indexOf("atmosfaere") >= 0;
+
+  // ── Energibudget ──
+  // Ubalancen er den drivende kraft, mens temperaturen er på vej mod ny ligevægt:
+  // N = (T_ligevægt − T_nu) / λ, dvs. præcis strålingspåvirkningen ved animationens start.
+  const ubalance = (state.maalTempK - state.visTempK) / K.lambda;
+  let budgetK;
+  if (budgetType === "te") budgetK = te(state.albedo);
+  else if (tempType !== "model") budgetK = ts(state.albedo, state.co2);  // trin 5: pilene viser 390/330, men termometret venter
+  else budgetK = state.visTempK;
+  const e = energi(state.albedo, budgetK, synlige.indexOf("pilRummet") >= 0 ? ubalance : 0,
+    medAtm, budgetType === "te");
+
+  tegnScene(e, medAtm);
+  saetSynlighed(synlige, fremhaev, tidligere, skjul);
+  anvendKoreografi();
+
+  // ── Termometer ──
+  const visC = tilC(state.visTempK);
+  const skalaMin = -30;
+  const skalaMax = 40;
+  const pct = v => Math.max(0, Math.min(100, (v - skalaMin) / (skalaMax - skalaMin) * 100));
+  const visTemp = tempType !== "ingen";
+  $("dhTempVaerdi").textContent = visTemp ? fmtTemp(visC) : "–";
+  $("dhMaerke").style.left = pct(visC) + "%";
+  $("dhMaerke").style.visibility = visTemp ? "visible" : "hidden";
+
+  const gab = state.mode === "teach" && !!t.gab;
+  $("dhSpoegelse").hidden = !gab;
+  $("dhGab").hidden = !gab;
+  if (gab) {
+    const maalt = 15;
+    $("dhSpoegelse").style.left = pct(maalt) + "%";
+    const a = pct(tilC(te(state.albedo))), b = pct(maalt);
+    $("dhGab").style.left = Math.min(a, b) + "%";
+    $("dhGab").style.width = Math.abs(b - a) + "%";
+    $("dhGabTekst").textContent = "33 °C mangler";
+  }
+
+  // ── Balanceindikator ──
+  const iBalance = Math.abs(ubalance) < 0.05;
+  $("dhBalanceTekst").textContent = medAtm
+    ? `ind ${e.ind} = ud ${e.refl} + ${e.udRum}`
+    : `ind ${e.ind} = ud ${e.refl} + ${e.u}`;
+  const chip = $("dhBalanceChip");
+  chip.dataset.status = iBalance ? "ok" : "ude";
+  chip.textContent = iBalance ? "✓ balance" : "⚠ ubalance";
+  $("dhBalanceNote").textContent = iBalance ? "" :
+    (ubalance > 0
+      ? `Der går ${fmt(Math.abs(ubalance), 1)} W/m² mindre ud, end der kommer ind — temperaturen stiger.`
+      : `Der går ${fmt(Math.abs(ubalance), 1)} W/m² mere ud, end der kommer ind — temperaturen falder.`);
+  $("dhOverfladeBalance").textContent = medAtm
+    ? `ind ${e.solOverflade} + ${e.tilbage} = ${e.solOverflade + e.tilbage} · ud ${e.u} + ${e.konv} = ${e.u + e.konv}`
+    : `ind ${e.solOverflade} · ud ${e.u}`;
+
+  // ── Skydere ──
+  const kon = state.mode === "teach" ? t.kontroller : { co2: "aktiv", albedo: "aktiv" };
+  const co2Laast = kon.co2 !== "aktiv";
+  const albLaast = kon.albedo !== "aktiv";
+  $("dhCo2").disabled = co2Laast;
+  $("dhAlbedo").disabled = albLaast;
+  $("dhCo2Boks").dataset.laast = co2Laast ? "1" : "0";
+  $("dhAlbedoBoks").dataset.laast = albLaast ? "1" : "0";
+  $("dhCo2Laas").hidden = !co2Laast;
+  $("dhAlbedoLaas").hidden = !albLaast;
+  $("dhCo2Boks").dataset.fremhaev = (state.mode === "teach" && state.trin === 7) ? "1" : "0";
+  $("dhAlbedoBoks").dataset.fremhaev = (state.mode === "teach" && state.trin === 8) ? "1" : "0";
+
+  $("dhCo2").value = state.co2;
+  $("dhAlbedo").value = state.albedo;
+  $("dhCo2Vaerdi").textContent = state.co2 + " ppm";
+  $("dhAlbedoVaerdi").textContent = fmt(state.albedo, 2);
+  const pctLuft = (state.co2 / 10000).toFixed(3).replace(".", ",");
+  $("dhCo2Note").textContent = `CO₂ fylder kun ${pctLuft} % af luften · ΔT fra CO₂ = ${fmt(dT(state.co2), 1)} °C`;
+  $("dhAlbedoNote").textContent = `${Math.round(state.albedo * 100)} % af sollyset kastes tilbage af skyer, is, sne og lyse overflader.`;
+
+  // ── Forklaringspanel ──
+  if (state.mode === "teach") {
+    const tael = `Trin ${state.trin} af ${DATA.trin.length}`;
+    $("dhTael").textContent = tael;
+    $("dhTaelChip").textContent = tael;
+    $("dhTrinTitel").textContent = t.overskrift;
+    $("dhTrinKort").textContent = t.kort;
+    $("dhTrinTekst").innerHTML = t.tekst;
+    $("dhStopOpTekst").textContent = t.stopOp;
+    $("dhPasPaa").innerHTML = t.pasPaa ? `<div class="paspaa">${t.pasPaa}</div>` : "";
+    $("dhSloejfeBoks").innerHTML = t.sloejfe ? sloejfeSvg() : "";
+    $("dhForrige").disabled = state.trin === 1;
+    $("dhNaeste").disabled = state.trin === DATA.trin.length;
+    document.querySelectorAll("#dhPrikker button").forEach(b => {
+      const n = Number(b.dataset.trin);
+      if (n === state.trin) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    });
+  } else if (state.mode === "explore") {
+    $("dhTael").textContent = "Udforsk selv";
+    $("dhTrinTitel").textContent = "Udforsk figuren";
+    $("dhPasPaa").innerHTML = "";
+    $("dhSloejfeBoks").innerHTML = sloejfeSvg();
+  } else {
+    $("dhTael").textContent = "Opgaver";
+  }
+}
+
+function sloejfeSvg() {
+  return `<div class="sloejfe"><svg viewBox="0 0 320 172" role="img" aria-label="Sløjfe: varmere fører til mindre is, som giver lavere albedo, som giver mere optaget sollys, som giver varmere">
+    <title>Selvforstærkende tilbagekobling</title>
+    <g font-family="Archivo, system-ui, sans-serif" font-size="12" font-weight="800" fill="#17211F" text-anchor="middle">
+      <rect x="110" y="4"   width="100" height="30" rx="10" fill="#FFB300" stroke="#17211F" stroke-width="2"/><text x="160" y="24">varmere</text>
+      <rect x="212" y="62"  width="102" height="30" rx="10" fill="#C7E6F6" stroke="#17211F" stroke-width="2"/><text x="263" y="82">mindre is</text>
+      <rect x="110" y="128" width="100" height="30" rx="10" fill="#C7E6F6" stroke="#17211F" stroke-width="2"/><text x="160" y="148">lavere albedo</text>
+      <rect x="6"   y="62"  width="102" height="34" rx="10" fill="#FF6A3D" stroke="#17211F" stroke-width="2"/>
+        <text x="57" y="77">mere sollys</text><text x="57" y="91">optages</text>
+    </g>
+    <g fill="none" stroke="#17211F" stroke-width="2.5">
+      <path d="M212,25 C246,30 262,42 263,58" marker-end="url(#dhPil)"/>
+      <path d="M263,96 C262,112 246,124 212,140" marker-end="url(#dhPil)"/>
+      <path d="M110,140 C76,132 58,116 57,100" marker-end="url(#dhPil)"/>
+      <path d="M57,58 C58,42 76,30 110,25" marker-end="url(#dhPil)"/>
+    </g>
+    <defs><marker id="dhPil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#17211F"/></marker></defs>
+  </svg></div>`;
+}
+
+/* ==========================================================================
+   8. Navigation og tilstande
+   ========================================================================== */
+
+function saetTrin(n, animer) {
+  n = Math.min(Math.max(n, 1), DATA.trin.length);
+  const skift = n !== state.trin;
+  const fremad = n === state.trin + 1;
+  state.trin = n;
+  const t = trinData(n);
+  stopKoreografi();
+  saetMaal(maalTemperatur(), animer !== false && skift);
+  if (animer !== false && fremad) afspilTrin(n);
+  render();
+  opdaterUrl();
+  $("dhSrStatus").textContent = `Trin ${n} af ${DATA.trin.length}: ${t.overskrift}. ${t.kort}`;
+}
+
+function saetMode(m) {
+  stopKoreografi();
+  state.mode = m;
+  $("dhAfspil").hidden = m !== "teach";
+  app.dataset.mode = m;
+  document.querySelectorAll("[data-tilstand]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.tilstand === m)));
+  $("dhForklaring").hidden = m === "quiz";
+  $("dhQuiz").hidden = m !== "quiz";
+  $("dhDropLag").hidden = true;
+  state.quiz.vist = null;
+  skjulPileTekst = false;
+  if (m === "quiz") tegnOpgave();
+  saetMaal(maalTemperatur(), false);
+  render();
+  opdaterUrl();
+  laasRammehojde();
+}
+
+function opdaterUrl() {
+  const p = new URLSearchParams();
+  p.set("mode", state.mode);
+  if (state.mode === "teach") p.set("trin", String(state.trin));
+  if (state.mode === "quiz" && state.quiz.saet !== "alle") p.set("saet", state.quiz.saet);
+  if (state.projektor) p.set("projektor", "1");
+  const hash = state.mode === "teach" ? "#trin=" + state.trin : "";
+  try {
+    history.replaceState(null, "", location.pathname + "?" + p.toString() + hash);
+  } catch (e) { /* fx sandkasset iframe — tilstanden virker stadig */ }
+}
+
+function laesUrl() {
+  const p = new URLSearchParams(location.search);
+  const h = /trin=(\d+)/.exec(location.hash || "");
+  const m = p.get("mode");
+  if (m === "teach" || m === "explore" || m === "quiz") state.mode = m;
+  const trin = Number(p.get("trin") || (h ? h[1] : 0));
+  if (trin >= 1 && trin <= DATA.trin.length) state.trin = trin;
+  const saet = (p.get("saet") || "").toUpperCase();
+  if (["A", "B", "C"].indexOf(saet) >= 0) state.quiz.saet = saet;
+  if (p.get("projektor") === "1") state.projektor = true;
+}
+
+/* Rammen skal stå stille, når man klikker sig igennem: ellers bestemmer
+   mængden af tekst i hvert trin panelets højde, og figuren, knapperne og
+   trinprikkerne flytter sig for hvert klik. Vi måler alle otte trin én gang og
+   låser panelet til det højeste. Målingen gentages, når betingelserne ændrer
+   sig — ny vinduesbredde, projektortilstand eller skrifter, der først er hentet
+   efter første optegning. */
+const rigBody = document.querySelector(".rig-body");
+
+function laasRammehojde() {
+  // Under 960 px står figur og forklaring under hinanden. Så flytter intet sig
+  // alligevel, når teksten skifter længde, og en låst højde ville kun give
+  // dødt luftrum på en telefon.
+  if (window.matchMedia("(max-width:960px)").matches) {
+    rigBody.style.minHeight = "";
+    return;
+  }
+  // Højden måles på gennemgangens otte trin. Opgavepanelet er lige så højt
+  // eller højere og får samme lås, så figuren heller ikke hopper mellem
+  // opgaverne.
+  const gemtMode = state.mode, gemtTrin = state.trin;
+  const forklaringSkjult = $("dhForklaring").hidden, quizSkjult = $("dhQuiz").hidden;
+  $("dhForklaring").hidden = false;
+  $("dhQuiz").hidden = true;
+  const gemtAppMode = app.dataset.mode;
+  app.dataset.mode = "teach";
+  state.mode = "teach";
+
+  rigBody.style.minHeight = "0px";
+  let hojest = 0;
+  for (let i = 1; i <= DATA.trin.length; i++) {
+    state.trin = i;
+    render();
+    hojest = Math.max(hojest, rigBody.offsetHeight);
+  }
+
+  state.mode = gemtMode;
+  state.trin = gemtTrin;
+  app.dataset.mode = gemtAppMode;
+  $("dhForklaring").hidden = forklaringSkjult;
+  $("dhQuiz").hidden = quizSkjult;
+  render();
+  rigBody.style.minHeight = hojest + "px";
+}
+
+/* ==========================================================================
+   9. Opgavetilstand
+   ========================================================================== */
+
+function gemFremskridt() {
+  try { localStorage.setItem(NØGLE, JSON.stringify({ svar: state.quiz.svar })); } catch (e) {}
+}
+function hentFremskridt() {
+  try {
+    const r = JSON.parse(localStorage.getItem(NØGLE) || "{}");
+    if (r && r.svar) state.quiz.svar = r.svar;
+  } catch (e) {}
+}
+
+function opgaveListe() {
+  return state.quiz.saet === "alle"
+    ? DATA.opgaver
+    : DATA.opgaver.filter(o => o.saet === state.quiz.saet);
+}
+
+function tegnOpgave() {
+  const boks = $("dhQuiz");
+  const liste = opgaveListe();
+  const idx = Math.min(state.quiz.idx, liste.length);
+  const besvaret = DATA.opgaver.filter(o => state.quiz.svar[o.id]).length;
+  const aktuel = liste[idx];
+
+  // I en ubesvaret trækopgave skjules pilenes tekster, så eleven må kende pilene
+  // på retning, farve og stregtype i stedet for at læse svaret på figuren.
+  skjulPileTekst = !!(aktuel && aktuel.type === "drag" && !state.quiz.svar[aktuel.id]);
+
+  const hoved = `
+    <div class="dh-saet-valg" role="group" aria-label="Vælg opgavesæt">
+      ${[["alle", `Alle ${DATA.opgaver.length}`], ["A", "A · Genkend"], ["B", "B · Anvend"], ["C", "C · Forklar"]].map(
+        ([v, n]) => `<button type="button" data-saet="${v}" aria-pressed="${state.quiz.saet === v}">${n}</button>`).join("")}
+    </div>
+    <div>
+      <div class="dh-status">${besvaret} af ${DATA.opgaver.length} besvaret</div>
+      <div class="dh-status-bar"><i style="width:${besvaret / DATA.opgaver.length * 100}%"></i></div>
+    </div>`;
+
+  if (idx >= liste.length) {
+    boks.innerHTML = hoved + opsamling(liste) + `
+      <div class="dh-opg-knapper">
+        <button type="button" class="btn btn-primaer" data-handling="forfra">Tag sættet forfra</button>
+        <button type="button" class="btn" data-handling="print-uden">Print opgaver</button>
+        <button type="button" class="btn" data-handling="print-med">Print med facit</button>
+        <button type="button" class="btn" data-handling="ryd">Ryd mine svar</button>
+      </div>`;
+    bindQuiz();
+    $("dhDropLag").hidden = true;
+    render();
+    return;
+  }
+
+  const o = aktuel;
+  const gemt = state.quiz.svar[o.id];
+  let krop = "";
+
+  if (o.type === "mc" || o.type === "mc-multi") {
+    const type = o.type === "mc" ? "radio" : "checkbox";
+    krop = `<div class="dh-svar" role="group">` + o.svar.map((s, i) => {
+      let mark = "";
+      if (gemt) mark = s.rigtigt ? "rigtigt" : (gemt.valgt.indexOf(i) >= 0 ? "forkert" : "");
+      const valgt = gemt && gemt.valgt.indexOf(i) >= 0 ? "checked" : "";
+      return `<label ${mark ? `data-mark="${mark}"` : ""}>
+        <input type="${type}" name="dhSvar" value="${i}" ${valgt} ${gemt ? "disabled" : ""}>
+        <span>${s.tekst}</span></label>`;
+    }).join("") + `</div>`;
+  } else if (o.type === "numeric") {
+    krop = `<p><label for="dhTal">Skriv dit svar i ${o.enhed}:</label></p>
+      <p><input type="number" id="dhTal" step="any" inputmode="decimal"
+        value="${gemt ? gemt.vaerdi : ""}" ${gemt ? "disabled" : ""}> <b>${o.enhed}</b></p>`;
+  } else if (o.type === "predict") {
+    krop = `<div class="dh-svar" role="group">` + o.valg.map((v, i) => {
+      let mark = "";
+      if (gemt) mark = v === o.rigtigt ? "rigtigt" : (gemt.valgt === v ? "forkert" : "");
+      return `<label ${mark ? `data-mark="${mark}"` : ""}>
+        <input type="radio" name="dhSvar" value="${v}" ${gemt && gemt.valgt === v ? "checked" : ""} ${gemt ? "disabled" : ""}>
+        <span>${v}</span></label>`;
+    }).join("") + `</div>`;
+  } else if (o.type === "open") {
+    krop = `<p><label for="dhAaben" class="sr">Dit svar</label>
+      <textarea id="dhAaben" placeholder="Skriv dit svar her …">${gemt ? (gemt.tekst || "") : ""}</textarea></p>`;
+  } else if (o.type === "drag") {
+    krop = `<p style="font-size:.88rem">Vælg en mærkat, og klik derefter på den plads i figuren, hvor pilen hører til. Du kan også trække mærkaten med musen.</p>
+      <div class="dh-braet" id="dhBraet"></div>`;
+  }
+
+  let fb = "";
+  if (gemt) {
+    if (o.type === "open") {
+      fb = `<div class="dh-feedback" data-ok="åben"><b>Modelsvar</b>${o.modelsvar}</div>`;
+    } else {
+      fb = `<div class="dh-feedback" data-ok="${gemt.rigtigt ? 1 : 0}">
+        <b>${gemt.rigtigt ? "Rigtigt" : "Ikke helt"}</b>${o.feedback}</div>`;
+    }
+  }
+
+  const knapper = `<div class="dh-opg-knapper">
+    ${gemt ? "" : `<button type="button" class="btn btn-primaer" data-handling="tjek">${o.type === "open" ? "Vis facit" : "Tjek svar"}</button>`}
+    ${gemt && o.type === "predict" && o.proev ? `<button type="button" class="btn" data-handling="proev">Prøv det i figuren</button>` : ""}
+    ${gemt && !gemt.rigtigt && o.visTrin ? `<button type="button" class="btn" data-handling="vis">Vis mig det i figuren</button>` : ""}
+    ${gemt && o.type === "open" && o.visTrin ? `<button type="button" class="btn" data-handling="vis">Vis mig det i figuren</button>` : ""}
+    <button type="button" class="btn" data-handling="forrige" ${idx === 0 ? "disabled" : ""}>◀ Forrige</button>
+    <button type="button" class="btn ${gemt ? "btn-primaer" : ""}" data-handling="naeste">${idx === liste.length - 1 ? "Afslut ▶" : "Næste ▶"}</button>
+  </div>`;
+
+  boks.innerHTML = hoved + `
+    <div>
+      <div class="dh-opg-nr">Opgave ${o.id} · ${idx + 1} af ${liste.length}</div>
+      <p class="dh-opg-spm">${o.spoergsmaal}</p>
+    </div>
+    ${krop}${fb}${knapper}
+    ${state.quiz.vist ? `<div class="dh-feedback" data-ok="åben"><b>Trin ${state.quiz.vist}: ${trinData(state.quiz.vist).overskrift}</b>${trinData(state.quiz.vist).tekst}</div>` : ""}`;
+
+  if (o.type === "drag") tegnTraek(o, gemt);
+  else $("dhDropLag").hidden = true;
+
+  bindQuiz();
+  render();
+}
+
+function opsamling(liste) {
+  const forkerte = liste.filter(o => {
+    const s = state.quiz.svar[o.id];
+    return s && o.type !== "open" && !s.rigtigt;
+  });
+  const ubesvarede = liste.filter(o => !state.quiz.svar[o.id]);
+  const aabne = liste.filter(o => o.type === "open" && state.quiz.svar[o.id]);
+  let h = `<div class="dh-opsamling"><h3 class="dh-opg-spm">Opsamling</h3>`;
+  if (!forkerte.length && !ubesvarede.length) {
+    h += `<p>Flot — alt er besvaret, og der er ikke noget, du behøver at genlæse.</p>`;
+  }
+  if (forkerte.length) {
+    h += `<p>Begreber, du bør genlæse:</p><ul>` +
+      forkerte.map(o => `<li><b>${o.begreb}</b> — se trin ${o.visTrin} (opgave ${o.id})</li>`).join("") + `</ul>`;
+  }
+  if (aabne.length) {
+    h += `<p>Sammenlign dine skriftlige svar med modelsvarene i opgave ${aabne.map(o => o.id).join(", ")}.</p>`;
+  }
+  if (ubesvarede.length) {
+    h += `<p>Ubesvaret: ${ubesvarede.map(o => o.id).join(", ")}.</p>`;
+  }
+  return h + `</div>`;
+}
+
+function tegnTraek(o, gemt) {
+  const lag = $("dhDropLag");
+  lag.hidden = false;
+  lag.innerHTML = o.zoner.map(z =>
+    `<button type="button" class="dh-drop" data-zone="${z.id}" style="left:${z.x}%;top:${z.y}%">?</button>`).join("");
+  const braet = $("dhBraet");
+  braet.innerHTML = o.brikker.map(b =>
+    `<button type="button" class="dh-brik" data-brik="${b.id}" draggable="true" aria-pressed="false">${b.tekst}</button>`).join("");
+
+  const placeret = (gemt && gemt.placering) ? gemt.placering : {};
+  let valgt = null;
+
+  function opdater() {
+    lag.querySelectorAll(".dh-drop").forEach(d => {
+      const brikId = placeret[d.dataset.zone];
+      const brik = o.brikker.find(b => b.id === brikId);
+      d.textContent = brik ? brik.tekst : "?";
+      d.dataset.valgt = "0";
+      if (gemt) d.dataset.mark = brikId === d.dataset.zone ? "rigtigt" : "forkert";
+    });
+    braet.querySelectorAll(".dh-brik").forEach(b => {
+      const brugt = Object.keys(placeret).some(z => placeret[z] === b.dataset.brik);
+      b.dataset.brugt = brugt ? "1" : "0";
+      b.setAttribute("aria-pressed", String(valgt === b.dataset.brik));
+      b.disabled = !!gemt;
+    });
+  }
+
+  function placer(zone, brikId) {
+    if (gemt || !brikId) return;
+    Object.keys(placeret).forEach(z => { if (placeret[z] === brikId) delete placeret[z]; });
+    placeret[zone] = brikId;
+    valgt = null;
+    opdater();
+  }
+
+  // Egenskaber frem for addEventListener: overlayet genbruges mellem opgaver,
+  // så lytterne må ikke hobe sig op.
+  braet.onclick = ev => {
+    const b = ev.target.closest(".dh-brik");
+    if (!b || gemt) return;
+    valgt = valgt === b.dataset.brik ? null : b.dataset.brik;
+    opdater();
+  };
+  braet.ondragstart = ev => {
+    const b = ev.target.closest(".dh-brik");
+    if (!b) return;
+    ev.dataTransfer.setData("text/plain", b.dataset.brik);
+    valgt = b.dataset.brik;
+  };
+  lag.onclick = ev => {
+    const d = ev.target.closest(".dh-drop");
+    if (d && valgt) placer(d.dataset.zone, valgt);
+  };
+  lag.ondragover = ev => { if (ev.target.closest(".dh-drop")) ev.preventDefault(); };
+  lag.ondrop = ev => {
+    const d = ev.target.closest(".dh-drop");
+    if (!d) return;
+    ev.preventDefault();
+    placer(d.dataset.zone, ev.dataTransfer.getData("text/plain") || valgt);
+  };
+
+  lag._placering = placeret;
+  opdater();
+}
+
+function tjekSvar(o) {
+  let resultat = null;
+  if (o.type === "mc" || o.type === "mc-multi") {
+    const valgt = [...document.querySelectorAll('#dhQuiz input[name="dhSvar"]:checked')].map(i => Number(i.value));
+    if (!valgt.length) return;
+    const facit = o.svar.map((s, i) => s.rigtigt ? i : -1).filter(i => i >= 0);
+    const rigtigt = valgt.length === facit.length && facit.every(i => valgt.indexOf(i) >= 0);
+    resultat = { valgt, rigtigt };
+  } else if (o.type === "numeric") {
+    const felt = $("dhTal");
+    if (felt.value === "") return;
+    const v = Number(String(felt.value).replace(",", "."));
+    resultat = { vaerdi: felt.value, rigtigt: Math.abs(v - o.svar) <= o.tolerance };
+  } else if (o.type === "predict") {
+    const v = document.querySelector('#dhQuiz input[name="dhSvar"]:checked');
+    if (!v) return;
+    resultat = { valgt: v.value, rigtigt: v.value === o.rigtigt };
+  } else if (o.type === "open") {
+    resultat = { tekst: $("dhAaben").value, rigtigt: null };
+  } else if (o.type === "drag") {
+    const p = $("dhDropLag")._placering || {};
+    if (Object.keys(p).length < o.zoner.length) return;
+    resultat = { placering: p, rigtigt: o.zoner.every(z => p[z.id] === z.id) };
+  }
+  if (!resultat) return;
+  state.quiz.svar[o.id] = resultat;
+  gemFremskridt();
+  tegnOpgave();
+  if (o.type === "predict" && o.proev) proevSkyder(o.proev);
+}
+
+function proevSkyder(p) {
+  if (typeof p.co2Fra === "number") { state.co2 = p.co2Fra; state.albedo = K.albedoNu; }
+  if (typeof p.albedoFra === "number") { state.albedo = p.albedoFra; state.co2 = K.co2Foerindustrielt; }
+  state.visTempK = ts(state.albedo, state.co2);
+  render();
+  setTimeout(() => {
+    if (typeof p.co2Til === "number") state.co2 = p.co2Til;
+    if (typeof p.albedoTil === "number") state.albedo = p.albedoTil;
+    saetMaal(ts(state.albedo, state.co2), true);
+  }, 450);
+}
+
+function bindQuiz() {
+  const boks = $("dhQuiz");
+  boks.querySelectorAll("[data-saet]").forEach(b => b.addEventListener("click", () => {
+    state.quiz.saet = b.dataset.saet;
+    state.quiz.idx = 0;
+    state.quiz.vist = null;
+    tegnOpgave();
+    render();
+    opdaterUrl();
+  }));
+  boks.querySelectorAll("[data-handling]").forEach(b => b.addEventListener("click", () => {
+    const liste = opgaveListe();
+    const o = liste[Math.min(state.quiz.idx, liste.length - 1)];
+    switch (b.dataset.handling) {
+      case "tjek": tjekSvar(o); break;
+      case "proev": proevSkyder(o.proev); break;
+      case "vis":
+        state.quiz.vist = o.visTrin;
+        state.co2 = K.co2Foerindustrielt; state.albedo = K.albedoNu;
+        state.visTempK = state.maalTempK = maalTempForTrin(o.visTrin);
+        tegnOpgave(); render();
+        break;
+      case "forrige": state.quiz.idx = Math.max(0, state.quiz.idx - 1); state.quiz.vist = null; tegnOpgave(); render(); break;
+      case "naeste": state.quiz.idx = state.quiz.idx + 1; state.quiz.vist = null; tegnOpgave(); render(); break;
+      case "forfra": state.quiz.idx = 0; state.quiz.vist = null; tegnOpgave(); render(); break;
+      case "ryd":
+        state.quiz.svar = {}; gemFremskridt(); state.quiz.idx = 0; tegnOpgave(); render(); break;
+      case "print-uden": udskriv("uden"); break;
+      case "print-med": udskriv("med"); break;
+    }
+  }));
+}
+
+function maalTempForTrin(n) {
+  const t = trinData(n);
+  return t.temp === "model" ? ts(state.albedo, state.co2) : te(state.albedo);
+}
+
+/* ==========================================================================
+   10. Print
+   ========================================================================== */
+
+function byggePrint() {
+  const boks = $("dhPrint");
+  const saetNavn = { A: "Sæt A — Genkend", B: "Sæt B — Anvend", C: "Sæt C — Forklar" };
+  let h = `<h1>Drivhuseffekten trin for trin — opgaver</h1>
+    <p style="font-size:10pt">smbi.dk · Navn: ______________________  Klasse: ________</p>`;
+  ["A", "B", "C"].forEach(s => {
+    h += `<h2>${saetNavn[s]}</h2>`;
+    DATA.opgaver.filter(o => o.saet === s).forEach(o => {
+      const valgmuligheder = Array.isArray(o.svar) ? o.svar : null;
+      h += `<div class="dh-p-opg"><div class="dh-p-spm">${o.id}. ${o.spoergsmaal}</div>`;
+      if (valgmuligheder) h += `<div class="dh-p-valg">` + valgmuligheder.map((v, j) =>
+        `☐ ${String.fromCharCode(97 + j)}) ${v.tekst}`).join("<br>") + `</div>`;
+      if (o.valg) h += `<div class="dh-p-valg">` + o.valg.map(v => `☐ ${v}`).join("&nbsp;&nbsp;&nbsp;") + `</div>`;
+      if (o.type === "numeric") h += `<div class="dh-p-valg">Svar: ____________ ${o.enhed}</div>`;
+      if (o.type === "drag") h += `<div class="dh-p-valg">${o.brikker.map(b => b.tekst).join(" · ")}<br>(tegn pilene på figuren)</div>`;
+      if (o.type === "open") h += `<div class="dh-p-linjer"></div><div class="dh-p-linjer"></div><div class="dh-p-linjer"></div><div class="dh-p-linjer"></div>`;
+      let facit = "";
+      if (valgmuligheder) facit = "Facit: " + valgmuligheder.filter(v => v.rigtigt).map(v => v.tekst).join(" · ");
+      else if (o.valg) facit = "Facit: " + o.rigtigt;
+      else if (o.type === "numeric") facit = `Facit: ${o.svar} ${o.enhed} (tolerance ±${o.tolerance})`;
+      else if (o.type === "drag") facit = "Facit: indstråling og reflekteret øverst til venstre, udstråling til rummet øverst til højre, overfladens udstråling og tilbagestråling nederst.";
+      else if (o.type === "open") facit = "Modelsvar: " + o.modelsvar;
+      if (o.feedback && o.type !== "open") facit += " — " + o.feedback;
+      h += `<div class="dh-p-facit">${facit}</div></div>`;
+    });
+  });
+  boks.innerHTML = h;
+}
+
+function udskriv(variant) {
+  document.body.dataset.print = variant;
+  window.print();
+}
+
+/* ==========================================================================
+   11. "Om modellen"
+   ========================================================================== */
+
+function omModellen() {
+  visDialog(`
+    <h2>Om modellen</h2>
+    <p>Figuren bruger en <b>stærkt forenklet klimamodel</b>. Den regner på den samlede
+    strålingsbalance for hele kloden og siger intet om, hvor på Jorden eller hvornår
+    ændringerne sker.</p>
+    <h3>Hvad modellen ikke kan</h3>
+    <ul>
+      <li>Den <b>medregner ikke tidsforsinkelsen fra havene</b>. I virkeligheden går der
+      årtier, før temperaturen har indstillet sig på en ny balance. I figuren tager det 1,5 sekund.</li>
+      <li>Den regner kun med is-albedo som tilbagekobling. Vanddamp, skyer og permafrost er ikke med.</li>
+      <li>Tallene på pilene er afrundede globale gennemsnit (NASA/NOAA's energibudget).</li>
+    </ul>
+    <h3>Et rigtigt drivhus virker anderledes</h3>
+    <p>Et drivhus i en have bliver først og fremmest varmt, fordi glasset <b>stopper luftens
+    bevægelse</b>, så den varme luft ikke kan stige op og væk. Atmosfærens drivhuseffekt
+    handler derimod om stråling. Navnet er altså lidt misvisende.</p>
+    <h3>Tal og kilder</h3>
+    <table>
+      <tr><td>Solarkonstant</td><td>${K.solarkonstant} W/m²</td></tr>
+      <tr><td>Global indstråling</td><td>${K.indstraaling} W/m²</td></tr>
+      <tr><td>Albedo i dag</td><td>${fmt(K.albedoNu, 2)}</td></tr>
+      <tr><td>CO₂ førindustrielt / i dag</td><td>${K.co2Foerindustrielt} / ca. ${K.co2Nu} ppm (2026)</td></tr>
+      <tr><td>Klimafølsomhed</td><td>ca. 3 °C pr. fordobling af CO₂</td></tr>
+      <tr><td>Naturlig drivhuseffekt</td><td>ca. 33 °C</td></tr>
+    </table>
+    <p style="font-size:.9em">Kilder: NASA/NOAA's globale energibudget (afrundede Trenberth-værdier),
+    NOAA Global Monitoring Laboratory for CO₂-koncentrationen, IPCC AR6 for klimafølsomheden.</p>`);
+}
+
+/* ==========================================================================
+   12. Init
+   ========================================================================== */
+
+function visDialog(html) {
+  $("dhDialogKrop").innerHTML = html;
+  const d = $("dhDialog");
+  try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }   // fx iframe uden allow-modals
+}
+
+function byggeMaerker() {
+  const co2 = $("dhCo2Maerker");
+  [280, 430, 560].forEach(v => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = v;
+    b.title = v === 280 ? "Førindustrielt niveau" : v === 430 ? "Niveauet i dag" : "Fordoblet CO₂";
+    b.setAttribute("aria-label", `Sæt CO₂ til ${v} ppm (${b.title.toLowerCase()})`);
+    b.style.left = ((v - 280) / (1120 - 280) * 100) + "%";
+    b.addEventListener("click", () => {
+      if ($("dhCo2").disabled) return;
+      state.co2 = v;
+      saetMaal(maalTemperatur(), true);
+    });
+    co2.appendChild(b);
+  });
+  const legende = document.createElement("div");
+  legende.className = "maerke-tekst";
+  legende.textContent = "280 = førindustrielt · 430 = i dag · 560 = fordobling";
+  co2.insertAdjacentElement("afterend", legende);
+
+  const alb = $("dhAlbedoMaerker");
+  [[0.30, "0,30 i dag"]].forEach(([v, t]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = t;
+    b.setAttribute("aria-label", "Sæt albedo til 0,30 — niveauet i dag");
+    b.style.left = ((v - 0.10) / 0.40 * 100) + "%";
+    b.addEventListener("click", () => {
+      if ($("dhAlbedo").disabled) return;
+      state.albedo = v;
+      saetMaal(maalTemperatur(), true);
+    });
+    alb.appendChild(b);
+  });
+}
+
+function byggePrikker() {
+  const p = $("dhPrikker");
+  p.innerHTML = DATA.trin.map(t =>
+    `<button type="button" data-trin="${t.id}" aria-label="Trin ${t.id}: ${t.overskrift}">${t.id}</button>`).join("");
+  p.querySelectorAll("button").forEach(b =>
+    b.addEventListener("click", () => saetTrin(Number(b.dataset.trin), true)));
+}
+
+function init() {
+  hentFremskridt();
+  laesUrl();
+  tegnGenudsendelse();
+  byggeMaerker();
+  byggePrikker();
+  byggePrint();
+
+  // "Hvad ser jeg på?" i udforsk-tilstand
+  const hvad = document.createElement("button");
+  hvad.type = "button";
+  hvad.id = "dhUdforskKnap";
+  hvad.className = "btn";
+  hvad.style.alignSelf = "flex-start";
+  hvad.textContent = "Hvad ser jeg på?";
+  hvad.addEventListener("click", () => {
+    visDialog(`<h2>Hvad ser jeg på?</h2>` + DATA.trin.map(t =>
+      `<h3>${t.id}. ${t.overskrift}</h3><p>${t.tekst}</p>`).join(""));
+  });
+  $("dhForklaring").querySelector(".nav").insertAdjacentElement("beforebegin", hvad);
+
+  // Tilstandsvælger
+  document.querySelectorAll("[data-tilstand]").forEach(b =>
+    b.addEventListener("click", () => saetMode(b.dataset.tilstand)));
+
+  // Navigation
+  $("dhNaeste").addEventListener("click", () => saetTrin(state.trin + 1, true));
+  $("dhForrige").addEventListener("click", () => saetTrin(state.trin - 1, true));
+
+  // Skydere
+  $("dhCo2").addEventListener("input", ev => {
+    state.co2 = Number(ev.target.value);
+    saetMaal(maalTemperatur(), true);
+  });
+  $("dhAlbedo").addEventListener("input", ev => {
+    state.albedo = Number(ev.target.value);
+    saetMaal(maalTemperatur(), true);
+  });
+
+  $("dhNulstil").addEventListener("click", () => {
+    state.co2 = K.co2Foerindustrielt;
+    state.albedo = K.albedoNu;
+    saetMaal(maalTemperatur(), true);
+  });
+
+  // Projektortilstand
+  $("dhProjektor").addEventListener("click", () => {
+    state.projektor = !state.projektor;
+    app.dataset.projektor = state.projektor ? "1" : "0";
+    $("dhProjektor").setAttribute("aria-pressed", String(state.projektor));
+    opdaterUrl();
+    laasRammehojde();
+  });
+  app.dataset.projektor = state.projektor ? "1" : "0";
+  $("dhProjektor").setAttribute("aria-pressed", String(state.projektor));
+
+  $("dhAfspil").addEventListener("click", () => afspilTrin(state.trin));
+  $("dhOmModellen").addEventListener("click", omModellen);
+  $("dhDialogLuk").addEventListener("click", () => {
+    const d = $("dhDialog");
+    try { d.close(); } catch (e) { d.removeAttribute("open"); }
+  });
+
+  // Tastatur: piletaster og mellemrum til næste/forrige
+  document.addEventListener("keydown", ev => {
+    if (state.mode !== "teach") return;
+    const t = ev.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+    if (t && t.closest && t.closest("dialog")) return;
+    if (ev.key === "ArrowRight" || ev.key === "PageDown" || (ev.key === " " && t.tagName !== "BUTTON" && t.tagName !== "SUMMARY")) {
+      ev.preventDefault(); saetTrin(state.trin + 1, true);
+    } else if (ev.key === "ArrowLeft" || ev.key === "PageUp") {
+      ev.preventDefault(); saetTrin(state.trin - 1, true);
+    } else if (ev.key === "Home") { ev.preventDefault(); saetTrin(1, true); }
+    else if (ev.key === "End") { ev.preventDefault(); saetTrin(DATA.trin.length, true); }
+  });
+
+  window.addEventListener("afterprint", () => { delete document.body.dataset.print; });
+
+  saetMode(state.mode);
+  saetTrin(state.trin, false);
+  state.visTempK = state.maalTempK = maalTemperatur();
+  render();
+  laasRammehojde();
+  if (state.mode === "teach" && state.trin === 1) afspilTrin(1);   // første trin tegnes, når siden åbner
+
+  // Skrifterne hentes udefra: er de ikke nået frem ved første optegning, er
+  // linjerne brudt anderledes, end de bliver bagefter — så mål én gang til.
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(laasRammehojde);
+  }
+
+  let maaleTid;
+  window.addEventListener("resize", () => {
+    clearTimeout(maaleTid);
+    maaleTid = setTimeout(laasRammehojde, 160);
+  });
+
+  // #trin=3 kan deles og skiftes direkte i adresselinjen
+  window.addEventListener("hashchange", () => {
+    const h = /trin=(\d+)/.exec(location.hash || "");
+    if (!h) return;
+    const n = Number(h[1]);
+    if (state.mode === "teach" && n >= 1 && n <= DATA.trin.length && n !== state.trin) saetTrin(n, true);
+  });
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+
+})();
+</script>
+<script src="/feedback.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f49c99760bf64175af7710d1eb47b1ea"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

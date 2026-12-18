@@ -1,6 +1,6 @@
 # Fordøjelsessystemet i 3D
 
-Siden er `biologi/fordoejelse.html`. Modellen er bygget fra bunden i Blender af scriptet
+Siden er `biologi/fordoejelse/`. Modellen er bygget fra bunden i Blender af scriptet
 `blender/fordoejelse.py` som en anatomimodel: hele kanalen fra mund til anus, lever,
 galdeblære og galdegange, bugspytkirtel, tre par spytkirtler med udførselsgange, tunge,
 tænder, gane og et gennemsigtigt omrids af kroppen.

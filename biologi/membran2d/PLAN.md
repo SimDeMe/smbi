@@ -1,9 +1,9 @@
 # Transport gennem cellemembranen — i 2D
 
-Side: `biologi/membran2d.html`. Moduler: denne mappe.
+Side: `biologi/membran2d/`. Moduler: denne mappe.
 Designskabelon: `design_rules.md` (opdelingen i flere filer, afsnit 0).
 
-Siden er søstersiden til `biologi/membran.html`. Den viser det samme
+Siden er søstersiden til `biologi/membran/`. Den viser det samme
 faglige stof — membranen og transporten igennem den — men fladt i stedet
 for i 3D, og med **alle de almindelige transportmekanismer** i den samme
 membran i stedet for to. Fordelen ved at give slip på den tredje dimension
@@ -173,6 +173,6 @@ igen (`design_rules.md` afsnit 6).
   bruges ikke af siden endnu.
 * **Antiport.** Na⁺/H⁺ eller Na⁺/Ca²⁺ — samme kontrakt som symporten, bare
   modsat vej. Én ny fil.
-* **Link begge veje mellem denne side, `biologi/membran.html` (3D) og
-  `biologi/osmose.html`,** som viser konsekvensen af aquaporinen for hele
+* **Link begge veje mellem denne side, `biologi/membran/` (3D) og
+  `biologi/osmose/`,** som viser konsekvensen af aquaporinen for hele
   cellen.

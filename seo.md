@@ -11,11 +11,11 @@ adresse, titel, beskrivelse og delebillede:
 
 ```html
 <!-- Deling, ikoner og kanonisk adresse -->
-<link rel="canonical" href="https://smbi.dk/biologi/osmose.html">
+<link rel="canonical" href="https://smbi.dk/biologi/osmose/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="smbi.dk">
 <meta property="og:locale" content="da_DK">
-<meta property="og:url" content="https://smbi.dk/biologi/osmose.html">
+<meta property="og:url" content="https://smbi.dk/biologi/osmose/">
 <meta property="og:title" content="Osmose i cellen">
 <meta property="og:description" content="…samme sætning som beskrivelsen…">
 <meta property="og:image" content="https://smbi.dk/img/og-biologi.png">

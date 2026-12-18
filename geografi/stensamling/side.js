@@ -17,7 +17,7 @@ const el = {
   detalje: $('#detalje'), sr: $('#sr-status'), facts: $('#facts')
 };
 
-const BILLEDMAPPE = 'stensamling/billeder/';
+const BILLEDMAPPE = 'billeder/';
 let billedeNr = 0;           // det viste billede i detaljens karrusel
 
 const tilstand = {gruppe:'alle', tekst:'', valg:{}, valgt:null, noegle:false};

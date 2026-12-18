@@ -35,7 +35,7 @@ export default [
     forveksles:'Kvartsit (hårdere, brækker gennem kornene) og siltsten (finere).',
     kend:{korn:['fine','store'], syre:false, opbygning:['lagdelt','massiv'], haard:['glas'], farve:['lys','roed']},
     farver:['#C98F66','#E1B48E','#A56E4C'], tegning:'sand',
-    se:[{tekst:'Simulering: porøsitet og permeabilitet', href:'/geografi/poroesitetPermeabilitet.html'},{tekst:'Øvelse: oliens migration', href:'/Øvelser/Geografi/oliens-migration/oliens-migration.html'}],
+    se:[{tekst:'Simulering: porøsitet og permeabilitet', href:'/geografi/poroesitetPermeabilitet/'},{tekst:'Øvelse: oliens migration', href:'/Øvelser/Geografi/oliens-migration/oliens-migration.html'}],
     placering:'', billeder:[]
   },
   {

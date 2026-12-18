@@ -32,7 +32,7 @@ export function stenbillede(stenId, gruppe) {
   return boks;
 }
 
-export const stenlink = stenId => `/geografi/stensamling.html#sten=${efterId[stenId].kode}`;
+export const stenlink = stenId => `/geografi/stensamling/#sten=${efterId[stenId].kode}`;
 
 export function gruppemaerke(gruppe) {
   const g = el('span', GRUPPER[gruppe].navn, 'gruppe');

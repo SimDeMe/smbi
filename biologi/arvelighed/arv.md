@@ -126,7 +126,7 @@ eksemplerne i de to første faner, ved siden af blomsterfarve og albinisme.
 - **Albinisme har flere gener.** Modellen viser én form: genet for enzymet
   tyrosinase, der er nødvendigt for at danne melanin.
 - **Recessiv hænger ofte sammen med et protein, der ikke virker.** Det kobler
-  til [enzymsimuleringen](../enzymer.html): ét virkende gen er nok enzym.
+  til [enzymsimuleringen](../enzymer/): ét virkende gen er nok enzym.
 
 ## Fejl og forbehold i bøgerne
 

@@ -36,7 +36,7 @@ Efter 10–15 minutters undersøgelse skal en elev kunne:
 ## Visualisering
 
 - **Behold eksisterende D3/Canvas-globus** som atlasnavigation.
-- Byg tværsnittet som et **selvstændigt Three.js-modul** som udgangspunkt; dokumentér version, licens, ydelse og den rumlige læringsværdi. Globussen forbliver Canvas/D3. Ingen omskrivning af eksisterende `geografi/pladegraenser.html` eller `geografi/vulkanudbrud.html` som forudsætning.
+- Byg tværsnittet som et **selvstændigt Three.js-modul** som udgangspunkt; dokumentér version, licens, ydelse og den rumlige læringsværdi. Globussen forbliver Canvas/D3. Ingen omskrivning af eksisterende `geografi/pladegraenser/` eller `geografi/vulkanudbrud/` som forudsætning.
 - Skift mellem overflade og tværsnit med tydelige knapper. Vis dybder, lagtykkelser og bevægelseshastigheder kun med korrekt dokumentation; ellers tydelig markering **'skematiske proportioner – ikke målfast'**.
 - Sørg for, at figur og primære kontroller er synlige og brugbare på skolelaptop. Sekundær forklaring kan åbnes i panel; tilbyd fokusvisning.
 - Tastatur/touch, reduced motion, pause og tydelige labels. Tilbyd et læsbart 2D-/tekstalternativ og model-links, hvis 3D/WebGL fejler; globusnavigationen skal fortsat fungere.

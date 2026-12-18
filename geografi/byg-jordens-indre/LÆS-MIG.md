@@ -1,11 +1,11 @@
 # Byg Jordens indre (naturgeografi)
 
-`geografi/byg-jordens-indre.html`: eleven sætter fagord på Jorden skåret over,
+`geografi/byg-jordens-indre/`: eleven sætter fagord på Jorden skåret over,
 lag for lag. Siden har kun denne ene figur og derfor ingen faner. Motoren er den
 samme som i «Byg cellen» og ligger i `/byg-motor/`; hvordan den virker, og hvordan
 en figur er skrevet, står i `biologi/byg-cellen/LÆS-MIG.md`.
 
-Figuren lå tidligere som fane på `geografi/byg-figuren.html`; links til
+Figuren lå tidligere som fane på `geografi/byg-figuren/`; links til
 `byg-figuren.html#jord` sendes videre hertil.
 
 ## Figuren `#jord`
@@ -14,7 +14,7 @@ Figuren lå tidligere som fane på `geografi/byg-figuren.html`; links til
    lavet af og efter hvor stive de er, og de to inddelinger falder ikke sammen:
    litosfæren er skorpen plus den øverste del af kappen.
 2. **Ordene** er dem fra Naturgeografi C om Jordens opbygning og pladetektonik.
-3. **Naboerne.** `geografi/pladegraenser.html` ejer pladegrænserne og
+3. **Naboerne.** `geografi/pladegraenser/` ejer pladegrænserne og
    bevægelsen, `geografi/stensamling` bjergarterne. Her står kun en sætning om
    basalt og granit.
 
@@ -51,6 +51,6 @@ Figuren lå tidligere som fane på `geografi/byg-figuren.html`; links til
 ## Test
 
 ```bash
-node byg-motor/selvtest.mjs geografi/byg-figuren.html
-node byg-motor/selvtest.mjs biologi/byg-cellen.html
+node byg-motor/selvtest.mjs geografi/byg-figuren/
+node byg-motor/selvtest.mjs biologi/byg-cellen/
 ```

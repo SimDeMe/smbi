@@ -128,7 +128,7 @@ export default [
     forveksles:'Andesit (mørkere) og kvartsit (sukkerkornet, ingen strøm-striber).',
     kend:{korn:['fine'], syre:false, opbygning:['massiv','lagdelt','porfyr'], haard:['glas'], farve:['lys','roed']},
     farver:['#C98B7A','#E3B9A8','#9E6556'], tegning:'finkornet',
-    se:[{tekst:'Simulering: vulkanudbrud', href:'/geografi/vulkanudbrud.html'}],
+    se:[{tekst:'Simulering: vulkanudbrud', href:'/geografi/vulkanudbrud/'}],
     placering:'', billeder:[
       {fil:'MA-07-rhyolit-1.jpg', tekst:'Lysegrå, finkornet rhyolit — enkelte med små lyse krystaller'}
     ]
@@ -147,7 +147,7 @@ export default [
     forveksles:'Basalt (mørkere, tungere) og rhyolit (lysere).',
     kend:{korn:['fine'], syre:false, opbygning:['massiv','porfyr'], haard:['glas'], farve:['moerk']},
     farver:['#6D6E6C','#8C8D8A','#4A4B49'], tegning:'porfyr',
-    se:[{tekst:'Simulering: vulkanudbrud', href:'/geografi/vulkanudbrud.html'}],
+    se:[{tekst:'Simulering: vulkanudbrud', href:'/geografi/vulkanudbrud/'}],
     placering:'', billeder:[]
   },
   {
@@ -164,7 +164,7 @@ export default [
     forveksles:'Andesit (lysere), gabbro (grovkornet) og diabas (samme mineraler, men grovere korn).',
     kend:{korn:['fine'], syre:false, opbygning:['massiv','huller'], haard:['glas'], farve:['moerk']},
     farver:['#2B2C2E','#3F4144','#1A1B1C'], tegning:'finkornet',
-    se:[{tekst:'Simulering: vulkanudbrud', href:'/geografi/vulkanudbrud.html'},{tekst:'Øvelse: bjergarternes densitet', href:'/Øvelser/Geografi/bjergarters-densitet/bjergarters-densitet.html'}],
+    se:[{tekst:'Simulering: vulkanudbrud', href:'/geografi/vulkanudbrud/'},{tekst:'Øvelse: bjergarternes densitet', href:'/Øvelser/Geografi/bjergarters-densitet/bjergarters-densitet.html'}],
     placering:'skuffen «Udbrudsprodukter 1»', billeder:[
       {fil:'MA-09-basalt-1.jpg', tekst:'Mørk, finkornet basalt — nogle stykker med rustbrun overflade'}
     ]
@@ -201,7 +201,7 @@ export default [
     forveksles:'Slagger fra basalt (mørk og tung, bobler åbne).',
     kend:{korn:['ingen'], syre:false, opbygning:['huller'], haard:['kniv','glas'], farve:['lys']},
     farver:['#E5E2DA','#CFCBC1','#F4F2EC'], tegning:'blaerer',
-    se:[{tekst:'Simulering: vulkanudbrud', href:'/geografi/vulkanudbrud.html'}],
+    se:[{tekst:'Simulering: vulkanudbrud', href:'/geografi/vulkanudbrud/'}],
     placering:'', billeder:[]
   },
   {
@@ -308,7 +308,7 @@ export default [
     forveksles:'Pimpsten (lysere, mere finporet og flyder på vand) og basalt (tættere, med få huller).',
     kend:{korn:['ingen'], syre:false, opbygning:['huller'], haard:['glas'], farve:['moerk','roed']},
     farver:['#B5533A','#7C3524','#D98466'], tegning:'blaerer',
-    se:[{tekst:'Simulering: vulkanudbrud', href:'/geografi/vulkanudbrud.html'}],
+    se:[{tekst:'Simulering: vulkanudbrud', href:'/geografi/vulkanudbrud/'}],
     placering:'', billeder:[
       {fil:'MA-18-scoria-1.jpg', tekst:'Rød, blæret lava — scoria'}
     ]

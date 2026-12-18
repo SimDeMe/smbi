@@ -22,6 +22,16 @@ PWA med Firebase. Har browsertest mod en falsk Firebase i `tid/test/` — kør
 tæller cachenavnet `tid-vNN` i `tid/service-worker.js` op; nye filer skrives
 ind i dens liste.
 
+## Simuleringer: én mappe pr. simulering
+
+Hver simulering i `geografi/` og `biologi/` har sin egen undermappe med siden
+som `index.html` (adresse `/geografi/<navn>/`) og alle dens filer ved siden af.
+Nye simuleringer lægges også sådan. De gamle `geografi/<navn>.html` og
+`biologi/<navn>.html` er små omdirigeringer, der bevarer `?` og `#`, så gamle
+links, QR-koder og PDF'er virker. Slet dem ikke, og link ikke til dem.
+`node værktøj/sidetjek.mjs` åbner alle simuleringer og tjekker fejl og
+omdirigeringer.
+
 ## Simuleringer: gerne flere filer
 
 Byg nye simuleringer som vedligeholdelige, selvstændige moduler. Små sider kan

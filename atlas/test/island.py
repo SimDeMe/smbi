@@ -435,7 +435,7 @@ def afproev_islandintegration(browser, adresse, ud, skaerme):
         # Kortet står før de generelle simulationer, og de to simulationer er der stadig.
         assert side.locator('#dialogindhold .modelkort').first.get_attribute('class') == 'modelkort fordybelse'
         assert sorted(side.locator('#dialogindhold .modelkort:not(.fordybelse) a').evaluate_all('l => l.map(a => a.getAttribute("href"))')) == \
-            ['/geografi/pladegraenser.html', '/geografi/vulkanudbrud.html']
+            ['/geografi/pladegraenser/', '/geografi/vulkanudbrud/']
         # Andre steder får intet tværsnitskort.
         side.keyboard.press('Escape')
         aabn_sted(side, 'alperne')

@@ -3,8 +3,8 @@
 Disse principper gælder nye sider og væsentlige ændringer. **Faglig kvalitet,
 elevens arbejdsflow og skærmplads går forud for bestemte CSS-opskrifter.**
 Eksisterende sider behøver ikke omlægges alene for at følge nye principper.
-`index.html`, `forside.css`, `geografi/Stigningsregn.html`,
-`geografi/drivhuseffektenSimpel.html` og `biologi/membran.html` er
+`index.html`, `forside.css`, `geografi/Stigningsregn/`,
+`geografi/drivhuseffektenSimpel/` og `biologi/membran/` er
 **inspiration, ikke obligatoriske skabeloner**.
 For læringssimulationer konkretiserer [simulationsdesign.md](simulationsdesign.md)
 principperne for visuel prioritering, fagligt design og elevafprøvning.

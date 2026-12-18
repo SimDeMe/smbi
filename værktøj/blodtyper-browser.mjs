@@ -1,4 +1,4 @@
-// Browsertest af fanen «Blodtyper» i biologi/arvelighed.html.
+// Browsertest af fanen «Blodtyper» i biologi/arvelighed/.
 //
 //   node værktøj/blodtyper-browser.mjs
 //
@@ -20,7 +20,7 @@ const PORT = +(process.env.PORT || 8777);
 const UD = fileURLToPath(new URL('./ud/', import.meta.url));
 fs.mkdirSync(UD, { recursive: true });
 const SKAERME = [{ w: 1280, h: 577 }, { w: 1366, h: 625 }, { w: 1536, h: 730 }];
-const URL_ = hash => `http://localhost:${PORT}/biologi/arvelighed.html#niveau=c&${hash}`;
+const URL_ = hash => `http://localhost:${PORT}/biologi/arvelighed/#niveau=c&${hash}`;
 
 let fejl = 0;
 const tjek = (ok, tekst) => { if (!ok){ fejl++; console.log('    ✗ ' + tekst); } };

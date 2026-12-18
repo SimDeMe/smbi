@@ -1,4 +1,4 @@
-// Browsertest af fanen «Stamtavler» i biologi/arvelighed.html.
+// Browsertest af fanen «Stamtavler» i biologi/arvelighed/.
 //
 //   node værktøj/stamtavler-browser.mjs
 //
@@ -22,7 +22,7 @@ const PORT = +(process.env.PORT || 8777);
 const UD = fileURLToPath(new URL('./ud/', import.meta.url));
 fs.mkdirSync(UD, { recursive: true });
 const SKAERME = [{ w: 1280, h: 577 }, { w: 1366, h: 625 }, { w: 1536, h: 730 }];
-const URL_ = o => `http://localhost:${PORT}/biologi/arvelighed.html#niveau=c&del=stamtavler${o ? '&o=' + o : ''}`;
+const URL_ = o => `http://localhost:${PORT}/biologi/arvelighed/#niveau=c&del=stamtavler${o ? '&o=' + o : ''}`;
 
 let fejl = 0;
 const geno = (page, g) => page.locator(`#del-stamtavler .t-styring button[data-geno="${g}"]`);
