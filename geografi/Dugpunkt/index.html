@@ -219,6 +219,7 @@ canvas{
 .gauge{
   padding:10px 14px;display:flex;flex-direction:column;justify-content:center;gap:7px;
 }
+.g-viz-dug{flex-wrap:wrap;gap:6px 10px;height:auto}
 .g-dug{background:#FFF1EC;border-left:2px solid var(--ink)}
 .g-rain{grid-column:1/-1;border-top:2px solid var(--ink)}
 .g-rh{background:#F1ECFC}
@@ -526,7 +527,8 @@ body[data-indlejret="1"] .rig{margin-top:10px}
 
         <div class="gauge g-dug">
           <dt>Dugpunkt</dt>
-          <div class="g-viz"><dd id="val-dug">11,6<small>°C</small></dd></div>
+          <div class="g-viz g-viz-dug"><dd id="val-dug">11,6<small>°C</small></dd>
+            <button type="button" class="btn-mini" id="btn-dug" aria-pressed="false" title="Vis eller skjul de stiplede linjer til dugpunktet på grafen">Vis på graf</button></div>
         </div>
 
         <div class="gauge g-rain">
@@ -829,6 +831,8 @@ function drawRainBadge(x, y){
 
 /* Dugpunktet aflæses vandret fra luftens punkt hen til mætningskurven
    (samme dampmængde) og derfra lodret ned til temperaturaksen. */
+// De stiplede linjer til dugpunktet er slået fra, til eleven beder om dem
+let visDug = false;
 function drawDewPoint(temp, dug){
   if (dug === -Infinity) return;
   const paaGraf = dug >= 0;
@@ -879,7 +883,7 @@ function drawGraph(temp, maxWater, dug){
   drawCapacityCurve();
   drawAxes();
   if (isRaining) drawRainBadge(getX(temp), getY(maxWater));
-  drawDewPoint(temp, dug);
+  if (visDug) drawDewPoint(temp, dug);
   drawPoint(temp);
 }
 
@@ -910,11 +914,11 @@ function planlaegStatus(temp, rh, dug, rain){
 }
 
 /* ── Deling: tilstanden ligger i adressen ───────────────
-   #t=temperatur, #v=vanddamp. Accepteres også som query. */
+   #t=temperatur, #v=vanddamp, #dug=1 viser dugpunktets linjer. Accepteres også som query. */
 let hashTimer = 0, hashSidste = '';
 
 function tilstandStreng(){
-  return '#t=' + inpTemp.value + '&v=' + inpWater.value;
+  return '#t=' + inpTemp.value + '&v=' + inpWater.value + (visDug ? '&dug=1' : '');
 }
 
 function gemTilstand(){
@@ -944,6 +948,7 @@ function laesTilstand(){
   // én gang ved start, præcis som når skyderen trækkes for langt op.
   if (v !== null) inpWater.value = v;
 
+  saetDug(p.get('dug') === '1');
   hashSidste = tilstandStreng();
 }
 
@@ -952,6 +957,17 @@ inpWater.addEventListener('pointerdown', () => { traekOverskud = 0; });
 inpTemp.addEventListener('input', () => updateSimulation('temp'));
 inpWater.addEventListener('input', () => updateSimulation('water'));
 document.getElementById('btn-reset').addEventListener('click', resetRain);
+
+// Dugpunktets linjer på grafen
+function saetDug(til){
+  visDug = til;
+  const knap = document.getElementById('btn-dug');
+  knap.setAttribute('aria-pressed', til ? 'true' : 'false');
+}
+document.getElementById('btn-dug').addEventListener('click', function(){
+  saetDug(!visDug);
+  updateSimulation('none');
+});
 
 // Projektortilstand: sidens krom ryger væk, og aflæsningerne skaleres op
 const btnProjektor = document.getElementById('btn-projektor');
