@@ -143,7 +143,7 @@ værre ved start, men en fokustilstand alene løser det ikke.
 Mest:
 
 - [ ] `biologi/enzymkinetik/` — 706 px
-- [ ] `biologi/enzymhastighed/` — 381 px
+- [x] `biologi/enzymhastighed/` — 381 px (ny model og nyt layout, 22/12 2026)
 - [ ] `geografi/Aarstider/` — 370 px
 - [ ] `geografi/magnetiskNord/` — 347 px
 - [ ] `biologi/oelbrygning/` — 330 px (11 kontroller under figuren)

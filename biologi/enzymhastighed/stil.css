@@ -1,0 +1,75 @@
+/* Enzymet finder sit substrat — figur til venstre, skydere, tal og graf til højre. */
+:root{--papir:#FFF9EE;--ink:#17211F;--daempet:#4A5D5A;--pink:#E8336D;--linje:#17211F2E;
+  --display:Archivo,system-ui,sans-serif;--serif:'Source Serif 4',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--papir);color:var(--ink);font:16px/1.5 var(--serif)}
+a{color:inherit}h1,h2,p,dl,dd{margin:0}
+:focus-visible{outline:3px solid #7A4FD6;outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.regnbue{height:5px;background:linear-gradient(90deg,#E8336D 0 14.3%,#FF6A3D 14.3% 28.6%,#FFB300 28.6% 42.9%,#5FB030 42.9% 57.2%,#0FA593 57.2% 71.5%,#0E86C8 71.5% 85.8%,#7A4FD6 85.8%)}
+nav{display:flex;align-items:center;gap:18px;padding:6px 24px;border-bottom:2px solid var(--ink);font:600 13px var(--display)}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}.brand{font-weight:800;font-size:18px}.brand span{font:500 12px var(--mono)}
+.hoejre{margin-left:auto}
+main{max-width:1500px;margin:auto;padding:10px 24px 24px}
+.titel{display:flex;align-items:baseline;gap:4px 18px;flex-wrap:wrap;margin-bottom:9px}
+h1{font:800 26px/1.15 var(--display);letter-spacing:-.02em}
+.titel p{color:var(--daempet)}
+
+button{font:650 13px/1.2 var(--display);color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:18px;min-height:34px;padding:6px 13px;cursor:pointer}
+button:hover{background:#FBD3E1}button[aria-pressed=true]{background:var(--ink);color:#fff}
+#friske.vigtig{background:#C21F55;color:#fff}
+
+.felt{border:2px solid var(--ink);border-top:7px solid var(--pink);border-radius:14px;overflow:hidden;background:#fff;box-shadow:5px 5px 0 var(--ink);
+  display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto minmax(0,1fr);height:clamp(440px,calc(100dvh - 116px),760px)}
+.top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:7px 14px;border-bottom:1.5px solid var(--ink);background:#FDEAF0}
+.top .luft{flex:1}.reaktion-tekst{margin-left:6px;line-height:1.25}
+.valg{display:flex}.valg button{border-radius:0;margin-left:-1.5px}.valg button:first-child{border-radius:18px 0 0 18px;margin:0}.valg button:last-child{border-radius:0 18px 18px 0}
+.figur{display:flex;flex-direction:column;min-height:0;border-right:1.5px solid var(--ink)}
+#laerred{display:block;width:100%;flex:1;min-height:0;background:linear-gradient(#F3F9F5,#E3F0F4)}
+.noegle{display:flex;flex-wrap:wrap;gap:3px 18px;padding:5px 14px;font:500 13px var(--display);background:#E3F0F4}
+.noegle span{display:inline-flex;align-items:center;gap:6px}
+.under{border-top:1.5px solid var(--ink);padding:8px 14px 9px;min-height:61px;line-height:1.35}
+
+.panel{display:flex;flex-direction:column;min-height:0;padding:11px 15px 8px;gap:9px}
+.skydere{display:grid;gap:5px}
+label{display:flex;justify-content:space-between;gap:10px;font:700 14px/1.3 var(--display)}
+output,dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{display:block;width:100%;height:24px;margin:0;accent-color:#C21F55;cursor:pointer}
+.tal,.aflaes{display:flex;gap:4px 22px;flex-wrap:wrap;font:500 13px/1.3 var(--display)}
+.tal>div,.aflaes>div{display:flex;gap:7px;align-items:baseline}dd{font-weight:750}
+.tal{padding:7px 0;border:solid var(--linje);border-width:1px 0}
+.grafboks{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px}
+.grafboks h2{font:700 14px/1.3 var(--display)}
+.aflaes>div:first-child{min-width:168px}
+.prik,.ruder{display:inline-block;margin-right:7px;vertical-align:-1px;width:10px;height:10px;background:var(--pink);border:1.5px solid var(--ink);border-radius:50%}
+.ruder{background:var(--ink);border-radius:0;transform:rotate(45deg) scale(.9)}
+.grafboks .valg button{flex:1;min-height:28px;padding:4px 6px;font-size:12.5px}
+#graf{flex:1;min-height:110px;width:100%;display:block}#graf text{font:500 11.5px var(--display);fill:var(--daempet)}
+#graf .akse{stroke:var(--ink);stroke-width:1.5}#graf .net{stroke:var(--linje)}
+#graf .kurve{fill:none;stroke:#0A78B8;stroke-width:2.6}
+#graf .optimum{stroke:var(--daempet);stroke-dasharray:3 4}
+#graf .tab{stroke:var(--pink);stroke-width:2;stroke-dasharray:4 3}
+#graf .model{fill:var(--pink);stroke:var(--ink);stroke-width:1.5}
+#graf .maalt{fill:var(--ink);stroke:#fff;stroke-width:1.5}
+
+.mere{display:grid;gap:10px;margin-top:20px}
+details{border:1.5px solid var(--ink);border-radius:10px;background:#fff;padding:10px 16px}
+summary{font:700 15px var(--display);cursor:pointer}details>*+*{margin-top:8px}
+details li{margin:7px 0;max-width:78ch}details p{max-width:78ch}
+details details{border:0;padding:2px 0;background:none}details details summary{font-weight:600;font-size:13.5px;color:#A81E4C}
+
+.fokus nav,.fokus .regnbue,.fokus .titel,.fokus .mere{display:none}.fokus main{max-width:none;padding:10px 16px}
+.fokus .felt{height:max(440px,calc(100dvh - 26px))}.indlejret #projektor{display:none}
+
+@media(max-height:600px) and (min-width:861px){.titel p{display:none}main{padding-top:7px}.titel{margin-bottom:6px}
+  .felt{height:max(430px,calc(100dvh - 100px))}.panel{gap:6px;padding-top:8px}.skydere{gap:2px}.tal{padding:5px 0}}
+@media(min-width:1500px) and (min-height:850px){.fokus .felt{grid-template-columns:minmax(0,1fr) 460px}
+  .fokus .felt :is(label,.tal,.aflaes,h2,.noegle,button){font-size:17px}.fokus .under{font-size:20px}.fokus #graf text{font-size:14px}}
+@media(max-width:1000px){.reaktion-tekst{display:none}}
+@media(max-width:860px){main{padding:10px 12px 20px}nav{padding:6px 12px}
+  .felt,.fokus .felt{height:auto;grid-template-columns:minmax(0,1fr)}.figur{border-right:0;border-bottom:1.5px solid var(--ink)}
+  #laerred{flex:none;height:clamp(230px,38dvh,420px)}.top .luft{display:none}.under{min-height:82px}
+  h1{font-size:22px}#graf{flex:none;height:170px}}
+@media(max-width:420px){.top{padding:7px 9px;gap:6px}button{padding:6px 9px;font-size:12.5px}.noegle{gap:3px 12px;font-size:12.5px}}
+@media print{nav,.top{display:none}.felt{box-shadow:none}}
+input[type=range]:focus-visible{outline-width:2px;outline-offset:-2px}
