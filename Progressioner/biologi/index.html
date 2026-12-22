@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Progressioner i biologi C, B og A — smbi.dk</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/forside.css">
+<style>
+  :root{--accent:var(--bio)}
+  /* kolonnehovedet klæber øverst, så sidehovedet må rulle med væk */
+  .top{position:static}
+  .pg{max-width:var(--max);margin:0 auto;padding:18px 20px 60px}
+  .pg h1{font:800 clamp(24px,3.2vw,34px)/1.1 var(--display);font-variation-settings:var(--wide);margin:0 0 4px}
+  .pg p{margin:0 0 10px;max-width:70ch}
+  .bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;margin:12px 0}
+  .faner{display:flex;gap:8px}
+  .faner button{font:600 14px var(--display);padding:7px 14px;border:2px solid var(--ink);background:var(--panel);cursor:pointer;box-shadow:2px 2px 0 var(--ink);color:var(--ink)}
+  .faner button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .forklar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 12px var(--mono)}
+
+  .chip{display:inline-block;font:600 12px var(--display);padding:2px 8px;border:2px solid var(--ink);border-radius:20px;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .chip.beta{background:#CDEBBE}
+  .chip.alfa{background:var(--panel);border-style:dashed}
+  .chip.intet{background:var(--ink);color:var(--paper)}
+  a.chip:hover,a.chip:focus-visible{background:#FFE08A}
+  .prio{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--amber);border:2px solid var(--ink);font:700 11px var(--mono);margin-left:6px;vertical-align:1px}
+
+  .kort{display:grid;grid-template-columns:190px repeat(3,minmax(0,1fr)) 210px;gap:0 14px;align-items:stretch}
+  .hoved{position:sticky;top:0;z-index:3;background:var(--paper);padding:8px 0;border-bottom:3px solid var(--ink);font:800 14px var(--display);box-shadow:-14px 0 0 var(--paper),14px 0 0 var(--paper)}
+  .hoved small{display:block;font:500 11px var(--mono);color:var(--slate)}
+  .navn{padding:10px 0;font:700 14px/1.25 var(--display);border-bottom:1px solid #d8d0bd;align-self:stretch}
+  .navn i{display:block;width:34px;height:6px;background:var(--c);border:1px solid var(--ink);margin-bottom:5px}
+  .trin{position:relative;padding:10px 0;border-bottom:1px solid #d8d0bd;display:flex}
+  /* sporet: en streg i konceptets farve, der binder de tre trin sammen */
+  .trin::before{content:"";position:absolute;left:-14px;right:-14px;top:50%;height:6px;background:var(--c);opacity:.55}
+  .trin.foerste::before{left:0}.trin.sidste::before{right:0}
+  .boks{position:relative;width:100%;background:var(--panel);border:2px solid var(--ink);border-left-width:var(--v);padding:6px 9px;font-size:13.5px;line-height:1.3;display:flex;align-items:center}
+  .paa{padding:10px 0;border-bottom:1px solid #d8d0bd;display:flex;flex-wrap:wrap;gap:4px;align-content:center}
+  .lvlmob{display:none}
+
+  table.stof{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed}
+  .stof th{font:700 13px var(--display);text-align:left;padding:4px 6px;vertical-align:middle}
+  .stof thead th{border-bottom:3px solid var(--ink)}
+  .stof td{font-size:13px;line-height:1.3;padding:5px 8px;border:2px solid var(--ink);vertical-align:middle}
+  .stof td.ny{background:#FFC9DD}
+  .stof td.plus{background:#FFE1EC}
+  .stof td.samme{background:var(--panel);color:var(--slate)}
+  .stof td.tom{border-style:dashed;border-color:#b9b1a0;color:var(--slate)}
+  .stof col:first-child{width:180px}
+  .note{font-size:13px;color:var(--slate);margin-top:14px}
+  [hidden]{display:none!important}
+
+  @media (max-width:860px){
+    .kort{display:block}
+    .hoved{display:none}
+    .navn{border:0;padding:16px 0 6px}
+    .trin{padding:3px 0;border:0}
+    .trin::before{display:none}
+    .lvlmob{display:inline;font:700 12px var(--mono);margin-right:8px}
+    .paa{padding:6px 0 10px}
+    .stofrul{overflow-x:auto}
+    table.stof{min-width:640px}
+  }
+</style>
+</head>
+<body>
+<header class="top" id="site-top">
+  <div class="rainbow"></div>
+  <div class="top-bar">
+    <div class="top-in">
+      <a href="/index.html" class="brand"><span class="brand-mark"></span>smbi<em>.dk</em></a>
+      <nav class="top-nav">
+        <a href="/biologi.html">Biologi</a>
+        <a href="/geografi.html">Geografi</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="pg">
+  <h1>Progressioner i biologi</h1>
+  <p>Arbejdsoversigt: hvilke koncepter kan bære en interaktiv model fra C over B til A, og hvad har sitet allerede?</p>
+
+  <div class="bar">
+    <div class="faner" role="tablist" aria-label="Visning">
+      <button role="tab" id="f-koncept" aria-controls="v-koncept" aria-selected="true">11 koncepter</button>
+      <button role="tab" id="f-stof" aria-controls="v-stof" aria-selected="false">Kernestof</button>
+    </div>
+    <div class="forklar" id="forklar">
+      <span class="chip beta">beta</span><span class="chip alfa">alfa</span><span class="chip intet">mangler</span>
+      <span><span class="prio">1</span> foreslået rækkefølge</span>
+    </div>
+  </div>
+
+  <section id="v-koncept" role="tabpanel" aria-labelledby="f-koncept">
+    <div class="kort" id="kort">
+      <div class="hoved">Koncept</div>
+      <div class="hoved">C · 75 timer<small>se og beskrive</small></div>
+      <div class="hoved">B · 200 timer<small>undersøge faktorer</small></div>
+      <div class="hoved">A · 325 timer<small>beregne og vurdere</small></div>
+      <div class="hoved">På sitet nu</div>
+    </div>
+  </section>
+
+  <section id="v-stof" role="tabpanel" aria-labelledby="f-stof" hidden>
+    <p>Mørk rosa: emnet optræder første gang. Lys rosa: udvides. Hvid: som niveauet før. Stiplet: står ikke i kernestoffet.</p>
+    <div class="stofrul">
+      <table class="stof">
+        <colgroup><col><col><col><col></colgroup>
+        <thead><tr><th>Område</th><th>C</th><th>B</th><th>A</th></tr></thead>
+        <tbody id="stof"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="note">Kernestoffet er fra stx-læreplanerne (august 2017):
+    <a href="https://uvm.dk/media/lbojd0xq/biologi-c-stx-august-2017.pdf">C</a>,
+    <a href="https://uvm.dk/media/h5mn0gg1/biologi-b-stx-august-2017.pdf">B</a>,
+    <a href="https://uvm.dk/media/bdnpsjth/biologi-a-stx-august-2017.pdf">A</a>.
+    Fordelingen af koncepter på trin er et forslag. Status svarer til mærkerne på biologisiden 22/12 2026.</p>
+</main>
+
+<script>
+// Simuleringer: [mappe, navn, status]
+const S = {
+  osm:['osmose','Osmose','beta'], ctr:['celletransport','Transportveje','alfa'], mem:['membran','Membran 3D','alfa'],
+  m2d:['membran2d','Membran 2D','alfa'], blk:['bio-blocks','Bio-Blocks','beta'], enz:['enzymer','Enzymer','beta'],
+  eh:['enzymhastighed','Enzymhastighed','beta'], ek:['enzymkinetik','Enzymkinetik','alfa'], dna:['DNA_Simulering','DNA-bygger','beta'],
+  tr:['transkription','Gen til protein','beta'], bdna:['byg-dna','Byg DNA','alfa'], mit:['mitose','Mitose','alfa'],
+  arv:['arvelighed','Arvelighed (kun C)','alfa'], gb:['gaerbobler','Gærbobler','alfa'], fot:['fotosyntese','Fotosyntese','alfa'],
+  oel:['oelbrygning','Ølbrygning','alfa'], kv:['KvindensCyklus/FinalSim.html','Hormoncyklus','alfa'],
+  syn:['byg-synapsen','Byg synapsen','alfa'], hj:['byg-hjertet','Byg hjertet','beta'], ef:['energiforbrug','Energiforbrug','beta']
+};
+
+// Koncepter: navn, farve, C, B, A, simuleringer, prioritet
+const K = [
+  ['Transport over membraner','pink','Diffusion, osmose, passiv og aktiv transport','Celletyper, Na⁺/K⁺-pumpen, membranpotentiale','Gradienter som energilager, transportkinetik, protongradient',['osm','ctr','mem','m2d']],
+  ['Proteiners struktur og funktion','pink','Byggesten og kæder','Foldning, denaturering, receptorer','Strukturniveauer, sidegrupper, effekt af mutation',['blk']],
+  ['Enzymer','amber','Aktivt sted og substrat','Temperatur, pH, koncentration, hæmning','Vmax og Km, hæmningstyper, hovedklasser',['enz','eh','ek']],
+  ['Fra DNA til egenskab','grape','DNA → RNA → protein, mutation','Replikation, proteinsyntese, genteknologi','Genregulering, bioinformatik',['dna','tr','bdna']],
+  ['Celledeling og nedarvning','grape','Krydsningsskemaer, stamtavler','Mitose og meiose, genetisk variation','Koblede gener, sandsynlighed og χ²-test',['mit','arv']],
+  ['Selektion og populationer','teal','Ét eksempel på selektion','Variation og selektionstryk','Hardy-Weinberg, drift, artsdannelse, logistisk vækst',[],1],
+  ['Mikrobiel vækst, smitte og forsvar','coral','Vækstkurve og vækstfaktorer','Resistens, virus’ formering','Immunforsvar, fortynding og tælletal',['gb'],2],
+  ['Stof og energi i cellen','lime','Fotosyntese, respiration og gæring som regnskab','Begrænsende faktorer','Delprocesser: glykolyse, citronsyrecyklus, respirationskæde',['fot','gb','oel']],
+  ['Regulering og feedback','blue','Hormoner og cyklus','Negativ feedback, nervesignal og synapse','Samspillende hormoner, signalveje',['kv','syn'],4],
+  ['Ilt, kredsløb og arbejde','coral','Et valgt organsystem','Lunger, hjerte, gasudveksling','Iltbindingskurven, muskler, VO₂max',['hj','ef']],
+  ['Energistrøm og stofkredsløb','lime','Fødekæder, C-kredsløb','N- og P-kredsløb, eutrofiering','Netto- og bruttoproduktion, bioakkumulering',[],3]
+];
+
+const kort = document.getElementById('kort');
+K.forEach(([navn,farve,c,b,a,sims,prio]) => {
+  const v = `style="--c:var(--${farve})"`;
+  let h = `<div class="navn" ${v}><i></i>${navn}${prio ? `<span class="prio" title="Foreslået som nummer ${prio}">${prio}</span>` : ''}</div>`;
+  [c,b,a].forEach((t,i) => {
+    h += `<div class="trin ${i===0?'foerste':i===2?'sidste':''}" ${v}><div class="boks" style="--v:${[4,9,14][i]}px"><span class="lvlmob">${'CBA'[i]}</span>${t}</div></div>`;
+  });
+  const chips = sims.map(k => {
+    const [sti,n,st] = S[k];
+    return `<a class="chip ${st}" href="/biologi/${sti}${sti.endsWith('.html')?'':'/'}" title="${st}">${n}</a>`;
+  });
+  if (!sims.length) chips.push('<span class="chip intet">mangler</span>');
+  h += `<div class="paa">${chips.join('')}</div>`;
+  kort.insertAdjacentHTML('beforeend', h);
+});
+
+// Kernestof: område, C, B, A. Foranstillet + = udvidelse, = = uændret, tom = ikke nævnt
+const STOF = [
+  ['Cellebiologi','Pro- og eukaryote celler, membranprocesser','+Eukaryote celletyper','='],
+  ['Mikrobiologi','Vækst og vækstfaktorer','+Infektionsbiologi og resistens','='],
+  ['Virus','','Opbygning og formering','='],
+  ['Makromolekyler','Kulhydrater, lipider, proteiner, DNA','+Nukleinsyrer, mere detaljeret','+Proteiners struktur og egenskaber'],
+  ['Enzymer','Opbygning og funktion','+Faktorer for aktiviteten','+Enzymatiske hovedklasser'],
+  ['Biokemiske processer','Fotosyntese, respiration, gæring','=','+Delprocesser, intermediært stofskifte'],
+  ['Genetik og molekylærbiologi','Nedarvning, det centrale dogme, mutation','+Replikation, proteinsyntese, mitose, meiose, genteknologi','+Genregulering, bioinformatik'],
+  ['Evolution','Eksempler på mekanismer','+Variation og naturlig selektion','+Artsdannelse'],
+  ['Fysiologi','Organsystemer, ét valgt system, forplantning, hormoner','+Åndedræt, kredsløb, nervesystem','+Muskler, arbejdsfysiologi, immunsystem'],
+  ['Populationsbiologi','','','Vækstmodeller, populationsgenetik, Hardy-Weinberg'],
+  ['Økologi','Samspil, energistrømme, C-kredsløb, biodiversitet','+N- og P-kredsløb','+Økotoksikologi'],
+  ['Eksperimentelle metoder','','','PCR, elektroforese, sekventering, celledyrkning, transformation, ELISA, spektrofotometri, feltmetoder m.m.']
+];
+document.getElementById('stof').innerHTML = STOF.map(([omr,...n]) => {
+  let set = false;
+  const celler = n.map(t => {
+    if (!t) return '<td class="tom">ikke nævnt</td>';
+    if (t === '=') return '<td class="samme">som før</td>';
+    const kl = set ? 'plus' : 'ny';
+    set = true;
+    return `<td class="${kl}">${t[0]==='+' ? '+ ' + t.slice(1) : t}</td>`;
+  }).join('');
+  return `<tr><th scope="row">${omr}</th>${celler}</tr>`;
+}).join('');
+
+const faner = [...document.querySelectorAll('[role=tab]')];
+function vis(fane){
+  faner.forEach(f => {
+    const valgt = f === fane;
+    f.setAttribute('aria-selected', valgt);
+    f.tabIndex = valgt ? 0 : -1;
+    document.getElementById(f.getAttribute('aria-controls')).hidden = !valgt;
+  });
+  document.getElementById('forklar').hidden = fane.id !== 'f-koncept';
+}
+faner.forEach((f,i) => {
+  f.addEventListener('click', () => vis(f));
+  f.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = faner[(i+1) % 2]; vis(n); n.focus();
+  });
+});
+vis(faner[0]);
+</script>
+</body>
+</html>
