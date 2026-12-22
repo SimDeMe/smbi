@@ -55,9 +55,8 @@ dækning bygger på kortene på `biologi.html`; simuleringerne er ikke gennemgå
 | **9. Regulering og feedback** | Hormoner, cyklus | Negativ feedback, nervesignal og synapse | Flere samspillende hormoner, signalveje | *KvindensCyklus*, *byg-synapsen* |
 | **10. Ilt, kredsløb og arbejde** | (valgt organsystem) | Lunger, hjerte, gasudveksling | Iltbindingskurven, muskler, VO₂max | **byg-hjertet** (fagord), **energiforbrug** |
 | **11. Energistrøm og stofkredsløb** | Fødekæder, C-kredsløb | N- og P-kredsløb, eutrofiering | Netto- og bruttoproduktion, bioakkumulering | **intet** |
-
-Uden for tabellen står `fordoejelse` (et valgt organsystem på C) og
-`byg-cellen`, `byg-cellen-3d` og `byg-organsystemerne` (fagord og oversigt).
+| **12. Cellens opbygning** | Pro- og eukaryote celler, organeller | Celletyper og deres funktion | Organellernes samspil, fx proteiners vej ud af cellen | **byg-cellen**, **byg-cellen-3d** |
+| **13. Organsystemer og fordøjelse** | Oversigt og ét valgt system | Samspil mellem systemerne | Regulering og tilpasning, fx under arbejde | *byg-organsystemerne*, *fordoejelse* |
 
 A-kolonnens enkeltheder (fx Km, iltbindingskurve, koblede gener, respirationskæde)
 er mine forslag til, hvordan kernestoffet kan udfoldes. De står ikke ordret i

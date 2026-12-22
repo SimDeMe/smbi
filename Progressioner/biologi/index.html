@@ -88,7 +88,7 @@
 
   <div class="bar">
     <div class="faner" role="tablist" aria-label="Visning">
-      <button role="tab" id="f-koncept" aria-controls="v-koncept" aria-selected="true">11 koncepter</button>
+      <button role="tab" id="f-koncept" aria-controls="v-koncept" aria-selected="true">13 koncepter</button>
       <button role="tab" id="f-stof" aria-controls="v-stof" aria-selected="false">Kernestof</button>
     </div>
     <div class="forklar" id="forklar">
@@ -134,11 +134,14 @@ const S = {
   tr:['transkription','Gen til protein','beta'], bdna:['byg-dna','Byg DNA','alfa'], mit:['mitose','Mitose','alfa'],
   arv:['arvelighed','Arvelighed (kun C)','alfa'], gb:['gaerbobler','Gærbobler','alfa'], fot:['fotosyntese','Fotosyntese','alfa'],
   oel:['oelbrygning','Ølbrygning','alfa'], kv:['KvindensCyklus/FinalSim.html','Hormoncyklus','alfa'],
-  syn:['byg-synapsen','Byg synapsen','alfa'], hj:['byg-hjertet','Byg hjertet','beta'], ef:['energiforbrug','Energiforbrug','beta']
+  syn:['byg-synapsen','Byg synapsen','alfa'], cel:['byg-cellen','Byg cellen','beta'],
+  c3d:['byg-cellen-3d','Byg cellen 3D','beta'], org:['byg-organsystemerne','Byg organsystemerne','alfa'],
+  ford:['fordoejelse','Fordøjelse 3D','alfa'], hj:['byg-hjertet','Byg hjertet','beta'], ef:['energiforbrug','Energiforbrug','beta']
 };
 
 // Koncepter: navn, farve, C, B, A, simuleringer, prioritet
 const K = [
+  ['Cellens opbygning','pink','Pro- og eukaryote celler, organeller','Celletyper og deres funktion','Organellernes samspil, fx proteiners vej ud af cellen',['cel','c3d']],
   ['Transport over membraner','pink','Diffusion, osmose, passiv og aktiv transport','Celletyper, Na⁺/K⁺-pumpen, membranpotentiale','Gradienter som energilager, transportkinetik, protongradient',['osm','ctr','mem','m2d']],
   ['Proteiners struktur og funktion','pink','Byggesten og kæder','Foldning, denaturering, receptorer','Strukturniveauer, sidegrupper, effekt af mutation',['blk']],
   ['Enzymer','amber','Aktivt sted og substrat','Temperatur, pH, koncentration, hæmning','Vmax og Km, hæmningstyper, hovedklasser',['enz','eh','ek']],
@@ -148,6 +151,7 @@ const K = [
   ['Mikrobiel vækst, smitte og forsvar','coral','Vækstkurve og vækstfaktorer','Resistens, virus’ formering','Immunforsvar, fortynding og tælletal',['gb'],2],
   ['Stof og energi i cellen','lime','Fotosyntese, respiration og gæring som regnskab','Begrænsende faktorer','Delprocesser: glykolyse, citronsyrecyklus, respirationskæde',['fot','gb','oel']],
   ['Regulering og feedback','blue','Hormoner og cyklus','Negativ feedback, nervesignal og synapse','Samspillende hormoner, signalveje',['kv','syn'],4],
+  ['Organsystemer og fordøjelse','coral','Oversigt og ét valgt system','Samspil mellem systemerne','Regulering og tilpasning, fx under arbejde',['org','ford']],
   ['Ilt, kredsløb og arbejde','coral','Et valgt organsystem','Lunger, hjerte, gasudveksling','Iltbindingskurven, muskler, VO₂max',['hj','ef']],
   ['Energistrøm og stofkredsløb','lime','Fødekæder, C-kredsløb','N- og P-kredsløb, eutrofiering','Netto- og bruttoproduktion, bioakkumulering',[],3]
 ];
