@@ -166,7 +166,7 @@ Mindre:
 - [ ] `geografi/drivhuseffekten/` — 174 px
 - [ ] `biologi/membran/` — 138 px (three.js; figuren er selv betjeningen,
   men skyderne for koncentration ligger under)
-- [ ] `geografi/Dugpunkt/` — 108 px
+- [x] `geografi/Dugpunkt/` — 108 px (nyt layout, 22/12 2026)
 - [ ] `geografi/drivhuseffektenSimpel/` — 91 px (trinvis; trinknapperne
   under figuren, og svg'en har tom luft over og under tegningen)
 - [ ] `geografi/boelger/` — 42 px
