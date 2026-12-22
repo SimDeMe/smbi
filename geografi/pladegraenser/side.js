@@ -6,29 +6,46 @@
    figurer; her bygges panelet ud fra det.
 
    Tiden løber, når man trykker Afspil, og står stille ved sidste
-   tidspunkt. Jordskælvene kommer kun, mens tiden løber. */
+   tidspunkt. Jordskælvene kommer kun, mens tiden løber.
+
+   Skifter man grænsetype, vises først et skema af de to plader, hvor
+   pilene drejer til den nye bevægelsesretning (overgang.js). */
 
 import * as F from './figur.js';
 import { GRAENSER } from './graenser.js';
+import * as O from './overgang.js';
 
 const $ = id => document.getElementById(id);
 const snit = $('snit'), cs = snit.getContext('2d');
 const kort = $('kort'), ck = kort.getContext('2d');
-const roligt = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rolig = matchMedia('(prefers-reduced-motion:reduce)');   // spørges, hver gang det skal bruges
 
 let type = GRAENSER[0];
 const tilst = { t: 0, v: 1, e: {}, X: 0, skaelv: [] };
 let spiller = false, sidst = 0, tilSkaelv = 0;
 
-// ── Skarpt billede på skærme med høj pixeltæthed ───────
+// ── Skarpt billede og læsbar tekst i alle størrelser ───
+/* Lærredet får lige så mange pixel, som det fylder på skærmen. Teksten
+   skaleres modsat figuren, så etiketterne er ca. 11 px høje på skærmen,
+   også når figuren er lille (F.saetTekst). På telefon stopper det ved
+   1,75 — ellers ville etiketterne dække figuren. */
+const TEKST_PX = 11 / 10.5, TEKST_MAKS = 1.75;
+const lager = document.createElement('canvas'), cl = lager.getContext('2d');   // til overgangen
+const FIG = [{ k: snit, c: cs, w: F.W, h: F.H, ts: 1 }, { k: kort, c: ck, w: F.KW, h: F.KH, ts: 1 }];
 function tilpasKanvas(){
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  for (const [k, c, w, h] of [[snit, cs, F.W, F.H], [kort, ck, F.KW, F.KH]]){
-    k.width = Math.round(w * dpr); k.height = Math.round(h * dpr);
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for (const f of FIG){
+    const vist = f.k.clientWidth || f.w, skala = vist / f.w * dpr;
+    const w = Math.round(f.w * skala), h = Math.round(f.h * skala);
+    if (f.k.width !== w || f.k.height !== h){ f.k.width = w; f.k.height = h; }
+    f.skala = w / f.w;
+    f.c.setTransform(f.skala, 0, 0, f.skala, 0, 0);
+    f.ts = Math.min(TEKST_MAKS, Math.max(1, TEKST_PX * f.w / vist));
   }
 }
 tilpasKanvas();
+new ResizeObserver(tilpasKanvas).observe(snit);
+new ResizeObserver(tilpasKanvas).observe(kort);
 addEventListener('resize', tilpasKanvas);
 
 const format = (v, n) => {
@@ -51,17 +68,18 @@ function bygSkydere(){
     { id: 'fart', navn: type.fart.navn, ...type.fart, enhed: 'cm/år',
       track: 'linear-gradient(90deg,#FFFFFF,#0E86C8)', kc: 'var(--blue)' },
     ...(type.ekstra || []).map(e => ({ ...e, track: 'linear-gradient(90deg,#FFFFFF,#8A988A)', kc: 'var(--teal)' })),
-    ...(type.maal ? [{ id: 'maal', navn: 'Målepunkt · km fra grænsen', min: Math.ceil(F.kX(60)), maks: Math.floor(F.X_MAKS - 10),
+    ...(type.maal ? [{ id: 'maal', navn: 'Målepunkt fra grænsen', min: Math.ceil(F.kX(60)), maks: Math.floor(F.X_MAKS - 10),
       skridt: 5, start: type.maal.start, enhed: 'km', track: 'linear-gradient(90deg,#E2D6F8,#7A4FD6)', kc: 'var(--grape)' }] : [])
   ];
   for (const s of skydere){
     const lbl = document.createElement('label');
     lbl.className = 'knob'; lbl.htmlFor = 'inp-' + s.id;
-    lbl.innerHTML = `<span class="knob-top"><span class="mono">${s.navn.replace(/\bkm\b/, '<span class="enhed">km</span>')}</span><span class="knob-val" id="lbl-${s.id}"><span></span> <span class="enhed">${s.enhed}</span></span></span>
-<input type="range" id="inp-${s.id}" min="${s.min}" max="${s.maks}" step="${s.skridt}" value="${s.start}">`;
+    lbl.innerHTML = `<span class="knob-top"><span class="knob-navn">${s.navn}</span><span class="knob-val" id="lbl-${s.id}"><span></span> <span class="enhed">${s.enhed}</span></span></span>
+<input type="range" data-pladstjek="kontrol" id="inp-${s.id}" min="${s.min}" max="${s.maks}" step="${s.skridt}" value="${s.start}">`;
     const inp = lbl.querySelector('input');
     inp.style.setProperty('--track', s.track); inp.style.setProperty('--kc', s.kc);
     inp.addEventListener('input', () => {
+      slutSkift();
       laesSkydere();
       if (s.id === 'tid' && spiller) saetSpil(false);
       gemTilstand();
@@ -69,7 +87,6 @@ function bygSkydere(){
     s.inp = inp;
     boks.appendChild(lbl);
   }
-  boks.style.setProperty('--n', skydere.length);
 }
 function laesSkydere(){
   for (const s of skydere){
@@ -84,15 +101,14 @@ function laesSkydere(){
 const skyder = id => skydere.find(s => s.id === id);
 
 // ── Instrumenterne ─────────────────────────────────────
-const LYS = ['#E7F4FB', '#F1ECFC', '#EDF8E4', '#FFF1EC'];
 function bygInstrumenter(){
   const dl = $('gauges');
   dl.textContent = '';
-  type.aflaes(tilst).forEach((g, i) => {
+  type.aflaes(tilst).forEach(() => {
     const d = document.createElement('div');
-    d.className = 'gauge'; d.style.background = LYS[i % 4];
-    d.innerHTML = `<dt></dt><div class="g-viz"><div class="bar-h"><i></i><span class="mark" hidden></span><span class="mark-lbl mark-lbl-v" hidden></span></div></div>
-<dd><span class="v"></span> <span class="enhed"></span><small></small></dd>`;
+    d.className = 'gauge';
+    d.innerHTML = `<dt></dt><dd class="tal"><span class="v"></span> <span class="enhed"></span></dd>
+<dd class="viz"><span class="bar-h" aria-hidden="true"><i></i><span class="mark" hidden></span></span><small></small></dd>`;
     dl.appendChild(d);
   });
 }
@@ -102,29 +118,30 @@ function aflaes(){
     const g = liste[i];
     d.querySelector('dt').textContent = g.navn;
     d.querySelector('.v').textContent = format(g.tal, g.n);
-    const enh = d.querySelector('dd .enhed');
+    const enh = d.querySelector('.tal .enhed');
     enh.textContent = g.enhed; enh.hidden = g.tal === null || g.tal === undefined;
-    d.querySelector('small').textContent = g.lille;
+    d.querySelector('small').textContent = g.lille + (g.maerke ? ` · ┃ ${g.maerke.tekst}` : '');
     const bar = d.querySelector('.bar-h i');
     bar.style.width = Math.max(0, Math.min(100, g.andel * 100)) + '%';
     bar.style.background = g.farve;
-    const mk = d.querySelector('.mark'), ml = d.querySelector('.mark-lbl');
-    mk.hidden = ml.hidden = !g.maerke;
-    if (g.maerke){
-      mk.style.left = ml.style.left = Math.min(100, g.maerke.andel * 100) + '%';
-      ml.textContent = g.maerke.tekst;
-      ml.classList.toggle('mark-lbl-v', g.maerke.andel > 0.5);
-    }
+    const mk = d.querySelector('.mark');
+    mk.hidden = !g.maerke;
+    if (g.maerke) mk.style.left = Math.min(100, g.maerke.andel * 100) + '%';
   });
   return liste;
 }
+
+// Pladernes bevægelse set ovenfra, efter type.retning
+const PILE = { 180: '← →', 0: '→ ←', 90: '↑ ↓' };
 
 // ── Fakta-foden ────────────────────────────────────────
 function fakta(){
   const boks = $('facts');
   const pille = ([tekst, link, linkTekst]) => `<span class="fact" style="--fc:var(--accent)">${tekst}${link ? ` · <a href="${link}">${linkTekst} →</a>` : ''}</span>`;
   const skaelv = F.SKAELV.map((k, i) => `<span class="fact skaelv s${i}" style="--fc:${k.farve}">${k.navn.replace(/(\d+(–\d+)?) km/, '$1 <span class="enhed">km</span>')}</span>`).join('');
-  boks.innerHTML = type.fakta(tilst).map(pille).join('') + '<span class="facts-skaelv"><span class="mono">Jordskælv</span>' + skaelv + '</span>';
+  const [foerst, ...resten] = type.fakta(tilst);      // det første er bevægelsesretningen
+  $('retning').innerHTML = `<span class="pile" aria-hidden="true">${PILE[type.retning]}</span>${foerst[0]}`;
+  boks.innerHTML = resten.map(pille).join('') + '<span class="facts-skaelv"><span class="mono">Jordskælv</span>' + skaelv + '</span>';
 }
 
 // ── Grænsetype ─────────────────────────────────────────
@@ -135,7 +152,6 @@ function vaelgType(id){
   tilst.e = {};
   bygSkydere(); laesSkydere(); bygInstrumenter(); fakta();
   document.querySelectorAll('#typer button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === type.id));
-  $('type-navn').textContent = type.gruppe;
   snit.setAttribute('aria-label', type.beskrivelse);
   kort.setAttribute('aria-label', type.kortTekst);
   snit.style.cursor = type.maal ? 'ew-resize' : 'default';
@@ -146,16 +162,46 @@ function vaelgType(id){
   for (const g of GRAENSER){
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'btn-mini'; b.dataset.id = g.id;
-    b.textContent = g.navn; b.title = g.kort + ' — fx ' + g.eksempler;
+    b.innerHTML = `<span class="pile" aria-hidden="true">${PILE[g.retning]}</span>${g.navn}`; b.title = g.kort + ' — fx ' + g.eksempler;
     b.addEventListener('click', () => {
       if (g.id === type.id) return;
+      const fra = type;
       vaelgType(g.id);
-      saetSpil(!roligt);
+      begyndSkift(fra);
+      saetSpil(!rolig.matches);
       gemTilstand();
     });
     boks.appendChild(b);
   }
 })();
+
+// ── Skiftet mellem to grænsetyper ──────────────────────
+/* skift = { fra, start, billeder } mens skemaet i overgang.js vises.
+   Tiden i modellen venter. Rører man en kontrol eller figuren, springes
+   resten over. Ved reduceret bevægelse skiftes der direkte. */
+let skift = null;
+function begyndSkift(fra){
+  srBesked = `Skiftet til ${type.navn}. ${type.fakta(tilst)[0][0]}.`; srTimer = 0;
+  if (rolig.matches) return;
+  const billeder = FIG.map(({ k }) => {                 // det gamle billede, som det står
+    const b = document.createElement('canvas'); b.width = k.width; b.height = k.height;
+    b.getContext('2d').drawImage(k, 0, 0); return b;
+  });
+  skift = { fra, start: performance.now(), billeder };
+}
+function slutSkift(){ skift = null; }
+function tegnSkift(s){
+  FIG.forEach((f, i) => {
+    const { c, k } = f;
+    if (!O.nyBagved(s)){ c.clearRect(0, 0, f.w, f.h); c.drawImage(skift.billeder[i], 0, 0, f.w, f.h); }
+    if (lager.width !== k.width || lager.height !== k.height){ lager.width = k.width; lager.height = k.height; }
+    cl.setTransform(f.skala, 0, 0, f.skala, 0, 0);
+    cl.clearRect(0, 0, f.w, f.h);
+    F.saetTekst(f.ts);
+    (i ? O.tegnKort : O.tegnSnit)(cl, skift.fra, type, s);
+    c.save(); c.globalAlpha = O.daekning(s); c.drawImage(lager, 0, 0, f.w, f.h); c.restore();
+  });
+}
 
 // ── Afspil og pause ────────────────────────────────────
 const btnSpil = $('btn-spil');
@@ -165,11 +211,10 @@ function saetSpil(til){
   spiller = til;
   btnSpil.setAttribute('aria-pressed', til ? 'true' : 'false');
   btnSpil.textContent = til ? 'Pause' : 'Afspil';
-  $('fase').textContent = til ? 'Tiden løber' : 'Tiden står stille';
 }
-btnSpil.addEventListener('click', () => saetSpil(!spiller));
+btnSpil.addEventListener('click', () => { slutSkift(); saetSpil(!spiller); });
 
-$('btn-nulstil').addEventListener('click', () => { vaelgType(type.id); saetSpil(!roligt); gemTilstand(); });
+$('btn-nulstil').addEventListener('click', () => { slutSkift(); vaelgType(type.id); saetSpil(!rolig.matches); gemTilstand(); });
 
 // ── Løkken ─────────────────────────────────────────────
 let srTimer = 0, srBesked = '';
@@ -177,7 +222,10 @@ function billede(nu){
   const dt = Math.min(0.05, (nu - sidst) / 1000 || 0);
   sidst = nu;
 
-  if (spiller){
+  let s = skift ? (nu - skift.start) / 1000 : 0;
+  if (s > O.VARIGHED){ slutSkift(); s = 0; }
+
+  if (spiller && !skift){
     const tid = skyder('tid');
     let t = tilst.t + type.tid.tempo * dt;
     if (t >= type.tid.maks){ t = type.tid.maks; saetSpil(false); }
@@ -205,10 +253,15 @@ function billede(nu){
     srBesked = h.tekst; srTimer = 0;
   }
 
-  cs.clearRect(0, 0, F.W, F.H);
-  type.tegnSnit(cs, tilst);
-  ck.clearRect(0, 0, F.KW, F.KH);
-  type.tegnKort(ck, tilst);
+  if (!skift || O.nyBagved(s)){
+    F.saetTekst(FIG[0].ts);
+    cs.clearRect(0, 0, F.W, F.H);
+    type.tegnSnit(cs, tilst);
+    F.saetTekst(FIG[1].ts);
+    ck.clearRect(0, 0, F.KW, F.KH);
+    type.tegnKort(ck, tilst);
+  }
+  if (skift) tegnSkift(Math.max(0, s));
   const liste = aflaes();
 
   if (performance.now() > srTimer){
@@ -230,6 +283,7 @@ function flytMaal(e){
   laesSkydere(); gemTilstand();
 }
 snit.addEventListener('pointerdown', e => {
+  slutSkift();
   if (!type.maal) return;
   traekker = true; snit.setPointerCapture(e.pointerId); flytMaal(e);
 });
@@ -275,11 +329,7 @@ function laesTilstand(){
 
 // ── Start ──────────────────────────────────────────────
 const fastTid = laesTilstand();
-saetSpil(!roligt && !fastTid);
+saetSpil(!rolig.matches && !fastTid);
 if (/mode=teach|projektor=1/.test(location.search)) saetProjektor(true);
 
-const scene = document.querySelector('.fig-rul');
-requestAnimationFrame(() => {
-  if (scene && scene.scrollWidth > scene.clientWidth) scene.scrollLeft = (scene.scrollWidth - scene.clientWidth) * F.XC / F.W;
-});
 requestAnimationFrame(billede);

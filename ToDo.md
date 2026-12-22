@@ -57,8 +57,6 @@ det nye i et trin tegnes frem i den rækkefølge, det sker, når man går ét tr
 frem. Figurens færdige billeder og modellen skal være uændrede, og med
 reduceret bevægelse vises trinnene færdige.
 
-- `geografi/pladegraenser/` — glid mellem grænsetyperne, så det ses, at det
-  er samme plader med en anden bevægelsesretning.
 - `geografi/TermiskTryk3/` (v2.0) — har allerede bløde overgange, når
   figuren bygges op trin for trin i Forklaring-fanen; se om rækkefølgen inden
   for hvert trin kan vise årsagskæden
@@ -153,7 +151,7 @@ Mest:
 - [ ] `geografi/Tidevand/` — 298 px (three.js → `window.tilpasFigur`)
 - [ ] `biologi/fotosyntese/` — 290 px
 - [ ] `biologi/KvindensCyklus/FinalSim.html` — 285 px
-- [ ] `geografi/pladegraenser/` — 274 px
+- [x] `geografi/pladegraenser/` — 274 px (nyt layout, 22/12 2026)
 - [ ] `geografi/poroesitetPermeabilitet/` — 270 px
 - [ ] `biologi/DNA_Simulering/` — 268 px (figuren alene er 660 px høj)
 - [x] `biologi/osmose/` — 238 px (ny model og nyt layout, 22/12 2026)

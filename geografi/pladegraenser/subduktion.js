@@ -134,7 +134,7 @@ export function lavSubduktion(o){
   let tDraabe = 0, tKlump = 0;
 
   return {
-    id: o.id, navn: o.navn, gruppe: 'Konvergent', kort: o.kort, eksempler: o.eksempler,
+    id: o.id, navn: o.navn, gruppe: 'Konvergent', retning: 0, plader: ['ocean', o.oevre], kort: o.kort, eksempler: o.eksempler,
     beskrivelse: o.beskrivelse, kortTekst: o.kortTekst,
     tid: { maks: 50, skridt: 0.5, start: 0, tempo: 1, enhed: 'mio. år' },
     fart: { min: 1, maks: 12, skridt: 0.5, start: o.fart, navn: 'Pladernes fart mod hinanden' },
@@ -258,14 +258,14 @@ export function lavSubduktion(o){
       const m = [
         { tekst: 'DYBHAVSGRAV', x: xK(-40), y: 82, mod: yD(GRAV) - 2, modX: xK(0) },
         { tekst: kont ? 'VULKANSK BJERGKÆDE' : ov.overflade(XV) < 0 ? 'VULKANSK ØBUE' : 'UNDERSØISKE VULKANER', x: xK(XV) + 10, y: 30, mod: yD(ov.overflade(XV)) - 10, modX: xK(XV) },
-        { tekst: 'OCEANISK PLADE', x: xK(-270), y: yD(40) + 5 },
+        { tekst: 'OCEANISK PLADE', x: xK(-270), y: yD(40) + 5, ekstra: true },
         { tekst: kont ? 'KONTINENTAL SKORPE' : 'OCEANISK SKORPE', x: xK(Math.min(F.X_MAKS - 60, XV + 110)), y: yD(kont ? 20 : 12) + 5 },
-        { tekst: 'ASTHENOSFÆREN', x: xK(-230), y: yD(135) },
+        { tekst: 'ASTHENOSFÆREN', x: xK(-230), y: yD(118) },
         { tekst: 'VAND PRESSES UD', x: xK(XV) - 150, y: yD(118), mod: yD(M.SMELTEDYBDE), modX: xK(g.xVed(M.SMELTEDYBDE)) - 6, kant: '#0E86C8' }
       ];
       F.tegnMaerkater(c, m);
-      F.tegnFodnote(c, 'SKEMATISK · LODRET OVERHØJDE 3×', 48, 'left');
-      F.tegnFodnote(c, 'STRIBER: NORMAL ▮ OMVENDT ▯', F.W - 8, 'right');
+      F.tegnFodnote(c, 'SKEMATISK · LODRET OVERHØJDE 3×', 48, 'left', F.H - 9, 'OVERHØJDE 3×');
+      F.tegnFodnote(c, 'STRIBER: NORMAL ▮ OMVENDT ▯', F.W - 8, 'right', F.H - 9, 'NORMAL ▮ OMVENDT ▯');
 
       F.tegnSkaelvSnit(c, ctx.skaelv);
       const dT = ctx.X < 0 ? g.topVed(ctx.X) : Math.max(0, ov.overflade(ctx.X));
@@ -320,12 +320,13 @@ export function lavSubduktion(o){
       F.tegnSnitlinje(c);
       c.fillStyle = '#7A4FD6'; c.strokeStyle = INK; c.lineWidth = 1.5;
       c.beginPath(); c.arc(F.kxK(ctx.X), F.KY_SNIT, 5, 0, 2 * Math.PI); c.fill(); c.stroke();
-      F.retningspil(c, F.kxK(-200), 470, 1, 40);
+      F.retningspil(c, F.kxK(-200), 340, 1, 40);
       F.kortOverskrift(c, 'SET OVENFRA');
       F.tegnMaalestok(c, 200 * F.KPX, '200 km');
+      F.skaelvForklaring(c);
       F.tegnMaerkater(c, [
         { tekst: 'GRAVEN', x: xG - 34, y: 62, mod: 70, modX: xG },
-        { tekst: kont ? 'VULKANER' : 'ØBUE', x: F.kxK(g.X_VULK) + 20, y: 420, mod: 400, modX: F.kxK(g.X_VULK) }
+        ...(vaekst(ctx) < 0.04 ? [] : [{ tekst: kont ? 'VULKANER' : 'ØBUE', x: F.kxK(g.X_VULK) + 20, y: 350, mod: 330, modX: F.kxK(g.X_VULK) }])
       ], F.KW, 4);
     },
 

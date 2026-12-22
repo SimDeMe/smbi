@@ -42,10 +42,10 @@ function lav(ctx){
 export default {
   id: 'kollision',
   navn: 'Kontinent mod kontinent',
-  gruppe: 'Konvergent',
+  gruppe: 'Konvergent', retning: 0, plader: ['kontinent', 'kontinent'],
   kort: 'To kontinenter støder sammen, og skorpen presses op til en bjergkæde',
   eksempler: 'Himalaya og Alperne',
-  beskrivelse: 'Tværsnit gennem en kontinentkollision fra overfladen og 170 km ned. Den venstre plade presses mod den højre. Ingen af dem kan synke ned i kappen, så skorpen presses sammen, lagene i den foldes, og den bliver tykkere: en foldebjergkæde rejser sig (tegnet med ekstra overhøjde), og under den stikker en rod af skorpe langt ned i kappen. Et stykke gammel havbund, der er revet af, synker under bjergene. Træk målepunktet til siden for at aflæse skorpens tykkelse og højden.',
+  beskrivelse: 'Tværsnit gennem en kontinentkollision fra overfladen og 140 km ned. Den venstre plade presses mod den højre. Ingen af dem kan synke ned i kappen, så skorpen presses sammen, lagene i den foldes, og den bliver tykkere: en foldebjergkæde rejser sig (tegnet med ekstra overhøjde), og under den stikker en rod af skorpe langt ned i kappen. Et stykke gammel havbund, der er revet af, synker under bjergene. Træk målepunktet til siden for at aflæse skorpens tykkelse og højden.',
   kortTekst: 'Kort set ovenfra: to kontinenter mødes langs en sutur med takker, der peger ind over den højre plade. Bjergkæden ligger langs suturen og bliver bredere, efterhånden som skorpen presses sammen. Jordskælvene ligger spredt under bjergene og er lave eller mellemdybe.',
 
   tid: { maks: 50, skridt: 0.5, start: 0, tempo: 1, enhed: 'mio. år' },
@@ -70,9 +70,9 @@ export default {
     F.himmelOgKappe(c);
 
     // den gamle havbund, der er revet af og synker
-    const synk = Math.min(15, ctx.t * 0.5);
+    const synk = Math.min(7, ctx.t * 0.2);
     c.save();
-    c.translate(xK(70), yD(LITO + 12 + synk));
+    c.translate(xK(70), yD(LITO + synk) + 32);
     c.beginPath(); c.moveTo(-10, -30); c.lineTo(22, -30); c.lineTo(8, 70); c.lineTo(-24, 70); c.closePath();
     c.fillStyle = FARVE.kappe; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.5; c.setLineDash([4, 3]); c.stroke();
     c.restore();
@@ -133,19 +133,22 @@ export default {
     F.retningspil(c, xK(-280), 58, 1);
 
     const top = Math.min(...[KERNE, KERNE + g.kaede.b / 2].map(g.vis));
+    // navnet på bjergkæden viger for målepunktets greb
+    const midt = xK(KERNE + g.kaede.b / 2), greb = xK(ctx.X), fri = 92 * F.TS;
+    const navnX = Math.abs(midt - greb) >= fri ? midt : greb + (greb + fri + 52 * F.TS < F.W ? fri : -fri);
     const m = [
-      { tekst: g.kaede.hoejde > 1 ? 'FOLDEBJERGKÆDE' : 'FOLDER BEGYNDER', x: xK(KERNE + g.kaede.b / 2), y: 36, mod: yD(top) - 2, modX: xK(KERNE + g.kaede.b / 2) },
+      { tekst: g.kaede.hoejde > 1 ? 'FOLDEBJERGKÆDE' : 'FOLDER BEGYNDER', x: navnX, y: 36, mod: yD(top) - 2, modX: xK(KERNE + g.kaede.b / 2) },
       { tekst: 'SUTUR', x: xK(0) + 70, y: 86, mod: yD(g.vis(0)) - 1, modX: xK(0) },
       { tekst: 'KONTINENTAL SKORPE', x: xK(-280), y: yD(17) + 5 },
-      { tekst: 'LITHOSFÆRISK KAPPE', x: xK(-280), y: yD(80) + 5 },
-      { tekst: 'ASTHENOSFÆREN', x: xK(-230), y: yD(140) },
-      { tekst: 'AFREVET HAVBUND', x: xK(200), y: yD(LITO + 30), mod: yD(LITO + 12 + synk), modX: xK(80) }
+      { tekst: 'LITHOSFÆRISK KAPPE', x: xK(-280), y: yD(80) + 5, ekstra: true },
+      { tekst: 'ASTHENOSFÆREN', x: xK(-230), y: yD(129) },
+      { tekst: 'AFREVET HAVBUND', x: xK(200), y: yD(129), mod: yD(LITO + 5 + synk), modX: xK(80) }
     ];
     if (g.kaede.rod > 3)
       m.push({ tekst: 'BJERGROD', x: xK(KERNE + g.kaede.b / 2) + 90, y: yD(g.moho(KERNE + g.kaede.b / 2)) + 22,
                mod: yD(g.moho(KERNE + g.kaede.b / 2)) - 3, modX: xK(KERNE + g.kaede.b / 2) });
     F.tegnMaerkater(c, m);
-    F.tegnFodnote(c, 'SKEMATISK · OVERHØJDE 3× · BJERGENE 12×', 48, 'left');
+    F.tegnFodnote(c, 'SKEMATISK · OVERHØJDE 3× · BJERGENE 12×', 48, 'left', F.H - 9, 'OVERHØJDE 3× · BJERGE 12×');
     F.tegnFodnote(c, '┄ NORMAL SKORPEBUND', F.W - 8, 'right');
 
     F.tegnSkaelvSnit(c, ctx.skaelv);
@@ -179,9 +182,10 @@ export default {
     F.tegnSnitlinje(c);
     c.fillStyle = '#7A4FD6'; c.strokeStyle = INK; c.lineWidth = 1.5;
     c.beginPath(); c.arc(F.kxK(ctx.X), F.KY_SNIT, 5, 0, 2 * Math.PI); c.fill(); c.stroke();
-    F.retningspil(c, F.kxK(-250), 470, 1, 40);
+    F.retningspil(c, F.kxK(-250), 340, 1, 40);
     F.kortOverskrift(c, 'SET OVENFRA');
     F.tegnMaalestok(c, 200 * F.KPX, '200 km');
+    F.skaelvForklaring(c);
     F.tegnMaerkater(c, [{ tekst: 'SUTUR', x: F.KXC + 36, y: 62, mod: 70, modX: F.KXC }], F.KW, 4);
   },
 

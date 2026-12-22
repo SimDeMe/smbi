@@ -88,10 +88,10 @@ function flyt(dt, g, fart){
 export default {
   id: 'ryg',
   navn: 'Midtoceanisk ryg',
-  gruppe: 'Divergent',
+  gruppe: 'Divergent', retning: 180, plader: ['kontinent', 'kontinent'],   // ved tid 0
   kort: 'Pladerne glider fra hinanden, og der dannes ny havbund',
   eksempler: 'Midtatlanterhavsryggen og Island',
-  beskrivelse: 'Tværsnit gennem en midtoceanisk ryg fra overfladen og 170 km ned. To plader glider fra hinanden. Under ryggen strømmer kappen op og smelter delvis, og magmaet størkner til ny havbund med magnetiske striber, der ligger spejlvendt på hver side. Havbunden bliver dybere og lithosfæren tykkere, jo ældre havbunden er. Ude til siderne ligger kontinenterne, der er flyttet fra hinanden. Træk målepunktet til siden for at aflæse havbundens alder.',
+  beskrivelse: 'Tværsnit gennem en midtoceanisk ryg fra overfladen og 140 km ned. To plader glider fra hinanden. Under ryggen strømmer kappen op og smelter delvis, og magmaet størkner til ny havbund med magnetiske striber, der ligger spejlvendt på hver side. Havbunden bliver dybere og lithosfæren tykkere, jo ældre havbunden er. Ude til siderne ligger kontinenterne, der er flyttet fra hinanden. Træk målepunktet til siden for at aflæse havbundens alder.',
   kortTekst: 'Globus over Atlanterhavet. Ved tid 0 ligger Amerika, Europa og Afrika samlet. Efterhånden som tiden går, drejer Nord- og Sydamerika væk fra Europa og Afrika, og havbunden imellem dem farves efter alder: yngst ved ryggen i midten, ældst ude ved kysterne. Snitlinjen A–B i Sydatlanten viser, hvor tværsnittet går.',
 
   tid: { maks: TID_MAKS, skridt: 0.5, start: 0, tempo: 4, enhed: 'mio. år' },
@@ -173,15 +173,15 @@ export default {
 
     const m = [
       { tekst: 'RYGGENS AKSE', x: xK(0), y: 30, mod: yD(g.overflade(0)) - 2, modX: xK(0) },
-      { tekst: 'LITHOSFÆRISK KAPPE', x: xK(-230), y: yD(Math.min(80, (g.skorpeBund(-230) + g.litoBund(-230)) / 2)) + 5 },
-      { tekst: 'ASTHENOSFÆREN', x: xK(210), y: yD(135) },
+      { tekst: 'LITHOSFÆRISK KAPPE', ekstra: true, x: xK(-230), y: yD(Math.min(80, (g.skorpeBund(-230) + g.litoBund(-230)) / 2)) + 5 },
+      { tekst: 'ASTHENOSFÆREN', x: xK(210), y: yD(118) },
       { tekst: 'DELVIS SMELTNING', x: xK(170), y: yD(50), mod: yD(40), modX: xK(35), kant: '#E8336D' }
     ];
     if (g.E > 40) m.push({ tekst: 'NY HAVBUND', x: xK(Math.min(g.E, 260) * 0.55), y: yD(26), mod: yD(g.overflade(Math.min(g.E, 260) * 0.5) + 4), modX: xK(Math.min(g.E, 260) * 0.5) });
     if (g.E < 330) m.push({ tekst: 'KONTINENT', x: xK(-g.E - 70), y: 88, mod: yD(0) - 1, modX: xK(-g.E - 60) });
     F.tegnMaerkater(c, m);
-    F.tegnFodnote(c, 'SKEMATISK · LODRET OVERHØJDE 3×', 48, 'left', H_FOD);
-    F.tegnFodnote(c, 'STRIBER: NORMAL ▮ OMVENDT ▯', F.W - 8, 'right', H_FOD);
+    F.tegnFodnote(c, 'SKEMATISK · LODRET OVERHØJDE 3×', 48, 'left', H_FOD, 'OVERHØJDE 3×');
+    F.tegnFodnote(c, 'STRIBER: NORMAL ▮ OMVENDT ▯', F.W - 8, 'right', H_FOD, 'NORMAL ▮ OMVENDT ▯');
 
     F.tegnSkaelvSnit(c, ctx.skaelv);
     F.tegnMaalepunkt(c, ctx.X, Math.max(0, g.overflade(ctx.X)), g.litoBund(ctx.X));
@@ -192,7 +192,7 @@ export default {
     c.fillStyle = '#FFF9EE'; c.fillRect(0, 0, F.KW, F.KH);
     const f = Math.min(1.4, 2 * g.E / A.BREDDE_I_DAG);
     A.tegn(c, { f, t: ctx.t, maalX: ctx.X, skaelv: ctx.skaelv });
-    A.tegnSkala(c, ctx.t, 440);
+    A.tegnSkala(c, ctx.t, 416);
     F.kortOverskrift(c, 'ATLANTERHAVET SET OVENFRA');
     F.tegnFodnote(c, 'A–B: TVÆRSNITTET · ▬ RYGGEN', 12, 'left', F.KH - 14);
   },

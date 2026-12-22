@@ -25,7 +25,7 @@ let sidstAntal = null, rystStart = -1e9;
 export default {
   id: 'transform',
   navn: 'Transformforkastning',
-  gruppe: 'Bevarende',
+  gruppe: 'Bevarende', retning: 90, plader: ['kontinent', 'kontinent'],
   kort: 'Pladerne glider forbi hinanden — i ryk',
   eksempler: 'San Andreas-forkastningen og Den Nordanatolske Forkastning',
   beskrivelse: 'Blokdiagram i 3/4-perspektiv af en transformforkastning, 100 km langt og 40 km dybt. Den venstre blok bevæger sig væk fra os, den højre mod os. Forreste halvdel af den højre blok er skåret væk, så man ser forkastningsplanet: det er låst fast de øverste 15 km, hvor spændingen bygges op og jordskælvene sker, og kryber længere nede. På overfladen står huse og træer, og biler kører på vejene. Alt bøjes mellem jordskælvene og forskydes ved forkastningen; efter et skælv er vejene brudt, og husene nær forkastningen har revner. Der er ingen vulkaner.',
@@ -62,7 +62,7 @@ export default {
     const tl = M.transform(ctx.t, ctx.v);
     // x på tværs af forkastningen (km), y langs den mod nord (0 forrest), z dybde (km)
     const L = L_.BREDDE, LY = 100, D = 40, KLIP = 50, GAB = 10;
-    const P = (x, y, z) => [40 + (x + L) * 3 + (x > 0 ? GAB : 0) + y * 1.7, 335 - y * 2.05 + z * 4.5];
+    const P = (x, y, z) => [54 + (x + L) * 3 + (x > 0 ? GAB : 0) + y * 1.7, 262 - y * 2.05 + z * 4.5];
     const vej = (pkt, farve, streg = true, bredde = 2) => {
       c.beginPath(); pkt.forEach(([x, y, z], i) => { const [u, v] = P(x, y, z); i ? c.lineTo(u, v) : c.moveTo(u, v); });
       c.closePath(); if (farve){ c.fillStyle = farve; c.fill(); }
@@ -88,9 +88,9 @@ export default {
     hg.addColorStop(0, '#B8DDF3'); hg.addColorStop(0.5, '#EAF6FC'); hg.addColorStop(1, '#FFF9EE');
     c.fillStyle = hg; c.fillRect(0, 0, F.W, F.H);
     c.fillStyle = 'rgba(94,140,120,.18)';
-    c.beginPath(); c.moveTo(0, 150);
-    for (let u = 0; u <= F.W; u += 20) c.lineTo(u, 140 - 22 * Math.sin(u / 70) - 12 * Math.sin(u / 23));
-    c.lineTo(F.W, 200); c.lineTo(0, 200); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(0, 90);
+    for (let u = 0; u <= F.W; u += 20) c.lineTo(u, 80 - 22 * Math.sin(u / 70) - 12 * Math.sin(u / 23));
+    c.lineTo(F.W, 140); c.lineTo(0, 140); c.closePath(); c.fill();
     c.save(); c.filter = 'blur(10px)'; c.fillStyle = 'rgba(23,33,31,.28)';
     poly([[-L, 0, D + 1.5], [L, KLIP, D + 1.5], [L, LY, D + 1.5], [-L + 6, LY, D + 1.5], [-L - 4, 8, D + 1.5]].map(([x, y, z]) => [x + 3, y - 4, z]), 'rgba(23,33,31,.28)', false);
     c.restore();
@@ -180,22 +180,23 @@ export default {
     pil3(-46, 40, 1); pil3(46, 72, -1);
 
     // dybdeskala på forreste venstre kant
-    c.save(); c.font = "600 10px 'IBM Plex Mono', ui-monospace, monospace"; c.fillStyle = INK; c.strokeStyle = INK; c.lineWidth = 1.5;
+    c.save(); c.font = F.skrift(600, 10); c.fillStyle = INK; c.strokeStyle = INK; c.lineWidth = 1.5;
     c.textAlign = 'right'; c.textBaseline = 'middle';
     for (const z of [0, M.LAASEDYBDE, SKORPE, D]){
       const [u, v] = P(-L, 0, z);
       c.beginPath(); c.moveTo(u - 6, v); c.lineTo(u, v); c.stroke();
-      c.fillText(z + ' km', u - 9, v);
+      c.fillText(F.TS > 1.35 ? z : z + ' km', u - 9, v);
+      if (F.TS > 1.35 && z === 0) c.fillText('km', u - 5, v - 17 * F.TS);
     }
     c.restore();
 
     const m = [
-      { tekst: 'FORKASTNINGEN', x: P(0, LY, 0)[0] - 10, y: 40, mod: P(0, LY, 0)[1] - 2, modX: P(0, LY, 0)[0] },
+      { tekst: 'FORKASTNINGEN', x: P(0, LY, 0)[0] - 10, y: 26, mod: P(0, LY, 0)[1] - 2, modX: P(0, LY, 0)[0] },
       { tekst: 'LÅST', enhed: 'spænding bygges op', x: 540, y: P(0, 20, 7)[1] + 40, mod: P(0, 25, 7)[1], modX: P(0, 25, 7)[0] + 2, kant: '#E8336D' },
       { tekst: 'KRYBER', x: 540, y: P(0, 20, 28)[1] + 30, mod: P(0, 25, 26)[1], modX: P(0, 25, 26)[0] + 2 },
       { tekst: 'SKORPE', x: P(-40, 0, 12)[0], y: P(-40, 0, 12)[1] + 5 },
       { tekst: 'KAPPE', x: P(-40, 0, 35)[0], y: P(-40, 0, 35)[1] + 5 },
-      { tekst: 'STYKKE SKÅRET VÆK', x: P(40, 12, 0)[0], y: P(40, 12, 0)[1] + 6 }
+      { tekst: 'STYKKE SKÅRET VÆK', ekstra: true, x: P(40, 12, 0)[0], y: P(40, 12, 0)[1] + 6 }
     ];
     F.tegnMaerkater(c, m, F.W, 8);
     F.tegnFodnote(c, 'SKEMATISK · 100 km LANGT UDSNIT · FORSKYDNING ×1 000', 8, 'left');
@@ -252,7 +253,7 @@ export default {
       c.beginPath(); c.moveTo(-18, -4); c.lineTo(8, -4); c.lineTo(8, -9); c.lineTo(18, 0); c.lineTo(8, 9); c.lineTo(8, 4); c.lineTo(-18, 4); c.closePath();
       c.fill(); c.stroke(); c.restore();
     };
-    pil(F.KW / 2 - 60, 490, true); pil(F.KW / 2 + 60, 490, false);
+    pil(F.KW / 2 - 60, 322, true); pil(F.KW / 2 + 60, 322, false);
     F.kortOverskrift(c, 'SET OVENFRA · 100 km');
     F.tegnMaalestok(c, 20 * KPX, '20 km');
     F.tegnMaerkater(c, [{ tekst: 'FORSKYDNING ×1 000', x: F.KW / 2, y: 60 }], F.KW, 4);

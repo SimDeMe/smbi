@@ -1,0 +1,297 @@
+/* stil.css — udseendet på pladegrænse-siden. */
+/* ─────────────────────────────────────────────────────────
+   Pladegrænser — sidens egen tokenblok
+   ───────────────────────────────────────────────────────── */
+:root{
+  --paper:#FFF9EE;  --paper-2:#FFF3DC;  --panel:#FFFFFF;
+  --ink:#17211F;    --slate:#566B68;
+
+  --pink:#E8336D; --blue:#0E86C8; --lime:#5FB030; --amber:#FFB300;
+  --grape:#7A4FD6; --coral:#FF6A3D; --teal:#0FA593;
+
+  --bio:var(--pink);
+  --geo:var(--blue);
+  --accent:var(--geo);
+
+  --display:'Archivo',system-ui,sans-serif;
+  --body:'Source Serif 4',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+
+  --wide:'wdth' 118;
+  --max:1180px;
+
+  --hard:4px 4px 0 var(--ink);
+  --hard-lg:7px 7px 0 var(--ink);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--grape);outline-offset:3px;border-radius:4px}
+
+.mono{font-family:var(--mono);font-size:0.68rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase}
+.enhed{text-transform:none}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ── Topbjælke ─────────────────────────────────────────── */
+.rainbow{
+  height:7px;
+  background:linear-gradient(90deg,
+    var(--pink) 0 14.3%, var(--coral) 14.3% 28.6%, var(--amber) 28.6% 42.9%,
+    var(--lime) 42.9% 57.2%, var(--teal) 57.2% 71.5%, var(--blue) 71.5% 85.8%,
+    var(--grape) 85.8% 100%);
+}
+.top{position:sticky;top:0;z-index:60}
+.top-bar{background:rgba(255,249,238,0.93);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.top-in{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:16px;height:60px}
+.brand{
+  font-family:var(--display);font-variation-settings:'wdth' 125;
+  font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;
+  text-decoration:none;display:flex;align-items:center;gap:8px;
+}
+.brand-mark{
+  width:25px;height:25px;border-radius:9px;border:2px solid var(--ink);
+  background:conic-gradient(var(--pink),var(--amber),var(--lime),var(--blue),var(--grape),var(--pink));
+  flex-shrink:0;
+}
+.brand em{font-family:var(--mono);font-size:0.72rem;font-weight:500;font-style:normal;color:var(--slate)}
+.top-nav{display:flex;gap:6px;margin-left:auto}
+.top-nav a{
+  font-family:var(--display);font-size:0.84rem;font-weight:600;
+  text-decoration:none;color:var(--ink);white-space:nowrap;
+  padding:7px 14px;border-radius:20px;border:2px solid transparent;
+  transition:background .15s,border-color .15s;
+}
+.top-nav a:hover{background:#C7E6F6;border-color:var(--ink)}
+
+/* ── Sidehoved ─────────────────────────────────────────── */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.head{padding-block:34px 22px;position:relative;overflow:hidden}
+.head::before{
+  content:'';position:absolute;width:380px;height:380px;border-radius:50%;
+  background:#9BE0F5;filter:blur(70px);opacity:.5;top:-200px;right:-120px;z-index:0;
+}
+.head-in{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#FFF6E0;padding:6px 14px;border-radius:20px}
+.eyebrow .blink{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
+h1{
+  font-family:var(--display);font-variation-settings:var(--wide);font-weight:800;
+  font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.03;letter-spacing:-0.032em;margin:16px 0 14px;
+}
+.hi{position:relative;display:inline-block;z-index:0;white-space:nowrap}
+.hi::before{
+  content:'';position:absolute;z-index:-1;left:-8px;right:-8px;top:12%;bottom:8%;
+  background:var(--hc,var(--amber));border-radius:6px;transform:rotate(-1.3deg);
+}
+.lead{font-size:1.06rem;color:#3E4E4C;max-width:60ch}
+
+/* ── Simuleringen ──────────────────────────────────────── */
+.rig{
+  position:relative;background:var(--panel);
+  border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;
+  box-shadow:var(--hard-lg);
+}
+.rig-bar{height:6px;background:var(--accent)}
+.rig-head{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:7px 12px;border-bottom:2px solid var(--ink);background:#E7F4FB;
+}
+.hoejre{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.btn-mini{
+  font-family:var(--display);font-size:0.78rem;font-weight:700;line-height:1.35;
+  background:#fff;border:2px solid var(--ink);color:var(--ink);
+  padding:4px 11px;border-radius:18px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);
+  transition:transform .12s,box-shadow .12s,background .16s,color .16s;
+}
+.btn-mini:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.btn-mini:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+#typer{display:flex;gap:6px;flex-wrap:wrap}
+#typer .btn-mini[aria-pressed="true"],#btn-projektor[aria-pressed="true"]{
+  background:#0B6BA3;color:#fff;transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+/* Pladernes bevægelse som to pile: samme tegn på knappen og i panelet */
+.pile{font-family:var(--mono);font-weight:600;letter-spacing:-.05em;margin-right:5px}
+
+/* Tværsnit, kort og betjening side om side. Figurerne er 640 × 480 og
+   360 × 480 og altid lige høje. --h er højden: det, skærmen har tilbage,
+   når alt over og under figuren (--krom) er trukket fra — men aldrig
+   mere, end bredden og panelet (--panel-b) giver plads til. */
+.stage{
+  --krom:176px;--panel-b:334px;
+  --h:max(280px,min(100vh - var(--krom),(min(100vw,1840px) - var(--panel-b) - 90px)/2.0833,680px));
+  display:grid;gap:10px;padding:9px;
+  grid-template-columns:calc(var(--h)*1.3333) calc(var(--h)*.75) minmax(0,1fr);
+}
+.snit-boks,.kort-boks{min-width:0}
+canvas{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:12px;background:#fff}
+#snit{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+
+/* ── Betjening og aflæsning ────────────────────────────── */
+.panel{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:0 4px 0 6px}
+.retning{font-family:var(--display);font-size:0.8rem;font-weight:700;line-height:1.3;margin-bottom:6px}
+.styr-knapper{display:flex;gap:8px;margin-bottom:7px}
+.btn-mini.stor{flex:1;font-size:0.88rem;background:var(--amber)}
+.knobs{display:grid;gap:5px}
+.knob{display:block;min-width:0}
+.knob-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-family:var(--display);font-size:0.8rem;line-height:1.25}
+.knob-navn{font-weight:600}
+.knob-val{font-weight:800;font-size:0.92rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:9px;border:2px solid var(--ink);border-radius:9px;background:var(--track,#fff)}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;
+  border:2.5px solid var(--ink);background:var(--kc,var(--amber));
+}
+input[type=range]::-moz-range-track{height:9px;box-sizing:border-box;border:2px solid var(--ink);border-radius:9px;background:var(--track,#fff)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border-radius:50%;border:2.5px solid var(--ink);background:var(--kc,var(--amber))}
+
+.gauges{display:grid;gap:0;font-family:var(--display)}
+.gauge{border-top:1.5px solid #C9D1CD;padding:4px 0 5px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}
+.gauge dt{font-size:0.8rem;font-weight:600;line-height:1.25}
+.gauge .tal{font-weight:800;font-size:1.02rem;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gauge .tal .enhed{font-size:0.78rem;font-weight:700}
+.gauge .viz{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-height:15px}
+.gauge small{font-size:0.72rem;font-weight:500;line-height:1.2;color:#4B5E5B;flex:0 1 auto}
+.bar-h{position:relative;flex:1 1 60px;min-width:52px;max-width:150px;height:9px;border:1.5px solid var(--ink);border-radius:5px;background:#fff}
+.bar-h i{position:absolute;left:0;top:0;bottom:0;display:block;width:0;border-radius:3px 0 0 3px}
+.bar-h .mark{position:absolute;top:-4px;bottom:-4px;width:2.5px;margin-left:-1px;background:var(--ink)}
+
+/* ── Fakta-fod ─────────────────────────────────────────── */
+.facts{border-top:2px solid var(--ink);background:#fff;padding:8px 12px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.fact{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--paper);border:2px solid var(--ink);border-radius:22px;padding:3px 11px;
+  font-family:var(--mono);font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+}
+.fact::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--fc,var(--slate));border:1.5px solid var(--ink)}
+.fact.stiplet::before{background:none;border:none;border-top:2px dashed var(--ink);height:0;width:16px;border-radius:0}
+.fact a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:2px}
+.facts-skaelv{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+.facts-skaelv>.mono{color:#5A6C69;font-size:0.58rem}
+.fact.skaelv::before{border-radius:50%}
+.fact.s1::before{border-radius:1px}
+.fact.s2::before{transform:rotate(45deg) scale(.85);border-radius:1px}
+.rig.ryst{animation:ryst .5s linear}
+@keyframes ryst{0%,100%{transform:none}20%{transform:translate(-4px,1px)}40%{transform:translate(4px,-1px)}60%{transform:translate(-3px,0)}80%{transform:translate(2px,1px)}}
+.fact b{font-family:var(--display);font-size:0.84rem;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums}
+
+/* ── Bund ──────────────────────────────────────────────── */
+.foot{margin-top:34px;background:var(--ink);color:#FFF6E0;padding:26px 0 32px}
+.foot-in{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.foot .brand{color:#FFF6E0}
+.foot .mono{color:#8FA29E;margin-top:5px}
+.foot-links{display:flex;gap:8px;flex-wrap:wrap}
+.foot-links a{
+  font-family:var(--display);font-size:0.82rem;font-weight:700;text-decoration:none;
+  border:2px solid #FFF6E0;border-radius:20px;padding:5px 13px;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.foot-links a:nth-child(1):hover{background:var(--blue);border-color:var(--blue)}
+.foot-links a:nth-child(2):hover{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.foot-links a:nth-child(3):hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+
+/* ── Store skærme: alt på én gang ──────────────────────── */
+@media (min-width:1100px){
+  .top-in{height:44px;max-width:1800px;padding:0 18px}
+  .top-bar{border-bottom-width:1.5px}
+  .rainbow{height:5px}
+  .wrap{max-width:1840px;padding:0 16px}
+  .head{padding-block:7px;overflow:visible}
+  .head::before,.eyebrow{display:none}
+  .head-in{display:flex;align-items:baseline;gap:18px}
+  h1{font-size:1.32rem;margin:0;white-space:nowrap;letter-spacing:-0.02em}
+  .lead{font-size:0.92rem;line-height:1.3;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* Meget lav skærm: hver pixel går til figur og panel */
+@media (min-width:1100px) and (max-height:640px){
+  .stage{--krom:170px;padding:7px}
+  .rig-head{padding:5px 12px}
+  .head{padding-block:4px 5px}
+  .top-in{height:40px}
+  .retning{font-size:0.78rem;margin-bottom:4px}
+  .styr-knapper{margin-bottom:4px}
+  .knobs{gap:2px}
+  input[type=range]{height:21px}
+  .gauge{padding:2px 0 3px}
+  .gauge .tal{font-size:0.94rem}
+}
+
+/* ── Mellemskærme: figurerne øverst, betjening under ───── */
+@media (max-width:1099px){
+  .stage{
+    --h:max(250px,min(100vh - 365px,(100vw - 90px)/2.0833));
+    grid-template-columns:calc(var(--h)*1.3333) calc(var(--h)*.75);justify-content:center;
+  }
+  .panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;padding:0 4px}
+  .head{padding-block:12px}
+  .eyebrow{display:none}
+  h1{font-size:1.6rem;margin:0 0 4px}
+  .lead{font-size:0.98rem}
+}
+/* ── Smal skærm og telefon: figur, skydere, kort, tal ──── */
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap,.top-in,.foot-in{padding-left:12px;padding-right:12px}
+  .rig{border-radius:14px;box-shadow:var(--hard)}
+  .rig-head{padding:8px}
+  .btn-mini{padding:6px 10px}
+  .stage{grid-template-columns:minmax(0,1fr);padding:7px}
+  .panel{display:contents}
+  .snit-boks,.kort-boks{width:100%;margin-inline:auto}
+  .snit-boks{order:1;max-width:560px}
+  .styr{order:2;padding:0 5px}
+  .kort-boks{order:3;max-width:360px}
+  .gauges{order:4;padding:0 5px}
+  .facts-skaelv{margin-left:0}
+  input[type=range]{height:28px}
+}
+/* Smalt, lavt vindue ved siden af en opgave: figuren må ikke skubbe skyderne ud */
+@media (min-width:480px) and (max-width:760px) and (max-height:800px){
+  .snit-boks{max-width:calc((100vh - 235px)*1.3333)}
+  .styr{display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+  .knobs{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:4px 16px}
+  .retning{margin:0;align-self:center}
+}
+
+/* ── Indlejret og projektor: sidens krom er væk ────────── */
+body[data-ramme="1"] .wrap{padding:0 6px}
+body[data-ramme="1"] .stage{--krom:86px}
+body[data-projektor="1"] .top,
+body[data-projektor="1"] .head,
+body[data-projektor="1"] .foot{display:none}
+body[data-projektor="1"] .wrap{max-width:none;padding:0 10px}
+body[data-projektor="1"] .rig{margin-top:8px;box-shadow:none}
+@media (min-width:1100px){
+  body[data-projektor="1"] .stage{
+    --krom:92px;--panel-b:clamp(316px,25vw,480px);
+    --h:max(280px,min(100vh - var(--krom),(100vw - var(--panel-b) - 64px)/2.0833));
+  }
+}
+@media (min-width:1100px) and (min-height:700px){
+  body[data-projektor="1"] .knob-top,
+  body[data-projektor="1"] .gauge dt,
+  body[data-projektor="1"] .retning{font-size:0.98rem}
+  body[data-projektor="1"] .knob-val{font-size:1.1rem}
+  body[data-projektor="1"] .gauge .tal{font-size:1.4rem}
+  body[data-projektor="1"] .gauge .tal .enhed{font-size:0.95rem}
+  body[data-projektor="1"] .gauge small{font-size:0.82rem}
+}
+@media (min-width:1500px) and (min-height:850px){
+  body[data-projektor="1"] .knob-top,
+  body[data-projektor="1"] .gauge dt,
+  body[data-projektor="1"] .retning{font-size:1.15rem}
+  body[data-projektor="1"] .gauge .tal{font-size:1.9rem}
+  body[data-projektor="1"] .gauge small{font-size:0.95rem}
+  body[data-projektor="1"] .fact{font-size:0.74rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+@media print{
+  .top,.foot,.btn-mini{display:none!important}
+  .rig{box-shadow:none;break-inside:avoid}
+}

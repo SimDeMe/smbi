@@ -2,6 +2,9 @@
    En ny grænsetype er én ny fil plus én linje her. Kontrakten:
 
      id, navn, gruppe, kort, eksempler   navn på knappen og i fakta
+     retning                             venstre plades bevægelse i forhold til den højre, set
+                                         ovenfra: 180 = væk, 0 = mod, 90 = forbi (overgang.js)
+     plader: [venstre, højre]            'ocean' eller 'kontinent' ved tid 0
      beskrivelse, kortTekst              aria-label på tværsnit og kort
      tid:  { maks, skridt, start, tempo, enhed }   tempo = enheder pr. sekund
      fart: { min, maks, skridt, start, navn }      cm/år

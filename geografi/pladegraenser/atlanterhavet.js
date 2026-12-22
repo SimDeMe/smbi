@@ -23,7 +23,7 @@
    fades ind til sidst (de fandtes ikke, da Atlanterhavet åbnede), og
    kysterne er grove — det er et skema, ikke et kort til navigation. */
 
-import { INK, KW } from './figur.js';
+import { INK, KW, DISPLAY, skrift } from './figur.js';
 
 export const BREDDE_I_DAG = 4500;           // km
 
@@ -70,7 +70,7 @@ const VEST = [
 const M = { syd: V(KYST_SYD), nord: V(KYST_NORD) };
 
 // ── Projektion: en globus set fra over Atlanterhavet ───
-const CX = KW / 2, CY = 232, R = 166;
+const CX = KW / 2, CY = 214, R = 166;
 const C0 = vec([12, -30]);
 const OEST = (() => { const e = [-Math.sin(-30 * RAD), Math.cos(-30 * RAD), 0]; return e; })();
 const NORD = [C0[1] * OEST[2] - C0[2] * OEST[1], C0[2] * OEST[0] - C0[0] * OEST[2], C0[0] * OEST[1] - C0[1] * OEST[0]];
@@ -173,7 +173,7 @@ export function tegn(c, o){
   c.restore();
 
   // navne på kontinenterne
-  c.font = "700 9px 'IBM Plex Mono', ui-monospace, monospace"; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = skrift(700, 9); c.textAlign = 'center'; c.textBaseline = 'middle';
   const navn = (tekst, v) => {
     const [x, y] = proj(v);
     c.lineWidth = 3; c.strokeStyle = 'rgba(255,249,238,.9)'; c.strokeText(tekst, x, y);
@@ -189,7 +189,7 @@ export function tegn(c, o){
   const [xa, ya] = proj(vec([la, lo - dLo(400)])), [xb, yb] = proj(vec([la, lo + dLo(340)]));
   c.strokeStyle = INK; c.lineWidth = 2; c.setLineDash([4, 3]);
   c.beginPath(); c.moveTo(xa, ya); c.lineTo(xb, yb); c.stroke(); c.setLineDash([]);
-  c.font = "800 10px 'Archivo', system-ui, sans-serif";
+  c.font = skrift(800, 10, DISPLAY);
   for (const [x, y, t] of [[xa - 9, ya, 'A'], [xb + 9, yb, 'B']]){
     c.fillStyle = '#FFF9EE'; c.beginPath(); c.arc(x, y, 7, 0, 2 * Math.PI); c.fill(); c.stroke();
     c.fillStyle = INK; c.fillText(t, x, y + 0.5);
@@ -207,7 +207,7 @@ export function tegn(c, o){
 export function tegnSkala(c, t, y = 452){
   const x0 = 24, b = KW - 48, n = ALDERSFARVER.length;
   c.save();
-  c.font = "600 9px 'IBM Plex Mono', ui-monospace, monospace"; c.fillStyle = INK; c.textBaseline = 'alphabetic';
+  c.font = skrift(600, 9); c.fillStyle = INK; c.textBaseline = 'alphabetic';
   c.fillText('HAVBUNDENS ALDER · mio. år', x0, y - 8);
   for (let i = 0; i < n; i++){
     c.fillStyle = ALDERSFARVER[i];
