@@ -144,23 +144,23 @@ Mest:
 
 - [ ] `biologi/enzymkinetik/` — 706 px
 - [x] `biologi/enzymhastighed/` — 381 px (ny model og nyt layout, 22/12 2026)
-- [ ] `geografi/Aarstider/` — 370 px
+- [x] `geografi/Aarstider/` — 370 px (nyt layout, 22/12 2026)
 - [ ] `geografi/magnetiskNord/` — 347 px
 - [ ] `biologi/oelbrygning/` — 330 px (11 kontroller under figuren)
 - [ ] `geografi/vulkanudbrud/` — 320 px (trinknapperne under figuren)
-- [ ] `geografi/Tidevand/` — 298 px (three.js → `window.tilpasFigur`)
+- [x] `geografi/Tidevand/` — 298 px (nyt layout, 22/12 2026)
 - [ ] `biologi/fotosyntese/` — 290 px
 - [ ] `biologi/KvindensCyklus/FinalSim.html` — 285 px
 - [x] `geografi/pladegraenser/` — 274 px (nyt layout, 22/12 2026)
 - [ ] `geografi/poroesitetPermeabilitet/` — 270 px
-- [ ] `biologi/DNA_Simulering/` — 268 px (figuren alene er 660 px høj)
+- [x] `biologi/DNA_Simulering/` — 268 px (nyt layout, 22/12 2026)
 - [x] `biologi/osmose/` — 238 px (ny model og nyt layout, 22/12 2026)
 
 Mindre:
 
 - [ ] `biologi/bio-blocks/index.html` — 230 px (byggestenene står *over*
   byggebordet, som alene er 620 px højt)
-- [ ] `biologi/transkription/` — 190 px
+- [x] `biologi/transkription/` — 190 px (nyt layout, 22/12 2026)
 - [ ] `geografi/drivhuseffekten/` — 174 px
 - [ ] `biologi/membran/` — 138 px (three.js; figuren er selv betjeningen,
   men skyderne for koncentration ligger under)
