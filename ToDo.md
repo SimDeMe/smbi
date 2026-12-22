@@ -56,6 +56,14 @@ spørgsmål til afleveringen tog en stor del af næste modul).
   trin 7, skal der komme en tydelig afslutning, så man kan se, at man er
   færdig og har gjort det rigtigt.
 
+## Biologi: DNA-byggeren — man kommer for let videre
+
+- [ ] `biologi/DNA_Simulering/`: man kommer nemt til at gå videre til «Fra gen
+  til protein» uden at ville det. Når DNA'et er færdigt, skifter knappen
+  «Videre» til et link til den anden side, på samme plads som i de andre trin.
+  Adskil de to, så eleven bliver på siden og ser sit færdige DNA, til
+  eleven selv vælger at gå videre.
+
 ## Motion design — trin der tegnes i årsagsrækkefølge
 
 Som i `drivhuseffektenSimpel.html` (v1.0) og `drivhuseffekten.html` (v2.0):
