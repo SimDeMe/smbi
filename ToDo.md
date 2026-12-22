@@ -50,6 +50,12 @@ spørgsmål til afleveringen tog en stor del af næste modul).
   Gjort 20/11: test ved 1280×577, 1366×625 og 375 px, reservebillede uden WebGL,
   alfakort og `sitemap.xml`. Mangler: rækken i biologiskemaet og elevafprøvning.
 
+## Biologi: Fra gen til protein — afslutning efter trin 7
+
+- [ ] `biologi/transkription/`: når eleven har bygget proteinet færdigt i
+  trin 7, skal der komme en tydelig afslutning, så man kan se, at man er
+  færdig og har gjort det rigtigt.
+
 ## Motion design — trin der tegnes i årsagsrækkefølge
 
 Som i `drivhuseffektenSimpel.html` (v1.0) og `drivhuseffekten.html` (v2.0):
