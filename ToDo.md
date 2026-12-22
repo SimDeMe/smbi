@@ -156,7 +156,7 @@ Mest:
 - [ ] `geografi/pladegraenser/` — 274 px
 - [ ] `geografi/poroesitetPermeabilitet/` — 270 px
 - [ ] `biologi/DNA_Simulering/` — 268 px (figuren alene er 660 px høj)
-- [ ] `biologi/osmose/` — 238 px
+- [x] `biologi/osmose/` — 238 px (ny model og nyt layout, 22/12 2026)
 
 Mindre:
 
