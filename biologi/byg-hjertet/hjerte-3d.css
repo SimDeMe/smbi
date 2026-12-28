@@ -1,0 +1,20 @@
+/* 3D-hjertet (hjerte-visning.js): lærredet ligger bag figurens SVG, der stadig har fagordene. */
+.fig-ramme{position:relative}
+.hjerte-laerred{position:absolute;z-index:0;pointer-events:none}
+/* !important: three.js sætter selv display:block på lærredet */
+.hjerte-laerred[hidden],.hjerte-vinkler[hidden],.hjerte-venter[hidden]{display:none!important}
+#figur{position:relative;z-index:1}
+#figur.hjerte-i-3d>.dele,#figur.hjerte-i-3d>.omraader{display:none}
+#figur.hjerte-i-3d{cursor:grab;touch-action:pan-y}
+#figur.hjerte-i-3d.drejes{cursor:grabbing}
+#figur.hjerte-venter-svg>.dele,#figur.hjerte-venter-svg>.omraader,#figur.hjerte-venter-svg .streg,#figur.hjerte-venter-svg .prik{visibility:hidden}
+.hjerte-venter{position:absolute;inset:0;z-index:2;display:grid;place-items:center;margin:0;font:600 15px var(--display);color:var(--slate);pointer-events:none}
+/* prikkerne skal kunne ses både på blodets farver og på musklen */
+.hjerte-i-3d .plads .prik{stroke-width:2.6}
+.hjerte-tekst{font-family:var(--mono);font-weight:600;font-size:14px;paint-order:stroke;stroke:#FFFDF8;stroke-width:4px;stroke-linejoin:round}
+.hjerte-vinkler{position:absolute;right:2px;bottom:0;z-index:3;display:flex;align-items:center;gap:5px;font:500 12px var(--display);color:var(--slate)}
+.hjerte-vinkler span{margin-right:3px}
+.hjerte-vinkler button{font:700 12px var(--display);min-width:32px;min-height:28px;padding:3px 9px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:14px;cursor:pointer}
+.hjerte-vinkler button:hover{background:var(--accent-hover)}
+@media (max-width:1100px){.hjerte-vinkler span{display:none}}
+@media (max-width:620px){.hjerte-vinkler{position:sticky;left:0;right:auto;justify-content:flex-end}}

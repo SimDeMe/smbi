@@ -65,13 +65,51 @@ Pointen er, at mætningen ikke ændrer sig inde i hjertet.
 | `figurer.js` | `FIGURER`, `ORD` og nøglen `byg-hjertet.v1` |
 | `ordliste.js` | fagordene og forklaringerne (højst 200 tegn) |
 | `tegning.js` | farver, gradienter, blodkar som rør (`vene`, `arterie`), strømpile, røde blodlegemer |
-| `fig-hjertet.js` | hjertet i snit forfra |
+| `fig-hjertet.js` | hjertets fagord, pladser og rejse (med 3D-punkter i `rum`) og SVG-tegningen, der er reserve |
+| `hjerte.glb` | 3D-hjertet: væg, hulrum, kar, kranspulsårer og snitflade |
+| `hjerte-3d.js` | three.js: indlæsning, lys, farver, kamera og de bevægelige klapper |
+| `hjerte-visning.js`, `hjerte-3d.css` | kobler 3D-hjertet på Byg-motoren uden at ændre den |
+| `blender/hjerte.py` | bygger `hjerte.glb` fra bunden |
+| `browser-test.mjs` | test af 3D-visningen og reserven |
 | `fig-kredsloeb.js` | skemaet med lunger, hjerte og kroppens væv |
 | `fig-alveolen.js` | klasen af alveoler og luppen |
 
-Selvtest: `node byg-motor/selvtest.mjs biologi/byg-hjertet/`.
+Selvtest: `node byg-motor/selvtest.mjs biologi/byg-hjertet/` (hele opgaven) og
+`node biologi/byg-hjertet/browser-test.mjs` (3D: peger hver prik på sin egen del i alle
+vinkler, drejning, klapper, faner og reserven uden 3D).
 
-## Tegningen
+## Hjertet i 3D
+
+Et lærred med three.js (samme lokale kopi som cellerne, `../celle-3d/vendor`) ligger
+bag figurens SVG. Fagord, pladser, hint og blodlegeme er stadig motorens;
+`hjerte-visning.js` projicerer blot de punkter i `fig-hjertet.js`, der har
+`rum: [x, y, z]`, til figuren i den aktuelle vinkel. Enheden er figurens (x og y som i
+tegningen, z mod beskueren, snitfladen er z = 0).
+
+- **Farver:** delene er blege, til ordet sidder, og får så blodets farve. Muskelen har altid farve.
+- **Prikkerne til hulrummene** sidder lige inden for snittets åbning (z ≈ −10), ikke på
+  bagvæggen. Ellers gemmer de sig bag væggen, når hjertet drejes.
+- **Klapperne** regnes ud i `hjerte-3d.js` og kan bevæge sig: `aaben` går fra 0 til 1.
+  I ro er hjertet i fyldning (sejl åbne, lomme lukkede). Veje med `pumpeslag: true`
+  og forsøg på at gå baglæns gennem en sejlklap lukker sejlklapperne og åbner lommeklapperne.
+- **Reserve:** uden WebGL, uden `hjerte.glb` eller ved tabt WebGL vises SVG-tegningen
+  med sine egne `maal`, `x`, `y` og `sti`.
+
+Modellen er et sæt afstandsfelter (ellipsoider og rør, der flyder sammen), som OpenVDB i
+Blender gør til flader. De deles skarpt i fagord og skæres over med snitfladen, så væg,
+hulrum og kar altid hænger sammen. Mål på hulrum, kar og klapringe står øverst i scriptet;
+klapringene (`TRIK`, `MITR`) skal passe med `SEJL` i `hjerte-3d.js`. Byg den igen med:
+
+```bash
+B=/Applications/Blender.app/Contents/MacOS/Blender; D=~/Pictures/Blender/hjerte
+$B -b --factory-startup --python biologi/byg-hjertet/blender/hjerte.py -- $D 3   # ca. 1½ min; 4 er en hurtig kladde
+cd $D && npx @gltf-transform/cli@4.5.1 optimize hjerte-raa.glb hjerte.glb --compress meshopt --join false \
+  --flatten false --instance false --palette false --texture-compress webp --simplify-error 0.0006 --simplify-lock-border true
+```
+
+og kopiér `hjerte.glb` hertil. Scriptet gemmer også `Hjerte.blend`.
+
+## Tegningen (kredsløbet, alveolen og hjertets reserve)
 
 - Farverne er faste: klar rød for iltrigt og klar blå for iltfattigt blod (kar
   og hulrum i samme flade farve), en lys rosa hjertevæg og cremefarvede klapper.
@@ -94,9 +132,9 @@ Selvtest: `node byg-motor/selvtest.mjs biologi/byg-hjertet/`.
 
 ## Forenklinger (står også på siden)
 
-- Hjertet: lungevenerne fra højre lunge og kranspulsårerne er ikke tegnet;
-  lungearteriens grene og aortabuen er trukket lidt fra hinanden. To af
-  lommeklappernes tre lommer ses.
+- Hjertet: alle hulrum og klapper ligger i samme snit, og karrene er trukket lidt fra
+  hinanden. Modellen er bygget til opgaven, ikke efter en scanning. I reserven
+  er lungevenerne fra højre lunge og kranspulsårerne ikke tegnet.
 - Kredsløbet: kroppens organer er samlet i ét kapillærnet.
 - Alveolen: luppen er ikke i målestok. Barrieren er under 1 µm, et rødt
   blodlegeme ca. 7 µm.
